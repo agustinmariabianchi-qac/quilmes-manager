@@ -1,0 +1,687 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:racing-cordoba). Rating objetivo: 66. Media real: 65.6.",
+  "equipo": {
+    "id": "racing-cordoba",
+    "nombre": "Racing de Córdoba",
+    "nombreCorto": "Racing Cba",
+    "estadio": "Estadio Racing Cba",
+    "colores": {
+      "primario": "#87ceeb",
+      "secundario": "#ffffff"
+    },
+    "jugadores": [
+      "racing-cordoba-rafael-sanchez",
+      "racing-cordoba-sebastian-flores",
+      "racing-cordoba-juan-mercado",
+      "racing-cordoba-claudio-zarate",
+      "racing-cordoba-emmanuel-castro",
+      "racing-cordoba-marcelo-molina",
+      "racing-cordoba-maximiliano-veron",
+      "racing-cordoba-franco-mammana",
+      "racing-cordoba-jorge-palavecino",
+      "racing-cordoba-rodrigo-rios",
+      "racing-cordoba-brian-cruz",
+      "racing-cordoba-nicolas-herrera",
+      "racing-cordoba-nicolas-gonzalez",
+      "racing-cordoba-alberto-morales",
+      "racing-cordoba-jonathan-gonzalez",
+      "racing-cordoba-gonzalo-acosta",
+      "racing-cordoba-ramiro-cruz",
+      "racing-cordoba-maximiliano-fazio",
+      "racing-cordoba-federico-palacios"
+    ],
+    "presupuesto": 320000,
+    "reputacion": 50,
+    "hinchada": 52,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "racing-cordoba-rafael-sanchez",
+      "nombre": "Rafael Sánchez",
+      "posicion": "ARQ",
+      "edad": 31,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 68,
+        "pase": 58,
+        "fisico": 76,
+        "arquero": 59
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1317,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 215673,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-sebastian-flores",
+      "nombre": "Sebastián Flores",
+      "posicion": "ARQ",
+      "edad": 20,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 71,
+        "pase": 64,
+        "fisico": 67,
+        "arquero": 72
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1459,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 240338,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-juan-mercado",
+      "nombre": "Juan Mercado",
+      "posicion": "DEF",
+      "edad": 27,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 75,
+        "pase": 65,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1436,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 247906,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-claudio-zarate",
+      "nombre": "Claudio Zárate",
+      "posicion": "DEF",
+      "edad": 26,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 70,
+        "pase": 51,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1164,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 202184,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-emmanuel-castro",
+      "nombre": "Emmanuel Castro",
+      "posicion": "DEF",
+      "edad": 29,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 64,
+        "pase": 55,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1019,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 189804,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-marcelo-molina",
+      "nombre": "Marcelo Molina",
+      "posicion": "DEF",
+      "edad": 21,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 41,
+        "defensa": 65,
+        "pase": 58,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1245,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 190995,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-maximiliano-veron",
+      "nombre": "Maximiliano Verón",
+      "posicion": "DEF",
+      "edad": 31,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 75,
+        "pase": 49,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1409,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 234985,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-franco-mammana",
+      "nombre": "Franco Mammana",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 71,
+        "pase": 54,
+        "fisico": 64,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1298,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 211456,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-jorge-palavecino",
+      "nombre": "Jorge Palavecino",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 52,
+        "pase": 60,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1088,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 202689,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-rodrigo-rios",
+      "nombre": "Rodrigo Ríos",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 56,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1262,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 216367,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-brian-cruz",
+      "nombre": "Brian Cruz",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 52,
+        "pase": 68,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1176,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 206596,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-nicolas-herrera",
+      "nombre": "Nicolás Herrera",
+      "posicion": "MED",
+      "edad": 22,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 72,
+        "pase": 67,
+        "fisico": 64,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1316,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 223190,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-nicolas-gonzalez",
+      "nombre": "Nicolás González",
+      "posicion": "MED",
+      "edad": 19,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 61,
+        "pase": 71,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1425,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 214054,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-alberto-morales",
+      "nombre": "Alberto Morales",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 60,
+        "defensa": 46,
+        "pase": 71,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1447,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 223251,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-jonathan-gonzalez",
+      "nombre": "Jonathan González",
+      "posicion": "DEL",
+      "edad": 26,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 50,
+        "pase": 62,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1279,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 198560,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-gonzalo-acosta",
+      "nombre": "Gonzalo Acosta",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 39,
+        "pase": 65,
+        "fisico": 64,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 962,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 189823,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-ramiro-cruz",
+      "nombre": "Ramiro Cruz",
+      "posicion": "DEL",
+      "edad": 23,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 55,
+        "pase": 71,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1412,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 217333,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-maximiliano-fazio",
+      "nombre": "Maximiliano Fazio",
+      "posicion": "DEL",
+      "edad": 29,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 53,
+        "pase": 56,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1104,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 225480,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "racing-cordoba-federico-palacios",
+      "nombre": "Federico Palacios",
+      "posicion": "DEL",
+      "edad": 28,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 78,
+        "defensa": 47,
+        "pase": 57,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1435,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 230252,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

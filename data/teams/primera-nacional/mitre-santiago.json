@@ -1,0 +1,687 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:mitre-santiago). Rating objetivo: 63. Media real: 64.1.",
+  "equipo": {
+    "id": "mitre-santiago",
+    "nombre": "Mitre de Santiago del Estero",
+    "nombreCorto": "Mitre",
+    "estadio": "Estadio Mitre",
+    "colores": {
+      "primario": "#cc0000",
+      "secundario": "#000000"
+    },
+    "jugadores": [
+      "mitre-santiago-valentin-arancibia",
+      "mitre-santiago-brian-pereyra",
+      "mitre-santiago-diego-retegui",
+      "mitre-santiago-roberto-garcia",
+      "mitre-santiago-roberto-palacios",
+      "mitre-santiago-marco-tevez",
+      "mitre-santiago-javier-flores",
+      "mitre-santiago-tomas-palacios",
+      "mitre-santiago-nicolas-montoya",
+      "mitre-santiago-hugo-gimenez",
+      "mitre-santiago-hernan-ramos",
+      "mitre-santiago-german-retegui",
+      "mitre-santiago-ivan-luduena",
+      "mitre-santiago-fernando-ortiz",
+      "mitre-santiago-thiago-gimenez",
+      "mitre-santiago-gonzalo-villalba",
+      "mitre-santiago-diego-suarez",
+      "mitre-santiago-lautaro-nunez",
+      "mitre-santiago-marco-lopez"
+    ],
+    "presupuesto": 240000,
+    "reputacion": 43,
+    "hinchada": 40,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "mitre-santiago-valentin-arancibia",
+      "nombre": "Valentín Arancibia",
+      "posicion": "ARQ",
+      "edad": 31,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 66,
+        "pase": 59,
+        "fisico": 67,
+        "arquero": 67
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1466,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 247036,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-brian-pereyra",
+      "nombre": "Brian Pereyra",
+      "posicion": "ARQ",
+      "edad": 28,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 54,
+        "pase": 51,
+        "fisico": 64,
+        "arquero": 66
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1227,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 213675,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-diego-retegui",
+      "nombre": "Diego Retegui",
+      "posicion": "DEF",
+      "edad": 19,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 53,
+        "defensa": 69,
+        "pase": 53,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1196,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 244803,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-roberto-garcia",
+      "nombre": "Roberto García",
+      "posicion": "DEF",
+      "edad": 30,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 59,
+        "defensa": 69,
+        "pase": 57,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1182,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 222800,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-roberto-palacios",
+      "nombre": "Roberto Palacios",
+      "posicion": "DEF",
+      "edad": 22,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 49,
+        "defensa": 66,
+        "pase": 55,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1339,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 213636,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-marco-tevez",
+      "nombre": "Marco Tevez",
+      "posicion": "DEF",
+      "edad": 27,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 60,
+        "defensa": 66,
+        "pase": 57,
+        "fisico": 64,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1206,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 195615,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-javier-flores",
+      "nombre": "Javier Flores",
+      "posicion": "DEF",
+      "edad": 31,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 37,
+        "defensa": 69,
+        "pase": 73,
+        "fisico": 59,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1016,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 210182,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-tomas-palacios",
+      "nombre": "Tomás Palacios",
+      "posicion": "DEF",
+      "edad": 23,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 66,
+        "pase": 66,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1413,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 210252,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-nicolas-montoya",
+      "nombre": "Nicolás Montoya",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 54,
+        "pase": 70,
+        "fisico": 64,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1160,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 199811,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-hugo-gimenez",
+      "nombre": "Hugo Giménez",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 51,
+        "pase": 73,
+        "fisico": 64,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1308,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 224783,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-hernan-ramos",
+      "nombre": "Hernán Ramos",
+      "posicion": "MED",
+      "edad": 18,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 59,
+        "defensa": 50,
+        "pase": 59,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1389,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 208149,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-german-retegui",
+      "nombre": "Germán Retegui",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 59,
+        "pase": 59,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1153,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 215126,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-ivan-luduena",
+      "nombre": "Iván Ludueña",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 67,
+        "pase": 61,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1332,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 224897,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-fernando-ortiz",
+      "nombre": "Fernando Ortiz",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 61,
+        "defensa": 58,
+        "pase": 63,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1140,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 204272,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-thiago-gimenez",
+      "nombre": "Thiago Giménez",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 40,
+        "pase": 49,
+        "fisico": 60,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 998,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 219004,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-gonzalo-villalba",
+      "nombre": "Gonzalo Villalba",
+      "posicion": "DEL",
+      "edad": 21,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 33,
+        "pase": 65,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1348,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 212538,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-diego-suarez",
+      "nombre": "Diego Suárez",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 65,
+        "defensa": 47,
+        "pase": 64,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1364,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 224078,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-lautaro-nunez",
+      "nombre": "Lautaro Núñez",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 39,
+        "pase": 57,
+        "fisico": 59,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 950,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 224136,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "mitre-santiago-marco-lopez",
+      "nombre": "Marco López",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 57,
+        "pase": 47,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1333,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 227912,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

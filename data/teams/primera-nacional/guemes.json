@@ -1,0 +1,687 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:guemes). Rating objetivo: 63. Media real: 62.8.",
+  "equipo": {
+    "id": "guemes",
+    "nombre": "Güemes de Santiago del Estero",
+    "nombreCorto": "Güemes",
+    "estadio": "Ciudad de Santiago",
+    "colores": {
+      "primario": "#cc0000",
+      "secundario": "#000000"
+    },
+    "jugadores": [
+      "guemes-jonathan-luduena",
+      "guemes-ramiro-ponce",
+      "guemes-roberto-torres",
+      "guemes-javier-quiroga",
+      "guemes-valentin-gomez",
+      "guemes-franco-palavecino",
+      "guemes-lautaro-ortiz",
+      "guemes-leandro-ramirez",
+      "guemes-matias-gutierrez",
+      "guemes-ezequiel-gonzalez",
+      "guemes-german-alvarez",
+      "guemes-lucas-mercado",
+      "guemes-nicolas-barrios",
+      "guemes-mauro-palavecino",
+      "guemes-franco-aguirre",
+      "guemes-ricardo-leyva",
+      "guemes-nahuel-rios",
+      "guemes-alexis-vargas",
+      "guemes-valentin-rojo"
+    ],
+    "presupuesto": 220000,
+    "reputacion": 42,
+    "hinchada": 38,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "guemes-jonathan-luduena",
+      "nombre": "Jonathan Ludueña",
+      "posicion": "ARQ",
+      "edad": 26,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 62,
+        "pase": 62,
+        "fisico": 60,
+        "arquero": 57
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1185,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 214697,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-ramiro-ponce",
+      "nombre": "Ramiro Ponce",
+      "posicion": "ARQ",
+      "edad": 32,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 66,
+        "pase": 50,
+        "fisico": 64,
+        "arquero": 57
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1198,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 200671,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-roberto-torres",
+      "nombre": "Roberto Torres",
+      "posicion": "DEF",
+      "edad": 22,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 37,
+        "defensa": 62,
+        "pase": 56,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1209,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 206418,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-javier-quiroga",
+      "nombre": "Javier Quiroga",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 50,
+        "defensa": 68,
+        "pase": 61,
+        "fisico": 64,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1228,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 231175,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-valentin-gomez",
+      "nombre": "Valentín Gómez",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 61,
+        "defensa": 75,
+        "pase": 42,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1175,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 235177,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-franco-palavecino",
+      "nombre": "Franco Palavecino",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 64,
+        "pase": 64,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1077,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 231561,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-lautaro-ortiz",
+      "nombre": "Lautaro Ortiz",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 57,
+        "defensa": 68,
+        "pase": 62,
+        "fisico": 62,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1336,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 241393,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-leandro-ramirez",
+      "nombre": "Leandro Ramírez",
+      "posicion": "DEF",
+      "edad": 19,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 46,
+        "defensa": 60,
+        "pase": 61,
+        "fisico": 61,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1019,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 194999,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-matias-gutierrez",
+      "nombre": "Matías Gutiérrez",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 67,
+        "pase": 55,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1403,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 216479,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-ezequiel-gonzalez",
+      "nombre": "Ezequiel González",
+      "posicion": "MED",
+      "edad": 18,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 49,
+        "pase": 67,
+        "fisico": 55,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1330,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 198482,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-german-alvarez",
+      "nombre": "Germán Álvarez",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 62,
+        "defensa": 70,
+        "pase": 63,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1030,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 232532,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-lucas-mercado",
+      "nombre": "Lucas Mercado",
+      "posicion": "MED",
+      "edad": 30,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 51,
+        "pase": 72,
+        "fisico": 53,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 951,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 212702,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-nicolas-barrios",
+      "nombre": "Nicolás Barrios",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 51,
+        "pase": 68,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1250,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 212424,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-mauro-palavecino",
+      "nombre": "Mauro Palavecino",
+      "posicion": "MED",
+      "edad": 18,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 65,
+        "defensa": 45,
+        "pase": 68,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 979,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 219290,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-franco-aguirre",
+      "nombre": "Franco Aguirre",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 60,
+        "defensa": 48,
+        "pase": 71,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1164,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 240048,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-ricardo-leyva",
+      "nombre": "Ricardo Leyva",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 38,
+        "pase": 60,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1167,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 207270,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-nahuel-rios",
+      "nombre": "Nahuel Ríos",
+      "posicion": "DEL",
+      "edad": 22,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 62,
+        "defensa": 40,
+        "pase": 59,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1335,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 191506,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-alexis-vargas",
+      "nombre": "Alexis Vargas",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 50,
+        "pase": 61,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1451,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 220812,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "guemes-valentin-rojo",
+      "nombre": "Valentín Rojo",
+      "posicion": "DEL",
+      "edad": 21,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 39,
+        "pase": 52,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1287,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 201974,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

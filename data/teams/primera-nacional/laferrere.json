@@ -1,0 +1,688 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:laferrere). Rating objetivo: 61. Media real: 61.3.",
+  "equipo": {
+    "id": "laferrere",
+    "nombre": "Laferrere",
+    "nombreCorto": "Laferrere",
+    "apodo": "El Glorioso",
+    "estadio": "Estadio Laferrere",
+    "colores": {
+      "primario": "#006400",
+      "secundario": "#ffffff"
+    },
+    "jugadores": [
+      "laferrere-ezequiel-rodriguez",
+      "laferrere-franco-blanco",
+      "laferrere-nicolas-arancibia",
+      "laferrere-thiago-miranda",
+      "laferrere-alberto-cabrera",
+      "laferrere-ezequiel-rojas",
+      "laferrere-alan-garcia",
+      "laferrere-javier-palacios",
+      "laferrere-pablo-nunez",
+      "laferrere-sebastian-palacios",
+      "laferrere-andres-ramirez",
+      "laferrere-agustin-quiroga",
+      "laferrere-nahuel-medina",
+      "laferrere-franco-aguirre",
+      "laferrere-eduardo-rojas",
+      "laferrere-franco-ortiz",
+      "laferrere-emmanuel-palacios",
+      "laferrere-alberto-palavecino",
+      "laferrere-jonathan-mansilla"
+    ],
+    "presupuesto": 180000,
+    "reputacion": 37,
+    "hinchada": 30,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "laferrere-ezequiel-rodriguez",
+      "nombre": "Ezequiel Rodríguez",
+      "posicion": "ARQ",
+      "edad": 28,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 54,
+        "pase": 55,
+        "fisico": 60,
+        "arquero": 59
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1280,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 182933,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-franco-blanco",
+      "nombre": "Franco Blanco",
+      "posicion": "ARQ",
+      "edad": 31,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 63,
+        "pase": 62,
+        "fisico": 56,
+        "arquero": 65
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 993,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 235306,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-nicolas-arancibia",
+      "nombre": "Nicolás Arancibia",
+      "posicion": "DEF",
+      "edad": 24,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 45,
+        "defensa": 64,
+        "pase": 59,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 974,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 208057,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-thiago-miranda",
+      "nombre": "Thiago Miranda",
+      "posicion": "DEF",
+      "edad": 24,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 41,
+        "defensa": 65,
+        "pase": 66,
+        "fisico": 66,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1407,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 202424,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-alberto-cabrera",
+      "nombre": "Alberto Cabrera",
+      "posicion": "DEF",
+      "edad": 31,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 66,
+        "pase": 56,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1422,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 232131,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-ezequiel-rojas",
+      "nombre": "Ezequiel Rojas",
+      "posicion": "DEF",
+      "edad": 29,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 59,
+        "defensa": 64,
+        "pase": 50,
+        "fisico": 56,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 982,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 218935,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-alan-garcia",
+      "nombre": "Alan García",
+      "posicion": "DEF",
+      "edad": 24,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 53,
+        "defensa": 59,
+        "pase": 47,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 972,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 223997,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-javier-palacios",
+      "nombre": "Javier Palacios",
+      "posicion": "DEF",
+      "edad": 26,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 68,
+        "pase": 57,
+        "fisico": 57,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1242,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 213618,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-pablo-nunez",
+      "nombre": "Pablo Núñez",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 43,
+        "pase": 61,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1037,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 190530,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-sebastian-palacios",
+      "nombre": "Sebastián Palacios",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 57,
+        "defensa": 57,
+        "pase": 65,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1065,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 187538,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-andres-ramirez",
+      "nombre": "Andrés Ramírez",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 60,
+        "pase": 59,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1399,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 196915,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-agustin-quiroga",
+      "nombre": "Agustín Quiroga",
+      "posicion": "MED",
+      "edad": 22,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 55,
+        "pase": 66,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1378,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 211415,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-nahuel-medina",
+      "nombre": "Nahuel Medina",
+      "posicion": "MED",
+      "edad": 23,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 58,
+        "pase": 63,
+        "fisico": 66,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1282,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 203513,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-franco-aguirre",
+      "nombre": "Franco Aguirre",
+      "posicion": "MED",
+      "edad": 19,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 65,
+        "defensa": 66,
+        "pase": 62,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1361,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 215040,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-eduardo-rojas",
+      "nombre": "Eduardo Rojas",
+      "posicion": "DEL",
+      "edad": 26,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 54,
+        "pase": 58,
+        "fisico": 62,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1361,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 190564,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-franco-ortiz",
+      "nombre": "Franco Ortiz",
+      "posicion": "DEL",
+      "edad": 26,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 45,
+        "pase": 57,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1188,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 224142,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-emmanuel-palacios",
+      "nombre": "Emmanuel Palacios",
+      "posicion": "DEL",
+      "edad": 20,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 46,
+        "pase": 53,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1335,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 218670,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-alberto-palavecino",
+      "nombre": "Alberto Palavecino",
+      "posicion": "DEL",
+      "edad": 21,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 65,
+        "defensa": 31,
+        "pase": 45,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1175,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 198690,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "laferrere-jonathan-mansilla",
+      "nombre": "Jonathan Mansilla",
+      "posicion": "DEL",
+      "edad": 30,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 38,
+        "pase": 59,
+        "fisico": 55,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1331,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 192211,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

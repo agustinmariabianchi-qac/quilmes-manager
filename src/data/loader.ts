@@ -2,12 +2,17 @@
 // los datos viajan en el bundle y la carga es síncrona tanto en la app como
 // en los tests (vitest corre sobre vite).
 
-import type { Equipo, Jugador } from '../domain/types';
+import type { Competicion, Equipo, Jugador } from '../domain/types';
 import type { CategoriaCalibracion, PerfilCategoria } from './proceduralGen';
 import { validarArchivoEquipo, type ArchivoEquipo } from './validator';
 import calibracion from '../../data/sources/fc26-calibration.json';
 
 const archivosEquipos = import.meta.glob('../../data/teams/**/*.json', {
+  eager: true,
+  import: 'default',
+}) as Record<string, unknown>;
+
+const archivosCompeticiones = import.meta.glob('../../data/competitions/**/*.json', {
   eager: true,
   import: 'default',
 }) as Record<string, unknown>;
@@ -34,9 +39,10 @@ export function cargarArchivosEquipos(): ArchivoEquipo[] {
 export interface MundoInicial {
   equipos: Record<string, Equipo>;
   jugadores: Record<string, Jugador>;
+  competiciones: Record<string, Competicion>;
 }
 
-/** Mundo inicial para un save nuevo: equipos y jugadores indexados por id. */
+/** Mundo inicial para un save nuevo: equipos, jugadores y competiciones indexados por id. */
 export function cargarMundoInicial(): MundoInicial {
   const equipos: Record<string, Equipo> = {};
   const jugadores: Record<string, Jugador> = {};
@@ -46,5 +52,10 @@ export function cargarMundoInicial(): MundoInicial {
       jugadores[jugador.id] = jugador;
     }
   }
-  return { equipos, jugadores };
+  const competiciones: Record<string, Competicion> = {};
+  for (const data of Object.values(archivosCompeticiones)) {
+    const comp = data as Competicion;
+    if (comp?.id) competiciones[comp.id] = comp;
+  }
+  return { equipos, jugadores, competiciones };
 }

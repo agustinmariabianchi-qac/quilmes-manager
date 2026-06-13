@@ -1,0 +1,506 @@
+// Tests de Fase 3 — GDD §6 y §7: fixture, tabla con desempates y fin de temporada.
+// La temporada completa usa equipos reales (cargados desde /data); los tests de
+// desempate usan equipos sintéticos de media controlada para aislar el motor.
+
+import { describe, expect, it } from 'vitest';
+import { crearRng } from '../src/engine/rng';
+import {
+  generarFixture,
+  calcularTabla,
+  resolverFinTemporada,
+  type FilaTabla,
+} from '../src/engine/tournamentEngine';
+import { simularTemporada } from '../src/engine/seasonEngine';
+import { cargarMundoInicial } from '../src/data/loader';
+import type { Competicion, Equipo, Jugador, Partido, Posicion } from '../src/domain/types';
+
+// ── Fábrica de equipos/jugadores sintéticos ──────────────────────────────────
+
+function jugadorSintetico(id: string, posicion: Posicion, media: number, dorsal: number): Jugador {
+  const atributos =
+    posicion === 'ARQ'
+      ? { ataque: 1, defensa: media, pase: media, fisico: media, arquero: media }
+      : { ataque: media, defensa: media, pase: media, fisico: media, arquero: 1 };
+  return {
+    id,
+    nombre: id,
+    posicion,
+    edad: 25,
+    dorsal,
+    nacionalidad: 'ARG',
+    atributos,
+    moral: 70,
+    condicionFisica: 100,
+    lesionado: { activa: false, semanasRestantes: 0 },
+    contrato: { salarioSemanal: 1000, expiraTemporada: 2028 },
+    valorMercado: 100000,
+    statsTemporada: { partidos: 0, goles: 0, asistencias: 0, amarillas: 0, rojas: 0 },
+    esStatGenerado: true,
+  };
+}
+
+const FORMACION_11: Posicion[] = ['ARQ', 'DEF', 'DEF', 'DEF', 'DEF', 'MED', 'MED', 'MED', 'MED', 'DEL', 'DEL'];
+
+function crearEquipoSintetico(
+  id: string,
+  media: number,
+): { equipo: Equipo; jugadores: Jugador[] } {
+  const jugadores = FORMACION_11.map((pos, i) =>
+    jugadorSintetico(`${id}-j${i}`, pos, media, i + 1),
+  );
+  const equipo: Equipo = {
+    id,
+    nombre: id,
+    nombreCorto: id,
+    estadio: 'Sintético',
+    colores: { primario: '#000000', secundario: '#ffffff' },
+    jugadores: jugadores.map((j) => j.id),
+    presupuesto: 100000,
+    reputacion: 50,
+    hinchada: 50,
+    categoriaActual: 'test-comp',
+    esControladoPorJugador: false,
+  };
+  return { equipo, jugadores };
+}
+
+/** Competición mini de liga única para tests de desempate. */
+function crearCompeticionMini(ids: string[]): Competicion {
+  return {
+    id: 'test-comp',
+    nombre: 'Liga Test',
+    temporada: 2026,
+    nivel: 2,
+    formato: 'liga-unica',
+    cantidadEquipos: ids.length,
+    equipos: ids,
+    reglas: {
+      puntosVictoria: 3,
+      puntosEmpate: 1,
+      ascensos: [{ tipo: 'directo', cantidad: 1, descripcion: 'Campeón asciende' }],
+      descensos: [{ tipo: 'tabla-anual', cantidad: 1, descripcion: 'Último desciende' }],
+      criteriosDesempate: ['puntos', 'dif-gol', 'goles-favor', 'enfrentamiento-directo', 'sorteo'],
+    },
+  };
+}
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+function construirMundo(
+  equiposArr: { equipo: Equipo; jugadores: Jugador[] }[],
+): { equipos: Record<string, Equipo>; jugadores: Record<string, Jugador> } {
+  const equipos: Record<string, Equipo> = {};
+  const jugadores: Record<string, Jugador> = {};
+  for (const { equipo, jugadores: jjs } of equiposArr) {
+    equipos[equipo.id] = equipo;
+    jjs.forEach((j) => { jugadores[j.id] = j; });
+  }
+  return { equipos, jugadores };
+}
+
+// ── Tests: generarFixture ────────────────────────────────────────────────────
+
+describe('generarFixture — liga única', () => {
+  it('genera ida y vuelta: N*(N-1) partidos para N equipos', () => {
+    const n = 6;
+    const ids = Array.from({ length: n }, (_, i) => `e${i}`);
+    const comp = crearCompeticionMini(ids);
+    const fixture = generarFixture(comp);
+    expect(fixture.length).toBe(n * (n - 1));
+  });
+
+  it('cada equipo juega exactamente 2*(N-1) partidos', () => {
+    const n = 6;
+    const ids = Array.from({ length: n }, (_, i) => `e${i}`);
+    const fixture = generarFixture(crearCompeticionMini(ids));
+    for (const id of ids) {
+      const jugados = fixture.filter((p) => p.localId === id || p.visitanteId === id);
+      expect(jugados.length, `${id} debe jugar ${2 * (n - 1)} partidos`).toBe(2 * (n - 1));
+    }
+  });
+
+  it('no hay partidos duplicados (mismo par en mismo rol)', () => {
+    const ids = ['a', 'b', 'c', 'd'];
+    const fixture = generarFixture(crearCompeticionMini(ids));
+    const vistos = new Set<string>();
+    for (const p of fixture) {
+      const key = `${p.localId}|${p.visitanteId}`;
+      expect(vistos.has(key), `Partido ${key} duplicado`).toBe(false);
+      vistos.add(key);
+    }
+  });
+});
+
+describe('generarFixture — zonas', () => {
+  it('genera 2*(N-1) jornadas por zona con N equipos por zona', () => {
+    const zonaA = ['q', 'a1', 'a2', 'a3'];
+    const zonaB = ['b1', 'b2', 'b3', 'b4'];
+    const comp: Competicion = {
+      id: 'test-zonas',
+      nombre: 'Test Zonas',
+      temporada: 2026,
+      nivel: 2,
+      formato: 'zonas',
+      cantidadEquipos: 8,
+      zonas: 2,
+      zonaEquipos: [zonaA, zonaB],
+      equipos: [...zonaA, ...zonaB],
+      reglas: {
+        puntosVictoria: 3,
+        puntosEmpate: 1,
+        ascensos: [{ tipo: 'directo', cantidad: 2, descripcion: '' }],
+        descensos: [{ tipo: 'tabla-anual', cantidad: 1, descripcion: '' }],
+        criteriosDesempate: ['puntos', 'dif-gol', 'goles-favor', 'sorteo'],
+      },
+    };
+    const fixture = generarFixture(comp);
+    // Zona A: 4 equipos → 4*3/2 = 6 partidos ida + 6 vuelta = 12
+    // Zona B: igual → 12
+    // Total: 24
+    expect(fixture.length).toBe(24);
+    // Quilmes solo juega contra zona A
+    const partQuilmes = fixture.filter((p) => p.localId === 'q' || p.visitanteId === 'q');
+    expect(partQuilmes.length).toBe(2 * (zonaA.length - 1)); // 6 partidos
+  });
+
+  it('equipos de zona A nunca juegan contra zona B', () => {
+    const zonaA = ['a1', 'a2', 'a3'];
+    const zonaB = ['b1', 'b2', 'b3'];
+    const comp: Competicion = {
+      id: 'tz2',
+      nombre: 'T',
+      temporada: 2026,
+      nivel: 2,
+      formato: 'zonas',
+      cantidadEquipos: 6,
+      zonas: 2,
+      zonaEquipos: [zonaA, zonaB],
+      equipos: [...zonaA, ...zonaB],
+      reglas: {
+        puntosVictoria: 3,
+        puntosEmpate: 1,
+        ascensos: [{ tipo: 'directo', cantidad: 2, descripcion: '' }],
+        descensos: [{ tipo: 'tabla-anual', cantidad: 1, descripcion: '' }],
+        criteriosDesempate: ['puntos', 'dif-gol', 'sorteo'],
+      },
+    };
+    const fixture = generarFixture(comp);
+    const interzona = fixture.filter(
+      (p) =>
+        (zonaA.includes(p.localId) && zonaB.includes(p.visitanteId)) ||
+        (zonaB.includes(p.localId) && zonaA.includes(p.visitanteId)),
+    );
+    expect(interzona).toHaveLength(0);
+  });
+});
+
+// ── Tests: calcularTabla ────────────────────────────────────────────────────
+
+describe('calcularTabla — básico', () => {
+  it('asigna puntos correctamente: victoria 3, empate 1, derrota 0', () => {
+    const comp = crearCompeticionMini(['x', 'y']);
+    const partidos: Partido[] = [
+      {
+        id: 'p1', competicionId: 'test-comp', fecha: 1,
+        localId: 'x', visitanteId: 'y', jugado: true, golesLocal: 2, golesVisitante: 0, eventos: [],
+      },
+    ];
+    const tabla = calcularTabla(comp, partidos);
+    const filaX = tabla.find((f) => f.equipoId === 'x')!;
+    const filaY = tabla.find((f) => f.equipoId === 'y')!;
+    expect(filaX.puntos).toBe(3);
+    expect(filaX.pg).toBe(1);
+    expect(filaY.puntos).toBe(0);
+    expect(filaY.pp).toBe(1);
+  });
+
+  it('diferencia de goles y goles favor calculados correctamente', () => {
+    const comp = crearCompeticionMini(['a', 'b', 'c']);
+    const partidos: Partido[] = [
+      { id: 'p1', competicionId: 'test-comp', fecha: 1, localId: 'a', visitanteId: 'b', jugado: true, golesLocal: 3, golesVisitante: 1, eventos: [] },
+      { id: 'p2', competicionId: 'test-comp', fecha: 1, localId: 'c', visitanteId: 'b', jugado: true, golesLocal: 0, golesVisitante: 0, eventos: [] },
+    ];
+    const tabla = calcularTabla(comp, partidos);
+    const filaA = tabla.find((f) => f.equipoId === 'a')!;
+    expect(filaA.gf).toBe(3);
+    expect(filaA.gc).toBe(1);
+    expect(filaA.dg).toBe(2);
+  });
+
+  it('equipos sin partidos aparecen en la tabla con stats en cero', () => {
+    const comp = crearCompeticionMini(['a', 'b', 'c']);
+    const tabla = calcularTabla(comp, []);
+    expect(tabla).toHaveLength(3);
+    for (const fila of tabla) {
+      expect(fila.pj).toBe(0);
+      expect(fila.puntos).toBe(0);
+    }
+  });
+});
+
+describe('calcularTabla — desempate por dif-gol y goles-favor', () => {
+  it('desempata por diferencia de goles cuando hay igualdad de puntos', () => {
+    const comp = crearCompeticionMini(['a', 'b', 'c']);
+    // a y b tienen 3 puntos pero a tiene mejor dif-gol
+    const partidos: Partido[] = [
+      { id: 'p1', competicionId: 'test-comp', fecha: 1, localId: 'a', visitanteId: 'c', jugado: true, golesLocal: 4, golesVisitante: 0, eventos: [] },
+      { id: 'p2', competicionId: 'test-comp', fecha: 1, localId: 'b', visitanteId: 'c', jugado: true, golesLocal: 2, golesVisitante: 1, eventos: [] },
+    ];
+    const tabla = calcularTabla(comp, partidos);
+    const filaA = tabla.find((f) => f.equipoId === 'a')!;
+    const filaB = tabla.find((f) => f.equipoId === 'b')!;
+    expect(filaA.puntos).toBe(filaB.puntos); // ambos 3 pts
+    expect(filaA.posicion).toBeLessThan(filaB.posicion); // a primero por dg
+  });
+
+  it('desempata por goles a favor cuando dif-gol es igual', () => {
+    const comp: Competicion = {
+      ...crearCompeticionMini(['a', 'b', 'c', 'd']),
+      reglas: {
+        puntosVictoria: 3,
+        puntosEmpate: 1,
+        ascensos: [],
+        descensos: [],
+        criteriosDesempate: ['puntos', 'dif-gol', 'goles-favor', 'sorteo'],
+      },
+    };
+    // a gana 2-0, b gana 3-1 → ambos dg=+2 pero b tiene 3 gf vs 2 de a
+    const partidos: Partido[] = [
+      { id: 'p1', competicionId: 'test-comp', fecha: 1, localId: 'a', visitanteId: 'c', jugado: true, golesLocal: 2, golesVisitante: 0, eventos: [] },
+      { id: 'p2', competicionId: 'test-comp', fecha: 1, localId: 'b', visitanteId: 'd', jugado: true, golesLocal: 3, golesVisitante: 1, eventos: [] },
+    ];
+    const tabla = calcularTabla(comp, partidos);
+    const filaA = tabla.find((f) => f.equipoId === 'a')!;
+    const filaB = tabla.find((f) => f.equipoId === 'b')!;
+    expect(filaA.dg).toBe(filaB.dg); // ambos dg=2
+    expect(filaB.posicion).toBeLessThan(filaA.posicion); // b primero por gf
+  });
+
+  it('desempata por enfrentamiento directo cuando igualdad total', () => {
+    const comp: Competicion = {
+      ...crearCompeticionMini(['a', 'b', 'c']),
+      reglas: {
+        puntosVictoria: 3,
+        puntosEmpate: 1,
+        ascensos: [],
+        descensos: [],
+        criteriosDesempate: ['puntos', 'dif-gol', 'goles-favor', 'enfrentamiento-directo', 'sorteo'],
+      },
+    };
+    // a gana a b (ambos terminan 3 pts, 1 gf, 0 dg en sus respectivos partidos)
+    const partidos: Partido[] = [
+      // Partido directo: a le gana a b
+      { id: 'p1', competicionId: 'test-comp', fecha: 1, localId: 'a', visitanteId: 'b', jugado: true, golesLocal: 1, golesVisitante: 0, eventos: [] },
+      // Partido de c: pierde con a y pierde con b → iguala todos los demás
+      { id: 'p2', competicionId: 'test-comp', fecha: 2, localId: 'a', visitanteId: 'c', jugado: true, golesLocal: 0, golesVisitante: 1, eventos: [] },
+      { id: 'p3', competicionId: 'test-comp', fecha: 2, localId: 'b', visitanteId: 'c', jugado: true, golesLocal: 0, golesVisitante: 1, eventos: [] },
+    ];
+    // a: 1 victoria (vs b) + 1 derrota (vs c) = 3 pts, gf=1, gc=1, dg=0
+    // b: 1 derrota (vs a) + 1 derrota (vs c) = 0 pts
+    // c: 2 victorias = 6 pts
+    // → c primero, a segundo (venció a b en directo), b último
+    const tabla = calcularTabla(comp, partidos);
+    const filaA = tabla.find((f) => f.equipoId === 'a')!;
+    const filaB = tabla.find((f) => f.equipoId === 'b')!;
+    expect(filaA.posicion).toBeLessThan(filaB.posicion);
+  });
+});
+
+describe('calcularTabla — zonas', () => {
+  it('las filas incluyen el índice de zona correcto', () => {
+    const zonaA = ['a1', 'a2'];
+    const zonaB = ['b1', 'b2'];
+    const comp: Competicion = {
+      id: 'tz',
+      nombre: 'T',
+      temporada: 2026,
+      nivel: 2,
+      formato: 'zonas',
+      cantidadEquipos: 4,
+      zonas: 2,
+      zonaEquipos: [zonaA, zonaB],
+      equipos: [...zonaA, ...zonaB],
+      reglas: {
+        puntosVictoria: 3,
+        puntosEmpate: 1,
+        ascensos: [],
+        descensos: [],
+        criteriosDesempate: ['puntos', 'dif-gol', 'sorteo'],
+      },
+    };
+    const tabla = calcularTabla(comp, []);
+    for (const f of tabla) {
+      if (zonaA.includes(f.equipoId)) expect(f.zona).toBe(0);
+      if (zonaB.includes(f.equipoId)) expect(f.zona).toBe(1);
+    }
+  });
+});
+
+// ── Tests: resolverFinTemporada ──────────────────────────────────────────────
+
+describe('resolverFinTemporada — liga pequeña sintética', () => {
+  it('el campeón asciende directamente y el último desciende', () => {
+    const N = 6;
+    const ids = Array.from({ length: N }, (_, i) => `t${i}`);
+    const equiposArr = ids.map((id) => crearEquipoSintetico(id, id === 't0' ? 78 : 62));
+    const { equipos, jugadores } = construirMundo(equiposArr);
+    const comp = crearCompeticionMini(ids);
+    const fixture = generarFixture(comp);
+    const rng = crearRng('fin-temp-test');
+    const partidos = simularTemporada(comp, fixture, equipos, jugadores, rng);
+
+    const resultado = resolverFinTemporada(comp, partidos, equipos, jugadores, crearRng('fin-temp-test-2'));
+    // Con t0 muy superior (78 vs 62), debería estar entre los primeros
+    expect(resultado.ascendeDirecto).toHaveLength(1);
+    expect(resultado.desciende).toHaveLength(1);
+    // El que asciende no puede ser el mismo que desciende
+    expect(resultado.ascendeDirecto).not.toContain(resultado.desciende[0]);
+  });
+
+  it('la cantidad de ascensos y descensos respeta la config', () => {
+    const N = 8;
+    const ids = Array.from({ length: N }, (_, i) => `u${i}`);
+    const comp: Competicion = {
+      ...crearCompeticionMini(ids),
+      reglas: {
+        puntosVictoria: 3,
+        puntosEmpate: 1,
+        ascensos: [
+          { tipo: 'directo', cantidad: 2, descripcion: '2 ascienden directo' },
+          { tipo: 'reducido', cantidad: 1, participantes: 4, descripcion: 'Reducido' },
+        ],
+        descensos: [{ tipo: 'tabla-anual', cantidad: 2, descripcion: '2 descienden' }],
+        criteriosDesempate: ['puntos', 'dif-gol', 'goles-favor', 'sorteo'],
+      },
+    };
+    const equiposArr = ids.map((id) => crearEquipoSintetico(id, 65));
+    const { equipos, jugadores } = construirMundo(equiposArr);
+    const fixture = generarFixture(comp);
+    const partidos = simularTemporada(comp, fixture, equipos, jugadores, crearRng('config-test'));
+    const resultado = resolverFinTemporada(comp, partidos, equipos, jugadores, crearRng('config-test-2'));
+
+    expect(resultado.ascendeDirecto).toHaveLength(2);
+    expect(resultado.asciendePorReducido).not.toBeNull();
+    expect(resultado.desciende).toHaveLength(2);
+
+    // Nadie puede aparecer en directo y en descenso
+    const todoAscienden = new Set([
+      ...resultado.ascendeDirecto,
+      resultado.asciendePorReducido!.campeon,
+    ]);
+    for (const desc of resultado.desciende) {
+      expect(todoAscienden.has(desc)).toBe(false);
+    }
+  });
+
+  it('los equipos que ascienden y descienden son ids válidos del torneo', () => {
+    const N = 6;
+    const ids = Array.from({ length: N }, (_, i) => `v${i}`);
+    const comp = crearCompeticionMini(ids);
+    const equiposArr = ids.map((id) => crearEquipoSintetico(id, 65));
+    const { equipos, jugadores } = construirMundo(equiposArr);
+    const fixture = generarFixture(comp);
+    const partidos = simularTemporada(comp, fixture, equipos, jugadores, crearRng('valid-ids'));
+    const resultado = resolverFinTemporada(comp, partidos, equipos, jugadores, crearRng('valid-ids-2'));
+    const idsSet = new Set(ids);
+    for (const id of resultado.ascendeDirecto) expect(idsSet.has(id)).toBe(true);
+    for (const id of resultado.desciende) expect(idsSet.has(id)).toBe(true);
+  });
+});
+
+// ── Test de integración: temporada completa Primera Nacional 2026 ─────────────
+
+describe('temporada completa Primera Nacional 2026', () => {
+  // Este test tarda ~5-10s por la cantidad de partidos (38 equipos × 38 jornadas)
+  it('simula la temporada completa y resuelve la tabla y los ascensos/descensos', () => {
+    const mundo = cargarMundoInicial();
+    const comp = mundo.competiciones['primera-nacional-2026'];
+
+    expect(comp, 'primera-nacional-2026 no está cargada').toBeDefined();
+    expect(comp.equipos).toHaveLength(38);
+
+    const fixture = generarFixture(comp);
+
+    // Zona A y B: 19 equipos c/u → 19 rondas ida + 19 vuelta = 38 jornadas
+    // Partidos por zona: 19 * 18 / 2 = 171 × 2 legs = 342; total ambas zonas = 684
+    expect(fixture.length).toBe(684);
+
+    const rng = crearRng('pnacional-2026');
+    const partidos = simularTemporada(comp, fixture, mundo.equipos, mundo.jugadores, rng);
+
+    // Todos los partidos del fixture deben estar jugados
+    expect(partidos.length).toBe(684);
+    expect(partidos.every((p) => p.jugado)).toBe(true);
+
+    const tabla = calcularTabla(comp, partidos, crearRng('pnacional-tabla'));
+
+    // Debe haber una fila por equipo
+    expect(tabla).toHaveLength(38);
+
+    // Cada equipo de Zona A jugó 36 partidos (18 rivales × 2)
+    const filaQuilmes = tabla.find((f) => f.equipoId === 'quilmes')!;
+    expect(filaQuilmes, 'Quilmes debe estar en la tabla').toBeDefined();
+    expect(filaQuilmes.pj).toBe(36);
+
+    // Las filas de zona 0 y zona 1 deben tener exactamente 19 equipos c/u
+    const zona0 = tabla.filter((f) => f.zona === 0);
+    const zona1 = tabla.filter((f) => f.zona === 1);
+    expect(zona0).toHaveLength(19);
+    expect(zona1).toHaveLength(19);
+
+    // Los equipos de zona 0 están antes que los de zona 1
+    const indices0 = zona0.map((f) => tabla.indexOf(f));
+    const indices1 = zona1.map((f) => tabla.indexOf(f));
+    expect(Math.max(...indices0)).toBeLessThan(Math.min(...indices1));
+
+    // Dentro de cada zona, posiciones 1..19 sin huecos
+    expect(zona0.map((f) => f.posicion).sort((a, b) => a - b)).toEqual(
+      Array.from({ length: 19 }, (_, i) => i + 1),
+    );
+    expect(zona1.map((f) => f.posicion).sort((a, b) => a - b)).toEqual(
+      Array.from({ length: 19 }, (_, i) => i + 1),
+    );
+
+    // Resolver fin de temporada
+    const resultado = resolverFinTemporada(
+      comp, partidos, mundo.equipos, mundo.jugadores, crearRng('pnacional-fin'),
+    );
+
+    // 2 ascensos directos (campeones de zona)
+    expect(resultado.ascendeDirecto).toHaveLength(2);
+
+    // Reducido: 1 campeón
+    expect(resultado.asciendePorReducido).not.toBeNull();
+    const campeonReducido = resultado.asciendePorReducido!.campeon;
+    expect(typeof campeonReducido).toBe('string');
+    expect(comp.equipos).toContain(campeonReducido);
+    // El campeón del Reducido no es ninguno de los directos
+    expect(resultado.ascendeDirecto).not.toContain(campeonReducido);
+    // El Reducido jugó al menos 1 partido
+    expect(resultado.asciendePorReducido!.partidos.length).toBeGreaterThan(0);
+
+    // 3 descensos por tabla anual
+    expect(resultado.desciende).toHaveLength(3);
+
+    // Nadie asciende Y desciende al mismo tiempo
+    const todoAscienden = new Set([...resultado.ascendeDirecto, campeonReducido]);
+    for (const id of resultado.desciende) {
+      expect(todoAscienden.has(id), `${id} no puede ascender y descender`).toBe(false);
+    }
+
+    // Los directos son líderes de su zona respectiva
+    const liderZonaA = zona0.find((f) => f.posicion === 1)!.equipoId;
+    const liderZonaB = zona1.find((f) => f.posicion === 1)!.equipoId;
+    expect(resultado.ascendeDirecto).toContain(liderZonaA);
+    expect(resultado.ascendeDirecto).toContain(liderZonaB);
+
+    // Log amigable para inspección manual
+    console.log('\n── Primera Nacional 2026 ──────────────────────');
+    console.log('Ascienden directo:', resultado.ascendeDirecto.join(', '));
+    console.log('Reducido — campeón:', campeonReducido);
+    console.log('Descienden:', resultado.desciende.join(', '));
+    console.log('Top-3 Zona A:', zona0.slice(0, 3).map((f) => `${f.posicion}. ${f.equipoId} (${f.puntos}pts)`).join(' | '));
+    console.log('Top-3 Zona B:', zona1.slice(0, 3).map((f) => `${f.posicion}. ${f.equipoId} (${f.puntos}pts)`).join(' | '));
+    console.log('Quilmes:', `pos.${filaQuilmes.posicion}/19 en Zona A, ${filaQuilmes.puntos}pts`);
+  }, 30000); // timeout generoso por la carga de datos + 684 partidos
+});

@@ -1,0 +1,687 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:canuelas). Rating objetivo: 60. Media real: 60.6.",
+  "equipo": {
+    "id": "canuelas",
+    "nombre": "Cañuelas",
+    "nombreCorto": "Cañuelas",
+    "estadio": "Estadio Cañuelas",
+    "colores": {
+      "primario": "#cc0000",
+      "secundario": "#ffff00"
+    },
+    "jugadores": [
+      "canuelas-gonzalo-gonzalez",
+      "canuelas-javier-luduena",
+      "canuelas-nicolas-dominguez",
+      "canuelas-nicolas-fernandez",
+      "canuelas-diego-tevez",
+      "canuelas-marco-mansilla",
+      "canuelas-nicolas-pereyra",
+      "canuelas-damian-zarate",
+      "canuelas-brian-barrios",
+      "canuelas-alexis-romero",
+      "canuelas-fernando-sanchez",
+      "canuelas-marco-pereyra",
+      "canuelas-ignacio-gimenez",
+      "canuelas-matias-olivera",
+      "canuelas-pablo-martinez",
+      "canuelas-hugo-ramos",
+      "canuelas-diego-sanchez",
+      "canuelas-franco-ruiz",
+      "canuelas-jorge-sosa"
+    ],
+    "presupuesto": 160000,
+    "reputacion": 35,
+    "hinchada": 26,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "canuelas-gonzalo-gonzalez",
+      "nombre": "Gonzalo González",
+      "posicion": "ARQ",
+      "edad": 19,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 59,
+        "pase": 58,
+        "fisico": 55,
+        "arquero": 60
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1152,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 189151,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-javier-luduena",
+      "nombre": "Javier Ludueña",
+      "posicion": "ARQ",
+      "edad": 27,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 59,
+        "pase": 63,
+        "fisico": 57,
+        "arquero": 59
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1158,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 184652,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-nicolas-dominguez",
+      "nombre": "Nicolás Domínguez",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 50,
+        "defensa": 62,
+        "pase": 66,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1197,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 192618,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-nicolas-fernandez",
+      "nombre": "Nicolás Fernández",
+      "posicion": "DEF",
+      "edad": 22,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 39,
+        "defensa": 65,
+        "pase": 41,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1104,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 199570,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-diego-tevez",
+      "nombre": "Diego Tevez",
+      "posicion": "DEF",
+      "edad": 22,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 67,
+        "pase": 55,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1039,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 200991,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-marco-mansilla",
+      "nombre": "Marco Mansilla",
+      "posicion": "DEF",
+      "edad": 23,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 62,
+        "defensa": 68,
+        "pase": 47,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 973,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 227723,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-nicolas-pereyra",
+      "nombre": "Nicolás Pereyra",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 68,
+        "pase": 55,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1002,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 235825,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-damian-zarate",
+      "nombre": "Damián Zárate",
+      "posicion": "DEF",
+      "edad": 29,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 36,
+        "defensa": 63,
+        "pase": 62,
+        "fisico": 54,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1025,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 221667,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-brian-barrios",
+      "nombre": "Brian Barrios",
+      "posicion": "MED",
+      "edad": 21,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 57,
+        "defensa": 56,
+        "pase": 62,
+        "fisico": 55,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1330,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 211010,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-alexis-romero",
+      "nombre": "Alexis Romero",
+      "posicion": "MED",
+      "edad": 18,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 60,
+        "pase": 69,
+        "fisico": 55,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1135,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 203592,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-fernando-sanchez",
+      "nombre": "Fernando Sánchez",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 64,
+        "pase": 54,
+        "fisico": 60,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1139,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 174003,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-marco-pereyra",
+      "nombre": "Marco Pereyra",
+      "posicion": "MED",
+      "edad": 22,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 57,
+        "pase": 53,
+        "fisico": 60,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1340,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 215968,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-ignacio-gimenez",
+      "nombre": "Ignacio Giménez",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 48,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1240,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 195515,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-matias-olivera",
+      "nombre": "Matías Olivera",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 51,
+        "pase": 56,
+        "fisico": 62,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1273,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 212967,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-pablo-martinez",
+      "nombre": "Pablo Martínez",
+      "posicion": "DEL",
+      "edad": 19,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 35,
+        "pase": 61,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1328,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 226020,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-hugo-ramos",
+      "nombre": "Hugo Ramos",
+      "posicion": "DEL",
+      "edad": 28,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 61,
+        "defensa": 50,
+        "pase": 58,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1347,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 208480,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-diego-sanchez",
+      "nombre": "Diego Sánchez",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 52,
+        "pase": 46,
+        "fisico": 66,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1078,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 221930,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-franco-ruiz",
+      "nombre": "Franco Ruiz",
+      "posicion": "DEL",
+      "edad": 29,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 39,
+        "pase": 58,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1089,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 214198,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "canuelas-jorge-sosa",
+      "nombre": "Jorge Sosa",
+      "posicion": "DEL",
+      "edad": 28,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 35,
+        "pase": 54,
+        "fisico": 61,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1047,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 192895,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

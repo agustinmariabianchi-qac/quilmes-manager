@@ -1,0 +1,544 @@
+// Motor de torneo — GDD §6.
+// Funciones puras: fixture, tabla y resolución de fin de temporada.
+// Lee SIEMPRE las reglas del objeto Competicion (nunca hardcode de categoría).
+
+import type { Competicion, Equipo, Jugador, Partido, ReglaAscenso } from '../domain/types';
+import type { Rng } from './rng';
+import { simularPartido, elegirOnce, type AlineacionEquipo } from './matchEngine';
+
+// ── Tipos exportados ─────────────────────────────────────────────────────────
+
+export interface FilaTabla {
+  equipoId: string;
+  /** Índice de zona (0, 1, …). -1 si la tabla es general. */
+  zona: number;
+  puntos: number;
+  pj: number;
+  pg: number;
+  pe: number;
+  pp: number;
+  gf: number;
+  gc: number;
+  dg: number;
+  /** Posición dentro de su tabla (1-indexed), asignada después del sort. */
+  posicion: number;
+}
+
+export interface ResultadoReducido {
+  campeon: string;
+  partidos: Partido[];
+}
+
+export interface ResultadoTemporada {
+  ascendeDirecto: string[];
+  asciendePorReducido: ResultadoReducido | null;
+  desciende: string[];
+}
+
+// ── Fixture ───────────────────────────────────────────────────────────────────
+
+/**
+ * Round-robin con el método del círculo (N par): fija equipo[0] y rota el
+ * resto. Si N es impar agrega un "bye" invisible y descarta los partidos que
+ * lo involucran. Devuelve una lista de rondas con pares [local, visitante].
+ */
+function roundRobin(equipos: string[]): [string, string][][] {
+  const arr = [...equipos];
+  if (arr.length % 2 !== 0) arr.push('__bye__');
+  const n = arr.length;
+  const rondas: [string, string][][] = [];
+
+  for (let r = 0; r < n - 1; r++) {
+    const pares: [string, string][] = [];
+    for (let i = 0; i < n / 2; i++) {
+      const t1 = arr[i];
+      const t2 = arr[n - 1 - i];
+      if (t1 !== '__bye__' && t2 !== '__bye__') {
+        pares.push([t1, t2]);
+      }
+    }
+    rondas.push(pares);
+    // Rotar: mantener [0] fijo, mover el último al índice 1
+    const ultimo = arr.pop()!;
+    arr.splice(1, 0, ultimo);
+  }
+  return rondas;
+}
+
+let _nextId = 1;
+function generarId(): string {
+  return `p${(_nextId++).toString().padStart(5, '0')}`;
+}
+
+/**
+ * Genera el fixture completo de la competición.
+ * - 'liga-unica': todos contra todos ida y vuelta.
+ * - 'zonas': round-robin interno por zona (ida y vuelta).
+ * Las jornadas de ambas zonas se interleavan: jornada 1 de zona A y zona B
+ * ocurren en el mismo número de jornada.
+ */
+export function generarFixture(competicion: Competicion): Partido[] {
+  const partidos: Partido[] = [];
+  const compId = competicion.id;
+
+  if (competicion.formato === 'zonas' && competicion.zonaEquipos) {
+    // Genera fixture por zona; las jornadas de ambas zonas se numeran juntas
+    const fixturesPorZona = competicion.zonaEquipos.map((equipos) => {
+      const rondasIda = roundRobin(equipos);
+      const rondasVuelta = rondasIda.map((ronda) => ronda.map(([h, v]) => [v, h] as [string, string]));
+      return [...rondasIda, ...rondasVuelta];
+    });
+
+    const maxRondas = Math.max(...fixturesPorZona.map((f) => f.length));
+    for (let jornada = 0; jornada < maxRondas; jornada++) {
+      for (const rondas of fixturesPorZona) {
+        for (const [localId, visitanteId] of rondas[jornada] ?? []) {
+          partidos.push({
+            id: generarId(),
+            competicionId: compId,
+            fecha: jornada + 1,
+            localId,
+            visitanteId,
+            jugado: false,
+            golesLocal: 0,
+            golesVisitante: 0,
+            eventos: [],
+          });
+        }
+      }
+    }
+  } else {
+    // Liga única: todos contra todos ida y vuelta
+    const rondasIda = roundRobin(competicion.equipos);
+    const rondasVuelta = rondasIda.map((ronda) =>
+      ronda.map(([h, v]) => [v, h] as [string, string]),
+    );
+    const todasRondas = [...rondasIda, ...rondasVuelta];
+    todasRondas.forEach((ronda, idx) => {
+      for (const [localId, visitanteId] of ronda) {
+        partidos.push({
+          id: generarId(),
+          competicionId: compId,
+          fecha: idx + 1,
+          localId,
+          visitanteId,
+          jugado: false,
+          golesLocal: 0,
+          golesVisitante: 0,
+          eventos: [],
+        });
+      }
+    });
+  }
+
+  return partidos;
+}
+
+// ── Tabla ─────────────────────────────────────────────────────────────────────
+
+/** Fila vacía para un equipo. */
+function filaVacia(equipoId: string, zona: number): FilaTabla {
+  return { equipoId, zona, puntos: 0, pj: 0, pg: 0, pe: 0, pp: 0, gf: 0, gc: 0, dg: 0, posicion: 0 };
+}
+
+/**
+ * Calcula las tablas de la competición a partir de los partidos jugados.
+ * - Para 'zonas': devuelve las filas de zona A primero (zona 0), luego zona B (zona 1), etc.
+ * - Para 'liga-unica': devuelve todos los equipos en una sola tabla (zona = -1).
+ * Los criterios de desempate se aplican en el orden de reglas.criteriosDesempate.
+ * Se pasa un rng opcional solo para el criterio 'sorteo'.
+ */
+export function calcularTabla(
+  competicion: Competicion,
+  partidos: Partido[],
+  rng?: Rng,
+): FilaTabla[] {
+  const { puntosVictoria, puntosEmpate } = competicion.reglas;
+
+  // ── Acumular stats por equipoId ──────────────────────────────────────────
+  const stats = new Map<string, FilaTabla>();
+
+  const getZona = (equipoId: string): number => {
+    if (!competicion.zonaEquipos) return -1;
+    const idx = competicion.zonaEquipos.findIndex((z) => z.includes(equipoId));
+    return idx;
+  };
+
+  const initFila = (id: string) => {
+    if (!stats.has(id)) stats.set(id, filaVacia(id, getZona(id)));
+  };
+
+  // Inicializar todos los equipos de la competición (incluso los que no jugaron)
+  for (const id of competicion.equipos) initFila(id);
+
+  const partidosComp = partidos.filter((p) => p.competicionId === competicion.id && p.jugado);
+
+  for (const p of partidosComp) {
+    initFila(p.localId);
+    initFila(p.visitanteId);
+    const local = stats.get(p.localId)!;
+    const visit = stats.get(p.visitanteId)!;
+
+    local.pj++;
+    visit.pj++;
+    local.gf += p.golesLocal;
+    local.gc += p.golesVisitante;
+    visit.gf += p.golesVisitante;
+    visit.gc += p.golesLocal;
+    local.dg = local.gf - local.gc;
+    visit.dg = visit.gf - visit.gc;
+
+    if (p.golesLocal > p.golesVisitante) {
+      local.pg++;
+      visit.pp++;
+      local.puntos += puntosVictoria;
+    } else if (p.golesLocal < p.golesVisitante) {
+      visit.pg++;
+      local.pp++;
+      visit.puntos += puntosVictoria;
+    } else {
+      local.pe++;
+      visit.pe++;
+      local.puntos += puntosEmpate;
+      visit.puntos += puntosEmpate;
+    }
+  }
+
+  // ── Comparador de desempate ───────────────────────────────────────────────
+  function comparar(a: FilaTabla, b: FilaTabla): number {
+    for (const criterio of competicion.reglas.criteriosDesempate) {
+      switch (criterio) {
+        case 'puntos': {
+          const diff = b.puntos - a.puntos;
+          if (diff !== 0) return diff;
+          break;
+        }
+        case 'dif-gol': {
+          const diff = b.dg - a.dg;
+          if (diff !== 0) return diff;
+          break;
+        }
+        case 'goles-favor': {
+          const diff = b.gf - a.gf;
+          if (diff !== 0) return diff;
+          break;
+        }
+        case 'enfrentamiento-directo': {
+          // Mini-tabla solo con partidos entre a y b
+          const encA = enfrentamientoDirecto(a.equipoId, b.equipoId, partidosComp, puntosVictoria, puntosEmpate);
+          const diff = encA - enfrentamientoDirecto(b.equipoId, a.equipoId, partidosComp, puntosVictoria, puntosEmpate);
+          // diff: encA son los puntos de `a` contra `b`; si positivo, `a` ganó más
+          if (diff !== 0) return -diff; // si a tiene más puntos contra b, a va primero
+          break;
+        }
+        case 'sorteo': {
+          if (!rng) break;
+          return rng.next() < 0.5 ? -1 : 1;
+        }
+      }
+    }
+    return 0;
+  }
+
+  // ── Ordenar por zona ─────────────────────────────────────────────────────
+  const filas = Array.from(stats.values());
+
+  if (competicion.zonaEquipos) {
+    const resultado: FilaTabla[] = [];
+    for (let z = 0; z < competicion.zonaEquipos.length; z++) {
+      const zona = filas.filter((f) => f.zona === z);
+      zona.sort(comparar);
+      zona.forEach((f, i) => { f.posicion = i + 1; });
+      resultado.push(...zona);
+    }
+    return resultado;
+  } else {
+    filas.sort(comparar);
+    filas.forEach((f, i) => { f.posicion = i + 1; });
+    return filas;
+  }
+}
+
+// Puntos de `equipoA` en los partidos directos contra `equipoB`
+function enfrentamientoDirecto(
+  equipoA: string,
+  equipoB: string,
+  partidos: Partido[],
+  puntosV: number,
+  puntosE: number,
+): number {
+  let pts = 0;
+  for (const p of partidos) {
+    if (p.localId === equipoA && p.visitanteId === equipoB) {
+      if (p.golesLocal > p.golesVisitante) pts += puntosV;
+      else if (p.golesLocal === p.golesVisitante) pts += puntosE;
+    } else if (p.visitanteId === equipoA && p.localId === equipoB) {
+      if (p.golesVisitante > p.golesLocal) pts += puntosV;
+      else if (p.golesLocal === p.golesVisitante) pts += puntosE;
+    }
+  }
+  return pts;
+}
+
+// ── Reducido ─────────────────────────────────────────────────────────────────
+
+/**
+ * Simula el Reducido: mini-torneo de eliminación directa.
+ * `participantes` son los equipoIds ordenados por ranking (mejor en [0]).
+ * Se usa seeding estilo copa: seed 1 vs N, seed 2 vs N-1, etc.
+ * El equipo de mayor seed es local en cada partido.
+ */
+function simularReducido(
+  participantes: string[],
+  compId: string,
+  equipos: Record<string, Equipo>,
+  jugadores: Record<string, Jugador>,
+  rng: Rng,
+): ResultadoReducido {
+  const todosPartidos: Partido[] = [];
+  let rondaActual = [...participantes];
+
+  // Si no es potencia de 2, dar bye al mejor seed
+  const potencia2 = Math.pow(2, Math.ceil(Math.log2(rondaActual.length)));
+  while (rondaActual.length < potencia2) {
+    rondaActual.push('__bye__');
+  }
+
+  let rondaNum = 1000; // offset de jornada para no solapar con el campeonato
+
+  while (rondaActual.length > 1) {
+    const sigRonda: string[] = [];
+    for (let i = 0; i < rondaActual.length / 2; i++) {
+      const semillaAlta = rondaActual[i];
+      const semillaBaja = rondaActual[rondaActual.length - 1 - i];
+      if (semillaBaja === '__bye__') {
+        sigRonda.push(semillaAlta);
+        continue;
+      }
+      if (semillaAlta === '__bye__') {
+        sigRonda.push(semillaBaja);
+        continue;
+      }
+      const partido = simularPartidoReducido(
+        semillaAlta, semillaBaja, compId, rondaNum, equipos, jugadores, rng,
+      );
+      todosPartidos.push(partido);
+      const ganador =
+        partido.golesLocal > partido.golesVisitante
+          ? partido.localId
+          : partido.golesVisitante > partido.golesLocal
+          ? partido.visitanteId
+          : rng.next() < 0.5
+          ? partido.localId
+          : partido.visitanteId; // desempate por penales (RNG)
+      sigRonda.push(ganador);
+    }
+    rondaActual = sigRonda;
+    rondaNum++;
+  }
+
+  return { campeon: rondaActual[0], partidos: todosPartidos };
+}
+
+function simularPartidoReducido(
+  localId: string,
+  visitanteId: string,
+  compId: string,
+  fecha: number,
+  equipos: Record<string, Equipo>,
+  jugadores: Record<string, Jugador>,
+  rng: Rng,
+): Partido {
+  const plantelLocal = (equipos[localId]?.jugadores ?? []).map((id) => jugadores[id]).filter(Boolean);
+  const plantelVisitante = (equipos[visitanteId]?.jugadores ?? []).map((id) => jugadores[id]).filter(Boolean);
+
+  const titularesLocal = elegirOnce(plantelLocal);
+  const titularesVisitante = elegirOnce(plantelVisitante);
+
+  if (titularesLocal.length < 11 || titularesVisitante.length < 11) {
+    // Plantel insuficiente: resultado forfait 0-3
+    return {
+      id: generarId(),
+      competicionId: compId,
+      fecha,
+      localId,
+      visitanteId,
+      jugado: true,
+      golesLocal: titularesLocal.length < 11 ? 0 : 3,
+      golesVisitante: titularesVisitante.length < 11 ? 0 : 3,
+      eventos: [],
+    };
+  }
+
+  const alineLocal: AlineacionEquipo = { equipo: equipos[localId], titulares: titularesLocal };
+  const alineVisitante: AlineacionEquipo = { equipo: equipos[visitanteId], titulares: titularesVisitante };
+
+  return simularPartido({
+    id: generarId(),
+    competicionId: compId,
+    fecha,
+    local: alineLocal,
+    visitante: alineVisitante,
+    rng,
+  });
+}
+
+// ── Fin de temporada ─────────────────────────────────────────────────────────
+
+/**
+ * Resuelve los ascensos y descensos al finalizar la temporada.
+ * Lee SIEMPRE reglas.ascensos y reglas.descensos del objeto Competicion.
+ *
+ * Para ascensos directos en formato 'zonas':
+ *   - cantidad = total de ascensos directos → cantidad / nZonas por zona
+ * Para el Reducido:
+ *   - Toma los mejores equipos de cada zona (excluyendo los ya ascendidos)
+ *   - Simula la mini-eliminatoria con el matchEngine
+ * Para descensos 'tabla-anual':
+ *   - Usa la tabla general (todos los equipos de todas las zonas, ordenados por puntos).
+ */
+export function resolverFinTemporada(
+  competicion: Competicion,
+  partidos: Partido[],
+  equipos: Record<string, Equipo>,
+  jugadores: Record<string, Jugador>,
+  rng: Rng,
+): ResultadoTemporada {
+  const tabla = calcularTabla(competicion, partidos, rng);
+  const ascendeDirecto: string[] = [];
+  let asciendePorReducido: ResultadoReducido | null = null;
+  const desciende: string[] = [];
+  const excluidos = new Set<string>(); // ya promovidos; no pueden descender ni entrar al Reducido
+
+  for (const regla of competicion.reglas.ascensos) {
+    if (regla.tipo === 'directo') {
+      const directos = resolverAscensoDirecto(competicion, tabla, regla, excluidos);
+      directos.forEach((id) => excluidos.add(id));
+      ascendeDirecto.push(...directos);
+    } else if (regla.tipo === 'reducido') {
+      const resultado = resolverReducido(
+        competicion, tabla, regla, excluidos, partidos, equipos, jugadores, rng,
+      );
+      if (resultado) {
+        excluidos.add(resultado.campeon);
+        asciendePorReducido = resultado;
+      }
+    }
+    // 'promocion' no implementado en Fase 3
+  }
+
+  for (const regla of competicion.reglas.descensos) {
+    if (regla.tipo === 'tabla-anual') {
+      const tablaGeneral = tablaAnual(tabla);
+      const candidatos = tablaGeneral.filter((f) => !excluidos.has(f.equipoId));
+      const descensos = candidatos.slice(candidatos.length - regla.cantidad).map((f) => f.equipoId);
+      desciende.push(...descensos);
+    } else if (regla.tipo === 'directo') {
+      // Últimos de la tabla general
+      const tablaGeneral = tablaAnual(tabla);
+      const descensos = tablaGeneral
+        .filter((f) => !excluidos.has(f.equipoId))
+        .slice(-regla.cantidad)
+        .map((f) => f.equipoId);
+      desciende.push(...descensos);
+    }
+    // 'promedios' no implementado en Fase 3 (requiere historial multi-temporada)
+  }
+
+  return { ascendeDirecto, asciendePorReducido, desciende };
+}
+
+/** Tabla general combinando todas las zonas, ordenada por puntos totales. */
+function tablaAnual(tabla: FilaTabla[]): FilaTabla[] {
+  // Merge: si un equipo aparece en varias zonas (no debería), sumamos stats
+  const general = new Map<string, FilaTabla>();
+  for (const fila of tabla) {
+    const prev = general.get(fila.equipoId);
+    if (!prev) {
+      general.set(fila.equipoId, { ...fila, zona: -1, posicion: 0 });
+    } else {
+      prev.puntos += fila.puntos;
+      prev.pj += fila.pj;
+      prev.pg += fila.pg;
+      prev.pe += fila.pe;
+      prev.pp += fila.pp;
+      prev.gf += fila.gf;
+      prev.gc += fila.gc;
+      prev.dg += fila.dg;
+    }
+  }
+  const lista = Array.from(general.values());
+  lista.sort((a, b) => b.puntos - a.puntos || b.dg - a.dg || b.gf - a.gf);
+  lista.forEach((f, i) => { f.posicion = i + 1; });
+  return lista;
+}
+
+function resolverAscensoDirecto(
+  competicion: Competicion,
+  tabla: FilaTabla[],
+  regla: ReglaAscenso,
+  excluidos: Set<string>,
+): string[] {
+  const directos: string[] = [];
+
+  if (competicion.zonaEquipos && competicion.zonaEquipos.length > 0) {
+    // En formato zonas, tomar los mejores de cada zona
+    const cantPorZona = Math.max(1, Math.floor(regla.cantidad / competicion.zonaEquipos.length));
+    for (let z = 0; z < competicion.zonaEquipos.length; z++) {
+      const filaZona = tabla
+        .filter((f) => f.zona === z && !excluidos.has(f.equipoId))
+        .sort((a, b) => a.posicion - b.posicion);
+      directos.push(...filaZona.slice(0, cantPorZona).map((f) => f.equipoId));
+    }
+  } else {
+    const tablaGeneral = tablaAnual(tabla);
+    const candidatos = tablaGeneral.filter((f) => !excluidos.has(f.equipoId));
+    directos.push(...candidatos.slice(0, regla.cantidad).map((f) => f.equipoId));
+  }
+
+  return directos;
+}
+
+function resolverReducido(
+  competicion: Competicion,
+  tabla: FilaTabla[],
+  regla: ReglaAscenso,
+  excluidos: Set<string>,
+  _partidos: Partido[],
+  equipos: Record<string, Equipo>,
+  jugadores: Record<string, Jugador>,
+  rng: Rng,
+): ResultadoReducido | null {
+  const totalParticipantes = regla.participantes ?? 16;
+  const participantes: string[] = [];
+
+  if (competicion.zonaEquipos && competicion.zonaEquipos.length > 0) {
+    // Tomar los mejores por zona y entremezclar (seed 1 zona A, seed 1 zona B, seed 2 A, 2 B …)
+    const porZona: string[][] = [];
+    for (let z = 0; z < competicion.zonaEquipos.length; z++) {
+      const elegibles = tabla
+        .filter((f) => f.zona === z && !excluidos.has(f.equipoId))
+        .sort((a, b) => a.posicion - b.posicion)
+        .map((f) => f.equipoId);
+      porZona.push(elegibles);
+    }
+    const maxPorZona = Math.ceil(totalParticipantes / porZona.length);
+    for (let k = 0; k < maxPorZona; k++) {
+      for (const zona of porZona) {
+        if (zona[k] && participantes.length < totalParticipantes) {
+          participantes.push(zona[k]);
+        }
+      }
+    }
+  } else {
+    const tablaGeneral = tablaAnual(tabla);
+    tablaGeneral
+      .filter((f) => !excluidos.has(f.equipoId))
+      .slice(0, totalParticipantes)
+      .forEach((f) => participantes.push(f.equipoId));
+  }
+
+  if (participantes.length < 2) return null;
+
+  return simularReducido(participantes, competicion.id, equipos, jugadores, rng);
+}

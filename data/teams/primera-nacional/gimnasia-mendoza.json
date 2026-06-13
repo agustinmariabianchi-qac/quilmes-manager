@@ -1,0 +1,687 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:gimnasia-mendoza). Rating objetivo: 65. Media real: 65.2.",
+  "equipo": {
+    "id": "gimnasia-mendoza",
+    "nombre": "Gimnasia de Mendoza",
+    "nombreCorto": "Gym. Mendoza",
+    "estadio": "Ciudad de Mendoza",
+    "colores": {
+      "primario": "#0000cd",
+      "secundario": "#ffffff"
+    },
+    "jugadores": [
+      "gimnasia-mendoza-thiago-suarez",
+      "gimnasia-mendoza-roberto-martinez",
+      "gimnasia-mendoza-franco-carballo",
+      "gimnasia-mendoza-rafael-veron",
+      "gimnasia-mendoza-ignacio-mendez",
+      "gimnasia-mendoza-german-luduena",
+      "gimnasia-mendoza-jonathan-carballo",
+      "gimnasia-mendoza-javier-arancibia",
+      "gimnasia-mendoza-roberto-insua",
+      "gimnasia-mendoza-alan-tevez",
+      "gimnasia-mendoza-ignacio-medina",
+      "gimnasia-mendoza-valentin-leyva",
+      "gimnasia-mendoza-cristian-ibanez",
+      "gimnasia-mendoza-emmanuel-leyva",
+      "gimnasia-mendoza-sergio-flores",
+      "gimnasia-mendoza-roberto-suarez",
+      "gimnasia-mendoza-rafael-diaz",
+      "gimnasia-mendoza-ezequiel-silva",
+      "gimnasia-mendoza-rafael-rios"
+    ],
+    "presupuesto": 280000,
+    "reputacion": 46,
+    "hinchada": 44,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "gimnasia-mendoza-thiago-suarez",
+      "nombre": "Thiago Suárez",
+      "posicion": "ARQ",
+      "edad": 26,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 66,
+        "pase": 65,
+        "fisico": 56,
+        "arquero": 60
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1156,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 224488,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-roberto-martinez",
+      "nombre": "Roberto Martínez",
+      "posicion": "ARQ",
+      "edad": 20,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 63,
+        "pase": 63,
+        "fisico": 61,
+        "arquero": 62
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1230,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 217706,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-franco-carballo",
+      "nombre": "Franco Carballo",
+      "posicion": "DEF",
+      "edad": 19,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 45,
+        "defensa": 64,
+        "pase": 61,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1289,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 211659,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-rafael-veron",
+      "nombre": "Rafael Verón",
+      "posicion": "DEF",
+      "edad": 18,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 69,
+        "pase": 57,
+        "fisico": 64,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1060,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 218608,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-ignacio-mendez",
+      "nombre": "Ignacio Méndez",
+      "posicion": "DEF",
+      "edad": 22,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 33,
+        "defensa": 66,
+        "pase": 73,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1153,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 245523,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-german-luduena",
+      "nombre": "Germán Ludueña",
+      "posicion": "DEF",
+      "edad": 22,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 73,
+        "pase": 52,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1189,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 237558,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-jonathan-carballo",
+      "nombre": "Jonathan Carballo",
+      "posicion": "DEF",
+      "edad": 23,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 49,
+        "defensa": 68,
+        "pase": 56,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1214,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 208683,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-javier-arancibia",
+      "nombre": "Javier Arancibia",
+      "posicion": "DEF",
+      "edad": 31,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 68,
+        "pase": 57,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1363,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 207950,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-roberto-insua",
+      "nombre": "Roberto Insua",
+      "posicion": "MED",
+      "edad": 21,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 61,
+        "defensa": 69,
+        "pase": 67,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1025,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 213455,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-alan-tevez",
+      "nombre": "Alan Tevez",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 59,
+        "pase": 67,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1388,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 213203,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-ignacio-medina",
+      "nombre": "Ignacio Medina",
+      "posicion": "MED",
+      "edad": 30,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 49,
+        "pase": 69,
+        "fisico": 66,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1345,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 209028,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-valentin-leyva",
+      "nombre": "Valentín Leyva",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 68,
+        "pase": 64,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1026,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 203913,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-cristian-ibanez",
+      "nombre": "Cristian Ibáñez",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 65,
+        "defensa": 68,
+        "pase": 64,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1304,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 208942,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-emmanuel-leyva",
+      "nombre": "Emmanuel Leyva",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 60,
+        "pase": 70,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1269,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 223219,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-sergio-flores",
+      "nombre": "Sergio Flores",
+      "posicion": "DEL",
+      "edad": 20,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 51,
+        "pase": 57,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1108,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 209681,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-roberto-suarez",
+      "nombre": "Roberto Suárez",
+      "posicion": "DEL",
+      "edad": 20,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 41,
+        "pase": 60,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1070,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 226188,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-rafael-diaz",
+      "nombre": "Rafael Díaz",
+      "posicion": "DEL",
+      "edad": 26,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 48,
+        "pase": 64,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1176,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 233820,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-ezequiel-silva",
+      "nombre": "Ezequiel Silva",
+      "posicion": "DEL",
+      "edad": 21,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 52,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1132,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 233022,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "gimnasia-mendoza-rafael-rios",
+      "nombre": "Rafael Ríos",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 46,
+        "pase": 54,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 982,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 216116,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

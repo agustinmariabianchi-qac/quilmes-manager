@@ -1,0 +1,70 @@
+{
+  "id": "primera-nacional-2026",
+  "nombre": "Primera Nacional",
+  "temporada": 2026,
+  "nivel": 2,
+  "formato": "zonas",
+  "cantidadEquipos": 38,
+  "zonas": 2,
+  "equipos": [
+    "quilmes",
+    "brown-adro", "all-boys", "almirante-brown", "atlanta", "chacarita",
+    "dep-moron", "dep-madryn", "flandria", "gimnasia-jujuy", "guemes",
+    "los-andes", "nueva-chicago", "sacachispas", "temperley", "san-telmo",
+    "ferro", "villa-dalmine", "tristan-suarez",
+    "agropecuario", "alvarado", "atletico-rafaela", "chaco-for-ever",
+    "def-belgrano", "gimnasia-mendoza", "mitre-santiago", "racing-cordoba",
+    "san-martin-sj", "santamarina", "sp-belgrano", "brown-madryn",
+    "estudiantes-rc", "juv-antoniana", "ind-mendoza", "sp-san-martin",
+    "deportivo-roca", "canuelas", "laferrere"
+  ],
+  "zonaEquipos": [
+    [
+      "quilmes",
+      "brown-adro", "all-boys", "almirante-brown", "atlanta", "chacarita",
+      "dep-moron", "dep-madryn", "flandria", "gimnasia-jujuy", "guemes",
+      "los-andes", "nueva-chicago", "sacachispas", "temperley", "san-telmo",
+      "ferro", "villa-dalmine", "tristan-suarez"
+    ],
+    [
+      "agropecuario", "alvarado", "atletico-rafaela", "chaco-for-ever",
+      "def-belgrano", "gimnasia-mendoza", "mitre-santiago", "racing-cordoba",
+      "san-martin-sj", "santamarina", "sp-belgrano", "brown-madryn",
+      "estudiantes-rc", "juv-antoniana", "ind-mendoza", "sp-san-martin",
+      "deportivo-roca", "canuelas", "laferrere"
+    ]
+  ],
+  "reglas": {
+    "puntosVictoria": 3,
+    "puntosEmpate": 1,
+    "ascensos": [
+      {
+        "tipo": "directo",
+        "cantidad": 2,
+        "descripcion": "Campeones de Zona A y Zona B ascienden directamente"
+      },
+      {
+        "tipo": "reducido",
+        "cantidad": 1,
+        "participantes": 16,
+        "descripcion": "Ganador del Reducido (playoff entre los 8 mejores clasificados de cada zona, excluidos los campeones)"
+      }
+    ],
+    "descensos": [
+      {
+        "tipo": "tabla-anual",
+        "cantidad": 3,
+        "descripcion": "Los 3 últimos de la tabla general anual descienden a la Primera B / Federal A"
+      }
+    ],
+    "criteriosDesempate": [
+      "puntos",
+      "dif-gol",
+      "goles-favor",
+      "enfrentamiento-directo",
+      "sorteo"
+    ]
+  },
+  "ascenderA": "primera-division-2027",
+  "descenderA": "primera-b-2027"
+}

@@ -1,0 +1,687 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:santamarina). Rating objetivo: 61. Media real: 61.0.",
+  "equipo": {
+    "id": "santamarina",
+    "nombre": "Santamarina de Tandil",
+    "nombreCorto": "Santamarina",
+    "estadio": "Estadio Santamarina",
+    "colores": {
+      "primario": "#006400",
+      "secundario": "#ffffff"
+    },
+    "jugadores": [
+      "santamarina-rafael-fazio",
+      "santamarina-jonathan-barrios",
+      "santamarina-rodrigo-luduena",
+      "santamarina-andres-lopez",
+      "santamarina-hernan-flores",
+      "santamarina-ivan-ibanez",
+      "santamarina-franco-barrios",
+      "santamarina-german-navarro",
+      "santamarina-rafael-gomez",
+      "santamarina-diego-aguirre",
+      "santamarina-maximiliano-leyva",
+      "santamarina-gaston-diaz",
+      "santamarina-nicolas-navarro",
+      "santamarina-leandro-luduena",
+      "santamarina-ramiro-perez",
+      "santamarina-rodrigo-sanchez",
+      "santamarina-alan-gomez",
+      "santamarina-marcelo-miranda",
+      "santamarina-emmanuel-gonzalez"
+    ],
+    "presupuesto": 180000,
+    "reputacion": 37,
+    "hinchada": 30,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "santamarina-rafael-fazio",
+      "nombre": "Rafael Fazio",
+      "posicion": "ARQ",
+      "edad": 32,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 65,
+        "pase": 54,
+        "fisico": 55,
+        "arquero": 70
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1346,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 201239,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-jonathan-barrios",
+      "nombre": "Jonathan Barrios",
+      "posicion": "ARQ",
+      "edad": 20,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 57,
+        "pase": 64,
+        "fisico": 51,
+        "arquero": 59
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1031,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 213237,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-rodrigo-luduena",
+      "nombre": "Rodrigo Ludueña",
+      "posicion": "DEF",
+      "edad": 27,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 32,
+        "defensa": 65,
+        "pase": 59,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1144,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 217930,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-andres-lopez",
+      "nombre": "Andrés López",
+      "posicion": "DEF",
+      "edad": 27,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 52,
+        "defensa": 63,
+        "pase": 58,
+        "fisico": 59,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1229,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 217071,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-hernan-flores",
+      "nombre": "Hernán Flores",
+      "posicion": "DEF",
+      "edad": 31,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 43,
+        "defensa": 62,
+        "pase": 57,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1416,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 198700,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-ivan-ibanez",
+      "nombre": "Iván Ibáñez",
+      "posicion": "DEF",
+      "edad": 30,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 61,
+        "pase": 58,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1328,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 229436,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-franco-barrios",
+      "nombre": "Franco Barrios",
+      "posicion": "DEF",
+      "edad": 23,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 31,
+        "defensa": 71,
+        "pase": 57,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1391,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 200090,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-german-navarro",
+      "nombre": "Germán Navarro",
+      "posicion": "DEF",
+      "edad": 22,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 44,
+        "defensa": 66,
+        "pase": 48,
+        "fisico": 64,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 966,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 226739,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-rafael-gomez",
+      "nombre": "Rafael Gómez",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 70,
+        "pase": 66,
+        "fisico": 61,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1298,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 230515,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-diego-aguirre",
+      "nombre": "Diego Aguirre",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 60,
+        "defensa": 68,
+        "pase": 64,
+        "fisico": 54,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1303,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 230114,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-maximiliano-leyva",
+      "nombre": "Maximiliano Leyva",
+      "posicion": "MED",
+      "edad": 18,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 35,
+        "pase": 65,
+        "fisico": 60,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1154,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 201504,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-gaston-diaz",
+      "nombre": "Gastón Díaz",
+      "posicion": "MED",
+      "edad": 20,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 62,
+        "defensa": 57,
+        "pase": 60,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1126,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 201058,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-nicolas-navarro",
+      "nombre": "Nicolás Navarro",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 64,
+        "pase": 60,
+        "fisico": 50,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1319,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 208641,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-leandro-luduena",
+      "nombre": "Leandro Ludueña",
+      "posicion": "MED",
+      "edad": 21,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 48,
+        "pase": 63,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1190,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 192969,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-ramiro-perez",
+      "nombre": "Ramiro Pérez",
+      "posicion": "DEL",
+      "edad": 20,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 54,
+        "pase": 49,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1070,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 193468,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-rodrigo-sanchez",
+      "nombre": "Rodrigo Sánchez",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 60,
+        "defensa": 43,
+        "pase": 55,
+        "fisico": 66,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1289,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 190628,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-alan-gomez",
+      "nombre": "Alan Gómez",
+      "posicion": "DEL",
+      "edad": 29,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 37,
+        "pase": 64,
+        "fisico": 61,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1155,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 204552,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-marcelo-miranda",
+      "nombre": "Marcelo Miranda",
+      "posicion": "DEL",
+      "edad": 23,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 61,
+        "defensa": 40,
+        "pase": 55,
+        "fisico": 62,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1076,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 181173,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "santamarina-emmanuel-gonzalez",
+      "nombre": "Emmanuel González",
+      "posicion": "DEL",
+      "edad": 24,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 42,
+        "pase": 45,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 992,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 234559,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

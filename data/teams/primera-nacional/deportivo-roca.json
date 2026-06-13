@@ -1,0 +1,687 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:deportivo-roca). Rating objetivo: 62. Media real: 62.1.",
+  "equipo": {
+    "id": "deportivo-roca",
+    "nombre": "Deportivo Roca",
+    "nombreCorto": "Dep. Roca",
+    "estadio": "Estadio Deportivo Roca",
+    "colores": {
+      "primario": "#0000cd",
+      "secundario": "#ffffff"
+    },
+    "jugadores": [
+      "deportivo-roca-rodrigo-palacios",
+      "deportivo-roca-andres-molina",
+      "deportivo-roca-brian-leiva",
+      "deportivo-roca-ezequiel-vega",
+      "deportivo-roca-sebastian-herrera",
+      "deportivo-roca-daniel-miranda",
+      "deportivo-roca-alberto-fazio",
+      "deportivo-roca-andres-retegui",
+      "deportivo-roca-franco-torres",
+      "deportivo-roca-claudio-gimenez",
+      "deportivo-roca-lautaro-palacios",
+      "deportivo-roca-marcelo-gonzalez",
+      "deportivo-roca-juan-britez",
+      "deportivo-roca-nahuel-vega",
+      "deportivo-roca-franco-medina",
+      "deportivo-roca-jorge-pereyra",
+      "deportivo-roca-carlos-diaz",
+      "deportivo-roca-facundo-cabrera",
+      "deportivo-roca-alberto-vargas"
+    ],
+    "presupuesto": 200000,
+    "reputacion": 40,
+    "hinchada": 32,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "deportivo-roca-rodrigo-palacios",
+      "nombre": "Rodrigo Palacios",
+      "posicion": "ARQ",
+      "edad": 32,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 62,
+        "pase": 60,
+        "fisico": 62,
+        "arquero": 62
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1312,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 190186,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-andres-molina",
+      "nombre": "Andrés Molina",
+      "posicion": "ARQ",
+      "edad": 32,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 63,
+        "pase": 53,
+        "fisico": 53,
+        "arquero": 66
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1189,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 211021,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-brian-leiva",
+      "nombre": "Brian Leiva",
+      "posicion": "DEF",
+      "edad": 30,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 55,
+        "pase": 60,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 990,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 207343,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-ezequiel-vega",
+      "nombre": "Ezequiel Vega",
+      "posicion": "DEF",
+      "edad": 29,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 62,
+        "pase": 58,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1099,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 226541,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-sebastian-herrera",
+      "nombre": "Sebastián Herrera",
+      "posicion": "DEF",
+      "edad": 29,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 66,
+        "pase": 45,
+        "fisico": 57,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 964,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 195404,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-daniel-miranda",
+      "nombre": "Daniel Miranda",
+      "posicion": "DEF",
+      "edad": 26,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 46,
+        "defensa": 70,
+        "pase": 54,
+        "fisico": 60,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1346,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 224933,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-alberto-fazio",
+      "nombre": "Alberto Fazio",
+      "posicion": "DEF",
+      "edad": 23,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 68,
+        "pase": 49,
+        "fisico": 80,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1372,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 199257,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-andres-retegui",
+      "nombre": "Andrés Retegui",
+      "posicion": "DEF",
+      "edad": 21,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 63,
+        "pase": 58,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1442,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 193632,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-franco-torres",
+      "nombre": "Franco Torres",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 54,
+        "pase": 71,
+        "fisico": 60,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1050,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 218449,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-claudio-gimenez",
+      "nombre": "Claudio Giménez",
+      "posicion": "MED",
+      "edad": 18,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 62,
+        "defensa": 62,
+        "pase": 63,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1444,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 236229,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-lautaro-palacios",
+      "nombre": "Lautaro Palacios",
+      "posicion": "MED",
+      "edad": 18,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 45,
+        "pase": 65,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1044,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 207853,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-marcelo-gonzalez",
+      "nombre": "Marcelo González",
+      "posicion": "MED",
+      "edad": 22,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 57,
+        "defensa": 46,
+        "pase": 65,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1101,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 196206,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-juan-britez",
+      "nombre": "Juan Britez",
+      "posicion": "MED",
+      "edad": 18,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 61,
+        "pase": 63,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1168,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 219007,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-nahuel-vega",
+      "nombre": "Nahuel Vega",
+      "posicion": "MED",
+      "edad": 22,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 63,
+        "pase": 67,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1417,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 208826,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-franco-medina",
+      "nombre": "Franco Medina",
+      "posicion": "DEL",
+      "edad": 20,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 55,
+        "pase": 44,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1026,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 210574,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-jorge-pereyra",
+      "nombre": "Jorge Pereyra",
+      "posicion": "DEL",
+      "edad": 26,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 46,
+        "pase": 49,
+        "fisico": 59,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1318,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 194755,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-carlos-diaz",
+      "nombre": "Carlos Díaz",
+      "posicion": "DEL",
+      "edad": 23,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 50,
+        "pase": 57,
+        "fisico": 62,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1304,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 209632,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-facundo-cabrera",
+      "nombre": "Facundo Cabrera",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 59,
+        "defensa": 43,
+        "pase": 64,
+        "fisico": 62,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1010,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 205378,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "deportivo-roca-alberto-vargas",
+      "nombre": "Alberto Vargas",
+      "posicion": "DEL",
+      "edad": 21,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 62,
+        "defensa": 48,
+        "pase": 60,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 989,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 188105,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

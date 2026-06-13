@@ -1,0 +1,687 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:villa-dalmine). Rating objetivo: 62. Media real: 62.4.",
+  "equipo": {
+    "id": "villa-dalmine",
+    "nombre": "Villa Dálmine",
+    "nombreCorto": "Villa Dálmine",
+    "estadio": "Estadio Villa Dálmine",
+    "colores": {
+      "primario": "#cc0000",
+      "secundario": "#000000"
+    },
+    "jugadores": [
+      "villa-dalmine-thiago-gimenez",
+      "villa-dalmine-kevin-vega",
+      "villa-dalmine-damian-mansilla",
+      "villa-dalmine-jorge-diaz",
+      "villa-dalmine-emmanuel-aguirre",
+      "villa-dalmine-franco-fernandez",
+      "villa-dalmine-ezequiel-mercado",
+      "villa-dalmine-nahuel-carballo",
+      "villa-dalmine-brian-munoz",
+      "villa-dalmine-alberto-gomez",
+      "villa-dalmine-lucas-molina",
+      "villa-dalmine-german-sosa",
+      "villa-dalmine-braian-britez",
+      "villa-dalmine-dario-garcia",
+      "villa-dalmine-matias-palacios",
+      "villa-dalmine-maximiliano-herrera",
+      "villa-dalmine-alberto-soria",
+      "villa-dalmine-roberto-ruiz",
+      "villa-dalmine-braian-zarate"
+    ],
+    "presupuesto": 200000,
+    "reputacion": 40,
+    "hinchada": 34,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "villa-dalmine-thiago-gimenez",
+      "nombre": "Thiago Giménez",
+      "posicion": "ARQ",
+      "edad": 21,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 67,
+        "pase": 66,
+        "fisico": 53,
+        "arquero": 58
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1040,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 185319,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-kevin-vega",
+      "nombre": "Kevin Vega",
+      "posicion": "ARQ",
+      "edad": 20,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 63,
+        "pase": 68,
+        "fisico": 75,
+        "arquero": 61
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1237,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 214982,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-damian-mansilla",
+      "nombre": "Damián Mansilla",
+      "posicion": "DEF",
+      "edad": 22,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 57,
+        "defensa": 61,
+        "pase": 53,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1269,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 214849,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-jorge-diaz",
+      "nombre": "Jorge Díaz",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 51,
+        "defensa": 68,
+        "pase": 69,
+        "fisico": 62,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1403,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 222303,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-emmanuel-aguirre",
+      "nombre": "Emmanuel Aguirre",
+      "posicion": "DEF",
+      "edad": 24,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 68,
+        "pase": 65,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1064,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 240633,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-franco-fernandez",
+      "nombre": "Franco Fernández",
+      "posicion": "DEF",
+      "edad": 22,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 40,
+        "defensa": 67,
+        "pase": 68,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1410,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 209442,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-ezequiel-mercado",
+      "nombre": "Ezequiel Mercado",
+      "posicion": "DEF",
+      "edad": 30,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 72,
+        "pase": 51,
+        "fisico": 64,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1296,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 202180,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-nahuel-carballo",
+      "nombre": "Nahuel Carballo",
+      "posicion": "DEF",
+      "edad": 21,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 70,
+        "pase": 42,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1156,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 221448,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-brian-munoz",
+      "nombre": "Brian Muñoz",
+      "posicion": "MED",
+      "edad": 18,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 51,
+        "pase": 64,
+        "fisico": 53,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1398,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 193455,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-alberto-gomez",
+      "nombre": "Alberto Gómez",
+      "posicion": "MED",
+      "edad": 21,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 61,
+        "defensa": 61,
+        "pase": 57,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1185,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 186393,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-lucas-molina",
+      "nombre": "Lucas Molina",
+      "posicion": "MED",
+      "edad": 18,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 48,
+        "pase": 59,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1102,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 191489,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-german-sosa",
+      "nombre": "Germán Sosa",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 62,
+        "defensa": 66,
+        "pase": 64,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1156,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 231196,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-braian-britez",
+      "nombre": "Braian Britez",
+      "posicion": "MED",
+      "edad": 18,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 61,
+        "defensa": 44,
+        "pase": 73,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1401,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 231265,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-dario-garcia",
+      "nombre": "Darío García",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 61,
+        "pase": 61,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1133,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 232284,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-matias-palacios",
+      "nombre": "Matías Palacios",
+      "posicion": "DEL",
+      "edad": 29,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 43,
+        "pase": 55,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1048,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 183410,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-maximiliano-herrera",
+      "nombre": "Maximiliano Herrera",
+      "posicion": "DEL",
+      "edad": 22,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 39,
+        "pase": 53,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1353,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 201394,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-alberto-soria",
+      "nombre": "Alberto Soria",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 50,
+        "pase": 62,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1391,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 222111,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-roberto-ruiz",
+      "nombre": "Roberto Ruiz",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 29,
+        "pase": 58,
+        "fisico": 58,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1044,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 226443,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "villa-dalmine-braian-zarate",
+      "nombre": "Braian Zárate",
+      "posicion": "DEL",
+      "edad": 29,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 59,
+        "defensa": 44,
+        "pase": 50,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1026,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 209342,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

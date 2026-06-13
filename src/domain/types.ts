@@ -75,6 +75,8 @@ export interface Equipo {
 export interface ReglaAscenso {
   tipo: 'directo' | 'reducido' | 'promocion';
   cantidad: number; // cuántos ascienden por esta vía
+  /** Para tipo='reducido': total de equipos en el mini-torneo. Default: 16. */
+  participantes?: number;
   descripcion: string;
 }
 
@@ -107,6 +109,8 @@ export interface Competicion {
   formato: 'zonas' | 'liga-unica' | 'apertura-clausura';
   cantidadEquipos: number;
   zonas?: number; // si formato === 'zonas'
+  /** Para formato='zonas': lista de listas de ids por zona (índice = nº de zona). */
+  zonaEquipos?: string[][];
   equipos: string[]; // ids de equipos
   // REGLAS — todo editable, incluso a mitad de torneo (evento AFA)
   reglas: ReglasCompeticion;

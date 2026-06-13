@@ -1,0 +1,687 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:sacachispas). Rating objetivo: 60. Media real: 60.1.",
+  "equipo": {
+    "id": "sacachispas",
+    "nombre": "Sacachispas",
+    "nombreCorto": "Sacachispas",
+    "estadio": "Sacachispas",
+    "colores": {
+      "primario": "#cc0000",
+      "secundario": "#0000cd"
+    },
+    "jugadores": [
+      "sacachispas-luis-fernandez",
+      "sacachispas-agustin-morales",
+      "sacachispas-german-cabrera",
+      "sacachispas-lautaro-benitez",
+      "sacachispas-claudio-ramos",
+      "sacachispas-franco-miranda",
+      "sacachispas-ramiro-veron",
+      "sacachispas-eduardo-molina",
+      "sacachispas-leandro-arancibia",
+      "sacachispas-nahuel-morales",
+      "sacachispas-alberto-perez",
+      "sacachispas-nicolas-rios",
+      "sacachispas-mauro-flores",
+      "sacachispas-roberto-ortiz",
+      "sacachispas-roberto-alvarez",
+      "sacachispas-alan-martinez",
+      "sacachispas-alberto-benitez",
+      "sacachispas-emmanuel-nunez",
+      "sacachispas-gonzalo-cabrera"
+    ],
+    "presupuesto": 160000,
+    "reputacion": 35,
+    "hinchada": 28,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "sacachispas-luis-fernandez",
+      "nombre": "Luis Fernández",
+      "posicion": "ARQ",
+      "edad": 23,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 61,
+        "pase": 55,
+        "fisico": 49,
+        "arquero": 62
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1070,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 182226,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-agustin-morales",
+      "nombre": "Agustín Morales",
+      "posicion": "ARQ",
+      "edad": 21,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 62,
+        "pase": 56,
+        "fisico": 48,
+        "arquero": 63
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1010,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 190109,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-german-cabrera",
+      "nombre": "Germán Cabrera",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 51,
+        "defensa": 65,
+        "pase": 35,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1265,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 195475,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-lautaro-benitez",
+      "nombre": "Lautaro Benítez",
+      "posicion": "DEF",
+      "edad": 31,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 52,
+        "defensa": 60,
+        "pase": 51,
+        "fisico": 86,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1184,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 236562,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-claudio-ramos",
+      "nombre": "Claudio Ramos",
+      "posicion": "DEF",
+      "edad": 31,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 44,
+        "defensa": 52,
+        "pase": 60,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1046,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 178881,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-franco-miranda",
+      "nombre": "Franco Miranda",
+      "posicion": "DEF",
+      "edad": 18,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 58,
+        "pase": 43,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 958,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 216386,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-ramiro-veron",
+      "nombre": "Ramiro Verón",
+      "posicion": "DEF",
+      "edad": 27,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 36,
+        "defensa": 57,
+        "pase": 67,
+        "fisico": 62,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1242,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 178024,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-eduardo-molina",
+      "nombre": "Eduardo Molina",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 39,
+        "defensa": 65,
+        "pase": 53,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1029,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 229336,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-leandro-arancibia",
+      "nombre": "Leandro Arancibia",
+      "posicion": "MED",
+      "edad": 22,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 60,
+        "defensa": 59,
+        "pase": 54,
+        "fisico": 62,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1318,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 176893,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-nahuel-morales",
+      "nombre": "Nahuel Morales",
+      "posicion": "MED",
+      "edad": 18,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 60,
+        "defensa": 64,
+        "pase": 48,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1244,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 220552,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-alberto-perez",
+      "nombre": "Alberto Pérez",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 57,
+        "defensa": 61,
+        "pase": 60,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1307,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 200583,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-nicolas-rios",
+      "nombre": "Nicolás Ríos",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 51,
+        "defensa": 70,
+        "pase": 59,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1107,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 223683,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-mauro-flores",
+      "nombre": "Mauro Flores",
+      "posicion": "MED",
+      "edad": 22,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 65,
+        "defensa": 45,
+        "pase": 65,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1127,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 206485,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-roberto-ortiz",
+      "nombre": "Roberto Ortiz",
+      "posicion": "MED",
+      "edad": 19,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 59,
+        "pase": 64,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 938,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 224615,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-roberto-alvarez",
+      "nombre": "Roberto Álvarez",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 31,
+        "pase": 61,
+        "fisico": 56,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1217,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 204005,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-alan-martinez",
+      "nombre": "Alan Martínez",
+      "posicion": "DEL",
+      "edad": 28,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 41,
+        "pase": 60,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1410,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 188921,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-alberto-benitez",
+      "nombre": "Alberto Benítez",
+      "posicion": "DEL",
+      "edad": 30,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 49,
+        "pase": 58,
+        "fisico": 62,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1052,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 221360,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-emmanuel-nunez",
+      "nombre": "Emmanuel Núñez",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 47,
+        "pase": 61,
+        "fisico": 61,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1365,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 221045,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sacachispas-gonzalo-cabrera",
+      "nombre": "Gonzalo Cabrera",
+      "posicion": "DEL",
+      "edad": 24,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 35,
+        "pase": 71,
+        "fisico": 66,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1154,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 202519,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

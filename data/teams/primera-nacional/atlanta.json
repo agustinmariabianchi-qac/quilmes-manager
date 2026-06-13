@@ -1,0 +1,688 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:atlanta). Rating objetivo: 66. Media real: 66.7.",
+  "equipo": {
+    "id": "atlanta",
+    "nombre": "Atlanta",
+    "nombreCorto": "Atlanta",
+    "apodo": "El Bohemio",
+    "estadio": "Villa Crespo",
+    "colores": {
+      "primario": "#0000cd",
+      "secundario": "#ffd700"
+    },
+    "jugadores": [
+      "atlanta-kevin-castro",
+      "atlanta-gaston-leiva",
+      "atlanta-mauro-palavecino",
+      "atlanta-cristian-leiva",
+      "atlanta-lucas-ramirez",
+      "atlanta-diego-palacios",
+      "atlanta-damian-herrera",
+      "atlanta-franco-navarro",
+      "atlanta-luis-rios",
+      "atlanta-andres-ortiz",
+      "atlanta-eduardo-luduena",
+      "atlanta-nahuel-molina",
+      "atlanta-hugo-munoz",
+      "atlanta-ignacio-gutierrez",
+      "atlanta-sebastian-cabrera",
+      "atlanta-lautaro-poblete",
+      "atlanta-sergio-perez",
+      "atlanta-eduardo-fernandez",
+      "atlanta-agustin-torres"
+    ],
+    "presupuesto": 350000,
+    "reputacion": 50,
+    "hinchada": 58,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "atlanta-kevin-castro",
+      "nombre": "Kevin Castro",
+      "posicion": "ARQ",
+      "edad": 23,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 72,
+        "pase": 57,
+        "fisico": 67,
+        "arquero": 67
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1110,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 209197,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-gaston-leiva",
+      "nombre": "Gastón Leiva",
+      "posicion": "ARQ",
+      "edad": 26,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 70,
+        "pase": 71,
+        "fisico": 66,
+        "arquero": 69
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1037,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 213583,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-mauro-palavecino",
+      "nombre": "Mauro Palavecino",
+      "posicion": "DEF",
+      "edad": 31,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 48,
+        "defensa": 67,
+        "pase": 62,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1095,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 198011,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-cristian-leiva",
+      "nombre": "Cristian Leiva",
+      "posicion": "DEF",
+      "edad": 19,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 75,
+        "pase": 58,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1131,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 234828,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-lucas-ramirez",
+      "nombre": "Lucas Ramírez",
+      "posicion": "DEF",
+      "edad": 26,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 71,
+        "pase": 61,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1362,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 234668,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-diego-palacios",
+      "nombre": "Diego Palacios",
+      "posicion": "DEF",
+      "edad": 22,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 77,
+        "pase": 46,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1301,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 237519,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-damian-herrera",
+      "nombre": "Damián Herrera",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 51,
+        "defensa": 68,
+        "pase": 56,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1448,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 240983,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-franco-navarro",
+      "nombre": "Franco Navarro",
+      "posicion": "DEF",
+      "edad": 23,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 50,
+        "defensa": 74,
+        "pase": 61,
+        "fisico": 66,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1061,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 239165,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-luis-rios",
+      "nombre": "Luis Ríos",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 62,
+        "defensa": 61,
+        "pase": 72,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1144,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 243239,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-andres-ortiz",
+      "nombre": "Andrés Ortiz",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 66,
+        "pase": 68,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1167,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 231712,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-eduardo-luduena",
+      "nombre": "Eduardo Ludueña",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 59,
+        "defensa": 60,
+        "pase": 66,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 968,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 210822,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-nahuel-molina",
+      "nombre": "Nahuel Molina",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 58,
+        "pase": 64,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1321,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 227049,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-hugo-munoz",
+      "nombre": "Hugo Muñoz",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 56,
+        "pase": 61,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1269,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 195367,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-ignacio-gutierrez",
+      "nombre": "Ignacio Gutiérrez",
+      "posicion": "MED",
+      "edad": 19,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 77,
+        "defensa": 55,
+        "pase": 65,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1267,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 252148,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-sebastian-cabrera",
+      "nombre": "Sebastián Cabrera",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 57,
+        "pase": 66,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1478,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 219383,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-lautaro-poblete",
+      "nombre": "Lautaro Poblete",
+      "posicion": "DEL",
+      "edad": 26,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 56,
+        "pase": 64,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1166,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 212751,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-sergio-perez",
+      "nombre": "Sergio Pérez",
+      "posicion": "DEL",
+      "edad": 29,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 52,
+        "pase": 55,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1061,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 213317,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-eduardo-fernandez",
+      "nombre": "Eduardo Fernández",
+      "posicion": "DEL",
+      "edad": 21,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 75,
+        "defensa": 46,
+        "pase": 58,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1254,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 225383,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "atlanta-agustin-torres",
+      "nombre": "Agustín Torres",
+      "posicion": "DEL",
+      "edad": 19,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 46,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1459,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 246428,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

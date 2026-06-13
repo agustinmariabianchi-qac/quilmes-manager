@@ -1,0 +1,687 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:sp-san-martin). Rating objetivo: 60. Media real: 59.9.",
+  "equipo": {
+    "id": "sp-san-martin",
+    "nombre": "Sportivo San Martín (Marcos Juárez)",
+    "nombreCorto": "Sp. San Martín",
+    "estadio": "Estadio Sp. San Martín",
+    "colores": {
+      "primario": "#006400",
+      "secundario": "#ffff00"
+    },
+    "jugadores": [
+      "sp-san-martin-kevin-rios",
+      "sp-san-martin-dario-gutierrez",
+      "sp-san-martin-ramiro-mercado",
+      "sp-san-martin-sebastian-riquelme",
+      "sp-san-martin-dario-cruz",
+      "sp-san-martin-nahuel-ibanez",
+      "sp-san-martin-kevin-acosta",
+      "sp-san-martin-dario-soria",
+      "sp-san-martin-diego-veron",
+      "sp-san-martin-lautaro-gonzalez",
+      "sp-san-martin-mauro-villalba",
+      "sp-san-martin-santiago-rodriguez",
+      "sp-san-martin-gaston-diaz",
+      "sp-san-martin-javier-garcia",
+      "sp-san-martin-thiago-ibanez",
+      "sp-san-martin-lucas-quiroga",
+      "sp-san-martin-agustin-ibanez",
+      "sp-san-martin-ramiro-palacios",
+      "sp-san-martin-sebastian-luduena"
+    ],
+    "presupuesto": 150000,
+    "reputacion": 34,
+    "hinchada": 26,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "sp-san-martin-kevin-rios",
+      "nombre": "Kevin Ríos",
+      "posicion": "ARQ",
+      "edad": 29,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 65,
+        "pase": 59,
+        "fisico": 54,
+        "arquero": 58
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1064,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 191978,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-dario-gutierrez",
+      "nombre": "Darío Gutiérrez",
+      "posicion": "ARQ",
+      "edad": 25,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 61,
+        "pase": 51,
+        "fisico": 49,
+        "arquero": 66
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1135,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 195690,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-ramiro-mercado",
+      "nombre": "Ramiro Mercado",
+      "posicion": "DEF",
+      "edad": 23,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 57,
+        "defensa": 61,
+        "pase": 49,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1273,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 198946,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-sebastian-riquelme",
+      "nombre": "Sebastián Riquelme",
+      "posicion": "DEF",
+      "edad": 23,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 52,
+        "defensa": 56,
+        "pase": 54,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1222,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 209406,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-dario-cruz",
+      "nombre": "Darío Cruz",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 38,
+        "defensa": 69,
+        "pase": 49,
+        "fisico": 61,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1053,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 215140,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-nahuel-ibanez",
+      "nombre": "Nahuel Ibáñez",
+      "posicion": "DEF",
+      "edad": 22,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 60,
+        "defensa": 61,
+        "pase": 43,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 997,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 198066,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-kevin-acosta",
+      "nombre": "Kevin Acosta",
+      "posicion": "DEF",
+      "edad": 20,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 44,
+        "defensa": 66,
+        "pase": 54,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1194,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 227585,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-dario-soria",
+      "nombre": "Darío Soria",
+      "posicion": "DEF",
+      "edad": 21,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 47,
+        "defensa": 60,
+        "pase": 49,
+        "fisico": 66,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1169,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 206706,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-diego-veron",
+      "nombre": "Diego Verón",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 54,
+        "pase": 64,
+        "fisico": 61,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1231,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 196484,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-lautaro-gonzalez",
+      "nombre": "Lautaro González",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 52,
+        "defensa": 57,
+        "pase": 63,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1322,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 183544,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-mauro-villalba",
+      "nombre": "Mauro Villalba",
+      "posicion": "MED",
+      "edad": 22,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 46,
+        "pase": 67,
+        "fisico": 59,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 907,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 217927,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-santiago-rodriguez",
+      "nombre": "Santiago Rodríguez",
+      "posicion": "MED",
+      "edad": 19,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 62,
+        "pase": 60,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1232,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 199938,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-gaston-diaz",
+      "nombre": "Gastón Díaz",
+      "posicion": "MED",
+      "edad": 18,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 62,
+        "pase": 63,
+        "fisico": 61,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1423,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 209727,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-javier-garcia",
+      "nombre": "Javier García",
+      "posicion": "MED",
+      "edad": 21,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 34,
+        "pase": 59,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 889,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 203949,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-thiago-ibanez",
+      "nombre": "Thiago Ibáñez",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 46,
+        "pase": 48,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 905,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 201664,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-lucas-quiroga",
+      "nombre": "Lucas Quiroga",
+      "posicion": "DEL",
+      "edad": 24,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 65,
+        "defensa": 47,
+        "pase": 57,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1383,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 205166,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-agustin-ibanez",
+      "nombre": "Agustín Ibáñez",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 39,
+        "pase": 48,
+        "fisico": 58,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 891,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 191571,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-ramiro-palacios",
+      "nombre": "Ramiro Palacios",
+      "posicion": "DEL",
+      "edad": 26,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 36,
+        "pase": 51,
+        "fisico": 54,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1009,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 221970,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "sp-san-martin-sebastian-luduena",
+      "nombre": "Sebastián Ludueña",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 62,
+        "defensa": 45,
+        "pase": 62,
+        "fisico": 61,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1242,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 213805,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

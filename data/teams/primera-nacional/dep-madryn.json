@@ -1,0 +1,687 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:dep-madryn). Rating objetivo: 62. Media real: 61.3.",
+  "equipo": {
+    "id": "dep-madryn",
+    "nombre": "Deportivo Madryn",
+    "nombreCorto": "Madryn",
+    "estadio": "Jorge Benedicto",
+    "colores": {
+      "primario": "#006400",
+      "secundario": "#ffffff"
+    },
+    "jugadores": [
+      "dep-madryn-maximiliano-benitez",
+      "dep-madryn-ricardo-suarez",
+      "dep-madryn-cristian-castro",
+      "dep-madryn-luis-gimenez",
+      "dep-madryn-hernan-medina",
+      "dep-madryn-carlos-luduena",
+      "dep-madryn-kevin-fernandez",
+      "dep-madryn-facundo-navarro",
+      "dep-madryn-marcelo-sanchez",
+      "dep-madryn-gaston-ramos",
+      "dep-madryn-maximiliano-quiroga",
+      "dep-madryn-ignacio-villalba",
+      "dep-madryn-mauro-gomez",
+      "dep-madryn-german-arancibia",
+      "dep-madryn-alberto-quiroga",
+      "dep-madryn-franco-molina",
+      "dep-madryn-marcelo-silva",
+      "dep-madryn-juan-riquelme",
+      "dep-madryn-emilio-lopez"
+    ],
+    "presupuesto": 200000,
+    "reputacion": 40,
+    "hinchada": 35,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "dep-madryn-maximiliano-benitez",
+      "nombre": "Maximiliano Benítez",
+      "posicion": "ARQ",
+      "edad": 24,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 65,
+        "pase": 68,
+        "fisico": 57,
+        "arquero": 61
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 987,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 191296,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-ricardo-suarez",
+      "nombre": "Ricardo Suárez",
+      "posicion": "ARQ",
+      "edad": 29,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 66,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 57
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1204,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 215485,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-cristian-castro",
+      "nombre": "Cristian Castro",
+      "posicion": "DEF",
+      "edad": 23,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 52,
+        "defensa": 59,
+        "pase": 48,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1071,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 190783,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-luis-gimenez",
+      "nombre": "Luis Giménez",
+      "posicion": "DEF",
+      "edad": 29,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 51,
+        "defensa": 71,
+        "pase": 48,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1038,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 225885,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-hernan-medina",
+      "nombre": "Hernán Medina",
+      "posicion": "DEF",
+      "edad": 19,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 50,
+        "defensa": 68,
+        "pase": 53,
+        "fisico": 55,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1335,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 222235,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-carlos-luduena",
+      "nombre": "Carlos Ludueña",
+      "posicion": "DEF",
+      "edad": 30,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 67,
+        "pase": 46,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1107,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204442,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-kevin-fernandez",
+      "nombre": "Kevin Fernández",
+      "posicion": "DEF",
+      "edad": 23,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 37,
+        "defensa": 60,
+        "pase": 55,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1282,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 179418,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-facundo-navarro",
+      "nombre": "Facundo Navarro",
+      "posicion": "DEF",
+      "edad": 27,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 43,
+        "defensa": 67,
+        "pase": 51,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1030,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 223769,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-marcelo-sanchez",
+      "nombre": "Marcelo Sánchez",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 59,
+        "defensa": 62,
+        "pase": 61,
+        "fisico": 57,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1386,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 203180,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-gaston-ramos",
+      "nombre": "Gastón Ramos",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 61,
+        "pase": 66,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1153,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 206947,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-maximiliano-quiroga",
+      "nombre": "Maximiliano Quiroga",
+      "posicion": "MED",
+      "edad": 19,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 50,
+        "pase": 60,
+        "fisico": 61,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1280,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 220220,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-ignacio-villalba",
+      "nombre": "Ignacio Villalba",
+      "posicion": "MED",
+      "edad": 19,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 52,
+        "pase": 58,
+        "fisico": 58,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 934,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 211142,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-mauro-gomez",
+      "nombre": "Mauro Gómez",
+      "posicion": "MED",
+      "edad": 21,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 56,
+        "pase": 60,
+        "fisico": 58,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 890,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 203877,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-german-arancibia",
+      "nombre": "Germán Arancibia",
+      "posicion": "MED",
+      "edad": 20,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 49,
+        "pase": 69,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1438,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 238903,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-alberto-quiroga",
+      "nombre": "Alberto Quiroga",
+      "posicion": "DEL",
+      "edad": 23,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 33,
+        "pase": 42,
+        "fisico": 64,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 977,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 226065,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-franco-molina",
+      "nombre": "Franco Molina",
+      "posicion": "DEL",
+      "edad": 24,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 40,
+        "pase": 58,
+        "fisico": 61,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 982,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 215237,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-marcelo-silva",
+      "nombre": "Marcelo Silva",
+      "posicion": "DEL",
+      "edad": 20,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 44,
+        "pase": 45,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1206,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 200923,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-juan-riquelme",
+      "nombre": "Juan Riquelme",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 67,
+        "pase": 69,
+        "fisico": 64,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1248,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 217707,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "dep-madryn-emilio-lopez",
+      "nombre": "Emilio López",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 41,
+        "pase": 64,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1138,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 221975,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

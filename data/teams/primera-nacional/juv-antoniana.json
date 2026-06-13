@@ -1,0 +1,687 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:juv-antoniana). Rating objetivo: 62. Media real: 61.3.",
+  "equipo": {
+    "id": "juv-antoniana",
+    "nombre": "Juventud Antoniana",
+    "nombreCorto": "Jud. Antoniana",
+    "estadio": "Estadio Antoniana",
+    "colores": {
+      "primario": "#006400",
+      "secundario": "#ffffff"
+    },
+    "jugadores": [
+      "juv-antoniana-hugo-arancibia",
+      "juv-antoniana-carlos-luduena",
+      "juv-antoniana-alan-suarez",
+      "juv-antoniana-santiago-silva",
+      "juv-antoniana-german-tevez",
+      "juv-antoniana-daniel-olivera",
+      "juv-antoniana-claudio-tevez",
+      "juv-antoniana-diego-ramirez",
+      "juv-antoniana-eduardo-romero",
+      "juv-antoniana-emilio-acosta",
+      "juv-antoniana-alan-rios",
+      "juv-antoniana-maximiliano-ramos",
+      "juv-antoniana-tomas-villalba",
+      "juv-antoniana-ivan-fazio",
+      "juv-antoniana-claudio-dominguez",
+      "juv-antoniana-pablo-britez",
+      "juv-antoniana-juan-romero",
+      "juv-antoniana-agustin-gutierrez",
+      "juv-antoniana-pablo-rios"
+    ],
+    "presupuesto": 200000,
+    "reputacion": 40,
+    "hinchada": 34,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "juv-antoniana-hugo-arancibia",
+      "nombre": "Hugo Arancibia",
+      "posicion": "ARQ",
+      "edad": 25,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 67,
+        "pase": 70,
+        "fisico": 52,
+        "arquero": 64
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1060,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 223136,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-carlos-luduena",
+      "nombre": "Carlos Ludueña",
+      "posicion": "ARQ",
+      "edad": 29,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 76,
+        "pase": 63,
+        "fisico": 54,
+        "arquero": 62
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1071,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 198779,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-alan-suarez",
+      "nombre": "Alan Suárez",
+      "posicion": "DEF",
+      "edad": 24,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 48,
+        "defensa": 57,
+        "pase": 70,
+        "fisico": 62,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1306,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 188746,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-santiago-silva",
+      "nombre": "Santiago Silva",
+      "posicion": "DEF",
+      "edad": 31,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 45,
+        "defensa": 65,
+        "pase": 45,
+        "fisico": 61,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 963,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 174171,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-german-tevez",
+      "nombre": "Germán Tevez",
+      "posicion": "DEF",
+      "edad": 23,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 50,
+        "defensa": 72,
+        "pase": 61,
+        "fisico": 62,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1210,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 210430,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-daniel-olivera",
+      "nombre": "Daniel Olivera",
+      "posicion": "DEF",
+      "edad": 23,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 51,
+        "defensa": 71,
+        "pase": 55,
+        "fisico": 55,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1279,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 225205,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-claudio-tevez",
+      "nombre": "Claudio Tevez",
+      "posicion": "DEF",
+      "edad": 22,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 47,
+        "defensa": 59,
+        "pase": 49,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1300,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 207809,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-diego-ramirez",
+      "nombre": "Diego Ramírez",
+      "posicion": "DEF",
+      "edad": 19,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 42,
+        "defensa": 59,
+        "pase": 57,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1071,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 188017,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-eduardo-romero",
+      "nombre": "Eduardo Romero",
+      "posicion": "MED",
+      "edad": 19,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 62,
+        "defensa": 65,
+        "pase": 57,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 973,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 199304,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-emilio-acosta",
+      "nombre": "Emilio Acosta",
+      "posicion": "MED",
+      "edad": 18,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 65,
+        "defensa": 38,
+        "pase": 66,
+        "fisico": 60,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1111,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 193751,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-alan-rios",
+      "nombre": "Alan Ríos",
+      "posicion": "MED",
+      "edad": 30,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 59,
+        "defensa": 61,
+        "pase": 71,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1111,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 221889,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-maximiliano-ramos",
+      "nombre": "Maximiliano Ramos",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 66,
+        "pase": 61,
+        "fisico": 55,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1071,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 227127,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-tomas-villalba",
+      "nombre": "Tomás Villalba",
+      "posicion": "MED",
+      "edad": 30,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 49,
+        "pase": 60,
+        "fisico": 66,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1198,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 222772,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-ivan-fazio",
+      "nombre": "Iván Fazio",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 60,
+        "defensa": 50,
+        "pase": 61,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 910,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 186626,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-claudio-dominguez",
+      "nombre": "Claudio Domínguez",
+      "posicion": "DEL",
+      "edad": 22,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 60,
+        "defensa": 52,
+        "pase": 59,
+        "fisico": 64,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1334,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 222899,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-pablo-britez",
+      "nombre": "Pablo Britez",
+      "posicion": "DEL",
+      "edad": 26,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 45,
+        "pase": 44,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1145,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 227461,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-juan-romero",
+      "nombre": "Juan Romero",
+      "posicion": "DEL",
+      "edad": 19,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 59,
+        "defensa": 46,
+        "pase": 61,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1399,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 193075,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-agustin-gutierrez",
+      "nombre": "Agustín Gutiérrez",
+      "posicion": "DEL",
+      "edad": 26,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 38,
+        "pase": 51,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1215,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 200584,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "juv-antoniana-pablo-rios",
+      "nombre": "Pablo Ríos",
+      "posicion": "DEL",
+      "edad": 30,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 48,
+        "pase": 65,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 996,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 216116,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

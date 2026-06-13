@@ -1,0 +1,688 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:temperley). Rating objetivo: 63. Media real: 62.6.",
+  "equipo": {
+    "id": "temperley",
+    "nombre": "Temperley",
+    "nombreCorto": "Temperley",
+    "apodo": "El Celeste",
+    "estadio": "Carlos Mery",
+    "colores": {
+      "primario": "#87ceeb",
+      "secundario": "#ffffff"
+    },
+    "jugadores": [
+      "temperley-rodrigo-arancibia",
+      "temperley-ricardo-barrios",
+      "temperley-ivan-carballo",
+      "temperley-nicolas-lopez",
+      "temperley-hernan-castro",
+      "temperley-valentin-mansilla",
+      "temperley-brian-flores",
+      "temperley-jonathan-zarate",
+      "temperley-valentin-herrera",
+      "temperley-luis-fazio",
+      "temperley-damian-rodriguez",
+      "temperley-agustin-mendez",
+      "temperley-juan-palacios",
+      "temperley-rafael-herrera",
+      "temperley-alan-olivera",
+      "temperley-luis-romero",
+      "temperley-andres-acosta",
+      "temperley-federico-acosta",
+      "temperley-jorge-ramos"
+    ],
+    "presupuesto": 250000,
+    "reputacion": 44,
+    "hinchada": 42,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "temperley-rodrigo-arancibia",
+      "nombre": "Rodrigo Arancibia",
+      "posicion": "ARQ",
+      "edad": 27,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 58,
+        "pase": 65,
+        "fisico": 66,
+        "arquero": 67
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1340,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 232751,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-ricardo-barrios",
+      "nombre": "Ricardo Barrios",
+      "posicion": "ARQ",
+      "edad": 21,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 67,
+        "pase": 55,
+        "fisico": 60,
+        "arquero": 64
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1284,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 194939,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-ivan-carballo",
+      "nombre": "Iván Carballo",
+      "posicion": "DEF",
+      "edad": 26,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 68,
+        "pase": 55,
+        "fisico": 60,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 966,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 195629,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-nicolas-lopez",
+      "nombre": "Nicolás López",
+      "posicion": "DEF",
+      "edad": 30,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 40,
+        "defensa": 65,
+        "pase": 56,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1236,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 197402,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-hernan-castro",
+      "nombre": "Hernán Castro",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 47,
+        "defensa": 68,
+        "pase": 46,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1105,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 235807,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-valentin-mansilla",
+      "nombre": "Valentín Mansilla",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 67,
+        "pase": 60,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1156,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 241196,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-brian-flores",
+      "nombre": "Brian Flores",
+      "posicion": "DEF",
+      "edad": 19,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 62,
+        "pase": 50,
+        "fisico": 61,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1229,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 214591,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-jonathan-zarate",
+      "nombre": "Jonathan Zárate",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 57,
+        "defensa": 60,
+        "pase": 53,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1241,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 227643,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-valentin-herrera",
+      "nombre": "Valentín Herrera",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 58,
+        "pase": 66,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1243,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 201706,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-luis-fazio",
+      "nombre": "Luis Fazio",
+      "posicion": "MED",
+      "edad": 23,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 57,
+        "defensa": 57,
+        "pase": 66,
+        "fisico": 61,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1214,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 203586,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-damian-rodriguez",
+      "nombre": "Damián Rodríguez",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 60,
+        "defensa": 72,
+        "pase": 54,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1037,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 221732,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-agustin-mendez",
+      "nombre": "Agustín Méndez",
+      "posicion": "MED",
+      "edad": 30,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 58,
+        "pase": 70,
+        "fisico": 82,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1355,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 214809,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-juan-palacios",
+      "nombre": "Juan Palacios",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 66,
+        "pase": 69,
+        "fisico": 54,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1253,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 225993,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-rafael-herrera",
+      "nombre": "Rafael Herrera",
+      "posicion": "MED",
+      "edad": 20,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 54,
+        "pase": 73,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1014,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 207036,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-alan-olivera",
+      "nombre": "Alan Olivera",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 47,
+        "pase": 50,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1344,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 221127,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-luis-romero",
+      "nombre": "Luis Romero",
+      "posicion": "DEL",
+      "edad": 21,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 42,
+        "pase": 52,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1052,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 226203,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-andres-acosta",
+      "nombre": "Andrés Acosta",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 47,
+        "pase": 57,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1059,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 204416,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-federico-acosta",
+      "nombre": "Federico Acosta",
+      "posicion": "DEL",
+      "edad": 19,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 40,
+        "pase": 57,
+        "fisico": 56,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1292,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 209907,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "temperley-jorge-ramos",
+      "nombre": "Jorge Ramos",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 62,
+        "defensa": 36,
+        "pase": 59,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1406,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 237175,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

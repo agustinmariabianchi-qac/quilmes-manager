@@ -1,0 +1,687 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:ind-mendoza). Rating objetivo: 65. Media real: 64.9.",
+  "equipo": {
+    "id": "ind-mendoza",
+    "nombre": "Independiente de Mendoza",
+    "nombreCorto": "Ind. Mendoza",
+    "estadio": "Bautista Gargantini",
+    "colores": {
+      "primario": "#cc0000",
+      "secundario": "#000000"
+    },
+    "jugadores": [
+      "ind-mendoza-pablo-cruz",
+      "ind-mendoza-gonzalo-cruz",
+      "ind-mendoza-thiago-molina",
+      "ind-mendoza-nicolas-soria",
+      "ind-mendoza-german-ortiz",
+      "ind-mendoza-valentin-villalba",
+      "ind-mendoza-facundo-palacios",
+      "ind-mendoza-jonathan-silva",
+      "ind-mendoza-cristian-gonzalez",
+      "ind-mendoza-braian-lopez",
+      "ind-mendoza-alberto-olivera",
+      "ind-mendoza-matias-silva",
+      "ind-mendoza-braian-herrera",
+      "ind-mendoza-marcelo-blanco",
+      "ind-mendoza-tomas-vargas",
+      "ind-mendoza-javier-ruiz",
+      "ind-mendoza-ricardo-arancibia",
+      "ind-mendoza-ezequiel-fernandez",
+      "ind-mendoza-damian-rojo"
+    ],
+    "presupuesto": 280000,
+    "reputacion": 46,
+    "hinchada": 42,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "ind-mendoza-pablo-cruz",
+      "nombre": "Pablo Cruz",
+      "posicion": "ARQ",
+      "edad": 26,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 71,
+        "pase": 61,
+        "fisico": 64,
+        "arquero": 66
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1301,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 245076,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-gonzalo-cruz",
+      "nombre": "Gonzalo Cruz",
+      "posicion": "ARQ",
+      "edad": 20,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 62,
+        "pase": 58,
+        "fisico": 49,
+        "arquero": 66
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1217,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 223620,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-thiago-molina",
+      "nombre": "Thiago Molina",
+      "posicion": "DEF",
+      "edad": 19,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 37,
+        "defensa": 66,
+        "pase": 42,
+        "fisico": 81,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1019,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 196731,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-nicolas-soria",
+      "nombre": "Nicolás Soria",
+      "posicion": "DEF",
+      "edad": 30,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 73,
+        "pase": 53,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1400,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 223021,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-german-ortiz",
+      "nombre": "Germán Ortiz",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 45,
+        "defensa": 79,
+        "pase": 53,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1066,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 253760,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-valentin-villalba",
+      "nombre": "Valentín Villalba",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 57,
+        "defensa": 63,
+        "pase": 56,
+        "fisico": 80,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1369,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 224002,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-facundo-palacios",
+      "nombre": "Facundo Palacios",
+      "posicion": "DEF",
+      "edad": 30,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 48,
+        "defensa": 69,
+        "pase": 61,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1402,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 229036,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-jonathan-silva",
+      "nombre": "Jonathan Silva",
+      "posicion": "DEF",
+      "edad": 23,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 48,
+        "defensa": 71,
+        "pase": 49,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1174,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 234083,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-cristian-gonzalez",
+      "nombre": "Cristian González",
+      "posicion": "MED",
+      "edad": 20,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 71,
+        "pase": 65,
+        "fisico": 66,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1218,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 223350,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-braian-lopez",
+      "nombre": "Braian López",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 53,
+        "pase": 68,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1457,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 209840,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-alberto-olivera",
+      "nombre": "Alberto Olivera",
+      "posicion": "MED",
+      "edad": 23,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 45,
+        "pase": 66,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1167,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 212251,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-matias-silva",
+      "nombre": "Matías Silva",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 62,
+        "defensa": 62,
+        "pase": 66,
+        "fisico": 59,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1404,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 231031,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-braian-herrera",
+      "nombre": "Braian Herrera",
+      "posicion": "MED",
+      "edad": 20,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 69,
+        "pase": 74,
+        "fisico": 60,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1046,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 239593,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-marcelo-blanco",
+      "nombre": "Marcelo Blanco",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 69,
+        "pase": 63,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1300,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 218067,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-tomas-vargas",
+      "nombre": "Tomás Vargas",
+      "posicion": "DEL",
+      "edad": 28,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 65,
+        "defensa": 53,
+        "pase": 57,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1097,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 238982,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-javier-ruiz",
+      "nombre": "Javier Ruiz",
+      "posicion": "DEL",
+      "edad": 22,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 37,
+        "pase": 58,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1316,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 228841,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-ricardo-arancibia",
+      "nombre": "Ricardo Arancibia",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 46,
+        "pase": 61,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1290,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 233317,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-ezequiel-fernandez",
+      "nombre": "Ezequiel Fernández",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 60,
+        "pase": 66,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1206,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 222031,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "ind-mendoza-damian-rojo",
+      "nombre": "Damián Rojo",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 51,
+        "pase": 59,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1016,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 232211,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

@@ -1,0 +1,688 @@
+{
+  "nota": "Generado proceduralmente (seed rivals-2026:flandria). Rating objetivo: 61. Media real: 61.7.",
+  "equipo": {
+    "id": "flandria",
+    "nombre": "Flandria",
+    "nombreCorto": "Flandria",
+    "apodo": "El Canario",
+    "estadio": "El Rolito",
+    "colores": {
+      "primario": "#ffff00",
+      "secundario": "#000000"
+    },
+    "jugadores": [
+      "flandria-tomas-nunez",
+      "flandria-emmanuel-insua",
+      "flandria-ramiro-retegui",
+      "flandria-carlos-riquelme",
+      "flandria-andres-diaz",
+      "flandria-dario-alvarez",
+      "flandria-claudio-herrera",
+      "flandria-emmanuel-ramirez",
+      "flandria-ramiro-ruiz",
+      "flandria-alexis-gonzalez",
+      "flandria-ezequiel-quiroga",
+      "flandria-luis-vargas",
+      "flandria-jonas-veron",
+      "flandria-franco-palacios",
+      "flandria-dario-herrera",
+      "flandria-valentin-blanco",
+      "flandria-ignacio-suarez",
+      "flandria-thiago-quiroga",
+      "flandria-alexis-carballo"
+    ],
+    "presupuesto": 180000,
+    "reputacion": 38,
+    "hinchada": 30,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "flandria-tomas-nunez",
+      "nombre": "Tomás Núñez",
+      "posicion": "ARQ",
+      "edad": 19,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 67,
+        "pase": 61,
+        "fisico": 61,
+        "arquero": 54
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1172,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 174998,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-emmanuel-insua",
+      "nombre": "Emmanuel Insua",
+      "posicion": "ARQ",
+      "edad": 28,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 72,
+        "pase": 68,
+        "fisico": 54,
+        "arquero": 61
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1354,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 214913,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-ramiro-retegui",
+      "nombre": "Ramiro Retegui",
+      "posicion": "DEF",
+      "edad": 20,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 35,
+        "defensa": 66,
+        "pase": 57,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1331,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 194794,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-carlos-riquelme",
+      "nombre": "Carlos Riquelme",
+      "posicion": "DEF",
+      "edad": 30,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 51,
+        "defensa": 69,
+        "pase": 49,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1005,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 240514,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-andres-diaz",
+      "nombre": "Andrés Díaz",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 46,
+        "defensa": 69,
+        "pase": 45,
+        "fisico": 62,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1275,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 225682,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-dario-alvarez",
+      "nombre": "Darío Álvarez",
+      "posicion": "DEF",
+      "edad": 30,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 48,
+        "defensa": 63,
+        "pase": 51,
+        "fisico": 59,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1228,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 208702,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-claudio-herrera",
+      "nombre": "Claudio Herrera",
+      "posicion": "DEF",
+      "edad": 29,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 64,
+        "pase": 57,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1091,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 233827,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-emmanuel-ramirez",
+      "nombre": "Emmanuel Ramírez",
+      "posicion": "DEF",
+      "edad": 23,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 49,
+        "defensa": 61,
+        "pase": 52,
+        "fisico": 60,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1109,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 176076,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-ramiro-ruiz",
+      "nombre": "Ramiro Ruiz",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 54,
+        "pase": 62,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1413,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 216446,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-alexis-gonzalez",
+      "nombre": "Alexis González",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 61,
+        "defensa": 55,
+        "pase": 61,
+        "fisico": 53,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1161,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 216075,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-ezequiel-quiroga",
+      "nombre": "Ezequiel Quiroga",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 52,
+        "defensa": 63,
+        "pase": 72,
+        "fisico": 61,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1094,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 189227,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-luis-vargas",
+      "nombre": "Luis Vargas",
+      "posicion": "MED",
+      "edad": 23,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 64,
+        "pase": 61,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 968,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 221092,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-jonas-veron",
+      "nombre": "Jonás Verón",
+      "posicion": "MED",
+      "edad": 19,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 62,
+        "pase": 60,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 982,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 221928,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-franco-palacios",
+      "nombre": "Franco Palacios",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 40,
+        "pase": 67,
+        "fisico": 60,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1085,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 205465,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-dario-herrera",
+      "nombre": "Darío Herrera",
+      "posicion": "DEL",
+      "edad": 19,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 44,
+        "pase": 55,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1179,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 219575,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-valentin-blanco",
+      "nombre": "Valentín Blanco",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 52,
+        "pase": 52,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1459,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 227174,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-ignacio-suarez",
+      "nombre": "Ignacio Suárez",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 40,
+        "pase": 53,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1399,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 236418,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-thiago-quiroga",
+      "nombre": "Thiago Quiroga",
+      "posicion": "DEL",
+      "edad": 21,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 44,
+        "pase": 57,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1348,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 213914,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    },
+    {
+      "id": "flandria-alexis-carballo",
+      "nombre": "Alexis Carballo",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 46,
+        "pase": 56,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1392,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 191793,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": true
+    }
+  ]
+}

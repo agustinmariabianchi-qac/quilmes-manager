@@ -23,6 +23,14 @@
     "formato": { "type": "string", "enum": ["zonas", "liga-unica", "apertura-clausura"] },
     "cantidadEquipos": { "type": "integer", "minimum": 2 },
     "zonas": { "type": "integer", "minimum": 2 },
+    "zonaEquipos": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "uniqueItems": true
+      }
+    },
     "equipos": {
       "type": "array",
       "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
@@ -44,6 +52,7 @@
             "properties": {
               "tipo": { "type": "string", "enum": ["directo", "reducido", "promocion"] },
               "cantidad": { "type": "integer", "minimum": 0 },
+              "participantes": { "type": "integer", "minimum": 2 },
               "descripcion": { "type": "string" }
             }
           }
