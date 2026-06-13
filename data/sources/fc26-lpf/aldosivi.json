@@ -1,0 +1,262 @@
+{
+  "equipoFC26": "Aldosivi",
+  "liga": "LPF",
+  "cantidad": 17,
+  "jugadores": [
+    {
+      "nombreFC26": "Justo Giani",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 26,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 64,
+        "pase": 74,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sebastián Moyano",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Néstor Breitenbruch",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 76,
+        "pase": 66,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jorge Carranza",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 44,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 75,
+        "pase": 74,
+        "fisico": 84,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Ayrton Preciado",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 31,
+      "nacionalidad": "Ecuador",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 52,
+        "pase": 71,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías García",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 34,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 68,
+        "pase": 73,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Agustín Palavecino",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 56,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Federico Gino",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "Uruguay",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 73,
+        "pase": 74,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Franco Rami",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 55,
+        "pase": 66,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yonathan Cabral",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 49,
+        "defensa": 75,
+        "pase": 60,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcelo Esponda",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 71,
+        "pase": 71,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Roberto Bochi",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 36,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 70,
+        "pase": 72,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Giuliano Cerato",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 65,
+        "pase": 69,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fernando Román",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "Paraguay",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 69,
+        "pase": 65,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Natanael Guzmán",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 26,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 53,
+        "pase": 69,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tobías Cervera",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "Syria",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 50,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Santiago Moya",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 46,
+        "defensa": 71,
+        "pase": 45,
+        "fisico": 64,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,397 @@
+{
+  "equipoFC26": "Rosario Central",
+  "liga": "LPF",
+  "cantidad": 26,
+  "jugadores": [
+    {
+      "nombreFC26": "Ángel Di María",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 38,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 59,
+        "pase": 89,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Víctor Ignacio Malcorra",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 38,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 68,
+        "pase": 84,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jaminton Campaz",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 25,
+      "nacionalidad": "Colombia",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 50,
+        "pase": 78,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Quintana",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 38,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 81,
+        "pase": 58,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jorge Broun",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 39,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 78
+      }
+    },
+    {
+      "nombreFC26": "Agustín Sández",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "Paraguay",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 79,
+        "pase": 66,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Facundo Mallo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "Uruguay",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 80,
+        "pase": 55,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Enzo Copetti",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 66,
+        "pase": 71,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maximiliano Lovera",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 27,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 51,
+        "pase": 71,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Cruz Komar",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 79,
+        "pase": 60,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Franco Ibarra",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 79,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Federico Navarro",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 74,
+        "pase": 70,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alejo Veliz",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 22,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 53,
+        "pase": 65,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emanuel Coronel",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 75,
+        "pase": 64,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Manuel Elordi",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 31,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 74,
+        "pase": 71,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tomás O'Connor",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 64,
+        "pase": 73,
+        "fisico": 65,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Enzo Giménez",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "Paraguay",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 67,
+        "pase": 72,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Francesco Lo Celso",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 26,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 64,
+        "pase": 74,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Santiago López",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 20,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 48,
+        "pase": 64,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gaspar Duarte",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 51,
+        "pase": 66,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Agustín Módica",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "Italy",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 48,
+        "pase": 56,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Elías Ocampo",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 22,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 58,
+        "pase": 67,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fabricio Oviedo",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 22,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 53,
+        "pase": 58,
+        "fisico": 61,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Giménez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 19,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 48,
+        "defensa": 69,
+        "pase": 63,
+        "fisico": 63,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Giovanni Cantizano",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 19,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 57,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 56,
+        "pase": 69,
+        "fisico": 65,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Damián Fernández",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 22,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 53,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 60,
+        "pase": 62,
+        "fisico": 55,
+        "arquero": 62
+      }
+    }
+  ]
+}

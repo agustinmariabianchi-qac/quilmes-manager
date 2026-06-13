@@ -1,0 +1,487 @@
+{
+  "equipoFC26": "Central Córdoba",
+  "liga": "LPF",
+  "cantidad": 32,
+  "jugadores": [
+    {
+      "nombreFC26": "José Florentín",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "Paraguay",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 78,
+        "pase": 72,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leonardo Heredia",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 62,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gastón Verón",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 60,
+        "pase": 71,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Iván Gómez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 76,
+        "pase": 71,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonathan Galván",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 78,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alan Aguerre",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 77,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Braian Cufré",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 29,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 73,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cristian Vega",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 32,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 74,
+        "pase": 71,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David Zalazar",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 23,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 54,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Godoy",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 56,
+        "pase": 72,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sebastián Cristóforo",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "Uruguay",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 71,
+        "pase": 72,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Besozzi",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 47,
+        "pase": 70,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Facundo Mansilla",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 75,
+        "pase": 55,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Iván Pillud",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 39,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 75,
+        "pase": 72,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Vera",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 72,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Franco Alfonso",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 53,
+        "pase": 69,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Pablo Pignani",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 74,
+        "pase": 61,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Abascia",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 74,
+        "pase": 54,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leonardo Marchi",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 29,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 68,
+        "pase": 63,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Santiago Moyano",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 73,
+        "pase": 61,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Perelló",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 48,
+        "pase": 65,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Favio Cabral",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 50,
+        "pase": 57,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fernando Juárez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 67,
+        "pase": 68,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Pablo Zozaya",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 71,
+        "pase": 66,
+        "fisico": 82,
+        "arquero": 69
+      }
+    },
+    {
+      "nombreFC26": "Lucas Varaldo",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 49,
+        "pase": 56,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fernando Martínez",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 69,
+        "pase": 54,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nazareno Funez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 45,
+        "pase": 56,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lautaro Bursich",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 23,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 69,
+        "pase": 64,
+        "fisico": 63,
+        "arquero": 68
+      }
+    },
+    {
+      "nombreFC26": "Diego Barrera",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 21,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 50,
+        "pase": 62,
+        "fisico": 63,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gonzalo Trindade",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 21,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 64,
+        "pase": 56,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Javier Vallejos",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 23,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 59,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 68,
+        "pase": 71,
+        "fisico": 56,
+        "arquero": 69
+      }
+    },
+    {
+      "nombreFC26": "Yuri Casermeiro",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 58,
+      "atributos": {
+        "ataque": 40,
+        "defensa": 69,
+        "pase": 47,
+        "fisico": 68,
+        "arquero": 1
+      }
+    }
+  ]
+}

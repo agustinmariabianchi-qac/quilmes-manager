@@ -1,0 +1,472 @@
+{
+  "equipoFC26": "Racing Club",
+  "liga": "LPF",
+  "cantidad": 31,
+  "jugadores": [
+    {
+      "nombreFC26": "Adrián Martínez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 64,
+        "pase": 67,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gabriel Arias",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 38,
+      "nacionalidad": "Chile",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 81,
+        "pase": 78,
+        "fisico": 74,
+        "arquero": 80
+      }
+    },
+    {
+      "nombreFC26": "Santiago Sosa",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 83,
+        "pase": 70,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Richard Sánchez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "Paraguay",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Zaracho",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 70,
+        "pase": 79,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Ignacio Nardoni",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 79,
+        "pase": 78,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gastón Martirena",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "Uruguay",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 75,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcos Rojo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 36,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 80,
+        "pase": 73,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gabriel Rojas",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 28,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 74,
+        "pase": 77,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Duván Vergara",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 29,
+      "nacionalidad": "Colombia",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 58,
+        "pase": 75,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Agustín García Basso",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 80,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marco Di Cesare",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 81,
+        "pase": 60,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Agustín Almendra",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 74,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luciano Vietto",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 60,
+        "pase": 77,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tomás Conechny",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 28,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 53,
+        "pase": 72,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nazareno Colombo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 81,
+        "pase": 61,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bruno Zuculini",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 79,
+        "pase": 76,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Facundo Cambeses",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 71,
+        "fisico": 74,
+        "arquero": 76
+      }
+    },
+    {
+      "nombreFC26": "Facundo Mura",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Santiago Solari",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 28,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 56,
+        "pase": 73,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adrián Balboa",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "Uruguay",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 54,
+        "pase": 61,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Martín Barrios",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "Uruguay",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 71,
+        "pase": 74,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Santiago Quirós",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 74,
+        "pase": 64,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ignacio Agustín Rodríguez",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 62,
+        "pase": 74,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adrián Fernández",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 24,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 55,
+        "pase": 74,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David González",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 59,
+        "pase": 72,
+        "fisico": 63,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alan Forneris",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 21,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 70,
+        "pase": 68,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ramiro Degregorio",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 23,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 45,
+        "pase": 64,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Santino Vera",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 19,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 59,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 64,
+        "pase": 66,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fabián Sánchez",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 56,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 59,
+        "pase": 66,
+        "fisico": 57,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gonzalo Escudero",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 19,
+      "nacionalidad": "Argentina",
+      "ovrFC26": 53,
+      "atributos": {
+        "ataque": 45,
+        "defensa": 64,
+        "pase": 51,
+        "fisico": 63,
+        "arquero": 1
+      }
+    }
+  ]
+}

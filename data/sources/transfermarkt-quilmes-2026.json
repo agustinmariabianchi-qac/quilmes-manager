@@ -1,0 +1,243 @@
+{
+  "equipo": "Quilmes Atlético Club",
+  "fuente": "transfermarkt.com.ar/verein/1826",
+  "temporada": 2026,
+  "cantidad": 26,
+  "nota": "Identidad real. ratingObjetivo = media a la que proceduralGen debe calibrar los atributos (Fase 1). Dorsales pendientes.",
+  "jugadores": [
+    {
+      "nombre": "Esteban Glellel",
+      "posicion": "ARQ",
+      "posicionTM": "Portero",
+      "edad": 27,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 275000,
+      "ratingObjetivo": 71
+    },
+    {
+      "nombre": "Gonzalo Marinelli",
+      "posicion": "ARQ",
+      "posicionTM": "Portero",
+      "edad": 37,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 50000,
+      "ratingObjetivo": 60
+    },
+    {
+      "nombre": "Luciano Recalde",
+      "posicion": "DEF",
+      "posicionTM": "Defensa central",
+      "edad": 30,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 275000,
+      "ratingObjetivo": 71
+    },
+    {
+      "nombre": "Ariel Kippes",
+      "posicion": "DEF",
+      "posicionTM": "Defensa central",
+      "edad": 32,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 250000,
+      "ratingObjetivo": 70
+    },
+    {
+      "nombre": "Ián Rasso",
+      "posicion": "DEF",
+      "posicionTM": "Defensa central",
+      "edad": 25,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 75000,
+      "ratingObjetivo": 63
+    },
+    {
+      "nombre": "Mirko Juárez",
+      "posicion": "DEF",
+      "posicionTM": "Defensa central",
+      "edad": 20,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 25000,
+      "ratingObjetivo": 58
+    },
+    {
+      "nombre": "Lucas Romeo",
+      "posicion": "DEF",
+      "posicionTM": "Defensa central",
+      "edad": 22,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 10000,
+      "ratingObjetivo": 58
+    },
+    {
+      "nombre": "Thomas Ortega",
+      "posicion": "DEF",
+      "posicionTM": "Lateral izquierdo",
+      "edad": 25,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 175000,
+      "ratingObjetivo": 68
+    },
+    {
+      "nombre": "Agustín Bindella",
+      "posicion": "DEF",
+      "posicionTM": "Lateral izquierdo",
+      "edad": 25,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 75000,
+      "ratingObjetivo": 63
+    },
+    {
+      "nombre": "Julián Gurzi",
+      "posicion": "DEF",
+      "posicionTM": "Lateral izquierdo",
+      "edad": 21,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 25000,
+      "ratingObjetivo": 58
+    },
+    {
+      "nombre": "Martín Vallejos",
+      "posicion": "DEF",
+      "posicionTM": "Lateral derecho",
+      "edad": 25,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 175000,
+      "ratingObjetivo": 68
+    },
+    {
+      "nombre": "Agustín Bolívar",
+      "posicion": "MED",
+      "posicionTM": "Pivote",
+      "edad": 30,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 200000,
+      "ratingObjetivo": 69
+    },
+    {
+      "nombre": "Joaquín Postigo",
+      "posicion": "MED",
+      "posicionTM": "Pivote",
+      "edad": 22,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 50000,
+      "ratingObjetivo": 60
+    },
+    {
+      "nombre": "Ulises Vera",
+      "posicion": "MED",
+      "posicionTM": "Mediocentro",
+      "edad": 22,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 175000,
+      "ratingObjetivo": 68
+    },
+    {
+      "nombre": "Juan Yangali",
+      "posicion": "MED",
+      "posicionTM": "Mediocentro",
+      "edad": 26,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 75000,
+      "ratingObjetivo": 63
+    },
+    {
+      "nombre": "Máximo Paredes",
+      "posicion": "MED",
+      "posicionTM": "Mediocentro",
+      "edad": 21,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 10000,
+      "ratingObjetivo": 58
+    },
+    {
+      "nombre": "Ramiro Luna",
+      "posicion": "MED",
+      "posicionTM": "Interior derecho",
+      "edad": 30,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 175000,
+      "ratingObjetivo": 68
+    },
+    {
+      "nombre": "Ramiro Martínez",
+      "posicion": "MED",
+      "posicionTM": "Interior derecho",
+      "edad": 22,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 150000,
+      "ratingObjetivo": 67
+    },
+    {
+      "nombre": "Axel Batista",
+      "posicion": "MED",
+      "posicionTM": "Mediocentro ofensivo",
+      "edad": 24,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 200000,
+      "ratingObjetivo": 69
+    },
+    {
+      "nombre": "José Barreto",
+      "posicion": "DEL",
+      "posicionTM": "Extremo izquierdo",
+      "edad": 26,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 100000,
+      "ratingObjetivo": 64
+    },
+    {
+      "nombre": "Mauro Fernández",
+      "posicion": "DEL",
+      "posicionTM": "Extremo derecho",
+      "edad": 37,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 25000,
+      "ratingObjetivo": 58
+    },
+    {
+      "nombre": "Agustín Lavezzi",
+      "posicion": "DEL",
+      "posicionTM": "Delantero centro",
+      "edad": 30,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 350000,
+      "ratingObjetivo": 72
+    },
+    {
+      "nombre": "Alexis Domínguez",
+      "posicion": "DEL",
+      "posicionTM": "Delantero centro",
+      "edad": 29,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 300000,
+      "ratingObjetivo": 71
+    },
+    {
+      "nombre": "Gabriel Vázquez",
+      "posicion": "DEL",
+      "posicionTM": "Delantero centro",
+      "edad": 18,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 150000,
+      "ratingObjetivo": 67
+    },
+    {
+      "nombre": "Jano Coronel",
+      "posicion": "DEL",
+      "posicionTM": "Delantero centro",
+      "edad": 22,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 125000,
+      "ratingObjetivo": 66
+    },
+    {
+      "nombre": "Aaron Spetale",
+      "posicion": "DEL",
+      "posicionTM": "Delantero centro",
+      "edad": 26,
+      "nacionalidad": "ARG",
+      "valorMercadoEUR": 75000,
+      "ratingObjetivo": 63
+    }
+  ]
+}

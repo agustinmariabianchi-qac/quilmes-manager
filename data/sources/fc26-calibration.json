@@ -1,0 +1,277 @@
+{
+  "fuente": "EA FC 26 (Kaggle) — liga LPF (Primera Division argentina)",
+  "nota": "Quilmes y Primera Nacional NO estan en FC26. El perfil 'nacional' se deriva restando 8 pts al perfil real de Primera. Todos los valores ya estan reescalados a la escala del juego.",
+  "reescalado": {
+    "formula": "rating = LIFT_A * fc26 + LIFT_B",
+    "LIFT_A": 0.83,
+    "LIFT_B": 18.0,
+    "techoLibertadores": "los valores 87-99 quedan para importar planteles de Libertadores con la misma transformada"
+  },
+  "valorMercadoARating": {
+    "formula": "rating = round(clamp(K * log10(valorEUR) + C, MIN, MAX))",
+    "K": 14.5,
+    "C": -8.0,
+    "MIN": 58,
+    "MAX": 88,
+    "anclas": {
+      "175000": 68,
+      "350000": 72,
+      "1000000": 79
+    },
+    "nota": "Validado contra el plantel real de Quilmes 2026 (transfermarkt.com.ar): regular ~175k->68, mejor del plantel (Lavezzi 350k)->72, juveniles/suplentes piso 58. Estrella de Nacional (~1M)->79."
+  },
+  "jugadoresAnalizados": 869,
+  "clubes": 30,
+  "primera": {
+    "DEL": {
+      "n": 150,
+      "ovr": {
+        "media": 74.0,
+        "desvio": 4.5
+      },
+      "ataque": {
+        "media": 73.6,
+        "desvio": 4.5,
+        "min": 59,
+        "max": 86
+      },
+      "defensa": {
+        "media": 52.5,
+        "desvio": 6.0,
+        "min": 40,
+        "max": 70
+      },
+      "pase": {
+        "media": 64.6,
+        "desvio": 7.0,
+        "min": 46,
+        "max": 89
+      },
+      "fisico": {
+        "media": 73.8,
+        "desvio": 5.9,
+        "min": 59,
+        "max": 89
+      }
+    },
+    "ARQ": {
+      "n": 88,
+      "ovr": {
+        "media": 73.9,
+        "desvio": 4.9
+      },
+      "defensa": {
+        "media": 74.2,
+        "desvio": 4.8,
+        "min": 60,
+        "max": 84
+      },
+      "pase": {
+        "media": 71.4,
+        "desvio": 4.7,
+        "min": 61,
+        "max": 81
+      },
+      "fisico": {
+        "media": 70.1,
+        "desvio": 9.1,
+        "min": 44,
+        "max": 87
+      },
+      "arquero": {
+        "media": 73.2,
+        "desvio": 4.5,
+        "min": 62,
+        "max": 82
+      }
+    },
+    "MED": {
+      "n": 334,
+      "ovr": {
+        "media": 74.1,
+        "desvio": 4.1
+      },
+      "ataque": {
+        "media": 70.0,
+        "desvio": 6.0,
+        "min": 50,
+        "max": 83
+      },
+      "defensa": {
+        "media": 64.3,
+        "desvio": 9.3,
+        "min": 42,
+        "max": 81
+      },
+      "pase": {
+        "media": 71.4,
+        "desvio": 5.0,
+        "min": 56,
+        "max": 86
+      },
+      "fisico": {
+        "media": 73.1,
+        "desvio": 5.4,
+        "min": 58,
+        "max": 85
+      }
+    },
+    "DEF": {
+      "n": 297,
+      "ovr": {
+        "media": 74.1,
+        "desvio": 4.0
+      },
+      "ataque": {
+        "media": 58.3,
+        "desvio": 8.3,
+        "min": 40,
+        "max": 79
+      },
+      "defensa": {
+        "media": 73.6,
+        "desvio": 4.7,
+        "min": 59,
+        "max": 83
+      },
+      "pase": {
+        "media": 62.8,
+        "desvio": 7.8,
+        "min": 43,
+        "max": 82
+      },
+      "fisico": {
+        "media": 74.5,
+        "desvio": 5.6,
+        "min": 57,
+        "max": 92
+      }
+    }
+  },
+  "nacional": {
+    "DEL": {
+      "n": 150,
+      "ovr": {
+        "media": 67.3,
+        "desvio": 4.5
+      },
+      "ataque": {
+        "media": 66.9,
+        "desvio": 4.5,
+        "min": 52,
+        "max": 79
+      },
+      "defensa": {
+        "media": 45.8,
+        "desvio": 6.0,
+        "min": 33,
+        "max": 64
+      },
+      "pase": {
+        "media": 57.9,
+        "desvio": 7.0,
+        "min": 40,
+        "max": 82
+      },
+      "fisico": {
+        "media": 67.2,
+        "desvio": 5.9,
+        "min": 52,
+        "max": 83
+      }
+    },
+    "ARQ": {
+      "n": 88,
+      "ovr": {
+        "media": 67.2,
+        "desvio": 4.9
+      },
+      "defensa": {
+        "media": 67.5,
+        "desvio": 4.8,
+        "min": 54,
+        "max": 77
+      },
+      "pase": {
+        "media": 64.7,
+        "desvio": 4.7,
+        "min": 55,
+        "max": 74
+      },
+      "fisico": {
+        "media": 63.5,
+        "desvio": 9.1,
+        "min": 37,
+        "max": 80
+      },
+      "arquero": {
+        "media": 66.5,
+        "desvio": 4.5,
+        "min": 55,
+        "max": 75
+      }
+    },
+    "MED": {
+      "n": 334,
+      "ovr": {
+        "media": 67.5,
+        "desvio": 4.1
+      },
+      "ataque": {
+        "media": 63.4,
+        "desvio": 6.0,
+        "min": 43,
+        "max": 76
+      },
+      "defensa": {
+        "media": 57.7,
+        "desvio": 9.3,
+        "min": 35,
+        "max": 74
+      },
+      "pase": {
+        "media": 64.8,
+        "desvio": 5.0,
+        "min": 50,
+        "max": 79
+      },
+      "fisico": {
+        "media": 66.5,
+        "desvio": 5.4,
+        "min": 51,
+        "max": 79
+      }
+    },
+    "DEF": {
+      "n": 297,
+      "ovr": {
+        "media": 67.5,
+        "desvio": 4.0
+      },
+      "ataque": {
+        "media": 51.6,
+        "desvio": 8.3,
+        "min": 33,
+        "max": 73
+      },
+      "defensa": {
+        "media": 66.9,
+        "desvio": 4.7,
+        "min": 52,
+        "max": 76
+      },
+      "pase": {
+        "media": 56.1,
+        "desvio": 7.8,
+        "min": 36,
+        "max": 75
+      },
+      "fisico": {
+        "media": 67.9,
+        "desvio": 5.6,
+        "min": 50,
+        "max": 85
+      }
+    }
+  }
+}

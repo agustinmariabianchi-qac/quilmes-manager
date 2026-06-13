@@ -1,0 +1,56 @@
+/* Base retro provisoria — la estética final llega en Fase 9 */
+
+:root {
+  --azul-quilmes: #0a2240;
+  --celeste: #6bb8e8;
+  --blanco: #f2f2f2;
+  --gris-ventana: #c0c0c0;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--azul-quilmes);
+  color: var(--blanco);
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.pantalla {
+  width: 640px;
+  border: 2px solid var(--gris-ventana);
+  background: #00184a;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.5);
+}
+
+.barra-titulo {
+  background: var(--gris-ventana);
+  color: #000;
+  font-weight: bold;
+  padding: 4px 8px;
+  letter-spacing: 2px;
+}
+
+.contenido {
+  padding: 32px;
+  text-align: center;
+}
+
+.contenido h1 {
+  color: var(--celeste);
+  letter-spacing: 4px;
+}
+
+.detalle {
+  opacity: 0.6;
+  font-size: 12px;
+}
