@@ -171,6 +171,8 @@ export default function Desktop() {
         <button onClick={() => irA('tactica')}>TÁCTICA</button>
         <button onClick={() => irA('fixture')}>FIXTURE</button>
         <button onClick={() => irA('tabla')}>TABLA</button>
+        <button onClick={() => irA('finanzas')}>FINANZAS</button>
+        <button onClick={() => irA('mercado')}>MERCADO</button>
         <button onClick={() => irA('editor')}>EDITOR</button>
       </div>
 

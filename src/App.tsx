@@ -8,6 +8,8 @@ import Fixture from './ui/screens/Fixture';
 import StandingsTable from './ui/screens/StandingsTable';
 import MatchView from './ui/screens/MatchView';
 import PlayerEditor from './ui/screens/PlayerEditor';
+import Finances from './ui/screens/Finances';
+import Transfers from './ui/screens/Transfers';
 
 export default function App() {
   const save = useGameStore((s) => s.save);
@@ -28,6 +30,8 @@ export default function App() {
     fixture: 'FIXTURE',
     tabla: 'TABLA DE POSICIONES',
     partido: 'PARTIDO',
+    finanzas: 'FINANZAS',
+    mercado: 'MERCADO DE PASES',
     editor: 'EDITOR DE JUGADORES',
   };
 
@@ -43,6 +47,8 @@ export default function App() {
         {pantalla === 'fixture' && <Fixture />}
         {pantalla === 'tabla' && <StandingsTable />}
         {pantalla === 'partido' && <MatchView />}
+        {pantalla === 'finanzas' && <Finances />}
+        {pantalla === 'mercado' && <Transfers />}
         {pantalla === 'editor' && (
           <>
             <button onClick={() => irA('escritorio')}>&lt; VOLVER</button>
