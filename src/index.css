@@ -54,3 +54,93 @@ body {
   opacity: 0.6;
   font-size: 12px;
 }
+
+button {
+  font-family: inherit;
+  background: var(--gris-ventana);
+  border: 2px outset var(--blanco);
+  padding: 4px 12px;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Editor de jugadores */
+
+.editor {
+  text-align: left;
+  font-size: 13px;
+}
+
+.tabla-plantel {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+
+.tabla-plantel th,
+.tabla-plantel td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 2px 6px;
+  text-align: left;
+}
+
+.tabla-plantel td.num {
+  text-align: right;
+}
+
+.tabla-plantel tbody tr {
+  cursor: pointer;
+}
+
+.tabla-plantel tbody tr:hover {
+  background: rgba(107, 184, 232, 0.15);
+}
+
+.fila-seleccionada {
+  background: rgba(107, 184, 232, 0.3);
+}
+
+.panel-atributos {
+  border: 2px solid var(--gris-ventana);
+  padding: 12px;
+  margin-top: 12px;
+}
+
+.panel-atributos h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--celeste);
+}
+
+.control-atributo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.control-atributo .etiqueta {
+  width: 70px;
+}
+
+.control-atributo input[type='range'] {
+  flex: 1;
+}
+
+.control-atributo input[type='number'] {
+  width: 56px;
+  font-family: inherit;
+}
+
+.control-atributo.irrelevante {
+  opacity: 0.45;
+}
+
+.panel-atributos button {
+  margin-right: 8px;
+}

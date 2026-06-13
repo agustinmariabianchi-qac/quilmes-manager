@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://quilmes-manager/schema/player.schema.json",
+  "title": "Jugador",
+  "description": "Jugador según GDD §4.1. Identidad real (nombre/posición/edad/dorsal) + atributos generados/editables.",
+  "type": "object",
+  "required": [
+    "id",
+    "nombre",
+    "posicion",
+    "edad",
+    "dorsal",
+    "nacionalidad",
+    "atributos",
+    "moral",
+    "condicionFisica",
+    "lesionado",
+    "contrato",
+    "valorMercado",
+    "statsTemporada",
+    "esStatGenerado"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "nombre": { "type": "string", "minLength": 1 },
+    "apodo": { "type": "string", "minLength": 1 },
+    "posicion": { "$ref": "#/definitions/posicion" },
+    "posicionSecundaria": { "$ref": "#/definitions/posicion" },
+    "edad": { "type": "integer", "minimum": 14, "maximum": 50 },
+    "dorsal": { "type": "integer", "minimum": 1, "maximum": 99 },
+    "nacionalidad": { "type": "string", "minLength": 2, "maxLength": 3 },
+    "atributos": {
+      "type": "object",
+      "required": ["ataque", "defensa", "pase", "fisico", "arquero"],
+      "additionalProperties": false,
+      "properties": {
+        "ataque": { "$ref": "#/definitions/atributo" },
+        "defensa": { "$ref": "#/definitions/atributo" },
+        "pase": { "$ref": "#/definitions/atributo" },
+        "fisico": { "$ref": "#/definitions/atributo" },
+        "arquero": { "$ref": "#/definitions/atributo" }
+      }
+    },
+    "moral": { "type": "number", "minimum": 0, "maximum": 100 },
+    "condicionFisica": { "type": "number", "minimum": 0, "maximum": 100 },
+    "lesionado": {
+      "type": "object",
+      "required": ["activa", "semanasRestantes"],
+      "additionalProperties": false,
+      "properties": {
+        "activa": { "type": "boolean" },
+        "semanasRestantes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "contrato": {
+      "type": "object",
+      "required": ["salarioSemanal", "expiraTemporada"],
+      "additionalProperties": false,
+      "properties": {
+        "salarioSemanal": { "type": "number", "minimum": 0 },
+        "expiraTemporada": { "type": "integer", "minimum": 2000 }
+      }
+    },
+    "valorMercado": { "type": "number", "minimum": 0 },
+    "statsTemporada": {
+      "type": "object",
+      "required": ["partidos", "goles", "asistencias", "amarillas", "rojas"],
+      "additionalProperties": false,
+      "properties": {
+        "partidos": { "type": "integer", "minimum": 0 },
+        "goles": { "type": "integer", "minimum": 0 },
+        "asistencias": { "type": "integer", "minimum": 0 },
+        "amarillas": { "type": "integer", "minimum": 0 },
+        "rojas": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "esStatGenerado": { "type": "boolean" }
+  },
+  "definitions": {
+    "posicion": { "type": "string", "enum": ["ARQ", "DEF", "MED", "DEL"] },
+    "atributo": { "type": "integer", "minimum": 1, "maximum": 99 }
+  }
+}

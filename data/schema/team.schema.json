@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://quilmes-manager/schema/team.schema.json",
+  "title": "Equipo",
+  "description": "Equipo según GDD §4.2.",
+  "type": "object",
+  "required": [
+    "id",
+    "nombre",
+    "nombreCorto",
+    "estadio",
+    "colores",
+    "jugadores",
+    "presupuesto",
+    "reputacion",
+    "hinchada",
+    "categoriaActual",
+    "esControladoPorJugador"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "nombre": { "type": "string", "minLength": 1 },
+    "nombreCorto": { "type": "string", "minLength": 1 },
+    "apodo": { "type": "string", "minLength": 1 },
+    "fundacion": { "type": "integer", "minimum": 1800, "maximum": 2100 },
+    "estadio": { "type": "string", "minLength": 1 },
+    "colores": {
+      "type": "object",
+      "required": ["primario", "secundario"],
+      "additionalProperties": false,
+      "properties": {
+        "primario": { "$ref": "#/definitions/colorHex" },
+        "secundario": { "$ref": "#/definitions/colorHex" }
+      }
+    },
+    "escudoUrl": { "type": "string", "minLength": 1 },
+    "jugadores": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+      "uniqueItems": true
+    },
+    "presupuesto": { "type": "number", "minimum": 0 },
+    "reputacion": { "type": "number", "minimum": 1, "maximum": 100 },
+    "hinchada": { "type": "number", "minimum": 1, "maximum": 100 },
+    "categoriaActual": { "type": "string", "minLength": 1 },
+    "esControladoPorJugador": { "type": "boolean" }
+  },
+  "definitions": {
+    "colorHex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+  }
+}

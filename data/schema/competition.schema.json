@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://quilmes-manager/schema/competition.schema.json",
+  "title": "Competicion",
+  "description": "Competición con reglamento configurable según GDD §4.3. Las reglas son data editable (evento AFA).",
+  "type": "object",
+  "required": [
+    "id",
+    "nombre",
+    "temporada",
+    "nivel",
+    "formato",
+    "cantidadEquipos",
+    "equipos",
+    "reglas"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "nombre": { "type": "string", "minLength": 1 },
+    "temporada": { "type": "integer", "minimum": 2000 },
+    "nivel": { "type": "integer", "minimum": 1 },
+    "formato": { "type": "string", "enum": ["zonas", "liga-unica", "apertura-clausura"] },
+    "cantidadEquipos": { "type": "integer", "minimum": 2 },
+    "zonas": { "type": "integer", "minimum": 2 },
+    "equipos": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+      "uniqueItems": true
+    },
+    "reglas": {
+      "type": "object",
+      "required": ["puntosVictoria", "puntosEmpate", "ascensos", "descensos", "criteriosDesempate"],
+      "additionalProperties": false,
+      "properties": {
+        "puntosVictoria": { "type": "integer", "minimum": 0 },
+        "puntosEmpate": { "type": "integer", "minimum": 0 },
+        "ascensos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["tipo", "cantidad", "descripcion"],
+            "additionalProperties": false,
+            "properties": {
+              "tipo": { "type": "string", "enum": ["directo", "reducido", "promocion"] },
+              "cantidad": { "type": "integer", "minimum": 0 },
+              "descripcion": { "type": "string" }
+            }
+          }
+        },
+        "descensos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["tipo", "cantidad", "descripcion"],
+            "additionalProperties": false,
+            "properties": {
+              "tipo": { "type": "string", "enum": ["tabla-anual", "promedios", "directo"] },
+              "cantidad": { "type": "integer", "minimum": 0 },
+              "descripcion": { "type": "string" }
+            }
+          }
+        },
+        "criteriosDesempate": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": ["puntos", "dif-gol", "goles-favor", "enfrentamiento-directo", "sorteo"]
+          }
+        }
+      }
+    },
+    "ascenderA": { "type": "string", "minLength": 1 },
+    "descenderA": { "type": "string", "minLength": 1 }
+  }
+}
