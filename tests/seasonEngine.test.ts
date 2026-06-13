@@ -1,0 +1,430 @@
+// Tests de Fase 6 — Multi-temporada: resolverFinTemporada y avanzarTemporada.
+// Usa saves sintéticos para aislar cada comportamiento sin depender de datos reales.
+
+import { describe, expect, it } from 'vitest';
+import { crearRng } from '../src/engine/rng';
+import { resolverFinTemporada, avanzarTemporada } from '../src/engine/seasonEngine';
+import type { Competicion, Equipo, Jugador, Partido, Posicion, SaveGame } from '../src/domain/types';
+
+// ── Fábrica de datos sintéticos ───────────────────────────────────────────────
+
+const FORMACION: Posicion[] = [
+  'ARQ', 'DEF', 'DEF', 'DEF', 'DEF',
+  'MED', 'MED', 'MED', 'MED', 'DEL', 'DEL',
+];
+
+function jugadorSintetico(
+  id: string,
+  posicion: Posicion,
+  media: number,
+  dorsal: number,
+  expiraTemporada = 2028,
+): Jugador {
+  const atributos =
+    posicion === 'ARQ'
+      ? { ataque: 1, defensa: media, pase: media, fisico: media, arquero: media }
+      : { ataque: media, defensa: media, pase: media, fisico: media, arquero: 1 };
+  return {
+    id,
+    nombre: id,
+    posicion,
+    edad: 25,
+    dorsal,
+    nacionalidad: 'ARG',
+    atributos,
+    moral: 70,
+    condicionFisica: 100,
+    lesionado: { activa: false, semanasRestantes: 0 },
+    contrato: { salarioSemanal: 1000, expiraTemporada },
+    valorMercado: 100000,
+    statsTemporada: { partidos: 0, goles: 0, asistencias: 0, amarillas: 0, rojas: 0 },
+    esStatGenerado: true,
+  };
+}
+
+function crearEquipo(
+  id: string,
+  media: number,
+  esQuilmes = false,
+  expiraTemporada = 2028,
+): { equipo: Equipo; jugadores: Jugador[] } {
+  const jugadores = FORMACION.map((pos, i) =>
+    jugadorSintetico(`${id}-j${i}`, pos, media, i + 1, expiraTemporada),
+  );
+  const equipo: Equipo = {
+    id,
+    nombre: id,
+    nombreCorto: id,
+    estadio: 'Test',
+    colores: { primario: '#000', secundario: '#fff' },
+    jugadores: jugadores.map((j) => j.id),
+    presupuesto: 500_000,
+    reputacion: 50,
+    hinchada: 50,
+    categoriaActual: 'test-comp-2026',
+    esControladoPorJugador: esQuilmes,
+  };
+  return { equipo, jugadores };
+}
+
+function crearCompeticion(ids: string[]): Competicion {
+  return {
+    id: 'test-comp-2026',
+    nombre: 'Test Liga',
+    temporada: 2026,
+    nivel: 2,
+    formato: 'liga-unica',
+    cantidadEquipos: ids.length,
+    equipos: ids,
+    ascenderA: 'primera-div-2027',
+    descenderA: 'primera-b-2027',
+    reglas: {
+      puntosVictoria: 3,
+      puntosEmpate: 1,
+      ascensos: [{ tipo: 'directo', cantidad: 1, descripcion: 'Campeón asciende' }],
+      descensos: [{ tipo: 'directo', cantidad: 1, descripcion: 'Último desciende' }],
+      criteriosDesempate: ['puntos', 'dif-gol', 'goles-favor', 'sorteo'],
+    },
+  };
+}
+
+/** Partido ya jugado con resultado fijo. */
+function partidoJugado(
+  id: string,
+  localId: string,
+  visitanteId: string,
+  golesLocal: number,
+  golesVisitante: number,
+  fecha: number,
+): Partido {
+  return {
+    id,
+    competicionId: 'test-comp-2026',
+    fecha,
+    localId,
+    visitanteId,
+    jugado: true,
+    golesLocal,
+    golesVisitante,
+    eventos: [],
+  };
+}
+
+/**
+ * Crea un save con 4 equipos y partidos ya jugados de forma determinista:
+ * - quilmes gana TODOS sus partidos → 1° (ascenso directo)
+ * - t3 pierde TODOS sus partidos → 4° (descenso)
+ *
+ * Tabla final: quilmes 18pts, t1 ~7pts, t2 ~5pts, t3 0pts
+ */
+function crearSaveConTemporadaJugada(expiraQuilmesOverride?: number): SaveGame {
+  const { equipo: quilmes, jugadores: jq } = crearEquipo('quilmes', 70, true);
+  const { equipo: t1, jugadores: j1 } = crearEquipo('t1', 65);
+  const { equipo: t2, jugadores: j2 } = crearEquipo('t2', 65);
+  const { equipo: t3, jugadores: j3 } = crearEquipo('t3', 65);
+
+  const equipos: Record<string, Equipo> = {
+    quilmes,
+    t1,
+    t2,
+    t3,
+  };
+
+  // Pisar expira de jugadores de Quilmes si se pide
+  if (expiraQuilmesOverride !== undefined) {
+    for (const j of jq) {
+      j.contrato = { ...j.contrato, expiraTemporada: expiraQuilmesOverride };
+    }
+  }
+
+  const jugadores: Record<string, Jugador> = {};
+  for (const j of [...jq, ...j1, ...j2, ...j3]) jugadores[j.id] = j;
+
+  const comp = crearCompeticion(['quilmes', 't1', 't2', 't3']);
+  const competiciones: Record<string, Competicion> = { [comp.id]: comp };
+
+  // Partidos manuales con resultado garantizado:
+  // Jornada 1: quilmes 3-0 t1 | t2 1-1 t3
+  // Jornada 2: quilmes 3-0 t2 | t1 2-0 t3
+  // Jornada 3: quilmes 3-0 t3 | t1 1-1 t2
+  // Jornada 4 (vuelta): t1 0-3 quilmes | t3 0-2 t2
+  // Jornada 5: t2 0-3 quilmes | t3 0-2 t1
+  // Jornada 6: t3 0-3 quilmes | t2 0-1 t1
+  const partidos: Record<string, Partido> = {};
+  const pp = [
+    partidoJugado('p01', 'quilmes', 't1', 3, 0, 1),
+    partidoJugado('p02', 't2', 't3', 1, 1, 1),
+    partidoJugado('p03', 'quilmes', 't2', 3, 0, 2),
+    partidoJugado('p04', 't1', 't3', 2, 0, 2),
+    partidoJugado('p05', 'quilmes', 't3', 3, 0, 3),
+    partidoJugado('p06', 't1', 't2', 1, 1, 3),
+    partidoJugado('p07', 't1', 'quilmes', 0, 3, 4),
+    partidoJugado('p08', 't3', 't2', 0, 2, 4),
+    partidoJugado('p09', 't2', 'quilmes', 0, 3, 5),
+    partidoJugado('p10', 't3', 't1', 0, 2, 5),
+    partidoJugado('p11', 't3', 'quilmes', 0, 3, 6),
+    partidoJugado('p12', 't2', 't1', 0, 1, 6),
+  ];
+  for (const p of pp) partidos[p.id] = p;
+
+  return {
+    version: '0.1.0',
+    seed: 'test-seed',
+    fechaCreacion: '2026-01-01T00:00:00.000Z',
+    temporadaActual: 2026,
+    jornadaActual: 6,
+    equipos,
+    jugadores,
+    competiciones,
+    partidos,
+    clubJugador: 'quilmes',
+    flags: {},
+    bandejaEntrada: [],
+    palmares: [],
+  };
+}
+
+// ── Tests: resolverFinTemporada ───────────────────────────────────────────────
+
+describe('resolverFinTemporada — mueve equipos de categoría', () => {
+  it('el campeón (quilmes) recibe categoriaActual = comp.ascenderA', () => {
+    const save = crearSaveConTemporadaJugada();
+    const rng = crearRng('rf-test-1');
+    const { save: nuevoSave, ascienden } = resolverFinTemporada(save, 'test-comp-2026', rng);
+
+    expect(ascienden).toContain('quilmes');
+    expect(nuevoSave.equipos['quilmes'].categoriaActual).toBe('primera-div-2027');
+  });
+
+  it('el último (t3) recibe categoriaActual = comp.descenderA', () => {
+    const save = crearSaveConTemporadaJugada();
+    const rng = crearRng('rf-test-2');
+    const { save: nuevoSave, descienden } = resolverFinTemporada(save, 'test-comp-2026', rng);
+
+    expect(descienden).toContain('t3');
+    expect(nuevoSave.equipos['t3'].categoriaActual).toBe('primera-b-2027');
+  });
+
+  it('registra ascenso en palmares cuando Quilmes asciende', () => {
+    const save = crearSaveConTemporadaJugada();
+    const rng = crearRng('rf-test-3');
+    const { save: nuevoSave } = resolverFinTemporada(save, 'test-comp-2026', rng);
+
+    const entrada = nuevoSave.palmares.find((p) => p.temporada === 2026);
+    expect(entrada).toBeDefined();
+    expect(entrada!.logro).toContain('Ascenso');
+  });
+
+  it('NO registra en palmares si Quilmes no asciende', () => {
+    // Invertimos: quilmes tiene expira = 2026 (no afecta resultado) pero seguimos
+    // usando la misma tabla donde quilmes es 1°. Mejor: creamos save donde quilmes pierde todo.
+    const save = crearSaveConTemporadaJugada();
+    // Hacemos que "t1" sea el club del jugador, no quilmes
+    const saveModificado: SaveGame = {
+      ...save,
+      clubJugador: 't1',
+      equipos: {
+        ...save.equipos,
+        quilmes: { ...save.equipos['quilmes'], esControladoPorJugador: false },
+        t1: { ...save.equipos['t1'], esControladoPorJugador: true },
+      },
+    };
+    const rng = crearRng('rf-test-4');
+    const { save: nuevoSave } = resolverFinTemporada(saveModificado, 'test-comp-2026', rng);
+
+    // t1 terminó 2° → no debería ascender ni descender → palmares vacío
+    expect(nuevoSave.palmares).toHaveLength(0);
+  });
+
+  it('los equipos de en medio no cambian de categoriaActual', () => {
+    const save = crearSaveConTemporadaJugada();
+    const rng = crearRng('rf-test-5');
+    const { save: nuevoSave } = resolverFinTemporada(save, 'test-comp-2026', rng);
+
+    // t1 y t2 no ascendieron ni descendieron → categoriaActual sin cambio
+    expect(nuevoSave.equipos['t1'].categoriaActual).toBe('test-comp-2026');
+    expect(nuevoSave.equipos['t2'].categoriaActual).toBe('test-comp-2026');
+  });
+
+  it('determinismo: misma seed → mismo resultado', () => {
+    const save = crearSaveConTemporadaJugada();
+    const result1 = resolverFinTemporada(save, 'test-comp-2026', crearRng('det-rf'));
+    const result2 = resolverFinTemporada(save, 'test-comp-2026', crearRng('det-rf'));
+
+    expect(result1.ascienden).toEqual(result2.ascienden);
+    expect(result1.descienden).toEqual(result2.descienden);
+  });
+});
+
+// ── Tests: avanzarTemporada ───────────────────────────────────────────────────
+
+describe('avanzarTemporada', () => {
+  it('incrementa la edad de todos los jugadores en 1', () => {
+    const save = crearSaveConTemporadaJugada();
+    const edadesAntes: Record<string, number> = {};
+    for (const [id, j] of Object.entries(save.jugadores)) {
+      edadesAntes[id] = j.edad;
+    }
+
+    const nuevoSave = avanzarTemporada(save, crearRng('at-edad'));
+
+    for (const [id, j] of Object.entries(nuevoSave.jugadores)) {
+      expect(j.edad, `jugador ${id} debe tener edad += 1`).toBe(edadesAntes[id] + 1);
+    }
+  });
+
+  it('elimina del plantel los jugadores con contrato vencido', () => {
+    const save = crearSaveConTemporadaJugada();
+    // Expirar los primeros 3 jugadores de Quilmes manualmente
+    const quilmesJugadores = save.equipos['quilmes'].jugadores;
+    const expirados = quilmesJugadores.slice(0, 3);
+    const saveModificado: SaveGame = {
+      ...save,
+      jugadores: {
+        ...save.jugadores,
+        ...Object.fromEntries(
+          expirados.map((id) => [
+            id,
+            { ...save.jugadores[id], contrato: { ...save.jugadores[id].contrato, expiraTemporada: 2026 } },
+          ]),
+        ),
+      },
+    };
+
+    const nuevoSave = avanzarTemporada(saveModificado, crearRng('at-contratos'));
+
+    const plantelNuevo = nuevoSave.equipos['quilmes'].jugadores;
+    for (const id of expirados) {
+      expect(plantelNuevo, `jugador expirado ${id} debe salir del plantel`).not.toContain(id);
+    }
+    // Los que no expiraron deben seguir
+    const activos = quilmesJugadores.slice(3);
+    for (const id of activos) {
+      expect(plantelNuevo, `jugador activo ${id} debe permanecer`).toContain(id);
+    }
+  });
+
+  it('los jugadores con contrato vencido permanecen en el diccionario global', () => {
+    const save = crearSaveConTemporadaJugada();
+    const expirado = save.equipos['quilmes'].jugadores[0];
+    const saveModificado: SaveGame = {
+      ...save,
+      jugadores: {
+        ...save.jugadores,
+        [expirado]: {
+          ...save.jugadores[expirado],
+          contrato: { ...save.jugadores[expirado].contrato, expiraTemporada: 2026 },
+        },
+      },
+    };
+
+    const nuevoSave = avanzarTemporada(saveModificado, crearRng('at-libre'));
+
+    // El jugador sigue en el diccionario (queda libre, no se borra)
+    expect(nuevoSave.jugadores[expirado]).toBeDefined();
+    // Pero no está en ningún plantel
+    for (const eq of Object.values(nuevoSave.equipos)) {
+      expect(eq.jugadores).not.toContain(expirado);
+    }
+  });
+
+  it('todos los partidos del nuevo fixture tienen jugado = false', () => {
+    const save = crearSaveConTemporadaJugada();
+    const nuevoSave = avanzarTemporada(save, crearRng('at-fixture'));
+
+    const partidos = Object.values(nuevoSave.partidos);
+    expect(partidos.length).toBeGreaterThan(0);
+    for (const p of partidos) {
+      expect(p.jugado, `partido ${p.id} debe tener jugado=false`).toBe(false);
+    }
+  });
+
+  it('jornadaActual se resetea a 0', () => {
+    const save = crearSaveConTemporadaJugada();
+    expect(save.jornadaActual).toBe(6); // sanity check
+
+    const nuevoSave = avanzarTemporada(save, crearRng('at-jornada'));
+
+    expect(nuevoSave.jornadaActual).toBe(0);
+  });
+
+  it('temporadaActual se incrementa en 1', () => {
+    const save = crearSaveConTemporadaJugada();
+    const nuevoSave = avanzarTemporada(save, crearRng('at-temporada'));
+    expect(nuevoSave.temporadaActual).toBe(2027);
+  });
+
+  it('la competición actualiza su id y temporada al nuevo año', () => {
+    const save = crearSaveConTemporadaJugada();
+    const nuevoSave = avanzarTemporada(save, crearRng('at-comp'));
+
+    const comps = Object.values(nuevoSave.competiciones);
+    expect(comps).toHaveLength(1);
+    expect(comps[0].id).toBe('test-comp-2027');
+    expect(comps[0].temporada).toBe(2027);
+  });
+
+  it('statsTemporada de todos los jugadores se resetea a ceros', () => {
+    const save = crearSaveConTemporadaJugada();
+    // Simular algunas stats antes
+    const primerJugador = Object.keys(save.jugadores)[0];
+    const saveConStats: SaveGame = {
+      ...save,
+      jugadores: {
+        ...save.jugadores,
+        [primerJugador]: {
+          ...save.jugadores[primerJugador],
+          statsTemporada: { partidos: 10, goles: 5, asistencias: 3, amarillas: 2, rojas: 0 },
+        },
+      },
+    };
+
+    const nuevoSave = avanzarTemporada(saveConStats, crearRng('at-stats'));
+
+    for (const j of Object.values(nuevoSave.jugadores)) {
+      expect(j.statsTemporada.partidos).toBe(0);
+      expect(j.statsTemporada.goles).toBe(0);
+      expect(j.statsTemporada.asistencias).toBe(0);
+      expect(j.statsTemporada.amarillas).toBe(0);
+      expect(j.statsTemporada.rojas).toBe(0);
+    }
+  });
+
+  it('condicionFisica se resetea a 80 y lesiones a inactiva', () => {
+    const save = crearSaveConTemporadaJugada();
+    const primerJugador = Object.keys(save.jugadores)[0];
+    const saveModificado: SaveGame = {
+      ...save,
+      jugadores: {
+        ...save.jugadores,
+        [primerJugador]: {
+          ...save.jugadores[primerJugador],
+          condicionFisica: 40,
+          lesionado: { activa: true, semanasRestantes: 4 },
+        },
+      },
+    };
+
+    const nuevoSave = avanzarTemporada(saveModificado, crearRng('at-condicion'));
+
+    for (const j of Object.values(nuevoSave.jugadores)) {
+      expect(j.condicionFisica).toBe(80);
+      expect(j.lesionado.activa).toBe(false);
+      expect(j.lesionado.semanasRestantes).toBe(0);
+    }
+  });
+
+  it('determinismo: misma seed → misma extensión de contratos', () => {
+    const save = crearSaveConTemporadaJugada();
+    const nuevoSave1 = avanzarTemporada(save, crearRng('det-at'));
+    const nuevoSave2 = avanzarTemporada(save, crearRng('det-at'));
+
+    for (const id of Object.keys(nuevoSave1.jugadores)) {
+      const j1 = nuevoSave1.jugadores[id];
+      const j2 = nuevoSave2.jugadores[id];
+      if (j1 && j2) {
+        expect(j1.contrato.expiraTemporada).toBe(j2.contrato.expiraTemporada);
+      }
+    }
+  });
+});

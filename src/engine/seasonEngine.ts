@@ -3,9 +3,13 @@
 // temporada. Llama al matchEngine para cada partido; no tiene lógica propia
 // de reglas (eso es del tournamentEngine y la config).
 
-import type { Competicion, Equipo, Jugador, Partido } from '../domain/types';
+import type { Competicion, Equipo, Jugador, Partido, SaveGame } from '../domain/types';
 import type { Rng } from './rng';
 import { simularPartido, elegirOnce, type AlineacionEquipo } from './matchEngine';
+import {
+  resolverFinTemporada as resolverFinTemporadaTorneo,
+  generarFixture,
+} from './tournamentEngine';
 
 /** Resultado de simular una jornada completa. */
 export interface ResultadoJornada {
@@ -94,4 +98,173 @@ export function simularTemporada(
   }
 
   return resultado;
+}
+
+// ── Fin de temporada y avance ─────────────────────────────────────────────────
+
+export interface ResultadoFinTemporada {
+  /** Ids de equipos que ascienden (directo + campeón del Reducido). */
+  ascienden: string[];
+  /** Ids de equipos que descienden. */
+  descienden: string[];
+  save: SaveGame;
+}
+
+/**
+ * Resuelve los ascensos/descensos de una competición y actualiza el save:
+ * - Cambia equipo.categoriaActual de los equipos movidos.
+ * - Registra el logro en save.palmares si el club del jugador asciende.
+ * - Añade los partidos del Reducido al save (historial).
+ *
+ * Función pura: no muta el save recibido.
+ */
+export function resolverFinTemporada(
+  save: SaveGame,
+  competicionId: string,
+  rng: Rng,
+): ResultadoFinTemporada {
+  const comp = save.competiciones[competicionId];
+  if (!comp) return { ascienden: [], descienden: [], save };
+
+  const partidosComp = Object.values(save.partidos).filter(
+    (p) => p.competicionId === competicionId,
+  );
+
+  const resultado = resolverFinTemporadaTorneo(
+    comp, partidosComp, save.equipos, save.jugadores, rng,
+  );
+
+  const ascienden = [
+    ...resultado.ascendeDirecto,
+    ...(resultado.asciendePorReducido ? [resultado.asciendePorReducido.campeon] : []),
+  ];
+  const descienden = resultado.desciende;
+
+  const nuevosEquipos = { ...save.equipos };
+
+  for (const id of ascienden) {
+    if (nuevosEquipos[id]) {
+      nuevosEquipos[id] = {
+        ...nuevosEquipos[id],
+        categoriaActual: comp.ascenderA ?? comp.id,
+      };
+    }
+  }
+
+  for (const id of descienden) {
+    if (nuevosEquipos[id]) {
+      nuevosEquipos[id] = {
+        ...nuevosEquipos[id],
+        categoriaActual: comp.descenderA ?? comp.id,
+      };
+    }
+  }
+
+  const quilmesId = save.clubJugador;
+  const nuevoPalmares = [...save.palmares];
+  if (ascienden.includes(quilmesId)) {
+    nuevoPalmares.push({
+      temporada: save.temporadaActual,
+      logro: `Ascenso a ${comp.ascenderA ?? 'categoría superior'} (${save.temporadaActual})`,
+    });
+  }
+
+  // Incluir partidos del Reducido en el save para historial
+  const partidos = { ...save.partidos };
+  for (const p of resultado.asciendePorReducido?.partidos ?? []) {
+    partidos[p.id] = p;
+  }
+
+  return {
+    ascienden,
+    descienden,
+    save: { ...save, equipos: nuevosEquipos, palmares: nuevoPalmares, partidos },
+  };
+}
+
+/**
+ * Avanza la temporada: incrementa el año, envejece jugadores, vence contratos,
+ * regenera el fixture de cada competición y resetea el estado transitorio.
+ *
+ * Función pura: no muta el save recibido.
+ */
+export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
+  const nuevaTemporada = save.temporadaActual + 1;
+
+  // ── 1. Envejecer y resetear todos los jugadores ───────────────────────────
+  const nuevosJugadores = { ...save.jugadores };
+  for (const id of Object.keys(nuevosJugadores)) {
+    const j = nuevosJugadores[id];
+    nuevosJugadores[id] = {
+      ...j,
+      edad: j.edad + 1,
+      condicionFisica: 80,
+      lesionado: { activa: false, semanasRestantes: 0 },
+      statsTemporada: { partidos: 0, goles: 0, asistencias: 0, amarillas: 0, rojas: 0 },
+    };
+  }
+
+  // ── 2. Vencer contratos y extender los válidos ────────────────────────────
+  const nuevosEquipos = { ...save.equipos };
+  for (const eqId of Object.keys(nuevosEquipos)) {
+    const equipo = nuevosEquipos[eqId];
+    const jugadoresActivos = equipo.jugadores.filter((jId) => {
+      const j = nuevosJugadores[jId];
+      return j && j.contrato.expiraTemporada >= nuevaTemporada;
+    });
+    // Extender contratos de los jugadores que se quedan (1-3 años)
+    for (const jId of jugadoresActivos) {
+      const j = nuevosJugadores[jId];
+      nuevosJugadores[jId] = {
+        ...j,
+        contrato: {
+          ...j.contrato,
+          expiraTemporada: nuevaTemporada + rng.int(1, 3),
+        },
+      };
+    }
+    nuevosEquipos[eqId] = { ...equipo, jugadores: jugadoresActivos };
+  }
+
+  // ── 3. Regenerar fixture por competición ──────────────────────────────────
+  // El id de la competición actualiza el año (ej: 2026 → 2027).
+  // Los ascenderA/descenderA apuntan al año siguiente al nuevo (2027 → 2028).
+  const nuevasCompeticiones: Record<string, Competicion> = {};
+  const nuevosPartidos: Record<string, Partido> = {};
+
+  for (const comp of Object.values(save.competiciones)) {
+    const nuevoId = comp.id.replace(String(save.temporadaActual), String(nuevaTemporada));
+    const nuevaComp: Competicion = {
+      ...comp,
+      id: nuevoId,
+      temporada: nuevaTemporada,
+      ascenderA: comp.ascenderA?.replace(String(nuevaTemporada), String(nuevaTemporada + 1)),
+      descenderA: comp.descenderA?.replace(String(nuevaTemporada), String(nuevaTemporada + 1)),
+    };
+
+    const fixture = generarFixture(nuevaComp);
+    for (const p of fixture) {
+      nuevosPartidos[p.id] = p;
+    }
+
+    // Actualizar categoriaActual solo de los equipos que se mantuvieron en la comp
+    for (const eqId of nuevaComp.equipos) {
+      const eq = nuevosEquipos[eqId];
+      if (eq && eq.categoriaActual === comp.id) {
+        nuevosEquipos[eqId] = { ...eq, categoriaActual: nuevoId };
+      }
+    }
+
+    nuevasCompeticiones[nuevoId] = nuevaComp;
+  }
+
+  return {
+    ...save,
+    temporadaActual: nuevaTemporada,
+    jornadaActual: 0,
+    equipos: nuevosEquipos,
+    jugadores: nuevosJugadores,
+    competiciones: nuevasCompeticiones,
+    partidos: nuevosPartidos,
+  };
 }

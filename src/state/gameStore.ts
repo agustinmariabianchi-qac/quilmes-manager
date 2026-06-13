@@ -12,6 +12,10 @@ import { aplicarBalanceJornada } from '../engine/financeEngine';
 import { procesarTransferencia as _procesarTransferencia } from '../engine/transferEngine';
 import { avanzarSemana } from '../engine/trainingEngine';
 import { procesarFatiga, procesarLesiones, recuperarJugadores } from '../engine/injuryEngine';
+import {
+  resolverFinTemporada as resolverFinTemporadaSeason,
+  avanzarTemporada,
+} from '../engine/seasonEngine';
 
 const LS_KEY = 'quilmes-save';
 
@@ -94,6 +98,11 @@ interface GameState {
     equipoDestinoId: string,
     monto: number,
   ) => void;
+  /**
+   * Cierra la temporada actual: resuelve ascensos/descensos y avanza al siguiente año.
+   * Solo invocable cuando la temporada está terminada (jornadaActual >= jornadasTotales).
+   */
+  cerrarTemporada: () => void;
 }
 
 export const useGameStore = create<GameState>((set) => ({
@@ -301,5 +310,22 @@ export const useGameStore = create<GameState>((set) => ({
       );
       autosave(newSave);
       return { save: newSave };
+    }),
+
+  cerrarTemporada: () =>
+    set((state) => {
+      if (!state.save) return state;
+      const save = state.save;
+      const comp = Object.values(save.competiciones)[0];
+      if (!comp) return state;
+
+      const rngCerrar = crearRng(`${save.seed}:cerrar:${save.temporadaActual}`);
+      const { save: saveResuelto } = resolverFinTemporadaSeason(save, comp.id, rngCerrar);
+
+      const rngAvanzar = crearRng(`${save.seed}:avanzar:${save.temporadaActual}`);
+      const nuevoSave = avanzarTemporada(saveResuelto, rngAvanzar);
+
+      autosave(nuevoSave);
+      return { save: nuevoSave };
     }),
 }));

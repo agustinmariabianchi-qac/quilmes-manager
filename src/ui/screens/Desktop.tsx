@@ -3,6 +3,8 @@
 import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
 import type { Partido } from '../../domain/types';
+import { calcularTabla } from '../../engine/tournamentEngine';
+import { crearRng } from '../../engine/rng';
 
 function buscarPartidoQuilmes(
   partidos: Record<string, Partido>,
@@ -37,6 +39,7 @@ function ultimoPartidoJugado(
 export default function Desktop() {
   const save = useGameStore((s) => s.save);
   const avanzarJornada = useGameStore((s) => s.avanzarJornada);
+  const cerrarTemporada = useGameStore((s) => s.cerrarTemporada);
   const { irA, alineacionManual, setPartidoActual, setAlineacionManual } = useUiStore();
 
   if (!save) return null;
@@ -76,6 +79,48 @@ export default function Desktop() {
   const ultimo = ultimoPartidoJugado(save.partidos, quilmesId, save.jornadaActual);
 
   const nombre = (id: string) => save.equipos[id]?.nombreCorto ?? save.equipos[id]?.nombre ?? id;
+
+  // ── Resultado de fin de temporada ──────────────────────────────────────────
+  let posicionQuilmes: number | null = null;
+  let zonaResultado: 'ascenso' | 'descenso' | 'neutral' | null = null;
+
+  if (temporadaTerminada && comp) {
+    const partidosComp = Object.values(save.partidos).filter(
+      (p) => p.competicionId === comp.id,
+    );
+    const tabla = calcularTabla(comp, partidosComp, crearRng('tabla-final'));
+    const filaQ = tabla.find((f) => f.equipoId === quilmesId);
+    if (filaQ) {
+      posicionQuilmes = filaQ.posicion;
+      const ascDirectoTotal =
+        comp.reglas.ascensos.find((r) => r.tipo === 'directo')?.cantidad ?? 0;
+      const nZonas = comp.zonaEquipos?.length ?? 1;
+      const ascPorZona = Math.max(1, Math.floor(ascDirectoTotal / nZonas));
+      const cantDesc =
+        comp.reglas.descensos.find((r) => r.tipo === 'tabla-anual' || r.tipo === 'directo')
+          ?.cantidad ?? 0;
+      // Posición en tabla general para verificar descenso
+      const generalOrdenada = [...tabla].sort(
+        (a, b) => b.puntos - a.puntos || b.dg - a.dg || b.gf - a.gf,
+      );
+      const posGeneral = generalOrdenada.findIndex((f) => f.equipoId === quilmesId) + 1;
+      const descensoDesde = comp.equipos.length - cantDesc + 1;
+
+      if (filaQ.posicion <= ascPorZona) {
+        zonaResultado = 'ascenso';
+      } else if (posGeneral >= descensoDesde && cantDesc > 0) {
+        zonaResultado = 'descenso';
+      } else {
+        zonaResultado = 'neutral';
+      }
+    }
+  }
+
+  const handleCerrarTemporada = () => {
+    setAlineacionManual([]);
+    setPartidoActual(null);
+    cerrarTemporada();
+  };
 
   const handleJugar = () => {
     const alineacion = alineacionManual.length === 11 ? alineacionManual : undefined;
@@ -160,9 +205,26 @@ export default function Desktop() {
 
       {temporadaTerminada && (
         <div className="desktop-proximo">
-          <span className="label" style={{ color: 'var(--celeste)' }}>
-            ★ TEMPORADA {save.temporadaActual} FINALIZADA ★
-          </span>
+          {zonaResultado === 'ascenso' && (
+            <span className="label" style={{ color: 'var(--celeste)' }}>
+              ★ ¡ASCENSO DIRECTO! Quilmes terminó {posicionQuilmes}° en su zona ★
+            </span>
+          )}
+          {zonaResultado === 'descenso' && (
+            <span className="label" style={{ color: '#e05555' }}>
+              ▼ DESCENSO — Quilmes termina en zona de descenso ({posicionQuilmes}° en su zona)
+            </span>
+          )}
+          {zonaResultado === 'neutral' && (
+            <span className="label" style={{ color: 'var(--blanco)' }}>
+              ★ TEMPORADA {save.temporadaActual} FINALIZADA — Quilmes {posicionQuilmes}° en su zona
+            </span>
+          )}
+          {!zonaResultado && (
+            <span className="label" style={{ color: 'var(--celeste)' }}>
+              ★ TEMPORADA {save.temporadaActual} FINALIZADA ★
+            </span>
+          )}
         </div>
       )}
 
@@ -185,9 +247,27 @@ export default function Desktop() {
           </button>
         )}
         {temporadaTerminada && (
-          <button className="btn-jugar" onClick={handleNuevaPartida}>
-            NUEVA PARTIDA
-          </button>
+          <>
+            <button className="btn-jugar" onClick={handleCerrarTemporada}>
+              CERRAR TEMPORADA Y CONTINUAR
+            </button>
+            <button
+              style={{
+                marginTop: '6px',
+                background: 'none',
+                border: '1px solid var(--gris-ventana)',
+                color: 'var(--blanco)',
+                cursor: 'pointer',
+                padding: '4px 16px',
+                fontFamily: 'inherit',
+                fontSize: '0.8em',
+                letterSpacing: '1px',
+              }}
+              onClick={handleNuevaPartida}
+            >
+              NUEVA PARTIDA
+            </button>
+          </>
         )}
       </div>
     </div>
