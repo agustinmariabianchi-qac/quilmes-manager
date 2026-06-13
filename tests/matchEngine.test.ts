@@ -1,0 +1,285 @@
+// Tests de Fase 2 — GDD §5.3: superioridad, localía, distribución de goles y
+// determinismo. Los estadísticos usan equipos sintéticos de media controlada
+// para aislar el motor de los datos reales.
+
+import { describe, expect, it } from 'vitest';
+import { crearRng } from '../src/engine/rng';
+import {
+  calcularFuerzas,
+  elegirOnce,
+  simularPartido,
+  type AlineacionEquipo,
+  type OpcionesPartido,
+} from '../src/engine/matchEngine';
+import { cargarMundoInicial } from '../src/data/loader';
+import type { Equipo, Jugador, Posicion } from '../src/domain/types';
+
+// ── Fábrica de equipos sintéticos ────────────────────────────────────────────
+
+function jugadorSintetico(id: string, posicion: Posicion, media: number, dorsal: number): Jugador {
+  const atributos =
+    posicion === 'ARQ'
+      ? { ataque: 1, defensa: media, pase: media, fisico: media, arquero: media }
+      : { ataque: media, defensa: media, pase: media, fisico: media, arquero: 1 };
+  return {
+    id,
+    nombre: id,
+    posicion,
+    edad: 25,
+    dorsal,
+    nacionalidad: 'ARG',
+    atributos,
+    moral: 70,
+    condicionFisica: 100,
+    lesionado: { activa: false, semanasRestantes: 0 },
+    contrato: { salarioSemanal: 1000, expiraTemporada: 2028 },
+    valorMercado: 100000,
+    statsTemporada: { partidos: 0, goles: 0, asistencias: 0, amarillas: 0, rojas: 0 },
+    esStatGenerado: true,
+  };
+}
+
+const POSICIONES_11: Posicion[] = [
+  'ARQ',
+  'DEF', 'DEF', 'DEF', 'DEF',
+  'MED', 'MED', 'MED', 'MED',
+  'DEL', 'DEL',
+];
+
+function crearAlineacion(idEquipo: string, media: number): AlineacionEquipo {
+  const titulares = POSICIONES_11.map((pos, i) =>
+    jugadorSintetico(`${idEquipo}-${i}`, pos, media, i + 1),
+  );
+  const equipo: Equipo = {
+    id: idEquipo,
+    nombre: idEquipo,
+    nombreCorto: idEquipo,
+    estadio: 'Estadio Sintético',
+    colores: { primario: '#000000', secundario: '#ffffff' },
+    jugadores: titulares.map((j) => j.id),
+    presupuesto: 0,
+    reputacion: 50,
+    hinchada: 50,
+    categoriaActual: 'primera-nacional-2026',
+    esControladoPorJugador: false,
+  };
+  return { equipo, titulares };
+}
+
+function simular(
+  seed: string,
+  local: AlineacionEquipo,
+  visitante: AlineacionEquipo,
+  modificadores?: OpcionesPartido['modificadores'],
+) {
+  return simularPartido({
+    id: `p-${seed}`,
+    competicionId: 'primera-nacional-2026',
+    fecha: 1,
+    local,
+    visitante,
+    rng: crearRng(seed),
+    modificadores,
+  });
+}
+
+// ── §5.3 Tests obligatorios ──────────────────────────────────────────────────
+
+describe('matchEngine — determinismo', () => {
+  it('misma seed → mismo partido, evento por evento', () => {
+    const a = simular('det', crearAlineacion('quilmes', 68), crearAlineacion('rival', 64));
+    const b = simular('det', crearAlineacion('quilmes', 68), crearAlineacion('rival', 64));
+    expect(a).toEqual(b);
+  });
+
+  it('seeds distintas → partidos distintos (al menos uno de cinco)', () => {
+    const base = simular('seed-0', crearAlineacion('a', 65), crearAlineacion('b', 65));
+    const distintos = [1, 2, 3, 4, 5].map((i) => {
+      const p = simular(`seed-${i}`, crearAlineacion('a', 65), crearAlineacion('b', 65));
+      return JSON.stringify(p.eventos) !== JSON.stringify(base.eventos);
+    });
+    expect(distintos.some(Boolean)).toBe(true);
+  });
+});
+
+describe('matchEngine — equipo muy superior (media 78 vs 60)', () => {
+  it('gana la mayoría de las veces, pero no siempre', () => {
+    const N = 300;
+    let victorias = 0;
+    let noVictorias = 0;
+    for (let i = 0; i < N; i++) {
+      const p = simular(`sup-${i}`, crearAlineacion('grande', 78), crearAlineacion('chico', 60));
+      if (p.golesLocal > p.golesVisitante) victorias++;
+      else noVictorias++;
+    }
+    expect(victorias / N).toBeGreaterThan(0.7);
+    expect(noVictorias).toBeGreaterThan(0); // el fútbol no es justo
+  });
+
+  it('también es favorito jugando de visitante', () => {
+    const N = 300;
+    let victorias = 0;
+    for (let i = 0; i < N; i++) {
+      const p = simular(`supv-${i}`, crearAlineacion('chico', 60), crearAlineacion('grande', 78));
+      if (p.golesVisitante > p.golesLocal) victorias++;
+    }
+    expect(victorias / N).toBeGreaterThan(0.6);
+  });
+});
+
+describe('matchEngine — localía (equipos parejos, media 65)', () => {
+  it('da una ventaja medible en victorias y goles', () => {
+    const N = 400;
+    let victoriasLocal = 0;
+    let victoriasVisitante = 0;
+    let golesLocal = 0;
+    let golesVisitante = 0;
+    for (let i = 0; i < N; i++) {
+      const p = simular(`loc-${i}`, crearAlineacion('a', 65), crearAlineacion('b', 65));
+      golesLocal += p.golesLocal;
+      golesVisitante += p.golesVisitante;
+      if (p.golesLocal > p.golesVisitante) victoriasLocal++;
+      if (p.golesVisitante > p.golesLocal) victoriasVisitante++;
+    }
+    expect(victoriasLocal).toBeGreaterThan(victoriasVisitante);
+    expect(golesLocal / N).toBeGreaterThan(golesVisitante / N + 0.15);
+  });
+});
+
+describe('matchEngine — distribución de goles (equipos parejos)', () => {
+  it('promedio ~2.5 por partido y mayoría de partidos con 0-4 goles', () => {
+    const N = 500;
+    let total = 0;
+    let de0a4 = 0;
+    for (let i = 0; i < N; i++) {
+      const p = simular(`dist-${i}`, crearAlineacion('a', 65), crearAlineacion('b', 65));
+      const goles = p.golesLocal + p.golesVisitante;
+      total += goles;
+      if (goles <= 4) de0a4++;
+    }
+    expect(total / N).toBeGreaterThan(2.0);
+    expect(total / N).toBeLessThan(3.1);
+    expect(de0a4 / N).toBeGreaterThan(0.8);
+  });
+});
+
+describe('matchEngine — consistencia del Partido', () => {
+  it('los eventos de gol coinciden con el marcador y todo evento es coherente', () => {
+    const local = crearAlineacion('quilmes', 68);
+    const visitante = crearAlineacion('rival', 64);
+    const idsLocal = new Set(local.titulares.map((j) => j.id));
+    const idsVisitante = new Set(visitante.titulares.map((j) => j.id));
+    for (let i = 0; i < 50; i++) {
+      const p = simular(`cons-${i}`, local, visitante);
+      const golesEvLocal = p.eventos.filter(
+        (e) => e.tipo === 'gol' && e.equipoId === 'quilmes',
+      ).length;
+      const golesEvVisitante = p.eventos.filter(
+        (e) => e.tipo === 'gol' && e.equipoId === 'rival',
+      ).length;
+      expect(golesEvLocal).toBe(p.golesLocal);
+      expect(golesEvVisitante).toBe(p.golesVisitante);
+      let minutoAnterior = 0;
+      for (const e of p.eventos) {
+        expect(e.minuto).toBeGreaterThanOrEqual(1);
+        expect(e.minuto).toBeLessThanOrEqual(90);
+        expect(e.minuto).toBeGreaterThanOrEqual(minutoAnterior); // ordenados
+        minutoAnterior = e.minuto;
+        expect(e.relato.length).toBeGreaterThan(0);
+        const ids = e.equipoId === 'quilmes' ? idsLocal : idsVisitante;
+        expect(ids.has(e.jugadorId), `${e.tipo} de ${e.jugadorId}`).toBe(true);
+      }
+      expect(p.jugado).toBe(true);
+    }
+  });
+
+  it('rechaza alineaciones que no tengan 11 titulares', () => {
+    const local = crearAlineacion('a', 65);
+    const visitante = crearAlineacion('b', 65);
+    expect(() =>
+      simularPartido({
+        id: 'x',
+        competicionId: 'c',
+        fecha: 1,
+        local: { ...local, titulares: local.titulares.slice(0, 10) },
+        visitante,
+        rng: crearRng('x'),
+      }),
+    ).toThrow(/11 titulares/);
+  });
+});
+
+describe('matchEngine — modificadores de eventos (GDD §9)', () => {
+  it('un sesgo positivo del local aumenta sus goles en partidos parejos', () => {
+    const N = 400;
+    let golesSinSesgo = 0;
+    let golesConSesgo = 0;
+    for (let i = 0; i < N; i++) {
+      const sin = simular(`sesgo-${i}`, crearAlineacion('a', 65), crearAlineacion('b', 65));
+      const con = simular(`sesgo-${i}`, crearAlineacion('a', 65), crearAlineacion('b', 65), {
+        sesgoLocal: 0.1,
+      });
+      golesSinSesgo += sin.golesLocal;
+      golesConSesgo += con.golesLocal;
+    }
+    expect(golesConSesgo / N).toBeGreaterThan(golesSinSesgo / N + 0.2);
+  });
+
+  it('en partidos NO parejos el sesgo se ignora (solo opera en partidos ajustados)', () => {
+    const sin = simular('despareja', crearAlineacion('grande', 78), crearAlineacion('chico', 60));
+    const con = simular('despareja', crearAlineacion('grande', 78), crearAlineacion('chico', 60), {
+      sesgoLocal: 0.2,
+      sesgoVisitante: -0.2,
+    });
+    expect(con).toEqual(sin);
+  });
+});
+
+describe('elegirOnce', () => {
+  it('arma un 11 válido con el plantel real de Quilmes', () => {
+    const mundo = cargarMundoInicial();
+    const plantel = mundo.equipos.quilmes.jugadores.map((id) => mundo.jugadores[id]);
+    const once = elegirOnce(plantel);
+    expect(once).toHaveLength(11);
+    expect(once.filter((j) => j.posicion === 'ARQ')).toHaveLength(1);
+    expect(new Set(once.map((j) => j.id)).size).toBe(11);
+  });
+
+  it('excluye lesionados', () => {
+    const mundo = cargarMundoInicial();
+    const plantel = mundo.equipos.quilmes.jugadores.map((id) => mundo.jugadores[id]);
+    const mejorArquero = elegirOnce(plantel).find((j) => j.posicion === 'ARQ')!;
+    const conLesion = plantel.map((j) =>
+      j.id === mejorArquero.id
+        ? { ...j, lesionado: { activa: true, semanasRestantes: 3 } }
+        : j,
+    );
+    const once = elegirOnce(conLesion);
+    expect(once.map((j) => j.id)).not.toContain(mejorArquero.id);
+  });
+
+  it('smoke test: Quilmes real vs sintético se puede simular', () => {
+    const mundo = cargarMundoInicial();
+    const plantel = mundo.equipos.quilmes.jugadores.map((id) => mundo.jugadores[id]);
+    const local: AlineacionEquipo = {
+      equipo: mundo.equipos.quilmes,
+      titulares: elegirOnce(plantel),
+    };
+    const p = simular('quilmes-real', local, crearAlineacion('rival', 65));
+    expect(p.jugado).toBe(true);
+    expect(p.golesLocal).toBeGreaterThanOrEqual(0);
+    expect(p.eventos.length).toBeGreaterThan(0);
+  });
+});
+
+describe('calcularFuerzas', () => {
+  it('un 11 plano de media M tiene fuerzas cerca de M (escaladas por estado)', () => {
+    const { titulares } = crearAlineacion('plano', 70);
+    const f = calcularFuerzas(titulares);
+    // moral 70 y condición 100 → factor ~0.976
+    expect(f.ataque).toBeGreaterThan(70 * 0.93);
+    expect(f.ataque).toBeLessThan(70);
+    expect(f.defensa).toBeGreaterThan(70 * 0.93);
+    expect(f.defensa).toBeLessThan(70);
+  });
+});

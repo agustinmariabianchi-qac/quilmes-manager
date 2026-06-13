@@ -1,0 +1,311 @@
+// Motor de simulación de partido — GDD §5.
+// Función pura: recibe las alineaciones y un Rng, devuelve un Partido con
+// eventos y relato estilo PC Fútbol. Sin React, sin estado global; el
+// determinismo viene de la seed (misma seed → mismo partido).
+//
+// Los modificadores de eventos (bruja, etc.) entran por ModificadoresPartido
+// y solo sesgan la conversión de ocasiones en partidos parejos (GDD §5.1.6 y
+// §9): el motor no sabe de brujas, solo recibe un número.
+
+import type { Equipo, EventoPartido, Jugador, Partido, Posicion } from '../domain/types';
+import type { Rng } from './rng';
+import { calcularMedia } from '../data/proceduralGen';
+
+export interface AlineacionEquipo {
+  equipo: Equipo;
+  titulares: Jugador[]; // los 11 que juegan
+}
+
+export interface ModificadoresPartido {
+  /** Sesgo en la probabilidad de gol por ocasión (ej. +0.05 favor, -0.05 maldición). */
+  sesgoLocal?: number;
+  sesgoVisitante?: number;
+}
+
+export interface OpcionesPartido {
+  id: string;
+  competicionId: string;
+  fecha: number; // nº de jornada
+  local: AlineacionEquipo;
+  visitante: AlineacionEquipo;
+  rng: Rng;
+  modificadores?: ModificadoresPartido;
+}
+
+// ── Calibración del motor ────────────────────────────────────────────────────
+// Con equipos parejos y localía: xG local ≈ 1.45, visitante ≈ 1.05 → ~2.5
+// goles/partido (test §5.3). Tocar estos números rompe los tests estadísticos.
+
+const FACTOR_LOCALIA = 1.06; // multiplica ataque y defensa del local
+const OCASIONES_BASE = 4.4; // λ de Poisson para ratio fuerza 1:1
+const EXPONENTE_OCASIONES = 1.8; // sensibilidad de las ocasiones al ratio
+const PROB_GOL_BASE = 0.28; // conversión por ocasión para ratio 1:1
+const PROB_GOL_MIN = 0.04;
+const PROB_GOL_MAX = 0.55;
+const UMBRAL_PARTIDO_PAREJO = 0.06; // dif. relativa de fuerzas para aplicar sesgos
+const AMARILLAS_ESPERADAS = 1.1; // λ de Poisson por equipo
+const PROB_ROJA = 0.045; // por equipo por partido
+const PROB_LESION = 0.04; // por equipo por partido
+
+/** Cuánto pesa cada posición en la fuerza ofensiva del equipo. */
+const PESO_ATAQUE: Record<Posicion, number> = { ARQ: 0, DEF: 0.3, MED: 0.8, DEL: 1 };
+/** Cuánto pesa cada posición en la fuerza defensiva del equipo. */
+const PESO_DEFENSA: Record<Posicion, number> = { ARQ: 1, DEF: 1, MED: 0.5, DEL: 0.15 };
+/** Propensión a la amarilla por posición (los que más cruzan, más cobran). */
+const PESO_AMARILLA: Record<Posicion, number> = { ARQ: 0.15, DEF: 1, MED: 0.9, DEL: 0.5 };
+
+interface Fuerzas {
+  ataque: number;
+  defensa: number;
+}
+
+/** Moral y condición física escalan el aporte del jugador (GDD §5.1.1). */
+function factorEstado(j: Jugador): number {
+  const moral = 0.92 + (j.moral / 100) * 0.08; // 0.92 – 1.00
+  const fisico = 0.75 + (j.condicionFisica / 100) * 0.25; // 0.75 – 1.00
+  return moral * fisico;
+}
+
+/** Fuerza ofensiva/defensiva del 11: promedio ponderado por posición. */
+export function calcularFuerzas(titulares: Jugador[]): Fuerzas {
+  let ataque = 0;
+  let pesoAtaque = 0;
+  let defensa = 0;
+  let pesoDefensa = 0;
+  for (const j of titulares) {
+    const estado = factorEstado(j);
+    const pa = PESO_ATAQUE[j.posicion];
+    ataque += pa * (0.65 * j.atributos.ataque + 0.35 * j.atributos.pase) * estado;
+    pesoAtaque += pa;
+    const pd = PESO_DEFENSA[j.posicion];
+    const valorDefensivo = j.posicion === 'ARQ' ? j.atributos.arquero : j.atributos.defensa;
+    defensa += pd * valorDefensivo * estado;
+    pesoDefensa += pd;
+  }
+  return { ataque: ataque / pesoAtaque, defensa: defensa / pesoDefensa };
+}
+
+/** Poisson por el método de Knuth, sobre el Rng seedeado. */
+function poisson(rng: Rng, lambda: number): number {
+  const limite = Math.exp(-lambda);
+  let k = 0;
+  let p = 1;
+  do {
+    k++;
+    p *= rng.next();
+  } while (p > limite);
+  return k - 1;
+}
+
+function clamp(v: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, v));
+}
+
+/** Elige un jugador con probabilidad proporcional a peso(j). */
+function elegirPonderado(rng: Rng, items: Jugador[], peso: (j: Jugador) => number): Jugador {
+  const pesos = items.map(peso);
+  const total = pesos.reduce((a, b) => a + b, 0);
+  let r = rng.next() * total;
+  for (let i = 0; i < items.length; i++) {
+    r -= pesos[i];
+    if (r <= 0) return items[i];
+  }
+  return items[items.length - 1];
+}
+
+// ── Relato (GDD §5.1.5) ──────────────────────────────────────────────────────
+
+const RELATOS_GOL = [
+  '¡GOOOL de {e}! {j} definió cruzado y la clavó contra el palo.',
+  '¡GOOOL de {e}! Centro al área y {j} la peinó al primer palo. Imposible para el arquero.',
+  '¡GOOOOOL de {e}! {j} sacó un zapatazo desde afuera del área que se metió en el ángulo.',
+  '¡GOL de {e}! Jugada colectiva de manual y {j} la empujó solo abajo del arco.',
+  '¡GOOOL de {e}! {j} ganó en lo alto tras el córner y la mandó a guardar.',
+];
+
+const RELATOS_OCASION = [
+  '{j} remató desde afuera para {e}: apenas desviado.',
+  '¡Casi {e}! {j} definió ante la salida del arquero y la pelota se fue besando el palo.',
+  '{j} cabeceó en el área chica y el arquero la sacó con una mano increíble.',
+  'Contra de {e}: {j} amagó a definir y un defensor salvó sobre la línea.',
+  '{j} probó de media distancia y el arquero la mandó al córner con lo justo.',
+];
+
+const RELATOS_AMARILLA = [
+  'Amarilla para {j} ({e}) por una entrada fuerte en mitad de cancha.',
+  'El árbitro le saca la amarilla a {j} ({e}) por demorar la reposición.',
+  'Tarjeta amarilla para {j} ({e}): llegó tarde al cruce.',
+];
+
+const RELATOS_ROJA = [
+  '¡ROJA! {j} ({e}) se va expulsado tras una plancha imperdonable.',
+  '¡Expulsado {j} ({e})! Segunda amarilla por protestar de más. Increíble.',
+];
+
+const RELATOS_LESION = [
+  'Preocupación en {e}: {j} queda tendido en el césped y no puede continuar.',
+  '{j} ({e}) pide el cambio entre gestos de dolor. Pinta mal.',
+];
+
+function relatar(rng: Rng, plantillas: string[], jugador: Jugador, equipo: Equipo): string {
+  return rng
+    .pick(plantillas)
+    .replaceAll('{j}', jugador.apodo ?? jugador.nombre)
+    .replaceAll('{e}', equipo.nombreCorto);
+}
+
+// ── Simulación ───────────────────────────────────────────────────────────────
+
+interface LadoPartido {
+  alineacion: AlineacionEquipo;
+  /** ratio fuerza ataque propio / defensa rival (1 = parejos) */
+  ratio: number;
+  sesgo: number;
+}
+
+/** Genera y resuelve las ocasiones de un equipo (GDD §5.1.2-3). Muta eventos. */
+function simularOcasiones(lado: LadoPartido, rng: Rng, eventos: EventoPartido[]): number {
+  const { equipo, titulares } = lado.alineacion;
+  const lambda = OCASIONES_BASE * Math.pow(lado.ratio, EXPONENTE_OCASIONES);
+  const ocasiones = poisson(rng, lambda);
+  const probGol = clamp(PROB_GOL_BASE * lado.ratio + lado.sesgo, PROB_GOL_MIN, PROB_GOL_MAX);
+  let goles = 0;
+  for (let i = 0; i < ocasiones; i++) {
+    const minuto = rng.int(1, 90);
+    // el goleador sale ponderado por posición y atributo ataque (GDD §5.1.4)
+    const jugador = elegirPonderado(
+      rng,
+      titulares,
+      (j) => PESO_ATAQUE[j.posicion] * j.atributos.ataque + 1,
+    );
+    const esGol = rng.chance(probGol);
+    if (esGol) goles++;
+    eventos.push({
+      minuto,
+      tipo: esGol ? 'gol' : 'ocasion',
+      equipoId: equipo.id,
+      jugadorId: jugador.id,
+      relato: relatar(rng, esGol ? RELATOS_GOL : RELATOS_OCASION, jugador, equipo),
+    });
+  }
+  return goles;
+}
+
+/** Amarillas, rojas y lesiones de un equipo, con probabilidades bajas. */
+function simularIncidencias(lado: LadoPartido, rng: Rng, eventos: EventoPartido[]): void {
+  const { equipo, titulares } = lado.alineacion;
+  const amarillas = poisson(rng, AMARILLAS_ESPERADAS);
+  for (let i = 0; i < amarillas; i++) {
+    const jugador = elegirPonderado(rng, titulares, (j) => PESO_AMARILLA[j.posicion]);
+    eventos.push({
+      minuto: rng.int(1, 90),
+      tipo: 'amarilla',
+      equipoId: equipo.id,
+      jugadorId: jugador.id,
+      relato: relatar(rng, RELATOS_AMARILLA, jugador, equipo),
+    });
+  }
+  if (rng.chance(PROB_ROJA)) {
+    const jugador = elegirPonderado(rng, titulares, (j) => PESO_AMARILLA[j.posicion]);
+    eventos.push({
+      minuto: rng.int(30, 90), // las rojas tempranas son rarísimas
+      tipo: 'roja',
+      equipoId: equipo.id,
+      jugadorId: jugador.id,
+      relato: relatar(rng, RELATOS_ROJA, jugador, equipo),
+    });
+  }
+  if (rng.chance(PROB_LESION)) {
+    const jugador = rng.pick(titulares);
+    eventos.push({
+      minuto: rng.int(1, 90),
+      tipo: 'lesion',
+      equipoId: equipo.id,
+      jugadorId: jugador.id,
+      relato: relatar(rng, RELATOS_LESION, jugador, equipo),
+    });
+  }
+}
+
+/**
+ * Simula un partido completo y devuelve el Partido con eventos ordenados por
+ * minuto. El modo "rápido" vs "narrado" (GDD §5.2) es asunto de la UI: acá
+ * siempre se genera el relato completo y la pantalla decide cómo mostrarlo.
+ */
+export function simularPartido(opts: OpcionesPartido): Partido {
+  const { id, competicionId, fecha, local, visitante, rng, modificadores } = opts;
+  if (local.titulares.length !== 11 || visitante.titulares.length !== 11) {
+    throw new Error(
+      `simularPartido necesita 11 titulares por equipo (local ${local.titulares.length}, visitante ${visitante.titulares.length})`,
+    );
+  }
+
+  const fuerzasLocal = calcularFuerzas(local.titulares);
+  const fuerzasVisitante = calcularFuerzas(visitante.titulares);
+
+  // Los sesgos de eventos solo operan en partidos parejos (GDD §9.2: "sesgo en
+  // partidos ajustados"). La paridad se mide sin localía: calidad de planteles.
+  const fuerzaGlobalLocal = (fuerzasLocal.ataque + fuerzasLocal.defensa) / 2;
+  const fuerzaGlobalVisitante = (fuerzasVisitante.ataque + fuerzasVisitante.defensa) / 2;
+  const difRelativa =
+    Math.abs(fuerzaGlobalLocal - fuerzaGlobalVisitante) /
+    ((fuerzaGlobalLocal + fuerzaGlobalVisitante) / 2);
+  const esParejo = difRelativa < UMBRAL_PARTIDO_PAREJO;
+
+  const ladoLocal: LadoPartido = {
+    alineacion: local,
+    ratio: (fuerzasLocal.ataque * FACTOR_LOCALIA) / fuerzasVisitante.defensa,
+    sesgo: esParejo ? (modificadores?.sesgoLocal ?? 0) : 0,
+  };
+  const ladoVisitante: LadoPartido = {
+    alineacion: visitante,
+    ratio: fuerzasVisitante.ataque / (fuerzasLocal.defensa * FACTOR_LOCALIA),
+    sesgo: esParejo ? (modificadores?.sesgoVisitante ?? 0) : 0,
+  };
+
+  const eventos: EventoPartido[] = [];
+  const golesLocal = simularOcasiones(ladoLocal, rng, eventos);
+  const golesVisitante = simularOcasiones(ladoVisitante, rng, eventos);
+  simularIncidencias(ladoLocal, rng, eventos);
+  simularIncidencias(ladoVisitante, rng, eventos);
+  eventos.sort((a, b) => a.minuto - b.minuto);
+
+  return {
+    id,
+    competicionId,
+    fecha,
+    localId: local.equipo.id,
+    visitanteId: visitante.equipo.id,
+    jugado: true,
+    golesLocal,
+    golesVisitante,
+    eventos,
+  };
+}
+
+/**
+ * Elige el mejor 11 de un plantel en 4-4-2: el mejor arquero más los mejores
+ * por línea según su media, excluyendo lesionados. Si una línea no se llena,
+ * completa con los mejores jugadores de campo restantes. La alineación manual
+ * (pantalla Táctica, Fase 4) reemplaza esto para Quilmes; la IA lo usa siempre.
+ */
+export function elegirOnce(plantel: Jugador[]): Jugador[] {
+  const FORMACION: Record<'DEF' | 'MED' | 'DEL', number> = { DEF: 4, MED: 4, DEL: 2 };
+  const disponibles = plantel
+    .filter((j) => !j.lesionado.activa)
+    .sort((a, b) => calcularMedia(b.posicion, b.atributos) - calcularMedia(a.posicion, a.atributos));
+
+  const once: Jugador[] = [];
+  const arquero = disponibles.find((j) => j.posicion === 'ARQ');
+  if (arquero) once.push(arquero);
+
+  const deCampo = disponibles.filter((j) => j.posicion !== 'ARQ');
+  for (const pos of ['DEF', 'MED', 'DEL'] as const) {
+    once.push(...deCampo.filter((j) => j.posicion === pos).slice(0, FORMACION[pos]));
+  }
+  for (const j of deCampo) {
+    if (once.length >= 11) break;
+    if (!once.includes(j)) once.push(j);
+  }
+  return once.slice(0, 11);
+}
