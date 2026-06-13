@@ -78,14 +78,23 @@ describe('fatigaPorPartido — resistencia', () => {
 // ── procesarFatiga ────────────────────────────────────────────────────────────
 
 describe('procesarFatiga', () => {
-  it('baja condicionFisica a los titulares', () => {
-    const j1 = jugadorBase('j1', { condicionFisica: 80 });
-    const j2 = jugadorBase('j2', { condicionFisica: 80 });
+  it('un titular fresco apenas pierde condición de fecha a fecha', () => {
+    const j1 = jugadorBase('j1', { condicionFisica: 100 });
+    const j2 = jugadorBase('j2', { condicionFisica: 100 });
     const jugadores = { j1, j2 };
 
     const resultado = procesarFatiga(jugadores, ['j1'], ['j1', 'j2']);
 
-    expect(resultado['j1'].condicionFisica).toBeLessThan(80);
+    // Pierde algo (jugó), pero el desgaste semanal es chico: queda alto.
+    expect(resultado['j1'].condicionFisica).toBeLessThan(100);
+    expect(resultado['j1'].condicionFisica).toBeGreaterThan(90);
+  });
+
+  it('un titular que venía cansado se recupera casi por completo', () => {
+    const j1 = jugadorBase('j1', { condicionFisica: 50 });
+    const resultado = procesarFatiga({ j1 }, ['j1'], ['j1']);
+    // Descansó la semana: aunque sea titular, recupera fuerte hacia 100.
+    expect(resultado['j1'].condicionFisica).toBeGreaterThan(75);
   });
 
   it('sube condicionFisica a los suplentes / no convocados', () => {
@@ -97,10 +106,13 @@ describe('procesarFatiga', () => {
     expect(resultado['j1'].condicionFisica).toBeGreaterThan(60);
   });
 
-  it('no baja de 0 aunque sea titular con condición ya en 0', () => {
-    const j = jugadorBase('j1', { condicionFisica: 0 });
-    const resultado = procesarFatiga({ j1: j }, ['j1'], ['j1']);
-    expect(resultado['j1'].condicionFisica).toBe(0);
+  it('no supera 100 ni baja de 0', () => {
+    const titular = jugadorBase('t', { condicionFisica: 0 });
+    const suplente = jugadorBase('s', { condicionFisica: 100 });
+    const res = procesarFatiga({ t: titular, s: suplente }, ['t'], ['t', 's']);
+    expect(res['t'].condicionFisica).toBeGreaterThanOrEqual(0);
+    expect(res['t'].condicionFisica).toBeLessThanOrEqual(100);
+    expect(res['s'].condicionFisica).toBe(100);
   });
 
   it('no supera 100 cuando descansa con condición ya en 100', () => {

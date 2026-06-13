@@ -194,8 +194,10 @@ export default function Tactics() {
       </div>
 
       <p className="detalle" style={{ padding: '4px 0' }}>
-        Click para mover entre once inicial y banca. La columna Cond es la energía (0-100): los
-        cansados rinden menos. Necesitás exactamente 11 para guardar.
+        Click para mover entre once inicial y banca. La columna Cond es la frescura semanal (0-100):
+        casi no cambia de fecha a fecha. El verdadero desgaste pasa durante el partido —los jóvenes y
+        físicos aguantan los 90′, los veteranos se quedan sin piernas al final—, mirá la energía en
+        vivo en la ventana de cambios. Necesitás exactamente 11 para guardar.
       </p>
     </div>
   );

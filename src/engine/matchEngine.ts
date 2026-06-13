@@ -117,21 +117,50 @@ interface Fuerzas {
   defensa: number;
 }
 
-/** Moral y condición física escalan el aporte del jugador (GDD §5.1.1). */
-function factorEstado(j: Jugador): number {
-  const moral = 0.92 + (j.moral / 100) * 0.08; // 0.92 – 1.00
-  const fisico = 0.75 + (j.condicionFisica / 100) * 0.25; // 0.75 – 1.00
-  return moral * fisico;
+// ── Energía intra-partido (GDD §8) ───────────────────────────────────────────
+// La energía del jugador NO se gasta de semana a semana (eso lo maneja
+// injuryEngine y es casi insignificante): se gasta DURANTE el partido. Arranca
+// ~1.0 al minuto 1 y cae a medida que avanza, sobre todo en el tramo final. Los
+// jugadores jóvenes y con buen físico aguantan los 90'; los veteranos se
+// quedan sin piernas y "no pueden terminar el partido".
+const MAX_PERDIDA_PARTIDO = 0.5; // tope de energía perdida al minuto 90 (jugador peor aguante)
+
+/**
+ * Multiplicador de energía del jugador en un minuto dado (0–1). Combina:
+ *  - edad: hasta ~23 años aguanta pleno; a partir de ahí pierde fondo (un 38
+ *    años apenas llega).
+ *  - físico (resistencia): más físico, menos se vacía.
+ *  - condición física de arranque: si entra cansado, se le acaba antes.
+ * La fatiga se acelera en el segundo tiempo (exponente 1.5 sobre el minuto).
+ */
+export function staminaEnPartido(j: Jugador, minuto: number): number {
+  const componenteEdad = clamp(1 - Math.max(0, j.edad - 23) * 0.045, 0.25, 1);
+  const componenteFisico = 0.5 + (j.atributos.fisico / 100) * 0.5; // 0.5 – 1.0
+  const frescura = 0.7 + (j.condicionFisica / 100) * 0.3; // 0.7 – 1.0
+  const aguante = componenteEdad * componenteFisico * frescura; // 0 – 1
+  const perdidaMax = MAX_PERDIDA_PARTIDO * (1 - aguante);
+  const progreso = Math.pow(clamp(minuto, 0, 90) / 90, 1.5);
+  return 1 - perdidaMax * progreso;
 }
 
-/** Fuerza ofensiva/defensiva del 11: promedio ponderado por posición. */
-export function calcularFuerzas(titulares: Jugador[]): Fuerzas {
+/** Moral y energía (condición de arranque + desgaste del partido) escalan el aporte (GDD §5.1.1). */
+function factorEstado(j: Jugador, minuto: number): number {
+  const moral = 0.92 + (j.moral / 100) * 0.08; // 0.92 – 1.00
+  return moral * staminaEnPartido(j, minuto);
+}
+
+/**
+ * Fuerza ofensiva/defensiva del 11: promedio ponderado por posición. `minuto`
+ * es el momento del partido en el que se evalúa el estado (la energía baja con
+ * los minutos). Por defecto el arranque (minuto 1), donde la energía es ~plena.
+ */
+export function calcularFuerzas(titulares: Jugador[], minuto = 1): Fuerzas {
   let ataque = 0;
   let pesoAtaque = 0;
   let defensa = 0;
   let pesoDefensa = 0;
   for (const j of titulares) {
-    const estado = factorEstado(j);
+    const estado = factorEstado(j, minuto);
     const pa = PESO_ATAQUE[j.posicion];
     ataque += pa * (0.65 * j.atributos.ataque + 0.35 * j.atributos.pase) * estado;
     pesoAtaque += pa;
@@ -324,9 +353,10 @@ function construirLados(
   flags: Record<string, ValorFlag> | undefined,
   sistemaLocal: SistemaJuego | undefined,
   sistemaVisitante: SistemaJuego | undefined,
+  minuto: number,
 ): { ladoLocal: LadoPartido; ladoVisitante: LadoPartido } {
-  const fuerzasLocal = aplicarSistema(calcularFuerzas(local.titulares), sistemaLocal);
-  const fuerzasVisitante = aplicarSistema(calcularFuerzas(visitante.titulares), sistemaVisitante);
+  const fuerzasLocal = aplicarSistema(calcularFuerzas(local.titulares, minuto), sistemaLocal);
+  const fuerzasVisitante = aplicarSistema(calcularFuerzas(visitante.titulares, minuto), sistemaVisitante);
 
   // Los sesgos de eventos solo operan en partidos parejos (GDD §9.2: "sesgo en
   // partidos ajustados"). La paridad se mide sin localía: calidad de planteles.
@@ -392,7 +422,7 @@ export function simularPartido(opts: OpcionesPartido): Partido {
   }
 
   const { ladoLocal, ladoVisitante } = construirLados(
-    local, visitante, modificadores, flags, opts.sistemaLocal, opts.sistemaVisitante,
+    local, visitante, modificadores, flags, opts.sistemaLocal, opts.sistemaVisitante, 45,
   );
   const { golesLocal, golesVisitante, eventos } = jugarTramo(ladoLocal, ladoVisitante, rng, 1, 1, 90);
 
@@ -421,8 +451,9 @@ export function simularSegmento(opts: OpcionesSegmento): ResultadoTramo {
       `simularSegmento necesita 11 titulares por equipo (local ${local.titulares.length}, visitante ${visitante.titulares.length})`,
     );
   }
+  const minutoMedio = Math.round((desde + hasta) / 2);
   const { ladoLocal, ladoVisitante } = construirLados(
-    local, visitante, modificadores, flags, opts.sistemaLocal, opts.sistemaVisitante,
+    local, visitante, modificadores, flags, opts.sistemaLocal, opts.sistemaVisitante, minutoMedio,
   );
   const fraccion = (hasta - desde + 1) / 90;
   return jugarTramo(ladoLocal, ladoVisitante, rng, fraccion, desde, hasta);

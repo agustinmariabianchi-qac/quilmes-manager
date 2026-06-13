@@ -147,6 +147,13 @@ export default function Desktop() {
     useGameStore.getState().nuevaPartida('quilmes-2026');
   };
 
+  const handleReiniciar = () => {
+    const ok = window.confirm(
+      '¿Empezar una partida nueva? Se perderá el progreso actual (temporada, plantel, finanzas).',
+    );
+    if (ok) handleNuevaPartida();
+  };
+
   return (
     <div className="desktop">
       <div className="desktop-header">
@@ -249,6 +256,7 @@ export default function Desktop() {
           {noLeidos > 0 && <span className="bandeja-badge">{noLeidos}</span>}
         </button>
         <button onClick={() => irA('editor')}>EDITOR</button>
+        <button className="btn-reiniciar" onClick={handleReiniciar}>↺ NUEVA PARTIDA</button>
       </div>
 
       <div className="desktop-actions">

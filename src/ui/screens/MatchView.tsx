@@ -7,9 +7,25 @@
 import { useState, useEffect, useRef } from 'react';
 import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
+import { staminaEnPartido } from '../../engine/matchEngine';
 import type { EventoPartido, Jugador, Partido, SesionPartido } from '../../domain/types';
 
 const DELAY_MS = 1400; // ms entre eventos (replay)
+
+/** Minuto jugado al abrirse cada ventana de cambios (final del tramo recién jugado). */
+const MINUTO_VENTANA = [0, 45, 60, 75, 90];
+
+/** Energía efectiva 0-100 de un titular en cancha a esta altura del partido. */
+function energiaEnCancha(j: Jugador, minuto: number): number {
+  return Math.round(j.condicionFisica * staminaEnPartido(j, minuto));
+}
+
+/** Clase de color según el nivel de energía (verde → amarillo → rojo). */
+function claseEnergia(energia: number): string {
+  if (energia < 55) return 'cond-baja';
+  if (energia < 75) return 'cond-media';
+  return 'cond-alta';
+}
 
 const ICONOS: Record<EventoPartido['tipo'], string> = {
   gol: '⚽',
@@ -96,6 +112,9 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
   const titulares = sesion.titularesIds.map(jug).filter((j): j is Jugador => Boolean(j));
   const banca = sesion.bancaIds.map(jug).filter((j): j is Jugador => Boolean(j));
 
+  // Minuto al que se evalúa la energía en cancha (final del tramo recién jugado).
+  const minutoActual = MINUTO_VENTANA[sesion.tramo] ?? 45;
+
   const toggle = (arr: string[], setArr: (v: string[]) => void, id: string) => {
     setArr(arr.includes(id) ? arr.filter((x) => x !== id) : [...arr, id]);
   };
@@ -145,23 +164,28 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
           </div>
           <div className="cambios-columnas">
             <div className="cambios-col">
-              <div className="col-titulo">SALE (cancha)</div>
+              <div className="col-titulo">SALE (cancha) — energía {minutoActual}′</div>
               <div className="cambios-lista">
-                {titulares.map((j) => (
-                  <button
-                    key={j.id}
-                    className={`cambio-item ${salidas.includes(j.id) ? 'sel-sale' : ''}`}
-                    onClick={() => toggle(salidas, setSalidas, j.id)}
-                  >
-                    <span className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</span>
-                    {j.nombre}
-                    <span className="cambio-cond">{j.condicionFisica}</span>
-                  </button>
-                ))}
+                {titulares.map((j) => {
+                  const energia = energiaEnCancha(j, minutoActual);
+                  return (
+                    <button
+                      key={j.id}
+                      className={`cambio-item ${salidas.includes(j.id) ? 'sel-sale' : ''}`}
+                      onClick={() => toggle(salidas, setSalidas, j.id)}
+                    >
+                      <span className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</span>
+                      {j.nombre}
+                      <span className={`cambio-cond ${claseEnergia(energia)}`}>
+                        {energia}{energia < 55 ? ' 😮‍💨' : ''}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
             <div className="cambios-col">
-              <div className="col-titulo">ENTRA (banco)</div>
+              <div className="col-titulo">ENTRA (banco) — frescos</div>
               <div className="cambios-lista">
                 {banca.length === 0 && <p className="detalle" style={{ padding: 6 }}>Sin suplentes.</p>}
                 {banca.map((j) => (
@@ -172,7 +196,7 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
                   >
                     <span className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</span>
                     {j.nombre}
-                    <span className="cambio-cond">{j.condicionFisica}</span>
+                    <span className={`cambio-cond ${claseEnergia(j.condicionFisica)}`}>{j.condicionFisica}</span>
                   </button>
                 ))}
               </div>

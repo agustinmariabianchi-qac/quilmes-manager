@@ -233,6 +233,13 @@ td.pts { font-weight: bold; color: var(--celeste); }
 
 .desktop-actions { display: flex; gap: 8px; }
 
+.btn-reiniciar {
+  margin-left: auto;
+  border-color: rgba(224, 112, 112, 0.6);
+  color: #e0a0a0;
+}
+.btn-reiniciar:hover { border-color: #e07070; color: #ffd0d0; }
+
 /* ─── Táctica ────────────────────────────────────────────────────────────────── */
 
 .tactica-acciones {
@@ -682,4 +689,7 @@ td.pts { font-weight: bold; color: var(--celeste); }
 .cambio-item:hover { border-color: var(--celeste); }
 .cambio-item.sel-sale { background: rgba(180, 60, 60, 0.35); border-color: #e07070; }
 .cambio-item.sel-entra { background: rgba(40, 120, 40, 0.4); border-color: #5cc05c; }
-.cambio-cond { margin-left: auto; opacity: 0.7; }
+.cambio-cond { margin-left: auto; opacity: 0.85; font-weight: bold; font-variant-numeric: tabular-nums; }
+.cambio-cond.cond-alta { color: #5cc05c; }
+.cambio-cond.cond-media { color: #e0c040; }
+.cambio-cond.cond-baja { color: #e07070; }

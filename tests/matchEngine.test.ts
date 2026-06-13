@@ -9,6 +9,7 @@ import {
   elegirOnce,
   simularPartido,
   simularSegmento,
+  staminaEnPartido,
   type AlineacionEquipo,
   type OpcionesPartido,
 } from '../src/engine/matchEngine';
@@ -418,5 +419,46 @@ describe('calcularFuerzas', () => {
     expect(f.ataque).toBeLessThan(70);
     expect(f.defensa).toBeGreaterThan(70 * 0.93);
     expect(f.defensa).toBeLessThan(70);
+  });
+
+  it('avanzado el partido, un 11 viejo rinde menos que al arranque', () => {
+    const { titulares } = crearAlineacion('viejos', 70);
+    const viejos = titulares.map((j) => ({ ...j, edad: 35 }));
+    const arranque = calcularFuerzas(viejos, 1);
+    const final = calcularFuerzas(viejos, 85);
+    expect(final.ataque).toBeLessThan(arranque.ataque);
+    expect(final.defensa).toBeLessThan(arranque.defensa);
+  });
+});
+
+describe('staminaEnPartido — energía intra-partido', () => {
+  const base = (edad: number, fisico: number) => ({
+    ...jugadorSintetico('x', 'MED', fisico, 1),
+    edad,
+  });
+
+  it('al minuto 1 la energía es prácticamente plena', () => {
+    expect(staminaEnPartido(base(30, 60), 1)).toBeGreaterThan(0.99);
+  });
+
+  it('la energía baja a lo largo del partido', () => {
+    const j = base(30, 60);
+    expect(staminaEnPartido(j, 90)).toBeLessThan(staminaEnPartido(j, 45));
+    expect(staminaEnPartido(j, 45)).toBeLessThan(staminaEnPartido(j, 1));
+  });
+
+  it('un joven aguanta el final mejor que un veterano (mismo físico)', () => {
+    const joven = base(20, 70);
+    const veterano = base(36, 70);
+    expect(staminaEnPartido(joven, 90)).toBeGreaterThan(staminaEnPartido(veterano, 90));
+  });
+
+  it('el veterano se queda sin piernas al final; el joven casi entero', () => {
+    expect(staminaEnPartido(base(36, 60), 88)).toBeLessThan(0.8); // no puede terminar
+    expect(staminaEnPartido(base(20, 80), 88)).toBeGreaterThan(0.9); // llega entero
+  });
+
+  it('más físico (resistencia) = más aguante al final', () => {
+    expect(staminaEnPartido(base(30, 90), 90)).toBeGreaterThan(staminaEnPartido(base(30, 40), 90));
   });
 });

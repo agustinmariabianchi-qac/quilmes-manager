@@ -3,8 +3,13 @@
 
 import type { EventoPartido, Jugador, SaveGame } from '../domain/types';
 
-const FATIGA_TITULAR_BASE = 18; // desgaste base de un titular; se ajusta por resistencia
-const RECUPERA_DESCANSO_BASE = 10; // recuperación base de quien no jugó
+// La condición física es la "frescura semanal" y casi no se mueve de semana a
+// semana: el verdadero gasto de energía ocurre DURANTE el partido (matchEngine,
+// staminaEnPartido) y se reinicia en cada encuentro. Entre fechas el plantel se
+// recupera casi por completo; un titular regular se estabiliza alto (~90).
+const DESGASTE_TITULAR_BASE = 9; // desgaste semanal de un titular antes de ajustar por físico/edad
+const RECUPERA_TITULAR = 0.7; // un titular recupera el 70% de lo que le falta para 100 (descansó la semana)
+const RECUPERA_DESCANSO = 0.85; // quien no jugó recupera el 85% de lo que le falta para 100
 const SEMANAS_LESION_MIN = 2;
 const SEMANAS_LESION_MAX = 6;
 
@@ -13,23 +18,28 @@ function clamp(v: number, min: number, max: number): number {
 }
 
 /**
- * Desgaste de un titular según su resistencia (atributo `fisico`, GDD §4): a más
- * físico, menos se cansa. fisico 40 ≈ 14, fisico 65 ≈ 12, fisico 90 ≈ 10.
+ * Desgaste semanal de un titular según su resistencia (atributo `fisico`, GDD
+ * §4): a más físico, menos se cansa. fisico 40 ≈ 7, fisico 65 ≈ 6, fisico 90 ≈ 5.
+ * Es un número chico a propósito: la fatiga fuerte vive dentro del partido.
  */
 export function fatigaPorPartido(fisico: number): number {
-  return Math.round(FATIGA_TITULAR_BASE * (1 - (fisico / 100) * 0.5));
+  return Math.round(DESGASTE_TITULAR_BASE * (1 - (fisico / 100) * 0.5));
 }
 
-/** Recuperación de un suplente que descansó: a más físico, recupera algo más. */
-export function recuperaPorDescanso(fisico: number): number {
-  return Math.round(RECUPERA_DESCANSO_BASE * (0.7 + (fisico / 100) * 0.6));
+/** Desgaste semanal de un titular ajustado por edad: los veteranos se recuperan algo peor. */
+function desgasteTitular(j: Jugador): number {
+  const factorEdad = 1 + Math.max(0, j.edad - 30) * 0.05; // 30→×1.0, 35→×1.25
+  return fatigaPorPartido(j.atributos.fisico) * factorEdad;
 }
 
 /**
- * Aplica fatiga al plantel de Quilmes tras una jornada:
- * - Titulares: bajan condicionFisica según su resistencia (fisico). Jugar muchos
- *   partidos seguidos sin rotar agota a los jugadores (no recuperan si no descansan).
- * - No convocados / suplentes: recuperan condición.
+ * Aplica el balance de frescura del plantel de Quilmes tras una jornada. La
+ * energía real se gasta en el partido, así que de fecha a fecha el cambio es
+ * casi insignificante: todos descansan la semana y recuperan la mayor parte de
+ * lo perdido.
+ * - Titulares: recuperan hacia 100 y luego se les resta un desgaste chico
+ *   (mayor en veteranos). Un titular fijo se estabiliza alto, no se desploma.
+ * - No convocados / suplentes: recuperan casi por completo hacia 100.
  * - Jugadores lesionados no cambian (ya están fuera).
  * No baja de 0 ni sube de 100.
  */
@@ -46,14 +56,16 @@ export function procesarFatiga(
     if (!j || j.lesionado.activa) continue;
 
     if (titularesSet.has(id)) {
+      const recuperado = j.condicionFisica + (100 - j.condicionFisica) * RECUPERA_TITULAR;
       resultado[id] = {
         ...j,
-        condicionFisica: clamp(j.condicionFisica - fatigaPorPartido(j.atributos.fisico), 0, 100),
+        condicionFisica: clamp(recuperado - desgasteTitular(j), 0, 100),
       };
     } else {
+      const recuperado = j.condicionFisica + (100 - j.condicionFisica) * RECUPERA_DESCANSO;
       resultado[id] = {
         ...j,
-        condicionFisica: clamp(j.condicionFisica + recuperaPorDescanso(j.atributos.fisico), 0, 100),
+        condicionFisica: clamp(recuperado, 0, 100),
       };
     }
   }
