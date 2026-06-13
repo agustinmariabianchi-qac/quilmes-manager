@@ -79,7 +79,7 @@ export function avanzarJornada(
  * avance temporadas cuando Quilmes no está en juego.
  */
 export function simularTemporada(
-  competicion: Competicion,
+  _competicion: Competicion,
   fixture: Partido[],
   equipos: Record<string, Equipo>,
   jugadores: Record<string, Jugador>,

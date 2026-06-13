@@ -17,9 +17,19 @@ export type Pantalla =
 interface UiState {
   pantalla: Pantalla;
   irA: (pantalla: Pantalla) => void;
+  /** ID del partido que se muestra en MatchView. */
+  partidoActualId: string | null;
+  setPartidoActual: (id: string | null) => void;
+  /** IDs de los 11 titulares elegidos en Táctica para el próximo partido. */
+  alineacionManual: string[];
+  setAlineacionManual: (ids: string[]) => void;
 }
 
 export const useUiStore = create<UiState>((set) => ({
   pantalla: 'escritorio',
   irA: (pantalla) => set({ pantalla }),
+  partidoActualId: null,
+  setPartidoActual: (id) => set({ partidoActualId: id }),
+  alineacionManual: [],
+  setAlineacionManual: (ids) => set({ alineacionManual: ids }),
 }));
