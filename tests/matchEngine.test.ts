@@ -8,6 +8,7 @@ import {
   calcularFuerzas,
   elegirOnce,
   simularPartido,
+  simularSegmento,
   type AlineacionEquipo,
   type OpcionesPartido,
 } from '../src/engine/matchEngine';
@@ -269,6 +270,142 @@ describe('elegirOnce', () => {
     expect(p.jugado).toBe(true);
     expect(p.golesLocal).toBeGreaterThanOrEqual(0);
     expect(p.eventos.length).toBeGreaterThan(0);
+  });
+});
+
+describe('elegirOnce — formaciones', () => {
+  // Plantel con jugadores de sobra en cada línea para que la formación se cumpla exacta.
+  function plantelVariado(): Jugador[] {
+    const jugadores: Jugador[] = [];
+    let n = 0;
+    const agregar = (pos: Posicion, cant: number) => {
+      for (let i = 0; i < cant; i++) jugadores.push(jugadorSintetico(`p${n++}`, pos, 65, n));
+    };
+    agregar('ARQ', 3);
+    agregar('DEF', 7);
+    agregar('MED', 7);
+    agregar('DEL', 7);
+    return jugadores;
+  }
+
+  it('4-3-3 arma 1 ARQ, 4 DEF, 3 MED y 3 DEL', () => {
+    const once = elegirOnce(plantelVariado(), '4-3-3');
+    expect(once).toHaveLength(11);
+    expect(once.filter((j) => j.posicion === 'ARQ')).toHaveLength(1);
+    expect(once.filter((j) => j.posicion === 'DEF')).toHaveLength(4);
+    expect(once.filter((j) => j.posicion === 'MED')).toHaveLength(3);
+    expect(once.filter((j) => j.posicion === 'DEL')).toHaveLength(3);
+  });
+
+  it('5-3-2 arma 5 defensores; 3-4-3 arma 3 delanteros', () => {
+    const cinco = elegirOnce(plantelVariado(), '5-3-2');
+    expect(cinco.filter((j) => j.posicion === 'DEF')).toHaveLength(5);
+    const tresAtras = elegirOnce(plantelVariado(), '3-4-3');
+    expect(tresAtras.filter((j) => j.posicion === 'DEL')).toHaveLength(3);
+    expect(tresAtras.filter((j) => j.posicion === 'DEF')).toHaveLength(3);
+  });
+
+  it('default sigue siendo 4-4-2', () => {
+    const once = elegirOnce(plantelVariado());
+    expect(once.filter((j) => j.posicion === 'DEF')).toHaveLength(4);
+    expect(once.filter((j) => j.posicion === 'MED')).toHaveLength(4);
+    expect(once.filter((j) => j.posicion === 'DEL')).toHaveLength(2);
+  });
+});
+
+describe('matchEngine — sistema de juego', () => {
+  it('ofensivo marca más goles que defensivo (mismo rival, misma seed)', () => {
+    const N = 300;
+    let golesOf = 0;
+    let golesDef = 0;
+    for (let i = 0; i < N; i++) {
+      const of = simularPartido({
+        id: `of-${i}`, competicionId: 'c', fecha: 1,
+        local: crearAlineacion('a', 65), visitante: crearAlineacion('b', 65),
+        rng: crearRng(`sis-${i}`), sistemaLocal: 'ofensivo',
+      });
+      const def = simularPartido({
+        id: `def-${i}`, competicionId: 'c', fecha: 1,
+        local: crearAlineacion('a', 65), visitante: crearAlineacion('b', 65),
+        rng: crearRng(`sis-${i}`), sistemaLocal: 'defensivo',
+      });
+      golesOf += of.golesLocal;
+      golesDef += def.golesLocal;
+    }
+    expect(golesOf).toBeGreaterThan(golesDef);
+  });
+
+  it('un equipo defensivo recibe menos goles que uno ofensivo', () => {
+    const N = 300;
+    let recibeOf = 0;
+    let recibeDef = 0;
+    for (let i = 0; i < N; i++) {
+      const of = simularPartido({
+        id: `rof-${i}`, competicionId: 'c', fecha: 1,
+        local: crearAlineacion('a', 65), visitante: crearAlineacion('b', 65),
+        rng: crearRng(`rsis-${i}`), sistemaLocal: 'ofensivo',
+      });
+      const def = simularPartido({
+        id: `rdef-${i}`, competicionId: 'c', fecha: 1,
+        local: crearAlineacion('a', 65), visitante: crearAlineacion('b', 65),
+        rng: crearRng(`rsis-${i}`), sistemaLocal: 'defensivo',
+      });
+      recibeOf += of.golesVisitante;
+      recibeDef += def.golesVisitante;
+    }
+    expect(recibeDef).toBeLessThan(recibeOf);
+  });
+});
+
+describe('simularSegmento — tramos', () => {
+  it('los eventos caen dentro del rango de minutos del tramo', () => {
+    for (let i = 0; i < 30; i++) {
+      const res = simularSegmento({
+        local: crearAlineacion('a', 65), visitante: crearAlineacion('b', 65),
+        desde: 46, hasta: 60, rng: crearRng(`seg-${i}`),
+      });
+      for (const e of res.eventos) {
+        expect(e.minuto).toBeGreaterThanOrEqual(46);
+        expect(e.minuto).toBeLessThanOrEqual(60);
+      }
+    }
+  });
+
+  it('determinismo: misma seed → mismo tramo', () => {
+    const a = simularSegmento({
+      local: crearAlineacion('a', 66), visitante: crearAlineacion('b', 64),
+      desde: 1, hasta: 45, rng: crearRng('det-seg'),
+    });
+    const b = simularSegmento({
+      local: crearAlineacion('a', 66), visitante: crearAlineacion('b', 64),
+      desde: 1, hasta: 45, rng: crearRng('det-seg'),
+    });
+    expect(a).toEqual(b);
+  });
+
+  it('los 4 tramos juntos producen un partido con goles plausibles', () => {
+    const tramos = [
+      { desde: 1, hasta: 45 },
+      { desde: 46, hasta: 60 },
+      { desde: 61, hasta: 75 },
+      { desde: 76, hasta: 90 },
+    ];
+    let totalGoles = 0;
+    const N = 200;
+    for (let i = 0; i < N; i++) {
+      let g = 0;
+      tramos.forEach((t, idx) => {
+        const res = simularSegmento({
+          local: crearAlineacion('a', 65), visitante: crearAlineacion('b', 65),
+          desde: t.desde, hasta: t.hasta, rng: crearRng(`full-${i}-t${idx}`),
+        });
+        g += res.golesLocal + res.golesVisitante;
+      });
+      totalGoles += g;
+    }
+    // Promedio por partido en una banda razonable (no estalla ni se apaga).
+    expect(totalGoles / N).toBeGreaterThan(1.5);
+    expect(totalGoles / N).toBeLessThan(3.6);
   });
 });
 

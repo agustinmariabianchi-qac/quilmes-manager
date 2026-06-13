@@ -1,12 +1,28 @@
 // Store global del save — GDD sección 3.
 // Fase 5: integra financeEngine, transferEngine, trainingEngine e injuryEngine
 // tras cada avance de jornada.
+// Cambios en vivo: el partido de Quilmes se simula por tramos (ventanas de
+// cambios en 45', 60' y 75'); la sesión vive en el estado del store y solo se
+// vuelca al save al finalizar el partido y la jornada.
 
 import { create } from 'zustand';
-import type { Atributos, Jugador, Partido, SaveGame, ValorFlag } from '../domain/types';
+import type {
+  Atributos,
+  Jugador,
+  Partido,
+  SaveGame,
+  SesionPartido,
+  TacticaJugador,
+  ValorFlag,
+} from '../domain/types';
 import { cargarMundoInicial } from '../data/loader';
 import { generarFixture } from '../engine/tournamentEngine';
-import { simularPartido, elegirOnce, type AlineacionEquipo } from '../engine/matchEngine';
+import {
+  simularPartido,
+  simularSegmento,
+  elegirOnce,
+  type AlineacionEquipo,
+} from '../engine/matchEngine';
 import { crearRng } from '../engine/rng';
 import { aplicarBalanceJornada } from '../engine/financeEngine';
 import { procesarTransferencia as _procesarTransferencia } from '../engine/transferEngine';
@@ -22,8 +38,19 @@ import {
   crearMensajeDesdeEvento,
   resolverElegirOpcion,
 } from '../engine/eventEngine';
+import { generarMensajeResultado } from '../engine/mensajesEngine';
 
 const LS_KEY = 'quilmes-save';
+
+/** Tramos del partido y ventanas de cambios (al final de cada uno menos el último). */
+const TRAMOS: { desde: number; hasta: number }[] = [
+  { desde: 1, hasta: 45 },
+  { desde: 46, hasta: 60 },
+  { desde: 61, hasta: 75 },
+  { desde: 76, hasta: 90 },
+];
+
+const TACTICA_DEFAULT: TacticaJugador = { formacion: '4-4-2', sistema: 'equilibrado' };
 
 /** Devuelve una copia de las flags sin las claves indicadas (las flags son un Record). */
 function sinFlags(
@@ -35,6 +62,12 @@ function sinFlags(
     if (!claves.includes(k)) out[k] = v;
   }
   return out;
+}
+
+function getPlantel(save: SaveGame, equipoId: string): Jugador[] {
+  return (save.equipos[equipoId]?.jugadores ?? [])
+    .map((id) => save.jugadores[id])
+    .filter((j): j is Jugador => Boolean(j));
 }
 
 export function crearSaveVacio(seed: string): SaveGame {
@@ -49,6 +82,7 @@ export function crearSaveVacio(seed: string): SaveGame {
     competiciones: {},
     partidos: {},
     clubJugador: 'quilmes',
+    tacticaJugador: { ...TACTICA_DEFAULT },
     flags: {},
     bandejaEntrada: [],
     palmares: [],
@@ -86,26 +120,257 @@ function cargarDesdeLocalStorage(): SaveGame | null {
     if (!raw) return null;
     const save = JSON.parse(raw) as SaveGame;
     if (Object.keys(save.partidos).length === 0) return null;
+    // Backfill de saves viejos sin táctica (compatibilidad)
+    if (!save.tacticaJugador) save.tacticaJugador = { ...TACTICA_DEFAULT };
     return save;
   } catch {
     return null;
   }
 }
 
+// ── Pipeline post-jornada (compartido por avance simple e interactivo) ─────────
+
+/**
+ * Aplica todos los engines de management tras una jornada ya simulada.
+ * `save` debe traer jornadaActual y partidos ya actualizados. Devuelve el nuevo
+ * save (sin autosave: lo hace el caller). No muta el save recibido.
+ */
+function aplicarPostJornada(
+  save: SaveGame,
+  jornada: number,
+  partidoQuilmes: Partido | undefined,
+  titularesQuilmesEnPartido: string[],
+): SaveGame {
+  let nuevoSave = save;
+  const quilmesId = save.clubJugador;
+
+  // ── 1. Stats de temporada del partido de Quilmes ──────────────────────────
+  if (partidoQuilmes) {
+    const jugadoresActualizados = { ...nuevoSave.jugadores };
+    for (const evento of partidoQuilmes.eventos) {
+      const j = jugadoresActualizados[evento.jugadorId];
+      if (!j) continue;
+      if (evento.tipo === 'gol') {
+        jugadoresActualizados[j.id] = {
+          ...j,
+          statsTemporada: { ...j.statsTemporada, goles: j.statsTemporada.goles + 1 },
+        };
+      } else if (evento.tipo === 'amarilla') {
+        jugadoresActualizados[j.id] = {
+          ...j,
+          statsTemporada: { ...j.statsTemporada, amarillas: j.statsTemporada.amarillas + 1 },
+        };
+      } else if (evento.tipo === 'roja') {
+        jugadoresActualizados[j.id] = {
+          ...j,
+          statsTemporada: { ...j.statsTemporada, rojas: j.statsTemporada.rojas + 1 },
+        };
+      }
+    }
+    nuevoSave = { ...nuevoSave, jugadores: jugadoresActualizados };
+  }
+
+  // ── 2. Fatiga del plantel de Quilmes (según resistencia) ──────────────────
+  const club = nuevoSave.equipos[quilmesId];
+  const plantelIds = club?.jugadores ?? [];
+  nuevoSave = {
+    ...nuevoSave,
+    jugadores: procesarFatiga(nuevoSave.jugadores, titularesQuilmesEnPartido, plantelIds),
+  };
+
+  // ── 3. Lesiones del partido de Quilmes ────────────────────────────────────
+  if (partidoQuilmes) {
+    nuevoSave = procesarLesiones(nuevoSave, partidoQuilmes.eventos);
+  }
+
+  // ── 4. Recuperación semanal de lesionados ─────────────────────────────────
+  nuevoSave = { ...nuevoSave, jugadores: recuperarJugadores(nuevoSave.jugadores) };
+
+  // ── 5. Balance financiero ─────────────────────────────────────────────────
+  nuevoSave = aplicarBalanceJornada(nuevoSave, jornada);
+
+  // ── 6. Entrenamiento (cada 2 jornadas = 1 semana de desarrollo) ───────────
+  if (jornada % 2 === 0) {
+    const rngTraining = crearRng(`${save.seed}:training:${jornada}`);
+    nuevoSave = {
+      ...nuevoSave,
+      jugadores: avanzarSemana(nuevoSave.jugadores, plantelIds, rngTraining),
+    };
+  }
+
+  // ── 7. Favor de la bruja: el buff dura unos pocos partidos (GDD §9.2) ──────
+  if (partidoQuilmes && nuevoSave.flags.favorBruja) {
+    const restantes = Number(nuevoSave.flags.favorBrujaPartidos ?? 0) - 1;
+    let flags: Record<string, ValorFlag> = { ...nuevoSave.flags, favorBrujaPartidos: restantes };
+    if (restantes <= 0) flags = sinFlags(flags, ['favorBruja', 'favorBrujaPartidos']);
+    nuevoSave = { ...nuevoSave, flags };
+  }
+
+  // ── 8. Sistema de eventos (GDD §9) ────────────────────────────────────────
+  const compJugador =
+    nuevoSave.competiciones[club?.categoriaActual ?? ''] ??
+    Object.values(nuevoSave.competiciones)[0];
+  const jornadasTotales = compJugador
+    ? Math.max(
+        ...Object.values(nuevoSave.partidos)
+          .filter((p) => p.competicionId === compJugador.id)
+          .map((p) => p.fecha),
+        0,
+      )
+    : 0;
+  const rngEventos = crearRng(`${save.seed}:eventos:${save.temporadaActual}:${jornada}`);
+  const disparos = evaluarEventos(nuevoSave, { jornada, jornadasTotales, rng: rngEventos });
+  for (const disparo of disparos) {
+    for (const efecto of disparo.efectosInmediatos) {
+      nuevoSave = aplicarEfecto(nuevoSave, efecto);
+    }
+    const mensaje = crearMensajeDesdeEvento(disparo, nuevoSave);
+    nuevoSave = { ...nuevoSave, bandejaEntrada: [...nuevoSave.bandejaEntrada, mensaje] };
+  }
+
+  // ── 9. Mensajes de ambiente (comisión / hinchada) según el resultado ──────
+  if (partidoQuilmes) {
+    const rngMensajes = crearRng(`${save.seed}:mensajes:${save.temporadaActual}:${jornada}`);
+    const mensajeAmbiente = generarMensajeResultado(nuevoSave, partidoQuilmes, rngMensajes);
+    if (mensajeAmbiente) {
+      nuevoSave = {
+        ...nuevoSave,
+        bandejaEntrada: [...nuevoSave.bandejaEntrada, mensajeAmbiente],
+      };
+    }
+  }
+
+  return nuevoSave;
+}
+
+/** Simula un tramo del partido en curso con el XI vigente de la sesión. */
+function simularTramoDeSesion(save: SaveGame, sesion: SesionPartido, tramoIdx: number) {
+  const tramo = TRAMOS[tramoIdx];
+  const quilmesEquipo = save.equipos[save.clubJugador];
+  const rivalEquipo = save.equipos[sesion.rivalId];
+  const quilmesTitulares = sesion.titularesIds
+    .map((id) => save.jugadores[id])
+    .filter((j): j is Jugador => Boolean(j));
+  const rivalTitulares = elegirOnce(getPlantel(save, sesion.rivalId));
+
+  const quilmesAline: AlineacionEquipo = { equipo: quilmesEquipo, titulares: quilmesTitulares };
+  const rivalAline: AlineacionEquipo = { equipo: rivalEquipo, titulares: rivalTitulares };
+  const rng = crearRng(`${save.seed}:partido:${sesion.partidoId}:t${tramoIdx}`);
+  const sistemaQuilmes = save.tacticaJugador.sistema;
+
+  const res = sesion.quilmesEsLocal
+    ? simularSegmento({
+        local: quilmesAline, visitante: rivalAline, desde: tramo.desde, hasta: tramo.hasta,
+        rng, flags: save.flags, sistemaLocal: sistemaQuilmes, sistemaVisitante: 'equilibrado',
+      })
+    : simularSegmento({
+        local: rivalAline, visitante: quilmesAline, desde: tramo.desde, hasta: tramo.hasta,
+        rng, flags: save.flags, sistemaLocal: 'equilibrado', sistemaVisitante: sistemaQuilmes,
+      });
+
+  const golesQuilmes = sesion.quilmesEsLocal ? res.golesLocal : res.golesVisitante;
+  const golesRival = sesion.quilmesEsLocal ? res.golesVisitante : res.golesLocal;
+  return { golesQuilmes, golesRival, eventos: res.eventos };
+}
+
+/** Construye el Partido final de Quilmes a partir de la sesión completada. */
+function partidoDesdeSesion(sesion: SesionPartido, quilmesId: string): Partido {
+  const localId = sesion.quilmesEsLocal ? quilmesId : sesion.rivalId;
+  const visitanteId = sesion.quilmesEsLocal ? sesion.rivalId : quilmesId;
+  const golesLocal = sesion.quilmesEsLocal ? sesion.golesQuilmes : sesion.golesRival;
+  const golesVisitante = sesion.quilmesEsLocal ? sesion.golesRival : sesion.golesQuilmes;
+  return {
+    id: sesion.partidoId,
+    competicionId: sesion.competicionId,
+    fecha: sesion.jornada,
+    localId,
+    visitanteId,
+    jugado: true,
+    golesLocal,
+    golesVisitante,
+    eventos: [...sesion.eventos].sort((a, b) => a.minuto - b.minuto),
+  };
+}
+
+/**
+ * Cierra el partido interactivo: arma el Partido de Quilmes desde la sesión,
+ * simula el resto de la jornada (IA) y aplica el pipeline post-jornada.
+ */
+function finalizarSesionPartido(save: SaveGame, sesion: SesionPartido): SaveGame {
+  const quilmesId = save.clubJugador;
+  const jornada = sesion.jornada;
+  const partidoQuilmes = partidoDesdeSesion(sesion, quilmesId);
+
+  const rng = crearRng(`${save.seed}:${save.temporadaActual}:${jornada}`);
+  const actualizados: Record<string, Partido> = { [partidoQuilmes.id]: partidoQuilmes };
+
+  // Resto de partidos de la jornada (IA): simulación completa estándar.
+  const otros = Object.values(save.partidos).filter(
+    (p) => p.fecha === jornada && !p.jugado && p.id !== partidoQuilmes.id,
+  );
+  for (const partido of otros) {
+    const titularesLocal = elegirOnce(getPlantel(save, partido.localId));
+    const titularesVisitante = elegirOnce(getPlantel(save, partido.visitanteId));
+    if (titularesLocal.length < 11 || titularesVisitante.length < 11) {
+      actualizados[partido.id] = {
+        ...partido,
+        jugado: true,
+        golesLocal: titularesLocal.length < 11 ? 0 : 3,
+        golesVisitante: titularesVisitante.length < 11 ? 0 : 3,
+        eventos: [],
+      };
+      continue;
+    }
+    actualizados[partido.id] = simularPartido({
+      id: partido.id,
+      competicionId: partido.competicionId,
+      fecha: partido.fecha,
+      local: { equipo: save.equipos[partido.localId], titulares: titularesLocal },
+      visitante: { equipo: save.equipos[partido.visitanteId], titulares: titularesVisitante },
+      rng,
+      flags: save.flags,
+    });
+  }
+
+  const conPartidos: SaveGame = {
+    ...save,
+    jornadaActual: jornada,
+    partidos: { ...save.partidos, ...actualizados },
+  };
+  return aplicarPostJornada(conPartidos, jornada, partidoQuilmes, sesion.participaronIds);
+}
+
 interface GameState {
   save: SaveGame | null;
+  /** Partido de Quilmes en curso (simulación por tramos). null si no hay ninguno. */
+  sesion: SesionPartido | null;
   nuevaPartida: (seed: string) => void;
   cargarSave: (save: SaveGame) => void;
   cargarDesdeLocalStorage: () => void;
   /** Edición manual desde PlayerEditor: pisa atributos y baja la bandera de generado. */
   editarAtributosJugador: (jugadorId: string, atributos: Atributos) => void;
+  /** Guarda la formación + sistema de juego del club del jugador. */
+  setTactica: (tactica: TacticaJugador) => void;
   /**
-   * Simula todos los partidos de jornadaActual+1 y aplica los engines de
-   * management (fatiga, lesiones, finanzas, entrenamiento).
-   * Si se pasan ids de titulares de Quilmes (exactamente 11), se usan para el
-   * partido del club del jugador; en caso contrario se usa elegirOnce.
+   * Simula la jornada completa de una (sin interacción). Se usa cuando Quilmes
+   * tiene fecha libre o para simular rápido. Si se pasan 11 titulares, se usan
+   * para el partido de Quilmes; si no, se elige el mejor 11 por formación.
    */
   avanzarJornada: (titularesQuilmesIds?: string[]) => void;
+  /**
+   * Arranca el partido interactivo de Quilmes de la próxima jornada: simula el
+   * 1er tramo (hasta 45') y abre la sesión. Si Quilmes no juega o falta plantel,
+   * cae al avance simple. Devuelve true si abrió sesión interactiva.
+   */
+  iniciarPartidoInteractivo: (titularesQuilmesIds?: string[]) => boolean;
+  /** Aplica sustituciones en la ventana actual (salidas ↔ entradas, misma cantidad). */
+  hacerCambios: (salidaIds: string[], entradaIds: string[]) => void;
+  /** Juega el siguiente tramo; al completar el último, finaliza el partido y la jornada. */
+  continuarPartido: () => void;
+  /** Simula todos los tramos restantes con el XI actual y finaliza. */
+  saltarAlFinal: () => void;
+  /** Cierra la sesión (vuelve al escritorio). Solo válido con el partido terminado. */
+  cerrarSesionPartido: () => void;
   /**
    * Mueve un jugador entre equipos y ajusta presupuestos.
    * La UI debe validar el presupuesto antes de llamar.
@@ -127,18 +392,20 @@ interface GameState {
   marcarMensajesLeidos: () => void;
 }
 
-export const useGameStore = create<GameState>((set) => ({
+export const useGameStore = create<GameState>((set, get) => ({
   save: cargarDesdeLocalStorage(),
+  sesion: null,
 
   nuevaPartida: (seed) => {
     const save = crearSaveInicial(seed);
     autosave(save);
-    set({ save });
+    set({ save, sesion: null });
   },
 
   cargarSave: (save) => {
+    if (!save.tacticaJugador) save.tacticaJugador = { ...TACTICA_DEFAULT };
     autosave(save);
-    set({ save });
+    set({ save, sesion: null });
   },
 
   cargarDesdeLocalStorage: () => {
@@ -162,6 +429,14 @@ export const useGameStore = create<GameState>((set) => ({
       return { save: newSave };
     }),
 
+  setTactica: (tactica) =>
+    set((state) => {
+      if (!state.save) return state;
+      const newSave = { ...state.save, tacticaJugador: tactica };
+      autosave(newSave);
+      return { save: newSave };
+    }),
+
   avanzarJornada: (titularesQuilmesIds?: string[]) =>
     set((state) => {
       if (!state.save) return state;
@@ -169,6 +444,7 @@ export const useGameStore = create<GameState>((set) => ({
       const jornada = save.jornadaActual + 1;
       const rng = crearRng(`${save.seed}:${save.temporadaActual}:${jornada}`);
       const quilmesId = save.clubJugador;
+      const formacion = save.tacticaJugador.formacion;
 
       const partidosDeJornada = Object.values(save.partidos).filter(
         (p) => p.fecha === jornada && !p.jugado,
@@ -178,15 +454,8 @@ export const useGameStore = create<GameState>((set) => ({
       let titularesQuilmesEnPartido: string[] = [];
 
       for (const partido of partidosDeJornada) {
-        const esQuilmes =
-          partido.localId === quilmesId || partido.visitanteId === quilmesId;
-        const usarManual =
-          esQuilmes && titularesQuilmesIds && titularesQuilmesIds.length === 11;
-
-        const getPlantel = (equipoId: string): Jugador[] =>
-          (save.equipos[equipoId]?.jugadores ?? [])
-            .map((id) => save.jugadores[id])
-            .filter((j): j is Jugador => Boolean(j));
+        const esQuilmes = partido.localId === quilmesId || partido.visitanteId === quilmesId;
+        const usarManual = esQuilmes && titularesQuilmesIds && titularesQuilmesIds.length === 11;
 
         let titularesLocal: Jugador[];
         let titularesVisitante: Jugador[];
@@ -197,18 +466,19 @@ export const useGameStore = create<GameState>((set) => ({
             .filter((j): j is Jugador => Boolean(j));
           if (partido.localId === quilmesId) {
             titularesLocal = manual;
-            titularesVisitante = elegirOnce(getPlantel(partido.visitanteId));
+            titularesVisitante = elegirOnce(getPlantel(save, partido.visitanteId));
           } else {
-            titularesLocal = elegirOnce(getPlantel(partido.localId));
+            titularesLocal = elegirOnce(getPlantel(save, partido.localId));
             titularesVisitante = manual;
           }
           titularesQuilmesEnPartido = manual.map((j) => j.id);
         } else {
-          titularesLocal = elegirOnce(getPlantel(partido.localId));
-          titularesVisitante = elegirOnce(getPlantel(partido.visitanteId));
+          const formLocal = partido.localId === quilmesId ? formacion : '4-4-2';
+          const formVisit = partido.visitanteId === quilmesId ? formacion : '4-4-2';
+          titularesLocal = elegirOnce(getPlantel(save, partido.localId), formLocal);
+          titularesVisitante = elegirOnce(getPlantel(save, partido.visitanteId), formVisit);
           if (esQuilmes) {
-            const tq =
-              partido.localId === quilmesId ? titularesLocal : titularesVisitante;
+            const tq = partido.localId === quilmesId ? titularesLocal : titularesVisitante;
             titularesQuilmesEnPartido = tq.map((j) => j.id);
           }
         }
@@ -224,142 +494,184 @@ export const useGameStore = create<GameState>((set) => ({
           continue;
         }
 
-        const equipoLocal = save.equipos[partido.localId];
-        const equipoVisitante = save.equipos[partido.visitanteId];
-        const alineLocal: AlineacionEquipo = { equipo: equipoLocal, titulares: titularesLocal };
-        const alineVisitante: AlineacionEquipo = {
-          equipo: equipoVisitante,
-          titulares: titularesVisitante,
-        };
+        const sistemaLocal = partido.localId === quilmesId ? save.tacticaJugador.sistema : undefined;
+        const sistemaVisitante =
+          partido.visitanteId === quilmesId ? save.tacticaJugador.sistema : undefined;
 
         actualizados[partido.id] = simularPartido({
           id: partido.id,
           competicionId: partido.competicionId,
           fecha: partido.fecha,
-          local: alineLocal,
-          visitante: alineVisitante,
+          local: { equipo: save.equipos[partido.localId], titulares: titularesLocal },
+          visitante: { equipo: save.equipos[partido.visitanteId], titulares: titularesVisitante },
           rng,
           flags: save.flags,
+          sistemaLocal,
+          sistemaVisitante,
         });
       }
 
-      // ── Save base con jornada y partidos actualizados ─────────────────────
-      let nuevoSave: SaveGame = {
+      const conPartidos: SaveGame = {
         ...save,
         jornadaActual: jornada,
         partidos: { ...save.partidos, ...actualizados },
       };
-
-      // ── 1. Stats de temporada del partido de Quilmes ──────────────────────
       const partidoQuilmes = Object.values(actualizados).find(
         (p) => p.localId === quilmesId || p.visitanteId === quilmesId,
       );
-      if (partidoQuilmes) {
-        const jugadoresActualizados = { ...nuevoSave.jugadores };
-        for (const evento of partidoQuilmes.eventos) {
-          const j = jugadoresActualizados[evento.jugadorId];
-          if (!j) continue;
-          if (evento.tipo === 'gol') {
-            jugadoresActualizados[j.id] = {
-              ...j,
-              statsTemporada: { ...j.statsTemporada, goles: j.statsTemporada.goles + 1 },
-            };
-          } else if (evento.tipo === 'amarilla') {
-            jugadoresActualizados[j.id] = {
-              ...j,
-              statsTemporada: {
-                ...j.statsTemporada,
-                amarillas: j.statsTemporada.amarillas + 1,
-              },
-            };
-          } else if (evento.tipo === 'roja') {
-            jugadoresActualizados[j.id] = {
-              ...j,
-              statsTemporada: { ...j.statsTemporada, rojas: j.statsTemporada.rojas + 1 },
-            };
-          }
-        }
-        nuevoSave = { ...nuevoSave, jugadores: jugadoresActualizados };
-      }
-
-      // ── 2. Fatiga del plantel de Quilmes ──────────────────────────────────
-      const club = nuevoSave.equipos[quilmesId];
-      const plantelIds = club?.jugadores ?? [];
-      nuevoSave = {
-        ...nuevoSave,
-        jugadores: procesarFatiga(
-          nuevoSave.jugadores,
-          titularesQuilmesEnPartido,
-          plantelIds,
-        ),
-      };
-
-      // ── 3. Lesiones del partido de Quilmes ────────────────────────────────
-      if (partidoQuilmes) {
-        nuevoSave = procesarLesiones(nuevoSave, partidoQuilmes.eventos);
-      }
-
-      // ── 4. Recuperación semanal de lesionados ─────────────────────────────
-      nuevoSave = {
-        ...nuevoSave,
-        jugadores: recuperarJugadores(nuevoSave.jugadores),
-      };
-
-      // ── 5. Balance financiero ─────────────────────────────────────────────
-      nuevoSave = aplicarBalanceJornada(nuevoSave, jornada);
-
-      // ── 6. Entrenamiento (cada 2 jornadas = 1 semana de desarrollo) ───────
-      if (jornada % 2 === 0) {
-        const rngTraining = crearRng(`${save.seed}:training:${jornada}`);
-        nuevoSave = {
-          ...nuevoSave,
-          jugadores: avanzarSemana(nuevoSave.jugadores, plantelIds, rngTraining),
-        };
-      }
-
-      // ── 7. Favor de la bruja: el buff dura unos pocos partidos (GDD §9.2) ──
-      if (partidoQuilmes && nuevoSave.flags.favorBruja) {
-        const restantes = Number(nuevoSave.flags.favorBrujaPartidos ?? 0) - 1;
-        let flags: Record<string, ValorFlag> = {
-          ...nuevoSave.flags,
-          favorBrujaPartidos: restantes,
-        };
-        if (restantes <= 0) flags = sinFlags(flags, ['favorBruja', 'favorBrujaPartidos']);
-        nuevoSave = { ...nuevoSave, flags };
-      }
-
-      // ── 8. Sistema de eventos (GDD §9) ────────────────────────────────────
-      const compJugador =
-        nuevoSave.competiciones[club?.categoriaActual ?? ''] ??
-        Object.values(nuevoSave.competiciones)[0];
-      const jornadasTotales = compJugador
-        ? Math.max(
-            ...Object.values(nuevoSave.partidos)
-              .filter((p) => p.competicionId === compJugador.id)
-              .map((p) => p.fecha),
-            0,
-          )
-        : 0;
-      const rngEventos = crearRng(`${save.seed}:eventos:${save.temporadaActual}:${jornada}`);
-      const disparos = evaluarEventos(nuevoSave, {
-        jornada,
-        jornadasTotales,
-        rng: rngEventos,
-      });
-      for (const disparo of disparos) {
-        for (const efecto of disparo.efectosInmediatos) {
-          nuevoSave = aplicarEfecto(nuevoSave, efecto);
-        }
-        const mensaje = crearMensajeDesdeEvento(disparo, nuevoSave);
-        nuevoSave = {
-          ...nuevoSave,
-          bandejaEntrada: [...nuevoSave.bandejaEntrada, mensaje],
-        };
-      }
+      const nuevoSave = aplicarPostJornada(
+        conPartidos, jornada, partidoQuilmes, titularesQuilmesEnPartido,
+      );
 
       autosave(nuevoSave);
       return { save: nuevoSave };
     }),
+
+  iniciarPartidoInteractivo: (titularesQuilmesIds?: string[]) => {
+    const state = get();
+    if (!state.save) return false;
+    const save = state.save;
+    const jornada = save.jornadaActual + 1;
+    const quilmesId = save.clubJugador;
+
+    const partido = Object.values(save.partidos).find(
+      (p) =>
+        p.fecha === jornada &&
+        !p.jugado &&
+        (p.localId === quilmesId || p.visitanteId === quilmesId),
+    );
+    if (!partido) return false;
+
+    const quilmesEsLocal = partido.localId === quilmesId;
+    const rivalId = quilmesEsLocal ? partido.visitanteId : partido.localId;
+
+    // XI inicial: manual si vino completo, si no el mejor 11 por formación.
+    const plantel = getPlantel(save, quilmesId).filter((j) => !j.lesionado.activa);
+    let titulares: Jugador[];
+    if (titularesQuilmesIds && titularesQuilmesIds.length === 11) {
+      const manual = titularesQuilmesIds
+        .map((id) => save.jugadores[id])
+        .filter((j): j is Jugador => Boolean(j) && !j.lesionado.activa);
+      titulares = manual.length === 11 ? manual : elegirOnce(plantel, save.tacticaJugador.formacion);
+    } else {
+      titulares = elegirOnce(plantel, save.tacticaJugador.formacion);
+    }
+
+    const rivalTitulares = elegirOnce(getPlantel(save, rivalId));
+    // Sin plantel suficiente de algún lado: avance simple (forfait incluido).
+    if (titulares.length < 11 || rivalTitulares.length < 11) {
+      get().avanzarJornada(titulares.length === 11 ? titulares.map((j) => j.id) : undefined);
+      return false;
+    }
+
+    const titularesIds = titulares.map((j) => j.id);
+    const titularesSet = new Set(titularesIds);
+    const bancaIds = getPlantel(save, quilmesId)
+      .filter((j) => !titularesSet.has(j.id) && !j.lesionado.activa)
+      .map((j) => j.id);
+
+    const sesionBase: SesionPartido = {
+      partidoId: partido.id,
+      competicionId: partido.competicionId,
+      jornada,
+      quilmesEsLocal,
+      rivalId,
+      titularesIds,
+      bancaIds,
+      participaronIds: [...titularesIds],
+      cambiosRestantes: 3,
+      golesQuilmes: 0,
+      golesRival: 0,
+      eventos: [],
+      tramo: 0,
+    };
+
+    // Primer tramo (1-45').
+    const res = simularTramoDeSesion(save, sesionBase, 0);
+    const sesion: SesionPartido = {
+      ...sesionBase,
+      golesQuilmes: res.golesQuilmes,
+      golesRival: res.golesRival,
+      eventos: res.eventos,
+      tramo: 1,
+    };
+    set({ sesion });
+    return true;
+  },
+
+  hacerCambios: (salidaIds, entradaIds) =>
+    set((state) => {
+      const { sesion } = state;
+      if (!sesion) return state;
+      const n = salidaIds.length;
+      if (n === 0 || n !== entradaIds.length || n > sesion.cambiosRestantes) return state;
+      const titularesSet = new Set(sesion.titularesIds);
+      const bancaSet = new Set(sesion.bancaIds);
+      if (!salidaIds.every((id) => titularesSet.has(id))) return state;
+      if (!entradaIds.every((id) => bancaSet.has(id))) return state;
+
+      const salidaSet = new Set(salidaIds);
+      const entradaSet = new Set(entradaIds);
+      const titularesIds = [
+        ...sesion.titularesIds.filter((id) => !salidaSet.has(id)),
+        ...entradaIds,
+      ];
+      const bancaIds = [
+        ...sesion.bancaIds.filter((id) => !entradaSet.has(id)),
+        ...salidaIds,
+      ];
+      return {
+        sesion: {
+          ...sesion,
+          titularesIds,
+          bancaIds,
+          participaronIds: [...new Set([...sesion.participaronIds, ...entradaIds])],
+          cambiosRestantes: sesion.cambiosRestantes - n,
+        },
+      };
+    }),
+
+  continuarPartido: () =>
+    set((state) => {
+      const { save, sesion } = state;
+      if (!save || !sesion || sesion.tramo >= TRAMOS.length) return state;
+      const res = simularTramoDeSesion(save, sesion, sesion.tramo);
+      const avanzada: SesionPartido = {
+        ...sesion,
+        golesQuilmes: sesion.golesQuilmes + res.golesQuilmes,
+        golesRival: sesion.golesRival + res.golesRival,
+        eventos: [...sesion.eventos, ...res.eventos],
+        tramo: sesion.tramo + 1,
+      };
+      if (avanzada.tramo >= TRAMOS.length) {
+        const nuevoSave = finalizarSesionPartido(save, avanzada);
+        autosave(nuevoSave);
+        return { save: nuevoSave, sesion: avanzada };
+      }
+      return { sesion: avanzada };
+    }),
+
+  saltarAlFinal: () =>
+    set((state) => {
+      const { save, sesion } = state;
+      if (!save || !sesion || sesion.tramo >= TRAMOS.length) return state;
+      let actual = sesion;
+      while (actual.tramo < TRAMOS.length) {
+        const res = simularTramoDeSesion(save, actual, actual.tramo);
+        actual = {
+          ...actual,
+          golesQuilmes: actual.golesQuilmes + res.golesQuilmes,
+          golesRival: actual.golesRival + res.golesRival,
+          eventos: [...actual.eventos, ...res.eventos],
+          tramo: actual.tramo + 1,
+        };
+      }
+      const nuevoSave = finalizarSesionPartido(save, actual);
+      autosave(nuevoSave);
+      return { save: nuevoSave, sesion: actual };
+    }),
+
+  cerrarSesionPartido: () => set({ sesion: null }),
 
   realizarTransferencia: (jugadorId, equipoOrigenId, equipoDestinoId, monto) =>
     set((state) => {
@@ -429,7 +741,7 @@ export const useGameStore = create<GameState>((set) => ({
       const nuevoSave = avanzarTemporada(saveEventos, rngAvanzar);
 
       autosave(nuevoSave);
-      return { save: nuevoSave };
+      return { save: nuevoSave, sesion: null };
     }),
 
   elegirOpcionMensaje: (mensajeId, indiceOpcion) =>

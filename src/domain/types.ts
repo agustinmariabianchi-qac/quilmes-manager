@@ -141,6 +141,45 @@ export interface Partido {
   eventos: EventoPartido[];
 }
 
+// ── Táctica del club del jugador — GDD §8 ─────────────────────────────────────
+
+/** Formaciones disponibles (ARQ siempre 1; el resto define DEF-MED-DEL). */
+export type NombreFormacion = '4-4-2' | '4-3-3' | '3-5-2' | '5-3-2' | '4-5-1' | '3-4-3';
+
+/** Mentalidad/sistema de juego: sesga el balance ataque/defensa del equipo. */
+export type SistemaJuego = 'ofensivo' | 'equilibrado' | 'defensivo';
+
+export interface TacticaJugador {
+  formacion: NombreFormacion;
+  sistema: SistemaJuego;
+}
+
+/**
+ * Estado de un partido de Quilmes en curso (simulación por tramos con ventanas
+ * de cambios en los minutos 45, 60 y 75). Vive en el estado del store, no en el
+ * SaveGame: el save solo se actualiza al finalizar el partido y la jornada.
+ */
+export interface SesionPartido {
+  partidoId: string;
+  competicionId: string;
+  jornada: number;
+  quilmesEsLocal: boolean;
+  rivalId: string;
+  /** XI vigente de Quilmes (cambia con las sustituciones). */
+  titularesIds: string[];
+  /** Suplentes disponibles en el banco. */
+  bancaIds: string[];
+  /** Todos los jugadores que disputaron algún tramo (titulares + los que entraron). */
+  participaronIds: string[];
+  cambiosRestantes: number;
+  golesQuilmes: number;
+  golesRival: number;
+  /** Eventos acumulados de los tramos ya jugados (con equipoId real). */
+  eventos: EventoPartido[];
+  /** Tramos completados: 0 = nada, 1 = hasta 45', 2 = hasta 60', 3 = hasta 75', 4 = final. */
+  tramo: number;
+}
+
 export interface OpcionInbox {
   etiqueta: string; // "Pagarle a la bruja"
   eventoId: string; // definición de evento que origina el mensaje
@@ -269,6 +308,8 @@ export interface SaveGame {
   partidos: Record<string, Partido>;
   // estado del club del jugador (Quilmes)
   clubJugador: string; // "quilmes"
+  // táctica persistente del club del jugador (formación + sistema de juego)
+  tacticaJugador: TacticaJugador;
   // sistema de eventos
   flags: Record<string, ValorFlag>; // ej: { maldicionBruja: true, temporadasSinAscender: 3 }
   bandejaEntrada: MensajeInbox[];

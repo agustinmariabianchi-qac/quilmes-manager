@@ -618,3 +618,68 @@ td.pts { font-weight: bold; color: var(--celeste); }
 .inbox-opcion:hover { background: var(--celeste); }
 
 .inbox-decidido { font-size: 11px; color: var(--celeste); letter-spacing: 1px; }
+
+/* ─── Táctica: formación y sistema ─────────────────────────────────────────── */
+
+.tactica-config {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.config-grupo { display: flex; align-items: center; gap: 8px; }
+.config-label { font-size: 11px; opacity: 0.6; letter-spacing: 1px; }
+.config-botones { display: flex; gap: 4px; flex-wrap: wrap; }
+.config-botones button { padding: 3px 9px; font-size: 11px; }
+.config-botones button.tab-activo {
+  background: rgba(107, 184, 232, 0.25);
+  color: var(--celeste);
+  border-color: var(--celeste);
+}
+
+/* ─── Cambios en vivo ──────────────────────────────────────────────────────── */
+
+.cambios-panel {
+  border-top: 2px solid var(--celeste);
+  background: rgba(107, 184, 232, 0.06);
+  padding: 8px 10px;
+}
+
+.cambios-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.cambios-header span:first-child { color: var(--celeste); letter-spacing: 1px; font-weight: bold; }
+
+.cambios-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.cambios-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.cambio-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--gris-ventana);
+  color: var(--blanco);
+  cursor: pointer;
+}
+.cambio-item:hover { border-color: var(--celeste); }
+.cambio-item.sel-sale { background: rgba(180, 60, 60, 0.35); border-color: #e07070; }
+.cambio-item.sel-entra { background: rgba(40, 120, 40, 0.4); border-color: #5cc05c; }
+.cambio-cond { margin-left: auto; opacity: 0.7; }

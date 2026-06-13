@@ -1,13 +1,15 @@
-// Pantalla MatchView — GDD §10 §5.2 Fase 4.
-// Muestra el relato del partido evento a evento, estilo PC Fútbol.
-// El jugador puede ir rápido (ver todos los eventos ya) o esperar la animación.
+// Pantalla MatchView — GDD §10 §5.2.
+// Dos modos:
+//  - EN VIVO: partido de Quilmes por tramos (sesión activa). Pausas en 45/60/75
+//    para hacer cambios; "CONTINUAR" o "SALTAR AL FINAL".
+//  - REPLAY: ver un partido ya jugado (desde el fixture / "VER PARTIDO").
 
 import { useState, useEffect, useRef } from 'react';
 import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
-import type { EventoPartido, Partido } from '../../domain/types';
+import type { EventoPartido, Jugador, Partido, SesionPartido } from '../../domain/types';
 
-const DELAY_MS = 1400; // ms entre eventos
+const DELAY_MS = 1400; // ms entre eventos (replay)
 
 const ICONOS: Record<EventoPartido['tipo'], string> = {
   gol: '⚽',
@@ -18,46 +20,199 @@ const ICONOS: Record<EventoPartido['tipo'], string> = {
   cambio: '🔄',
 };
 
-interface MarcadorProps {
-  partido: Partido;
-  localNombre: string;
-  visitanteNombre: string;
-  eventosVisibles: EventoPartido[];
-}
+const TRAMO_LABEL = ['', 'ENTRETIEMPO (45′)', 'MINUTO 60′', 'MINUTO 75′', 'FINAL'];
 
-function Marcador({ partido, localNombre, visitanteNombre, eventosVisibles }: MarcadorProps) {
-  const golesLocal = eventosVisibles.filter(
-    (e) => e.tipo === 'gol' && e.equipoId === partido.localId,
-  ).length;
-  const golesVisitante = eventosVisibles.filter(
-    (e) => e.tipo === 'gol' && e.equipoId === partido.visitanteId,
-  ).length;
-
+function ListaEventos({
+  eventos,
+  clubJugador,
+  listRef,
+  cola,
+}: {
+  eventos: EventoPartido[];
+  clubJugador: string;
+  listRef?: React.RefObject<HTMLDivElement | null>;
+  cola?: string;
+}) {
   return (
-    <div className="marcador">
-      <span className="marcador-equipo">{localNombre}</span>
-      <span className="marcador-resultado">{golesLocal} — {golesVisitante}</span>
-      <span className="marcador-equipo">{visitanteNombre}</span>
+    <div className="match-eventos" ref={listRef}>
+      {eventos.length === 0 && (
+        <p className="evento-item" style={{ opacity: 0.5 }}>Sin eventos todavía.</p>
+      )}
+      {eventos.map((ev, i) => (
+        <div
+          key={i}
+          className={`evento-item evento-${ev.tipo} ${ev.equipoId === clubJugador ? 'ev-quilmes' : ''}`}
+        >
+          <span className="ev-min">{ev.minuto}&apos;</span>
+          <span className="ev-icono">{ICONOS[ev.tipo]}</span>
+          <span className="ev-relato">{ev.relato}</span>
+        </div>
+      ))}
+      {cola && (
+        <div className="evento-item" style={{ opacity: 0.4 }}>
+          <span className="ev-min">…</span>
+          <span className="ev-relato">{cola}</span>
+        </div>
+      )}
     </div>
   );
 }
 
-export default function MatchView() {
-  const save = useGameStore((s) => s.save);
-  const { irA, partidoActualId } = useUiStore();
+// ── Modo EN VIVO ───────────────────────────────────────────────────────────────
+
+function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
+  const save = useGameStore((s) => s.save)!;
+  const continuarPartido = useGameStore((s) => s.continuarPartido);
+  const saltarAlFinal = useGameStore((s) => s.saltarAlFinal);
+  const hacerCambios = useGameStore((s) => s.hacerCambios);
+  const cerrarSesionPartido = useGameStore((s) => s.cerrarSesionPartido);
+  const irA = useUiStore((s) => s.irA);
+
+  const [salidas, setSalidas] = useState<string[]>([]);
+  const [entradas, setEntradas] = useState<string[]>([]);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  // Al cambiar de tramo, limpiar la selección de cambios y bajar el scroll.
+  useEffect(() => {
+    setSalidas([]);
+    setEntradas([]);
+    if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
+  }, [sesion.tramo]);
+
+  const quilmesId = save.clubJugador;
+  const rival = save.equipos[sesion.rivalId];
+  const quilmesNombre = save.equipos[quilmesId]?.nombreCorto ?? 'Quilmes';
+  const rivalNombre = rival?.nombreCorto ?? rival?.nombre ?? sesion.rivalId;
+
+  const izqNombre = sesion.quilmesEsLocal ? quilmesNombre : rivalNombre;
+  const derNombre = sesion.quilmesEsLocal ? rivalNombre : quilmesNombre;
+  const izqGoles = sesion.quilmesEsLocal ? sesion.golesQuilmes : sesion.golesRival;
+  const derGoles = sesion.quilmesEsLocal ? sesion.golesRival : sesion.golesQuilmes;
+
+  const eventos = [...sesion.eventos].sort((a, b) => a.minuto - b.minuto);
+  const terminado = sesion.tramo >= 4;
+
+  const jug = (id: string): Jugador | undefined => save.jugadores[id];
+  const titulares = sesion.titularesIds.map(jug).filter((j): j is Jugador => Boolean(j));
+  const banca = sesion.bancaIds.map(jug).filter((j): j is Jugador => Boolean(j));
+
+  const toggle = (arr: string[], setArr: (v: string[]) => void, id: string) => {
+    setArr(arr.includes(id) ? arr.filter((x) => x !== id) : [...arr, id]);
+  };
+
+  const cambioValido =
+    salidas.length > 0 &&
+    salidas.length === entradas.length &&
+    salidas.length <= sesion.cambiosRestantes;
+
+  const aplicar = () => {
+    if (!cambioValido) return;
+    hacerCambios(salidas, entradas);
+    setSalidas([]);
+    setEntradas([]);
+  };
+
+  const volver = () => {
+    cerrarSesionPartido();
+    irA('escritorio');
+  };
+
+  return (
+    <div className="pantalla-inner">
+      <div className="sub-header">
+        <span>★ JORNADA {sesion.jornada} — EN VIVO</span>
+        <span className="detalle">{terminado ? 'FT' : TRAMO_LABEL[sesion.tramo]}</span>
+      </div>
+
+      <div className="marcador">
+        <span className="marcador-equipo">{izqNombre}</span>
+        <span className="marcador-resultado">{izqGoles} — {derGoles}</span>
+        <span className="marcador-equipo">{derNombre}</span>
+      </div>
+
+      <ListaEventos
+        eventos={eventos}
+        clubJugador={quilmesId}
+        listRef={listRef}
+        cola={terminado ? undefined : 'El partido está parado…'}
+      />
+
+      {!terminado && (
+        <div className="cambios-panel">
+          <div className="cambios-header">
+            <span>VENTANA DE CAMBIOS</span>
+            <span className="detalle">Cambios restantes: {sesion.cambiosRestantes}</span>
+          </div>
+          <div className="cambios-columnas">
+            <div className="cambios-col">
+              <div className="col-titulo">SALE (cancha)</div>
+              <div className="cambios-lista">
+                {titulares.map((j) => (
+                  <button
+                    key={j.id}
+                    className={`cambio-item ${salidas.includes(j.id) ? 'sel-sale' : ''}`}
+                    onClick={() => toggle(salidas, setSalidas, j.id)}
+                  >
+                    <span className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</span>
+                    {j.nombre}
+                    <span className="cambio-cond">{j.condicionFisica}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="cambios-col">
+              <div className="col-titulo">ENTRA (banco)</div>
+              <div className="cambios-lista">
+                {banca.length === 0 && <p className="detalle" style={{ padding: 6 }}>Sin suplentes.</p>}
+                {banca.map((j) => (
+                  <button
+                    key={j.id}
+                    className={`cambio-item ${entradas.includes(j.id) ? 'sel-entra' : ''}`}
+                    onClick={() => toggle(entradas, setEntradas, j.id)}
+                  >
+                    <span className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</span>
+                    {j.nombre}
+                    <span className="cambio-cond">{j.condicionFisica}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="match-acciones">
+            <button onClick={aplicar} disabled={!cambioValido}>
+              APLICAR CAMBIO ({salidas.length}↔{entradas.length})
+            </button>
+            <button className="btn-jugar" onClick={continuarPartido}>CONTINUAR ▶</button>
+            <button onClick={saltarAlFinal}>SALTAR AL FINAL ▶▶</button>
+          </div>
+        </div>
+      )}
+
+      {terminado && (
+        <div className="match-acciones">
+          <div className="match-resultado-final">
+            RESULTADO FINAL: {izqNombre} {izqGoles} — {derGoles} {derNombre}
+          </div>
+          <button className="btn-jugar" onClick={volver}>VOLVER AL ESCRITORIO</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── Modo REPLAY (partido ya jugado) ──────────────────────────────────────────
+
+function PartidoReplay({ partido }: { partido: Partido }) {
+  const save = useGameStore((s) => s.save)!;
+  const irA = useUiStore((s) => s.irA);
   const [eventoIdx, setEventoIdx] = useState(0);
   const [corriendo, setCorriendo] = useState(false);
   const [terminado, setTerminado] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
-  const partido = save && partidoActualId ? save.partidos[partidoActualId] : null;
-
-  // Resetear estado cuando cambia el partido
   useEffect(() => {
-    if (!partido) return;
     if (partido.jugado && partido.eventos.length === 0) {
-      // Partido sin eventos (forfait): mostrar resultado directamente
       setEventoIdx(0);
       setTerminado(true);
       setCorriendo(false);
@@ -66,17 +221,17 @@ export default function MatchView() {
       setTerminado(false);
       setCorriendo(true);
     }
-  }, [partidoActualId]);
+  }, [partido.id]);
 
   useEffect(() => {
-    if (!corriendo || !partido) return;
+    if (!corriendo) return;
     intervalRef.current = setInterval(() => {
       setEventoIdx((prev) => {
         const next = prev + 1;
         if (next >= partido.eventos.length) {
           setCorriendo(false);
           setTerminado(true);
-          clearInterval(intervalRef.current!);
+          if (intervalRef.current) clearInterval(intervalRef.current);
         }
         return next;
       });
@@ -84,37 +239,19 @@ export default function MatchView() {
     return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
   }, [corriendo, partido]);
 
-  // Auto-scroll al último evento
   useEffect(() => {
-    if (listRef.current) {
-      listRef.current.scrollTop = listRef.current.scrollHeight;
-    }
+    if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
   }, [eventoIdx]);
 
-  if (!save || !partido) {
-    return (
-      <div className="pantalla-inner">
-        <div className="sub-header">
-          <button onClick={() => irA('escritorio')}>&lt; VOLVER</button>
-          <span>PARTIDO</span>
-        </div>
-        <p style={{ padding: '16px', opacity: 0.6 }}>No hay partido seleccionado.</p>
-      </div>
-    );
-  }
-
   const localNombre =
-    save.equipos[partido.localId]?.nombreCorto ??
-    save.equipos[partido.localId]?.nombre ??
-    partido.localId;
+    save.equipos[partido.localId]?.nombreCorto ?? save.equipos[partido.localId]?.nombre ?? partido.localId;
   const visitanteNombre =
-    save.equipos[partido.visitanteId]?.nombreCorto ??
-    save.equipos[partido.visitanteId]?.nombre ??
-    partido.visitanteId;
+    save.equipos[partido.visitanteId]?.nombreCorto ?? save.equipos[partido.visitanteId]?.nombre ?? partido.visitanteId;
 
-  const eventosVisibles = partido.eventos.slice(0, eventoIdx + 1);
-  const esQuilmes =
-    partido.localId === save.clubJugador || partido.visitanteId === save.clubJugador;
+  const eventos = terminado ? partido.eventos : partido.eventos.slice(0, eventoIdx + 1);
+  const golesLocal = eventos.filter((e) => e.tipo === 'gol' && e.equipoId === partido.localId).length;
+  const golesVisitante = eventos.filter((e) => e.tipo === 'gol' && e.equipoId === partido.visitanteId).length;
+  const esQuilmes = partido.localId === save.clubJugador || partido.visitanteId === save.clubJugador;
 
   const saltar = () => {
     if (intervalRef.current) clearInterval(intervalRef.current);
@@ -123,64 +260,35 @@ export default function MatchView() {
     setTerminado(true);
   };
 
-  const reiniciar = () => {
-    setEventoIdx(0);
-    setTerminado(false);
-    setCorriendo(true);
-  };
-
   return (
     <div className="pantalla-inner">
       <div className="sub-header">
         <button onClick={() => irA('escritorio')}>&lt; VOLVER</button>
-        <span>
-          {esQuilmes ? '★ ' : ''}JORNADA {partido.fecha}
-        </span>
-        <span className="detalle">
-          {corriendo ? '▶ en curso...' : terminado ? 'FT' : ''}
-        </span>
+        <span>{esQuilmes ? '★ ' : ''}JORNADA {partido.fecha}</span>
+        <span className="detalle">{corriendo ? '▶ en curso...' : terminado ? 'FT' : ''}</span>
       </div>
 
-      <Marcador
-        partido={partido}
-        localNombre={localNombre}
-        visitanteNombre={visitanteNombre}
-        eventosVisibles={terminado ? partido.eventos : eventosVisibles}
+      <div className="marcador">
+        <span className="marcador-equipo">{localNombre}</span>
+        <span className="marcador-resultado">
+          {terminado ? partido.golesLocal : golesLocal} — {terminado ? partido.golesVisitante : golesVisitante}
+        </span>
+        <span className="marcador-equipo">{visitanteNombre}</span>
+      </div>
+
+      <ListaEventos
+        eventos={eventos}
+        clubJugador={save.clubJugador}
+        listRef={listRef}
+        cola={corriendo && !terminado ? 'El partido continúa' : undefined}
       />
 
-      <div className="match-eventos" ref={listRef}>
-        {partido.eventos.length === 0 && (
-          <p className="evento-item" style={{ opacity: 0.5 }}>Sin eventos registrados.</p>
-        )}
-        {(terminado ? partido.eventos : eventosVisibles).map((ev, i) => (
-          <div
-            key={i}
-            className={`evento-item evento-${ev.tipo} ${ev.equipoId === save.clubJugador ? 'ev-quilmes' : ''}`}
-          >
-            <span className="ev-min">{ev.minuto}&apos;</span>
-            <span className="ev-icono">{ICONOS[ev.tipo]}</span>
-            <span className="ev-relato">{ev.relato}</span>
-          </div>
-        ))}
-        {corriendo && !terminado && (
-          <div className="evento-item" style={{ opacity: 0.4 }}>
-            <span className="ev-min">…</span>
-            <span className="ev-relato">El partido continúa</span>
-          </div>
-        )}
-      </div>
-
       <div className="match-acciones">
-        {corriendo && (
-          <button onClick={saltar}>SALTAR AL FINAL ▶▶</button>
-        )}
+        {corriendo && <button onClick={saltar}>SALTAR AL FINAL ▶▶</button>}
         {terminado && (
-          <>
-            <button onClick={reiniciar}>VER DE NUEVO</button>
-            <button className="btn-jugar" onClick={() => irA('escritorio')}>
-              VOLVER AL ESCRITORIO
-            </button>
-          </>
+          <button className="btn-jugar" onClick={() => irA('escritorio')}>
+            VOLVER AL ESCRITORIO
+          </button>
         )}
       </div>
 
@@ -191,4 +299,29 @@ export default function MatchView() {
       )}
     </div>
   );
+}
+
+export default function MatchView() {
+  const save = useGameStore((s) => s.save);
+  const sesion = useGameStore((s) => s.sesion);
+  const { irA, partidoActualId } = useUiStore();
+
+  if (!save) return null;
+
+  // Sesión en vivo tiene prioridad.
+  if (sesion) return <PartidoEnVivo sesion={sesion} />;
+
+  const partido = partidoActualId ? save.partidos[partidoActualId] : null;
+  if (!partido) {
+    return (
+      <div className="pantalla-inner">
+        <div className="sub-header">
+          <button onClick={() => irA('escritorio')}>&lt; VOLVER</button>
+          <span>PARTIDO</span>
+        </div>
+        <p style={{ padding: '16px', opacity: 0.6 }}>No hay partido seleccionado.</p>
+      </div>
+    );
+  }
+  return <PartidoReplay partido={partido} />;
 }

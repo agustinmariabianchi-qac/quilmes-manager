@@ -39,6 +39,7 @@ function ultimoPartidoJugado(
 export default function Desktop() {
   const save = useGameStore((s) => s.save);
   const avanzarJornada = useGameStore((s) => s.avanzarJornada);
+  const iniciarPartidoInteractivo = useGameStore((s) => s.iniciarPartidoInteractivo);
   const cerrarTemporada = useGameStore((s) => s.cerrarTemporada);
   const { irA, alineacionManual, setPartidoActual, setAlineacionManual } = useUiStore();
 
@@ -126,12 +127,18 @@ export default function Desktop() {
 
   const handleJugar = () => {
     const alineacion = alineacionManual.length === 11 ? alineacionManual : undefined;
-    avanzarJornada(alineacion);
     if (partidoProxima) {
-      setPartidoActual(partidoProxima.id);
-      irA('partido');
+      // Quilmes juega: partido interactivo por tramos (cambios en 45/60/75).
+      const interactivo = iniciarPartidoInteractivo(alineacion);
+      if (interactivo) {
+        setPartidoActual(partidoProxima.id);
+        irA('partido');
+      }
+      // Si no fue interactivo (forfait/plantel insuficiente), ya avanzó la jornada.
+    } else {
+      // Fecha libre (bye): se simula la jornada sin interacción.
+      avanzarJornada(alineacion);
     }
-    // Si es bye, solo avanzamos y nos quedamos en escritorio
   };
 
   const handleNuevaPartida = () => {

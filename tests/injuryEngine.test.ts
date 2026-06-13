@@ -6,6 +6,7 @@ import {
   procesarFatiga,
   procesarLesiones,
   recuperarJugadores,
+  fatigaPorPartido,
 } from '../src/engine/injuryEngine';
 
 // ── Fábrica de jugadores para tests ──────────────────────────────────────────
@@ -49,6 +50,30 @@ function saveConJugadores(jugadores: Jugador[]): SaveGame {
     palmares: [],
   };
 }
+
+// ── Resistencia (fisico) ──────────────────────────────────────────────────────
+
+describe('fatigaPorPartido — resistencia', () => {
+  it('a más físico, menos desgaste', () => {
+    expect(fatigaPorPartido(90)).toBeLessThan(fatigaPorPartido(65));
+    expect(fatigaPorPartido(65)).toBeLessThan(fatigaPorPartido(40));
+  });
+
+  it('procesarFatiga desgasta menos al titular con más resistencia', () => {
+    const fuerte = jugadorBase('fuerte', {
+      condicionFisica: 100,
+      atributos: { ataque: 60, defensa: 60, pase: 60, fisico: 90, arquero: 1 },
+    });
+    const flojo = jugadorBase('flojo', {
+      condicionFisica: 100,
+      atributos: { ataque: 60, defensa: 60, pase: 60, fisico: 40, arquero: 1 },
+    });
+    const res = procesarFatiga({ fuerte, flojo }, ['fuerte', 'flojo'], ['fuerte', 'flojo']);
+    const bajaFuerte = 100 - res.fuerte.condicionFisica;
+    const bajaFlojo = 100 - res.flojo.condicionFisica;
+    expect(bajaFuerte).toBeLessThan(bajaFlojo);
+  });
+});
 
 // ── procesarFatiga ────────────────────────────────────────────────────────────
 
