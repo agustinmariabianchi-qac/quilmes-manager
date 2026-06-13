@@ -9,6 +9,7 @@ import { simularPartido, elegirOnce, type AlineacionEquipo } from './matchEngine
 import {
   resolverFinTemporada as resolverFinTemporadaTorneo,
   generarFixture,
+  type ResultadoReducido,
 } from './tournamentEngine';
 
 /** Resultado de simular una jornada completa. */
@@ -111,10 +112,26 @@ export interface ResultadoFinTemporada {
 }
 
 /**
+ * True si el club del jugador disputó la final del Reducido y la perdió. La
+ * final es el último partido del bracket (eliminación directa, GDD §6). Se usa
+ * para llevar la flag `finalesPerdidas`, disparador de "la bruja" (GDD §9.2).
+ */
+export function quilmesPerdioFinalReducido(
+  reducido: ResultadoReducido | null,
+  quilmesId: string,
+): boolean {
+  if (!reducido || reducido.partidos.length === 0) return false;
+  const final = reducido.partidos[reducido.partidos.length - 1];
+  const jugoFinal = final.localId === quilmesId || final.visitanteId === quilmesId;
+  return jugoFinal && reducido.campeon !== quilmesId;
+}
+
+/**
  * Resuelve los ascensos/descensos de una competición y actualiza el save:
  * - Cambia equipo.categoriaActual de los equipos movidos.
  * - Registra el logro en save.palmares si el club del jugador asciende.
  * - Añade los partidos del Reducido al save (historial).
+ * - Incrementa la flag `finalesPerdidas` si Quilmes perdió la final del Reducido.
  *
  * Función pura: no muta el save recibido.
  */
@@ -175,10 +192,16 @@ export function resolverFinTemporada(
     partidos[p.id] = p;
   }
 
+  // Final del Reducido perdida por Quilmes → suma a finalesPerdidas (GDD §9.2)
+  let flags = save.flags;
+  if (quilmesPerdioFinalReducido(resultado.asciendePorReducido, quilmesId)) {
+    flags = { ...flags, finalesPerdidas: Number(flags.finalesPerdidas ?? 0) + 1 };
+  }
+
   return {
     ascienden,
     descienden,
-    save: { ...save, equipos: nuevosEquipos, palmares: nuevoPalmares, partidos },
+    save: { ...save, equipos: nuevosEquipos, palmares: nuevoPalmares, partidos, flags },
   };
 }
 

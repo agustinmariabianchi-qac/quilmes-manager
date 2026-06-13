@@ -10,6 +10,7 @@ import MatchView from './ui/screens/MatchView';
 import PlayerEditor from './ui/screens/PlayerEditor';
 import Finances from './ui/screens/Finances';
 import Transfers from './ui/screens/Transfers';
+import Inbox from './ui/screens/Inbox';
 
 export default function App() {
   const save = useGameStore((s) => s.save);
@@ -32,6 +33,7 @@ export default function App() {
     partido: 'PARTIDO',
     finanzas: 'FINANZAS',
     mercado: 'MERCADO DE PASES',
+    bandeja: 'BANDEJA DE ENTRADA',
     editor: 'EDITOR DE JUGADORES',
   };
 
@@ -49,6 +51,7 @@ export default function App() {
         {pantalla === 'partido' && <MatchView />}
         {pantalla === 'finanzas' && <Finances />}
         {pantalla === 'mercado' && <Transfers />}
+        {pantalla === 'bandeja' && <Inbox />}
         {pantalla === 'editor' && (
           <>
             <button onClick={() => irA('escritorio')}>&lt; VOLVER</button>

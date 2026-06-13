@@ -1,0 +1,84 @@
+[
+  {
+    "id": "la-bruja",
+    "titulo": "Una visita inesperada",
+    "remitente": "Directivos",
+    "disparadores": [
+      { "tipo": "finalesPerdidas", "valor": 2 },
+      { "tipo": "temporadasSinAscender", "valor": 3 }
+    ],
+    "unaVezPorPartida": true,
+    "cuerpoMensaje": "DT, se acercó una señora a la sede... dice que es bruja y que puede hacer 'un trabajito' para que ascendamos. Pide una suma de $150.000. La gente del barrio jura que nunca falla. ¿Qué hacemos?",
+    "opciones": [
+      {
+        "etiqueta": "Pagarle a la bruja",
+        "efectos": [
+          { "tipo": "modPresupuesto", "delta": -150000 },
+          { "tipo": "setFlag", "flag": "favorBruja", "valor": true },
+          { "tipo": "setFlag", "flag": "favorBrujaPartidos", "valor": 6 },
+          {
+            "tipo": "mostrarMensaje",
+            "remitente": "Directivos",
+            "titulo": "El trabajito está hecho",
+            "cuerpo": "La señora se fue con el sobre y una sonrisa. 'En los partidos parejos, el Cervecero va a tener un angelito de la guarda', dijo antes de subirse al colectivo. Habrá que verlo en la cancha."
+          }
+        ]
+      },
+      {
+        "etiqueta": "No pagar — somos un club serio",
+        "efectos": [
+          { "tipo": "setFlag", "flag": "maldicionBruja", "valor": true },
+          { "tipo": "setFlag", "flag": "temporadasMaldito", "valor": 3 },
+          { "tipo": "modMoralPlantel", "delta": -8 },
+          {
+            "tipo": "mostrarMensaje",
+            "remitente": "Directivos",
+            "titulo": "La señora se fue ofendida",
+            "cuerpo": "La echamos con buenos modales, pero antes de irse murmuró algo y escupió en el alambrado. 'Ya van a ver lo que es bueno en los partidos chivos', dijo. El plantel quedó medio impresionado."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "afa-cambia-reglas",
+    "titulo": "Comunicado oficial de la AFA",
+    "remitente": "AFA",
+    "disparadores": [
+      { "tipo": "mitadDeTorneo", "probabilidad": 0.15 }
+    ],
+    "cuerpoMensaje": "COMUNICADO OFICIAL: la AFA resolvió modificar el reglamento de la categoría a mitad de temporada.",
+    "opciones": [],
+    "variantesImpuesto": [
+      {
+        "cuerpoMensaje": "COMUNICADO OFICIAL N° 4821: Atento a razones de público conocimiento, se resuelve que por la presente temporada NO HABRÁ DESCENSOS. Firmado: Comité Ejecutivo.",
+        "efectos": [
+          { "tipo": "modConfigCompeticion", "cambioConfig": { "suspenderDescensos": true } }
+        ]
+      },
+      {
+        "cuerpoMensaje": "COMUNICADO OFICIAL N° 4822: En pos de la competitividad, se resuelve que esta temporada ASCENDERÁ UN SOLO EQUIPO de manera directa y queda SUSPENDIDO el Torneo Reducido. Firmado: Comité Ejecutivo.",
+        "efectos": [
+          { "tipo": "modConfigCompeticion", "cambioConfig": { "soloUnAscenso": true } }
+        ]
+      },
+      {
+        "cuerpoMensaje": "COMUNICADO OFICIAL N° 4823: Por decisión unánime e inapelable, la categoría se AMPLIARÁ EN 2 EQUIPOS la próxima temporada. No se aceptarán reclamos. Firmado: Comité Ejecutivo.",
+        "efectos": [
+          { "tipo": "modConfigCompeticion", "cambioConfig": { "ampliarCategoria": 2 } }
+        ]
+      },
+      {
+        "cuerpoMensaje": "COMUNICADO OFICIAL N° 4824: Se modifica el criterio de desempate: en caso de igualdad de puntos, prevalecerá el equipo con mayor cantidad de GOLES A FAVOR antes que la diferencia de gol. Firmado: Comité Ejecutivo.",
+        "efectos": [
+          {
+            "tipo": "modConfigCompeticion",
+            "cambioConfig": {
+              "nuevoCriterioDesempate": ["puntos", "goles-favor", "dif-gol", "enfrentamiento-directo", "sorteo"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

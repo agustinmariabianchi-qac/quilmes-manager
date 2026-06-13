@@ -3,7 +3,12 @@
 
 import { describe, expect, it } from 'vitest';
 import { crearRng } from '../src/engine/rng';
-import { resolverFinTemporada, avanzarTemporada } from '../src/engine/seasonEngine';
+import {
+  resolverFinTemporada,
+  avanzarTemporada,
+  quilmesPerdioFinalReducido,
+} from '../src/engine/seasonEngine';
+import type { ResultadoReducido } from '../src/engine/tournamentEngine';
 import type { Competicion, Equipo, Jugador, Partido, Posicion, SaveGame } from '../src/domain/types';
 
 // ── Fábrica de datos sintéticos ───────────────────────────────────────────────
@@ -426,5 +431,42 @@ describe('avanzarTemporada', () => {
         expect(j1.contrato.expiraTemporada).toBe(j2.contrato.expiraTemporada);
       }
     }
+  });
+});
+
+// ── Tests: finalesPerdidas (final del Reducido) ───────────────────────────────
+
+describe('quilmesPerdioFinalReducido', () => {
+  // El último partido del bracket es la final.
+  const semi = partidoJugado('semi', 'quilmes', 't2', 2, 0, 1001);
+  const finalGanada = partidoJugado('fin', 'quilmes', 't1', 2, 1, 1002);
+  const finalPerdida = partidoJugado('fin', 'quilmes', 't1', 0, 1, 1002);
+  const finalSinQuilmes = partidoJugado('fin', 't1', 't2', 1, 0, 1002);
+
+  it('true cuando Quilmes disputó la final y no fue campeón', () => {
+    const reducido: ResultadoReducido = { campeon: 't1', partidos: [semi, finalPerdida] };
+    expect(quilmesPerdioFinalReducido(reducido, 'quilmes')).toBe(true);
+  });
+
+  it('false cuando Quilmes ganó la final', () => {
+    const reducido: ResultadoReducido = { campeon: 'quilmes', partidos: [semi, finalGanada] };
+    expect(quilmesPerdioFinalReducido(reducido, 'quilmes')).toBe(false);
+  });
+
+  it('false cuando Quilmes no llegó a la final', () => {
+    const reducido: ResultadoReducido = { campeon: 't1', partidos: [finalSinQuilmes] };
+    expect(quilmesPerdioFinalReducido(reducido, 'quilmes')).toBe(false);
+  });
+
+  it('false sin Reducido', () => {
+    expect(quilmesPerdioFinalReducido(null, 'quilmes')).toBe(false);
+  });
+
+  it('resolverFinTemporada NO toca finalesPerdidas cuando no hay Reducido', () => {
+    // La competición de la fábrica resuelve por ascenso/descenso directo (sin Reducido):
+    // no hay final que perder, así que la flag no debe aparecer.
+    const save = crearSaveConTemporadaJugada();
+    const { save: nuevoSave } = resolverFinTemporada(save, 'test-comp-2026', crearRng('fp-test'));
+    expect(nuevoSave.flags.finalesPerdidas).toBeUndefined();
   });
 });

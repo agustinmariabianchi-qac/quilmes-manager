@@ -539,3 +539,82 @@ td.pts { font-weight: bold; color: var(--celeste); }
 .control-atributo input[type='number'] { width: 56px; font-family: inherit; }
 .control-atributo.irrelevante { opacity: 0.45; }
 .panel-atributos button { margin-right: 8px; }
+
+/* ─── Bandeja de entrada (Fase 7) ──────────────────────────────────────────── */
+
+.btn-bandeja { position: relative; }
+
+.bandeja-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #c04040;
+  color: #fff;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+  font-weight: bold;
+  box-shadow: 0 0 0 1px var(--azul-quilmes);
+}
+
+.inbox-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  overflow: auto;
+}
+
+.inbox-msg {
+  border: 2px solid var(--gris-ventana);
+  background: rgba(0, 0, 0, 0.18);
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.inbox-pendiente {
+  border-color: var(--celeste);
+  background: rgba(107, 184, 232, 0.1);
+}
+
+.inbox-resuelto { opacity: 0.6; }
+
+.inbox-msg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.inbox-remitente { color: var(--celeste); letter-spacing: 1px; font-weight: bold; }
+.inbox-fecha { opacity: 0.6; }
+
+.inbox-titulo { font-size: 14px; font-weight: bold; margin-bottom: 6px; }
+
+.inbox-cuerpo {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0 0 8px;
+  white-space: pre-wrap;
+}
+
+.inbox-opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.inbox-opcion {
+  background: var(--gris-ventana);
+  border: 2px outset var(--blanco);
+  color: #111;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.inbox-opcion:hover { background: var(--celeste); }
+
+.inbox-decidido { font-size: 11px; color: var(--celeste); letter-spacing: 1px; }

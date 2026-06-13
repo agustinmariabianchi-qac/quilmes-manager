@@ -7,7 +7,7 @@
 // y solo sesgan la conversión de ocasiones en partidos parejos (GDD §5.1.6 y
 // §9): el motor no sabe de brujas, solo recibe un número.
 
-import type { Equipo, EventoPartido, Jugador, Partido, Posicion } from '../domain/types';
+import type { Equipo, EventoPartido, Jugador, Partido, Posicion, ValorFlag } from '../domain/types';
 import type { Rng } from './rng';
 import { calcularMedia } from '../data/proceduralGen';
 
@@ -30,6 +30,12 @@ export interface OpcionesPartido {
   visitante: AlineacionEquipo;
   rng: Rng;
   modificadores?: ModificadoresPartido;
+  /**
+   * Flags del save (GDD §9). Si el club del jugador (esControladoPorJugador)
+   * disputa este partido y está parejo, `favorBruja`/`maldicionBruja` sesgan su
+   * conversión. El motor no sabe de brujas: solo lee un par de flags.
+   */
+  flags?: Record<string, ValorFlag>;
 }
 
 // ── Calibración del motor ────────────────────────────────────────────────────
@@ -43,6 +49,8 @@ const PROB_GOL_BASE = 0.28; // conversión por ocasión para ratio 1:1
 const PROB_GOL_MIN = 0.04;
 const PROB_GOL_MAX = 0.55;
 const UMBRAL_PARTIDO_PAREJO = 0.06; // dif. relativa de fuerzas para aplicar sesgos
+const UMBRAL_MEDIAS_BRUJA = 10; // dif. absoluta de medias para que la bruja influya (GDD §9.2)
+const SESGO_BRUJA = 0.05; // ±5% de conversión por favor/maldición de la bruja
 const AMARILLAS_ESPERADAS = 1.1; // λ de Poisson por equipo
 const PROB_ROJA = 0.045; // por equipo por partido
 const PROB_LESION = 0.04; // por equipo por partido
@@ -233,7 +241,7 @@ function simularIncidencias(lado: LadoPartido, rng: Rng, eventos: EventoPartido[
  * siempre se genera el relato completo y la pantalla decide cómo mostrarlo.
  */
 export function simularPartido(opts: OpcionesPartido): Partido {
-  const { id, competicionId, fecha, local, visitante, rng, modificadores } = opts;
+  const { id, competicionId, fecha, local, visitante, rng, modificadores, flags } = opts;
   if (local.titulares.length !== 11 || visitante.titulares.length !== 11) {
     throw new Error(
       `simularPartido necesita 11 titulares por equipo (local ${local.titulares.length}, visitante ${visitante.titulares.length})`,
@@ -252,15 +260,25 @@ export function simularPartido(opts: OpcionesPartido): Partido {
     ((fuerzaGlobalLocal + fuerzaGlobalVisitante) / 2);
   const esParejo = difRelativa < UMBRAL_PARTIDO_PAREJO;
 
+  // Sesgo de la bruja (GDD §9.2): solo si el club del jugador disputa el partido
+  // y las medias están cerca (dif. absoluta < 10). favorBruja suma, maldición resta.
+  const difMedias = Math.abs(fuerzaGlobalLocal - fuerzaGlobalVisitante);
+  const buffBruja =
+    flags && difMedias < UMBRAL_MEDIAS_BRUJA
+      ? (flags.favorBruja ? SESGO_BRUJA : 0) + (flags.maldicionBruja ? -SESGO_BRUJA : 0)
+      : 0;
+  const buffLocal = local.equipo.esControladoPorJugador ? buffBruja : 0;
+  const buffVisitante = visitante.equipo.esControladoPorJugador ? buffBruja : 0;
+
   const ladoLocal: LadoPartido = {
     alineacion: local,
     ratio: (fuerzasLocal.ataque * FACTOR_LOCALIA) / fuerzasVisitante.defensa,
-    sesgo: esParejo ? (modificadores?.sesgoLocal ?? 0) : 0,
+    sesgo: (esParejo ? (modificadores?.sesgoLocal ?? 0) : 0) + buffLocal,
   };
   const ladoVisitante: LadoPartido = {
     alineacion: visitante,
     ratio: fuerzasVisitante.ataque / (fuerzasLocal.defensa * FACTOR_LOCALIA),
-    sesgo: esParejo ? (modificadores?.sesgoVisitante ?? 0) : 0,
+    sesgo: (esParejo ? (modificadores?.sesgoVisitante ?? 0) : 0) + buffVisitante,
   };
 
   const eventos: EventoPartido[] = [];

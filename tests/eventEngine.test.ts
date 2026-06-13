@@ -1,0 +1,308 @@
+// Tests de Fase 7 — Sistema de eventos (eventEngine).
+// Saves sintéticos mínimos para aislar disparadores, efectos y resolución de
+// opciones sin depender de los datos reales del mundo.
+
+import { describe, expect, it } from 'vitest';
+import { crearRng, type Rng } from '../src/engine/rng';
+import {
+  evaluarEventos,
+  aplicarEfecto,
+  crearMensajeDesdeEvento,
+  resolverElegirOpcion,
+  type ContextoEvento,
+} from '../src/engine/eventEngine';
+import type { Competicion, Equipo, MensajeInbox, SaveGame, ValorFlag } from '../src/domain/types';
+
+// ── Fábrica de datos sintéticos ───────────────────────────────────────────────
+
+function crearCompeticion(): Competicion {
+  return {
+    id: 'test-comp-2026',
+    nombre: 'Test Liga',
+    temporada: 2026,
+    nivel: 2,
+    formato: 'liga-unica',
+    cantidadEquipos: 4,
+    equipos: ['quilmes'],
+    ascenderA: 'primera-div-2027',
+    descenderA: 'primera-b-2027',
+    reglas: {
+      puntosVictoria: 3,
+      puntosEmpate: 1,
+      ascensos: [
+        { tipo: 'directo', cantidad: 2, descripcion: 'Ascenso directo' },
+        { tipo: 'reducido', cantidad: 1, descripcion: 'Reducido' },
+      ],
+      descensos: [{ tipo: 'tabla-anual', cantidad: 3, descripcion: 'Descenso' }],
+      criteriosDesempate: ['puntos', 'dif-gol', 'goles-favor', 'sorteo'],
+    },
+  };
+}
+
+function crearEquipoQuilmes(): Equipo {
+  return {
+    id: 'quilmes',
+    nombre: 'Quilmes',
+    nombreCorto: 'Quilmes',
+    estadio: 'Centenario',
+    colores: { primario: '#fff', secundario: '#0a2240' },
+    jugadores: [],
+    presupuesto: 500000,
+    reputacion: 55,
+    hinchada: 70,
+    categoriaActual: 'test-comp-2026',
+    esControladoPorJugador: true,
+  };
+}
+
+function crearSaveBase(flags: Record<string, ValorFlag> = {}): SaveGame {
+  const comp = crearCompeticion();
+  return {
+    version: '0.1.0',
+    seed: 'test-seed',
+    fechaCreacion: '2026-01-01T00:00:00.000Z',
+    temporadaActual: 2026,
+    jornadaActual: 0,
+    equipos: { quilmes: crearEquipoQuilmes() },
+    jugadores: {},
+    competiciones: { [comp.id]: comp },
+    partidos: {},
+    clubJugador: 'quilmes',
+    flags,
+    bandejaEntrada: [],
+    palmares: [],
+  };
+}
+
+/** RNG que fuerza chance()=true (p=1) pero mantiene pick() determinista por seed. */
+function rngForzado(seed = 'forzado'): Rng {
+  const base = crearRng(seed);
+  return { ...base, chance: () => true };
+}
+
+/** Contexto fuera de la mitad de torneo (AFA no puede disparar). */
+function contextoNeutro(rng: Rng = crearRng('x')): ContextoEvento {
+  return { jornada: 1, jornadasTotales: 10, rng };
+}
+
+// ── evaluarEventos: disparadores ──────────────────────────────────────────────
+
+describe('evaluarEventos — La Bruja', () => {
+  it('dispara "la-bruja" cuando temporadasSinAscender >= 3', () => {
+    const save = crearSaveBase({ temporadasSinAscender: 3 });
+    const disparos = evaluarEventos(save, contextoNeutro());
+
+    const bruja = disparos.find((d) => d.eventoId === 'la-bruja');
+    expect(bruja).toBeDefined();
+    expect(bruja!.opciones.length).toBe(2);
+  });
+
+  it('NO dispara "la-bruja" si ya tiene la flag de consumido (unaVezPorPartida)', () => {
+    const save = crearSaveBase({
+      temporadasSinAscender: 3,
+      'evento:la-bruja:consumido': true,
+    });
+    const disparos = evaluarEventos(save, contextoNeutro());
+
+    expect(disparos.find((d) => d.eventoId === 'la-bruja')).toBeUndefined();
+  });
+
+  it('dispara "la-bruja" también por finalesPerdidas >= 2', () => {
+    const save = crearSaveBase({ finalesPerdidas: 2 });
+    const disparos = evaluarEventos(save, contextoNeutro());
+    expect(disparos.find((d) => d.eventoId === 'la-bruja')).toBeDefined();
+  });
+
+  it('NO dispara "la-bruja" sin condiciones cumplidas', () => {
+    const save = crearSaveBase({ temporadasSinAscender: 1, finalesPerdidas: 1 });
+    const disparos = evaluarEventos(save, contextoNeutro());
+    expect(disparos.find((d) => d.eventoId === 'la-bruja')).toBeUndefined();
+  });
+});
+
+describe('evaluarEventos — La AFA', () => {
+  it('dispara "afa-cambia-reglas" en mitad de torneo con p forzado a 1', () => {
+    const save = crearSaveBase();
+    const ctx: ContextoEvento = { jornada: 5, jornadasTotales: 10, rng: rngForzado() };
+    const disparos = evaluarEventos(save, ctx);
+
+    const afa = disparos.find((d) => d.eventoId === 'afa-cambia-reglas');
+    expect(afa).toBeDefined();
+    expect(afa!.opciones).toHaveLength(0); // es impuesto, sin elección
+    expect(afa!.efectosInmediatos.some((e) => e.tipo === 'modConfigCompeticion')).toBe(true);
+  });
+
+  it('NO dispara "afa-cambia-reglas" fuera de la mitad de torneo', () => {
+    const save = crearSaveBase();
+    const ctx: ContextoEvento = { jornada: 4, jornadasTotales: 10, rng: rngForzado() };
+    const disparos = evaluarEventos(save, ctx);
+    expect(disparos.find((d) => d.eventoId === 'afa-cambia-reglas')).toBeUndefined();
+  });
+
+  it('determinismo: misma seed → mismo evento AFA elegido', () => {
+    const save = crearSaveBase();
+    const ctx1: ContextoEvento = { jornada: 5, jornadasTotales: 10, rng: rngForzado('det') };
+    const ctx2: ContextoEvento = { jornada: 5, jornadasTotales: 10, rng: rngForzado('det') };
+
+    const afa1 = evaluarEventos(save, ctx1).find((d) => d.eventoId === 'afa-cambia-reglas');
+    const afa2 = evaluarEventos(save, ctx2).find((d) => d.eventoId === 'afa-cambia-reglas');
+
+    expect(afa1).toBeDefined();
+    expect(afa2).toBeDefined();
+    expect(afa1!.cuerpoMensaje).toBe(afa2!.cuerpoMensaje);
+    expect(afa1!.efectosInmediatos).toEqual(afa2!.efectosInmediatos);
+  });
+});
+
+// ── aplicarEfecto ──────────────────────────────────────────────────────────────
+
+describe('aplicarEfecto', () => {
+  it('setFlag escribe correctamente en save.flags', () => {
+    const save = crearSaveBase();
+    const nuevo = aplicarEfecto(save, { tipo: 'setFlag', flag: 'maldicionBruja', valor: true });
+    expect(nuevo.flags.maldicionBruja).toBe(true);
+    // No muta el original
+    expect(save.flags.maldicionBruja).toBeUndefined();
+  });
+
+  it('modPresupuesto suma el delta al club del jugador', () => {
+    const save = crearSaveBase();
+    const nuevo = aplicarEfecto(save, { tipo: 'modPresupuesto', delta: -150000 });
+    expect(nuevo.equipos.quilmes.presupuesto).toBe(350000);
+  });
+
+  it('modConfigCompeticion suspende descensos en caliente', () => {
+    const save = crearSaveBase();
+    expect(save.competiciones['test-comp-2026'].reglas.descensos).toHaveLength(1);
+
+    const nuevo = aplicarEfecto(save, {
+      tipo: 'modConfigCompeticion',
+      cambioConfig: { suspenderDescensos: true },
+    });
+    expect(nuevo.competiciones['test-comp-2026'].reglas.descensos).toHaveLength(0);
+    // El original sigue intacto (pureza)
+    expect(save.competiciones['test-comp-2026'].reglas.descensos).toHaveLength(1);
+  });
+
+  it('modConfigCompeticion soloUnAscenso deja un único ascenso directo', () => {
+    const save = crearSaveBase();
+    const nuevo = aplicarEfecto(save, {
+      tipo: 'modConfigCompeticion',
+      cambioConfig: { soloUnAscenso: true },
+    });
+    const ascensos = nuevo.competiciones['test-comp-2026'].reglas.ascensos;
+    expect(ascensos).toHaveLength(1);
+    expect(ascensos[0].tipo).toBe('directo');
+    expect(ascensos[0].cantidad).toBe(1);
+  });
+
+  it('modConfigCompeticion ampliarCategoria aumenta cantidadEquipos', () => {
+    const save = crearSaveBase();
+    const nuevo = aplicarEfecto(save, {
+      tipo: 'modConfigCompeticion',
+      cambioConfig: { ampliarCategoria: 2 },
+    });
+    expect(nuevo.competiciones['test-comp-2026'].cantidadEquipos).toBe(6);
+  });
+
+  it('mostrarMensaje agrega un mensaje resuelto a la bandeja', () => {
+    const save = crearSaveBase();
+    const nuevo = aplicarEfecto(save, {
+      tipo: 'mostrarMensaje',
+      remitente: 'AFA',
+      titulo: 'Hola',
+      cuerpo: 'Mundo',
+    });
+    expect(nuevo.bandejaEntrada).toHaveLength(1);
+    expect(nuevo.bandejaEntrada[0].resuelto).toBe(true);
+    expect(nuevo.bandejaEntrada[0].titulo).toBe('Hola');
+  });
+});
+
+// ── crearMensajeDesdeEvento ─────────────────────────────────────────────────────
+
+describe('crearMensajeDesdeEvento', () => {
+  it('un evento con opciones queda sin resolver; uno impuesto queda resuelto', () => {
+    const save = crearSaveBase({ temporadasSinAscender: 3 });
+    const bruja = evaluarEventos(save, contextoNeutro())[0];
+    const mensaje = crearMensajeDesdeEvento(bruja, save);
+    expect(mensaje.resuelto).toBe(false);
+    expect(mensaje.opciones).toHaveLength(2);
+
+    const afa = evaluarEventos(crearSaveBase(), {
+      jornada: 5,
+      jornadasTotales: 10,
+      rng: rngForzado(),
+    }).find((d) => d.eventoId === 'afa-cambia-reglas')!;
+    const mensajeAfa = crearMensajeDesdeEvento(afa, crearSaveBase());
+    expect(mensajeAfa.resuelto).toBe(true);
+  });
+});
+
+// ── resolverElegirOpcion ────────────────────────────────────────────────────────
+
+describe('resolverElegirOpcion', () => {
+  function saveConMensajeBruja(): SaveGame {
+    const base = crearSaveBase({ temporadasSinAscender: 3 });
+    const bruja = evaluarEventos(base, contextoNeutro())[0];
+    const mensaje: MensajeInbox = crearMensajeDesdeEvento(bruja, base);
+    return { ...base, bandejaEntrada: [mensaje] };
+  }
+
+  it('aplica los efectos de la opción elegida (pagar a la bruja) y marca resuelto', () => {
+    const save = saveConMensajeBruja();
+    const mensajeId = save.bandejaEntrada[0].id;
+
+    const nuevo = resolverElegirOpcion(save, mensajeId, 0); // opción "Pagar"
+
+    expect(nuevo.flags.favorBruja).toBe(true);
+    expect(nuevo.equipos.quilmes.presupuesto).toBe(350000); // 500000 - 150000
+    const msg = nuevo.bandejaEntrada.find((m) => m.id === mensajeId)!;
+    expect(msg.resuelto).toBe(true);
+    expect(msg.leido).toBe(true);
+  });
+
+  it('la opción "no pagar" setea maldicionBruja y baja moral', () => {
+    const base = saveConMensajeBruja();
+    // Agregar un jugador para verificar la baja de moral
+    const save: SaveGame = {
+      ...base,
+      jugadores: {
+        j1: {
+          id: 'j1',
+          nombre: 'Tester',
+          posicion: 'DEL',
+          edad: 25,
+          dorsal: 9,
+          nacionalidad: 'ARG',
+          atributos: { ataque: 70, defensa: 40, pase: 60, fisico: 65, arquero: 1 },
+          moral: 70,
+          condicionFisica: 100,
+          lesionado: { activa: false, semanasRestantes: 0 },
+          contrato: { salarioSemanal: 1000, expiraTemporada: 2028 },
+          valorMercado: 100000,
+          statsTemporada: { partidos: 0, goles: 0, asistencias: 0, amarillas: 0, rojas: 0 },
+          esStatGenerado: true,
+        },
+      },
+      equipos: {
+        quilmes: { ...base.equipos.quilmes, jugadores: ['j1'] },
+      },
+    };
+    const mensajeId = save.bandejaEntrada[0].id;
+
+    const nuevo = resolverElegirOpcion(save, mensajeId, 1); // opción "No pagar"
+
+    expect(nuevo.flags.maldicionBruja).toBe(true);
+    expect(nuevo.flags.temporadasMaldito).toBe(3);
+    expect(nuevo.jugadores.j1.moral).toBe(62); // 70 - 8
+  });
+
+  it('es idempotente: un mensaje ya resuelto no vuelve a aplicar efectos', () => {
+    const save = saveConMensajeBruja();
+    const mensajeId = save.bandejaEntrada[0].id;
+    const unaVez = resolverElegirOpcion(save, mensajeId, 0);
+    const dosVeces = resolverElegirOpcion(unaVez, mensajeId, 0);
+    expect(dosVeces.equipos.quilmes.presupuesto).toBe(unaVez.equipos.quilmes.presupuesto);
+  });
+});

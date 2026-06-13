@@ -161,6 +161,101 @@ export interface MensajeInbox {
 
 export type ValorFlag = boolean | number | string;
 
+// ── Sistema de eventos — GDD §9 ───────────────────────────────────────────────
+// Eventos declarativos en data/events/events.json. El eventEngine los evalúa
+// tras cada jornada/temporada y, al disparar, escribe flags / finanzas / config
+// de competición. El motor de partido lee esos flags como modificadores: cero
+// acoplamiento entre el evento y la lógica del juego.
+
+export type TipoDisparador =
+  | 'temporadasSinAscender'
+  | 'finalesPerdidas'
+  | 'probabilidadPorTemporada'
+  | 'mitadDeTorneo'
+  | 'flag';
+
+export interface CondicionDisparador {
+  tipo: TipoDisparador;
+  /** Umbral (comparación >=) para disparadores sobre flags numéricas. */
+  valor?: number;
+  /** Probabilidad [0-1] para 'probabilidadPorTemporada' o gatillo de 'mitadDeTorneo'. */
+  probabilidad?: number;
+  /** Para tipo='flag': nombre de la flag que debe ser truthy. */
+  flagRequerida?: string;
+}
+
+export type TipoEfecto =
+  | 'setFlag'
+  | 'modPresupuesto'
+  | 'modMoralPlantel'
+  | 'modConfigCompeticion'
+  | 'mostrarMensaje';
+
+/** Mutaciones posibles sobre Competicion.reglas en caliente (evento AFA). */
+export interface CambioConfigCompeticion {
+  /** Suspende los descensos de la temporada (reglas.descensos = []). */
+  suspenderDescensos?: boolean;
+  /** Deja un solo ascenso directo y elimina el Reducido. */
+  soloUnAscenso?: boolean;
+  /** Amplía la categoría: cantidadEquipos += N. */
+  ampliarCategoria?: number;
+  /** Reemplaza los criterios de desempate. */
+  nuevoCriterioDesempate?: CriterioDesempate[];
+}
+
+export interface EfectoEvento {
+  tipo: TipoEfecto;
+  // setFlag
+  flag?: string;
+  valor?: ValorFlag;
+  // modPresupuesto (delta sobre presupuesto) / modMoralPlantel (delta sobre moral)
+  delta?: number;
+  // modConfigCompeticion
+  cambioConfig?: CambioConfigCompeticion;
+  // mostrarMensaje
+  remitente?: string;
+  titulo?: string;
+  cuerpo?: string;
+}
+
+export interface OpcionEvento {
+  etiqueta: string;
+  efectos: EfectoEvento[];
+}
+
+/** Variante de un evento-impuesto (sin elección): se elige una al azar al disparar. */
+export interface VarianteImpuesto {
+  cuerpoMensaje: string;
+  efectos: EfectoEvento[];
+}
+
+export interface DefinicionEvento {
+  id: string;
+  titulo: string;
+  remitente: string;
+  /** Dispara si CUALQUIERA de estas condiciones se cumple (OR). */
+  disparadores: CondicionDisparador[];
+  /** Si true, una vez disparado no vuelve a dispararse en toda la partida. */
+  unaVezPorPartida?: boolean;
+  cuerpoMensaje: string;
+  /** Opciones de decisión (eventos con elección, ej. la bruja). */
+  opciones: OpcionEvento[];
+  /** Variantes para eventos-impuesto sin elección (ej. AFA): se elige una al azar. */
+  variantesImpuesto?: VarianteImpuesto[];
+}
+
+/** Evento que efectivamente disparó: datos ya resueltos listos para la bandeja. */
+export interface DispararEvento {
+  eventoId: string;
+  titulo: string;
+  remitente: string;
+  cuerpoMensaje: string;
+  /** Opciones para la bandeja (vacío en eventos-impuesto). */
+  opciones: OpcionInbox[];
+  /** Efectos aplicados de inmediato (variante de impuesto + marca de consumido). */
+  efectosInmediatos: EfectoEvento[];
+}
+
 export interface SaveGame {
   version: string;
   seed: string; // para RNG determinista

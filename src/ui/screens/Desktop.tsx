@@ -48,6 +48,8 @@ export default function Desktop() {
   const comp = Object.values(save.competiciones)[0];
   const quilmesId = save.clubJugador;
 
+  const noLeidos = save.bandejaEntrada.filter((m) => !m.leido).length;
+
   const jornadasTotales = comp
     ? Math.max(
         ...Object.values(save.partidos)
@@ -235,6 +237,10 @@ export default function Desktop() {
         <button onClick={() => irA('tabla')}>TABLA</button>
         <button onClick={() => irA('finanzas')}>FINANZAS</button>
         <button onClick={() => irA('mercado')}>MERCADO</button>
+        <button className="btn-bandeja" onClick={() => irA('bandeja')}>
+          BANDEJA
+          {noLeidos > 0 && <span className="bandeja-badge">{noLeidos}</span>}
+        </button>
         <button onClick={() => irA('editor')}>EDITOR</button>
       </div>
 
