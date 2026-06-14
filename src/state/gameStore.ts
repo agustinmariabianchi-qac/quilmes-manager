@@ -161,16 +161,36 @@ function autosave(save: SaveGame): void {
   }
 }
 
+/**
+ * Migra saves viejos a las reglas/estructuras actuales (la competición se hornea
+ * dentro del save al crear la partida, así que un cambio en la data no llega a las
+ * partidas ya empezadas; lo arreglamos al cargar). Muta el save recibido.
+ */
+function migrarSave(save: SaveGame): SaveGame {
+  if (!save.tacticaJugador) save.tacticaJugador = { ...TACTICA_DEFAULT };
+  if (!save.cantera) save.cantera = {};
+  // Descenso simétrico por zona: convertir la vieja regla de tabla combinada
+  // (sin porZona) en una competición de zonas a "2 últimos de cada zona".
+  for (const comp of Object.values(save.competiciones)) {
+    if (!comp.zonaEquipos || comp.zonaEquipos.length < 2) continue;
+    for (const regla of comp.reglas.descensos) {
+      if ((regla.tipo === 'tabla-anual' || regla.tipo === 'directo') && !regla.porZona) {
+        regla.cantidad = 2;
+        regla.porZona = true;
+        regla.descripcion = 'Los 2 últimos de cada zona descienden a la Primera B / Federal A';
+      }
+    }
+  }
+  return save;
+}
+
 function cargarDesdeLocalStorage(): SaveGame | null {
   try {
     const raw = localStorage.getItem(LS_KEY);
     if (!raw) return null;
     const save = JSON.parse(raw) as SaveGame;
     if (Object.keys(save.partidos).length === 0) return null;
-    // Backfill de saves viejos sin táctica / cantera (compatibilidad)
-    if (!save.tacticaJugador) save.tacticaJugador = { ...TACTICA_DEFAULT };
-    if (!save.cantera) save.cantera = {};
-    return save;
+    return migrarSave(save);
   } catch {
     return null;
   }
@@ -483,10 +503,9 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   cargarSave: (save) => {
-    if (!save.tacticaJugador) save.tacticaJugador = { ...TACTICA_DEFAULT };
-    if (!save.cantera) save.cantera = {};
-    autosave(save);
-    set({ save, sesion: null });
+    const migrado = migrarSave(save);
+    autosave(migrado);
+    set({ save: migrado, sesion: null });
   },
 
   cargarDesdeLocalStorage: () => {
