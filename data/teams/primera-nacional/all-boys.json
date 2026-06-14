@@ -1,5 +1,5 @@
 {
-  "nota": "Generado proceduralmente (seed rivals-2026:all-boys). Rating objetivo: 67. Media real: 67.2.",
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 27 jugadores reales.",
   "equipo": {
     "id": "all-boys",
     "nombre": "All Boys",
@@ -11,25 +11,33 @@
       "secundario": "#000000"
     },
     "jugadores": [
-      "all-boys-marcelo-zarate",
-      "all-boys-rafael-suarez",
-      "all-boys-ezequiel-miranda",
-      "all-boys-carlos-mammana",
-      "all-boys-federico-cabrera",
-      "all-boys-alan-fazio",
-      "all-boys-alberto-blanco",
-      "all-boys-hugo-barrios",
-      "all-boys-gaston-benitez",
-      "all-boys-ramiro-pereyra",
-      "all-boys-valentin-rios",
-      "all-boys-jonathan-villalba",
-      "all-boys-agustin-ruiz",
-      "all-boys-german-leiva",
-      "all-boys-eduardo-nunez",
-      "all-boys-rodrigo-alvarez",
-      "all-boys-jonas-flores",
-      "all-boys-ezequiel-cabrera",
-      "all-boys-german-arancibia"
+      "all-boys-nicolas-carrizo",
+      "all-boys-alejo-rodriguez",
+      "all-boys-franco-quiroz",
+      "all-boys-hernan-grana",
+      "all-boys-gustavo-turraca",
+      "all-boys-ivan-zafarana",
+      "all-boys-tiago-pucciarelli",
+      "all-boys-emiliano-purita",
+      "all-boys-santiago-apa",
+      "all-boys-ricardo-blanco",
+      "all-boys-alejo-tabares",
+      "all-boys-lukas-ramil-sauer",
+      "all-boys-santiago-caceres",
+      "all-boys-thiago-calone",
+      "all-boys-ignacio-palacio",
+      "all-boys-axel-abet",
+      "all-boys-agustin-gallo",
+      "all-boys-yago-de-vito",
+      "all-boys-tomas-assenato",
+      "all-boys-alexis-melo",
+      "all-boys-matias-nouet",
+      "all-boys-juan-pablo-noce",
+      "all-boys-matias-rodriguez",
+      "all-boys-maximiliano-coronel",
+      "all-boys-nicolas-villagra",
+      "all-boys-brandon-lopez",
+      "all-boys-bruno-medina"
     ],
     "presupuesto": 400000,
     "reputacion": 52,
@@ -39,18 +47,18 @@
   },
   "jugadores": [
     {
-      "id": "all-boys-marcelo-zarate",
-      "nombre": "Marcelo Zárate",
+      "id": "all-boys-nicolas-carrizo",
+      "nombre": "Nicolas Carrizo",
       "posicion": "ARQ",
-      "edad": 19,
+      "edad": 31,
       "dorsal": 1,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 1,
-        "defensa": 75,
-        "pase": 72,
-        "fisico": 58,
-        "arquero": 67
+        "defensa": 71,
+        "pase": 69,
+        "fisico": 66,
+        "arquero": 68
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -59,10 +67,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1398,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 247896,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -70,155 +78,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "all-boys-rafael-suarez",
-      "nombre": "Rafael Suárez",
-      "posicion": "ARQ",
-      "edad": 29,
+      "id": "all-boys-alejo-rodriguez",
+      "nombre": "Alejo Rodríguez",
+      "posicion": "DEF",
+      "edad": 24,
       "dorsal": 2,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 1,
-        "defensa": 66,
-        "pase": 76,
-        "fisico": 75,
-        "arquero": 65
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1119,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 233560,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "all-boys-ezequiel-miranda",
-      "nombre": "Ezequiel Miranda",
-      "posicion": "DEF",
-      "edad": 26,
-      "dorsal": 3,
-      "nacionalidad": "ARG",
-      "atributos": {
         "ataque": 57,
-        "defensa": 74,
-        "pase": 61,
-        "fisico": 79,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1537,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 216824,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "all-boys-carlos-mammana",
-      "nombre": "Carlos Mammana",
-      "posicion": "DEF",
-      "edad": 19,
-      "dorsal": 4,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 71,
-        "defensa": 69,
-        "pase": 47,
-        "fisico": 73,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1229,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 211042,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "all-boys-federico-cabrera",
-      "nombre": "Federico Cabrera",
-      "posicion": "DEF",
-      "edad": 24,
-      "dorsal": 5,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 59,
-        "defensa": 78,
-        "pase": 53,
-        "fisico": 66,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1450,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 248775,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "all-boys-alan-fazio",
-      "nombre": "Alan Fazio",
-      "posicion": "DEF",
-      "edad": 18,
-      "dorsal": 6,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 43,
-        "defensa": 78,
-        "pase": 44,
+        "defensa": 72,
+        "pase": 60,
         "fisico": 72,
         "arquero": 1
       },
@@ -229,10 +101,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1409,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 198856,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -240,20 +112,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "all-boys-alberto-blanco",
-      "nombre": "Alberto Blanco",
+      "id": "all-boys-franco-quiroz",
+      "nombre": "Franco Quiróz",
       "posicion": "DEF",
-      "edad": 25,
-      "dorsal": 7,
+      "edad": 28,
+      "dorsal": 3,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 53,
-        "defensa": 71,
-        "pase": 57,
-        "fisico": 66,
+        "ataque": 55,
+        "defensa": 76,
+        "pase": 68,
+        "fisico": 77,
         "arquero": 1
       },
       "moral": 70,
@@ -263,10 +135,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1144,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 211344,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -274,18 +146,494 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "all-boys-hugo-barrios",
-      "nombre": "Hugo Barrios",
+      "id": "all-boys-hernan-grana",
+      "nombre": "Hernán Grana",
       "posicion": "DEF",
-      "edad": 26,
+      "edad": 32,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 62,
+        "defensa": 75,
+        "pase": 62,
+        "fisico": 85,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-gustavo-turraca",
+      "nombre": "Gustavo Turraca",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 65,
+        "pase": 68,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-ivan-zafarana",
+      "nombre": "Iván Zafarana",
+      "posicion": "DEF",
+      "edad": 24,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 79,
+        "pase": 68,
+        "fisico": 80,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-tiago-pucciarelli",
+      "nombre": "Tiago Pucciarelli",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 47,
+        "pase": 60,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-emiliano-purita",
+      "nombre": "Emiliano Purita",
+      "posicion": "DEF",
+      "edad": 30,
       "dorsal": 8,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 41,
-        "defensa": 72,
+        "ataque": 59,
+        "defensa": 73,
+        "pase": 68,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-santiago-apa",
+      "nombre": "Santiago Apa",
+      "posicion": "DEL",
+      "edad": 26,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 48,
+        "pase": 62,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-ricardo-blanco",
+      "nombre": "Ricardo Blanco",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 65,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 530000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-alejo-tabares",
+      "nombre": "Alejo Tabares",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 62,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-lukas-ramil-sauer",
+      "nombre": "Lukas Ramil Sauer",
+      "posicion": "ARQ",
+      "edad": 29,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 67,
+        "pase": 63,
+        "fisico": 63,
+        "arquero": 67
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-santiago-caceres",
+      "nombre": "Santiago Cáceres",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 68,
+        "pase": 73,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-thiago-calone",
+      "nombre": "Thiago Calone",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 66,
+        "pase": 67,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-ignacio-palacio",
+      "nombre": "Ignacio Palacio",
+      "posicion": "DEL",
+      "edad": 29,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 47,
+        "pase": 61,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-axel-abet",
+      "nombre": "Axel Abet",
+      "posicion": "MED",
+      "edad": 33,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 64,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-agustin-gallo",
+      "nombre": "Agustin Gallo",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 69,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-yago-de-vito",
+      "nombre": "Yago De Vito",
+      "posicion": "DEF",
+      "edad": 24,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 57,
+        "defensa": 76,
         "pase": 55,
         "fisico": 71,
         "arquero": 1
@@ -297,10 +645,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1309,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 225765,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -308,20 +656,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "all-boys-gaston-benitez",
-      "nombre": "Gastón Benítez",
+      "id": "all-boys-tomas-assenato",
+      "nombre": "Tomás Assenato",
       "posicion": "MED",
-      "edad": 18,
-      "dorsal": 9,
+      "edad": 28,
+      "dorsal": 19,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 57,
-        "defensa": 76,
-        "pase": 72,
-        "fisico": 61,
+        "ataque": 66,
+        "defensa": 61,
+        "pase": 74,
+        "fisico": 69,
         "arquero": 1
       },
       "moral": 70,
@@ -331,10 +679,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1287,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 244375,
+      "valorMercado": 240000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -342,189 +690,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "all-boys-ramiro-pereyra",
-      "nombre": "Ramiro Pereyra",
-      "posicion": "MED",
-      "edad": 18,
-      "dorsal": 10,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 68,
-        "defensa": 80,
-        "pase": 64,
-        "fisico": 73,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1227,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 257459,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "all-boys-valentin-rios",
-      "nombre": "Valentín Ríos",
-      "posicion": "MED",
-      "edad": 21,
-      "dorsal": 11,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 73,
-        "defensa": 67,
-        "pase": 63,
-        "fisico": 78,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1534,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 222898,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "all-boys-jonathan-villalba",
-      "nombre": "Jonathan Villalba",
-      "posicion": "MED",
-      "edad": 25,
-      "dorsal": 12,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 74,
-        "defensa": 68,
-        "pase": 69,
-        "fisico": 75,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1377,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 242459,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "all-boys-agustin-ruiz",
-      "nombre": "Agustín Ruiz",
-      "posicion": "MED",
-      "edad": 30,
-      "dorsal": 13,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 73,
-        "defensa": 50,
-        "pase": 63,
-        "fisico": 63,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 959,
-        "expiraTemporada": 2027
-      },
-      "valorMercado": 190523,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "all-boys-german-leiva",
-      "nombre": "Germán Leiva",
+      "id": "all-boys-alexis-melo",
+      "nombre": "Alexis Melo",
       "posicion": "MED",
       "edad": 29,
-      "dorsal": 14,
+      "dorsal": 20,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 62,
-        "defensa": 50,
-        "pase": 68,
-        "fisico": 79,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1436,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 233186,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "all-boys-eduardo-nunez",
-      "nombre": "Eduardo Núñez",
-      "posicion": "DEL",
-      "edad": 27,
-      "dorsal": 15,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 64,
-        "defensa": 50,
-        "pase": 62,
+        "ataque": 67,
+        "defensa": 62,
+        "pase": 74,
         "fisico": 71,
         "arquero": 1
       },
@@ -535,10 +713,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1351,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 197194,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -546,20 +724,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "all-boys-rodrigo-alvarez",
-      "nombre": "Rodrigo Álvarez",
+      "id": "all-boys-matias-nouet",
+      "nombre": "Matías Nouet",
       "posicion": "DEL",
-      "edad": 28,
-      "dorsal": 16,
+      "edad": 30,
+      "dorsal": 21,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 70,
-        "defensa": 53,
-        "pase": 53,
-        "fisico": 74,
+        "ataque": 75,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 77,
         "arquero": 1
       },
       "moral": 70,
@@ -569,10 +747,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1313,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 206056,
+      "valorMercado": 329000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -580,20 +758,54 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "all-boys-jonas-flores",
-      "nombre": "Jonás Flores",
-      "posicion": "DEL",
-      "edad": 19,
-      "dorsal": 17,
+      "id": "all-boys-juan-pablo-noce",
+      "nombre": "Juan Pablo Noce",
+      "posicion": "ARQ",
+      "edad": 25,
+      "dorsal": 22,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 68,
-        "defensa": 42,
-        "pase": 62,
-        "fisico": 70,
+        "ataque": 1,
+        "defensa": 76,
+        "pase": 73,
+        "fisico": 64,
+        "arquero": 70
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-matias-rodriguez",
+      "nombre": "Matías Rodríguez",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 62,
+        "pase": 70,
+        "fisico": 72,
         "arquero": 1
       },
       "moral": 70,
@@ -603,10 +815,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1131,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 200991,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -614,20 +826,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "all-boys-ezequiel-cabrera",
-      "nombre": "Ezequiel Cabrera",
-      "posicion": "DEL",
-      "edad": 20,
-      "dorsal": 18,
+      "id": "all-boys-maximiliano-coronel",
+      "nombre": "Maximiliano Coronel",
+      "posicion": "DEF",
+      "edad": 32,
+      "dorsal": 24,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 70,
-        "defensa": 45,
-        "pase": 66,
-        "fisico": 78,
+        "ataque": 58,
+        "defensa": 77,
+        "pase": 65,
+        "fisico": 75,
         "arquero": 1
       },
       "moral": 70,
@@ -637,10 +849,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1226,
-        "expiraTemporada": 2028
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 251207,
+      "valorMercado": 452000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -648,19 +860,53 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "all-boys-german-arancibia",
-      "nombre": "Germán Arancibia",
+      "id": "all-boys-nicolas-villagra",
+      "nombre": "Nicolás Villagra",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 25,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 65,
+        "defensa": 62,
+        "pase": 72,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-brandon-lopez",
+      "nombre": "Brandon López",
       "posicion": "DEL",
-      "edad": 18,
-      "dorsal": 19,
+      "edad": 30,
+      "dorsal": 26,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 73,
-        "defensa": 52,
-        "pase": 67,
+        "defensa": 46,
+        "pase": 60,
         "fisico": 74,
         "arquero": 1
       },
@@ -671,10 +917,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1170,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 228700,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -682,7 +928,41 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
+    },
+    {
+      "id": "all-boys-bruno-medina",
+      "nombre": "Bruno Medina",
+      "posicion": "DEL",
+      "edad": 21,
+      "dorsal": 27,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 53,
+        "pase": 66,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
     }
   ]
 }

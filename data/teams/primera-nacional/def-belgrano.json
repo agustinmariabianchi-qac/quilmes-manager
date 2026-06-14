@@ -1,5 +1,5 @@
 {
-  "nota": "Generado proceduralmente (seed rivals-2026:def-belgrano). Rating objetivo: 64. Media real: 64.3.",
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 23 jugadores reales.",
   "equipo": {
     "id": "def-belgrano",
     "nombre": "Defensores de Belgrano",
@@ -11,25 +11,29 @@
       "secundario": "#ffffff"
     },
     "jugadores": [
-      "def-belgrano-franco-arancibia",
-      "def-belgrano-alan-fernandez",
-      "def-belgrano-jonas-martinez",
-      "def-belgrano-agustin-correa",
-      "def-belgrano-pablo-molina",
-      "def-belgrano-jonathan-leyva",
-      "def-belgrano-sergio-ramirez",
-      "def-belgrano-brian-ruiz",
-      "def-belgrano-daniel-quiroga",
-      "def-belgrano-nahuel-mercado",
-      "def-belgrano-cristian-medina",
-      "def-belgrano-alan-nunez",
-      "def-belgrano-lautaro-morales",
-      "def-belgrano-claudio-medina",
-      "def-belgrano-ignacio-suarez",
-      "def-belgrano-jonas-navarro",
-      "def-belgrano-javier-ortiz",
-      "def-belgrano-franco-dominguez",
-      "def-belgrano-alan-fernandez-2"
+      "def-belgrano-alejandro-medina",
+      "def-belgrano-alan-perez",
+      "def-belgrano-fabian-sanchez",
+      "def-belgrano-diego-magallanes",
+      "def-belgrano-ignacio-gutierrez",
+      "def-belgrano-nicolas-vaquer",
+      "def-belgrano-ezequiel-aguirre",
+      "def-belgrano-juan-de-tomaso",
+      "def-belgrano-enzo-gonzalez",
+      "def-belgrano-agustin-benitez",
+      "def-belgrano-patricio-moyano",
+      "def-belgrano-nicolas-nocetti",
+      "def-belgrano-diego-garcia",
+      "def-belgrano-brian-gomez",
+      "def-belgrano-jonathan-dellarossa",
+      "def-belgrano-luis-jerez-silva",
+      "def-belgrano-leandro-ciccolini",
+      "def-belgrano-gonzalo-gamarra",
+      "def-belgrano-nicolas-borsotti",
+      "def-belgrano-gonzalo-aquilino",
+      "def-belgrano-juan-monteagudo",
+      "def-belgrano-ian-perez",
+      "def-belgrano-francisco-tcherkaski"
     ],
     "presupuesto": 260000,
     "reputacion": 44,
@@ -39,18 +43,18 @@
   },
   "jugadores": [
     {
-      "id": "def-belgrano-franco-arancibia",
-      "nombre": "Franco Arancibia",
+      "id": "def-belgrano-alejandro-medina",
+      "nombre": "Alejandro Medina",
       "posicion": "ARQ",
-      "edad": 28,
+      "edad": 29,
       "dorsal": 1,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 1,
-        "defensa": 65,
-        "pase": 71,
-        "fisico": 53,
-        "arquero": 64
+        "defensa": 80,
+        "pase": 73,
+        "fisico": 73,
+        "arquero": 75
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -59,10 +63,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1368,
-        "expiraTemporada": 2028
+        "salarioSemanal": 6210,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 206056,
+      "valorMercado": 621000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -70,21 +74,21 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "def-belgrano-alan-fernandez",
-      "nombre": "Alan Fernández",
-      "posicion": "ARQ",
-      "edad": 31,
+      "id": "def-belgrano-alan-perez",
+      "nombre": "Alan Pérez",
+      "posicion": "DEF",
+      "edad": 29,
       "dorsal": 2,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 1,
-        "defensa": 63,
-        "pase": 65,
-        "fisico": 75,
-        "arquero": 58
+        "ataque": 64,
+        "defensa": 78,
+        "pase": 67,
+        "fisico": 77,
+        "arquero": 1
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -93,10 +97,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1049,
-        "expiraTemporada": 2027
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 219842,
+      "valorMercado": 530000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -104,20 +108,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "def-belgrano-jonas-martinez",
-      "nombre": "Jonás Martínez",
+      "id": "def-belgrano-fabian-sanchez",
+      "nombre": "Fabián Sánchez",
       "posicion": "DEF",
-      "edad": 18,
+      "edad": 24,
       "dorsal": 3,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 60,
-        "defensa": 74,
-        "pase": 50,
-        "fisico": 59,
+        "ataque": 52,
+        "defensa": 70,
+        "pase": 60,
+        "fisico": 70,
         "arquero": 1
       },
       "moral": 70,
@@ -127,10 +131,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 996,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 211964,
+      "valorMercado": 127000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -138,154 +142,18 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "def-belgrano-agustin-correa",
-      "nombre": "Agustín Correa",
+      "id": "def-belgrano-diego-magallanes",
+      "nombre": "Diego Magallanes",
       "posicion": "DEF",
-      "edad": 22,
+      "edad": 30,
       "dorsal": 4,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 57,
-        "defensa": 74,
-        "pase": 50,
-        "fisico": 64,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1386,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 215669,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "def-belgrano-pablo-molina",
-      "nombre": "Pablo Molina",
-      "posicion": "DEF",
-      "edad": 31,
-      "dorsal": 5,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 68,
-        "defensa": 64,
-        "pase": 67,
-        "fisico": 69,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1271,
-        "expiraTemporada": 2027
-      },
-      "valorMercado": 206816,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "def-belgrano-jonathan-leyva",
-      "nombre": "Jonathan Leyva",
-      "posicion": "DEF",
-      "edad": 28,
-      "dorsal": 6,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 60,
-        "defensa": 68,
-        "pase": 51,
-        "fisico": 68,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1384,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 201446,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "def-belgrano-sergio-ramirez",
-      "nombre": "Sergio Ramírez",
-      "posicion": "DEF",
-      "edad": 22,
-      "dorsal": 7,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 55,
-        "defensa": 67,
-        "pase": 55,
-        "fisico": 65,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1231,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 194116,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "def-belgrano-brian-ruiz",
-      "nombre": "Brian Ruiz",
-      "posicion": "DEF",
-      "edad": 28,
-      "dorsal": 8,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 35,
-        "defensa": 75,
+        "ataque": 58,
+        "defensa": 73,
         "pase": 62,
         "fisico": 70,
         "arquero": 1
@@ -297,10 +165,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1491,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 222195,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -308,20 +176,156 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "def-belgrano-daniel-quiroga",
-      "nombre": "Daniel Quiroga",
+      "id": "def-belgrano-ignacio-gutierrez",
+      "nombre": "Ignacio Gutiérrez",
       "posicion": "MED",
-      "edad": 18,
+      "edad": 28,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 64,
+        "pase": 71,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "def-belgrano-nicolas-vaquer",
+      "nombre": "Nicolás Vaquer",
+      "posicion": "DEF",
+      "edad": 22,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 57,
+        "defensa": 73,
+        "pase": 62,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "def-belgrano-ezequiel-aguirre",
+      "nombre": "Ezequiel Aguirre",
+      "posicion": "DEL",
+      "edad": 33,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 75,
+        "defensa": 51,
+        "pase": 66,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "def-belgrano-juan-de-tomaso",
+      "nombre": "Juan De Tomaso",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 70,
+        "pase": 71,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "def-belgrano-enzo-gonzalez",
+      "nombre": "Enzo González",
+      "posicion": "DEL",
+      "edad": 24,
       "dorsal": 9,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 74,
         "defensa": 54,
-        "pase": 70,
-        "fisico": 65,
+        "pase": 67,
+        "fisico": 75,
         "arquero": 1
       },
       "moral": 70,
@@ -331,10 +335,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1100,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 236574,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -342,20 +346,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "def-belgrano-nahuel-mercado",
-      "nombre": "Nahuel Mercado",
-      "posicion": "MED",
-      "edad": 22,
+      "id": "def-belgrano-agustin-benitez",
+      "nombre": "Agustín Benítez",
+      "posicion": "DEL",
+      "edad": 24,
       "dorsal": 10,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 71,
-        "defensa": 62,
-        "pase": 61,
-        "fisico": 67,
+        "ataque": 76,
+        "defensa": 47,
+        "pase": 60,
+        "fisico": 73,
         "arquero": 1
       },
       "moral": 70,
@@ -365,10 +369,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1418,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 211482,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -376,20 +380,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "def-belgrano-cristian-medina",
-      "nombre": "Cristian Medina",
-      "posicion": "MED",
-      "edad": 27,
+      "id": "def-belgrano-patricio-moyano",
+      "nombre": "Patricio Moyano",
+      "posicion": "DEL",
+      "edad": 28,
       "dorsal": 11,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 64,
-        "defensa": 46,
-        "pase": 69,
-        "fisico": 58,
+        "ataque": 70,
+        "defensa": 51,
+        "pase": 61,
+        "fisico": 74,
         "arquero": 1
       },
       "moral": 70,
@@ -399,10 +403,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1209,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 189118,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -410,19 +414,257 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "def-belgrano-alan-nunez",
-      "nombre": "Alan Núñez",
-      "posicion": "MED",
-      "edad": 18,
+      "id": "def-belgrano-nicolas-nocetti",
+      "nombre": "Nicolas Nocetti",
+      "posicion": "ARQ",
+      "edad": 28,
       "dorsal": 12,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 65,
-        "defensa": 56,
-        "pase": 62,
+        "ataque": 1,
+        "defensa": 70,
+        "pase": 67,
+        "fisico": 68,
+        "arquero": 70
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "def-belgrano-diego-garcia",
+      "nombre": "Diego García",
+      "posicion": "MED",
+      "edad": 34,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 76,
+        "defensa": 68,
+        "pase": 78,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "def-belgrano-brian-gomez",
+      "nombre": "Brian Gomez",
+      "posicion": "DEL",
+      "edad": 26,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 81,
+        "defensa": 54,
+        "pase": 67,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "def-belgrano-jonathan-dellarossa",
+      "nombre": "Jonathan Dellarossa",
+      "posicion": "DEL",
+      "edad": 28,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 50,
+        "pase": 66,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "def-belgrano-luis-jerez-silva",
+      "nombre": "Luis Jerez Silva",
+      "posicion": "MED",
+      "edad": 34,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 68,
+        "pase": 73,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "def-belgrano-leandro-ciccolini",
+      "nombre": "Leandro Ciccolini",
+      "posicion": "DEL",
+      "edad": 28,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 47,
+        "pase": 63,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "def-belgrano-gonzalo-gamarra",
+      "nombre": "Gonzalo Gamarra",
+      "posicion": "DEF",
+      "edad": 26,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 53,
+        "defensa": 74,
+        "pase": 59,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "def-belgrano-nicolas-borsotti",
+      "nombre": "Nicolas Borsotti",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 65,
+        "pase": 64,
         "fisico": 68,
         "arquero": 1
       },
@@ -433,10 +675,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1201,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 201961,
+      "valorMercado": 127000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -444,190 +686,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "def-belgrano-lautaro-morales",
-      "nombre": "Lautaro Morales",
-      "posicion": "MED",
-      "edad": 25,
-      "dorsal": 13,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 58,
-        "defensa": 52,
-        "pase": 70,
-        "fisico": 69,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1102,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 211950,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "def-belgrano-claudio-medina",
-      "nombre": "Claudio Medina",
-      "posicion": "MED",
-      "edad": 26,
-      "dorsal": 14,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 72,
-        "defensa": 57,
-        "pase": 64,
-        "fisico": 66,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1071,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 240226,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "def-belgrano-ignacio-suarez",
-      "nombre": "Ignacio Suárez",
+      "id": "def-belgrano-gonzalo-aquilino",
+      "nombre": "Gonzalo Aquilino",
       "posicion": "DEL",
-      "edad": 21,
-      "dorsal": 15,
+      "edad": 30,
+      "dorsal": 20,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 64,
-        "defensa": 63,
-        "pase": 63,
-        "fisico": 65,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1335,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 221733,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "def-belgrano-jonas-navarro",
-      "nombre": "Jonás Navarro",
-      "posicion": "DEL",
-      "edad": 24,
-      "dorsal": 16,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 66,
-        "defensa": 55,
-        "pase": 54,
-        "fisico": 61,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1210,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 199941,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "def-belgrano-javier-ortiz",
-      "nombre": "Javier Ortiz",
-      "posicion": "DEL",
-      "edad": 21,
-      "dorsal": 17,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 65,
-        "defensa": 48,
-        "pase": 62,
-        "fisico": 83,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1393,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 213046,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "def-belgrano-franco-dominguez",
-      "nombre": "Franco Domínguez",
-      "posicion": "DEL",
-      "edad": 28,
-      "dorsal": 18,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 66,
+        "ataque": 71,
         "defensa": 53,
-        "pase": 66,
-        "fisico": 62,
+        "pase": 63,
+        "fisico": 73,
         "arquero": 1
       },
       "moral": 70,
@@ -637,10 +709,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1428,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 226349,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -648,20 +720,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "def-belgrano-alan-fernandez-2",
-      "nombre": "Alan Fernández",
-      "posicion": "DEL",
-      "edad": 21,
-      "dorsal": 19,
+      "id": "def-belgrano-juan-monteagudo",
+      "nombre": "Juan Monteagudo",
+      "posicion": "DEF",
+      "edad": 30,
+      "dorsal": 21,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 75,
-        "defensa": 45,
-        "pase": 62,
-        "fisico": 66,
+        "ataque": 54,
+        "defensa": 77,
+        "pase": 58,
+        "fisico": 81,
         "arquero": 1
       },
       "moral": 70,
@@ -671,10 +743,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1092,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 203309,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -682,7 +754,75 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
+    },
+    {
+      "id": "def-belgrano-ian-perez",
+      "nombre": "Ian Pérez",
+      "posicion": "DEF",
+      "edad": 27,
+      "dorsal": 22,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 79,
+        "pase": 68,
+        "fisico": 81,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 7280,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 728000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "def-belgrano-francisco-tcherkaski",
+      "nombre": "Francisco Tcherkaski",
+      "posicion": "DEL",
+      "edad": 21,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 79,
+        "defensa": 53,
+        "pase": 71,
+        "fisico": 81,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 530000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
     }
   ]
 }

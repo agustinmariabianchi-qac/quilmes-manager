@@ -1,0 +1,1003 @@
+{
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 28 jugadores reales.",
+  "equipo": {
+    "id": "san-martin-t",
+    "nombre": "San Martín de Tucumán",
+    "nombreCorto": "San Martín T.",
+    "apodo": "El Santo",
+    "estadio": "Estadio San Martín",
+    "colores": {
+      "primario": "#cc0000",
+      "secundario": "#ffffff"
+    },
+    "jugadores": [
+      "san-martin-t-dario-sand",
+      "san-martin-t-nicolas-ferreyra",
+      "san-martin-t-lucas-diarte",
+      "san-martin-t-victor-salazar",
+      "san-martin-t-laureano-rodriguez",
+      "san-martin-t-ezequiel-parnisari",
+      "san-martin-t-lautaro-ovando",
+      "san-martin-t-kevin-lopez",
+      "san-martin-t-facundo-pons",
+      "san-martin-t-nicolas-eduardo-castro",
+      "san-martin-t-alan-cisnero",
+      "san-martin-t-juan-jaime",
+      "san-martin-t-gonzalo-gutierrez",
+      "san-martin-t-guillermo-rodriguez",
+      "san-martin-t-diego-diellos",
+      "san-martin-t-jorge-juarez",
+      "san-martin-t-thiago-penalba",
+      "san-martin-t-nahuel-gallardo",
+      "san-martin-t-elias-lopez",
+      "san-martin-t-jesus-soraire",
+      "san-martin-t-luciano-ferreyra",
+      "san-martin-t-nahuel-manganelli",
+      "san-martin-t-benjamin-borasi",
+      "san-martin-t-gonzalo-rodriguez",
+      "san-martin-t-santiago-brinone",
+      "san-martin-t-nicolas-moreno",
+      "san-martin-t-luca-arfaras",
+      "san-martin-t-matias-garcia"
+    ],
+    "presupuesto": 330000,
+    "reputacion": 53,
+    "hinchada": 58,
+    "categoriaActual": "primera-nacional-2026",
+    "esControladoPorJugador": false
+  },
+  "jugadores": [
+    {
+      "id": "san-martin-t-dario-sand",
+      "nombre": "Darío Sand",
+      "posicion": "ARQ",
+      "edad": 34,
+      "dorsal": 1,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 70,
+        "fisico": 68,
+        "arquero": 73
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-nicolas-ferreyra",
+      "nombre": "Nicolás Ferreyra",
+      "posicion": "DEF",
+      "edad": 34,
+      "dorsal": 2,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 76,
+        "pase": 63,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 386000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-lucas-diarte",
+      "nombre": "Lucas Diarte",
+      "posicion": "DEF",
+      "edad": 27,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 80,
+        "pase": 65,
+        "fisico": 80,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 530000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-victor-salazar",
+      "nombre": "Víctor Salazar",
+      "posicion": "DEF",
+      "edad": 32,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 77,
+        "pase": 57,
+        "fisico": 80,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-laureano-rodriguez",
+      "nombre": "Laureano Rodriguez",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 62,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-ezequiel-parnisari",
+      "nombre": "Ezequiel Parnisari",
+      "posicion": "DEF",
+      "edad": 31,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 59,
+        "defensa": 78,
+        "pase": 66,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 386000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-lautaro-ovando",
+      "nombre": "Lautaro Ovando",
+      "posicion": "DEL",
+      "edad": 20,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 52,
+        "pase": 59,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-kevin-lopez",
+      "nombre": "Kevin Lopez",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 65,
+        "pase": 80,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 530000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-facundo-pons",
+      "nombre": "Facundo Pons",
+      "posicion": "DEL",
+      "edad": 28,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 75,
+        "defensa": 53,
+        "pase": 66,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-nicolas-eduardo-castro",
+      "nombre": "Nicolás Eduardo Castro",
+      "posicion": "MED",
+      "edad": 31,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 64,
+        "pase": 80,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-alan-cisnero",
+      "nombre": "Alan Cisnero",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 66,
+        "pase": 70,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-juan-jaime",
+      "nombre": "Juan Jaime",
+      "posicion": "ARQ",
+      "edad": 28,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 71,
+        "pase": 65,
+        "fisico": 66,
+        "arquero": 69
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-gonzalo-gutierrez",
+      "nombre": "Gonzalo Gutierrez",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 61,
+        "pase": 68,
+        "fisico": 66,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-guillermo-rodriguez",
+      "nombre": "Guillermo Rodríguez",
+      "posicion": "DEF",
+      "edad": 26,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 66,
+        "pase": 57,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1080,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 108000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-diego-diellos",
+      "nombre": "Diego Diellos",
+      "posicion": "DEL",
+      "edad": 28,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 56,
+        "pase": 60,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-jorge-juarez",
+      "nombre": "Jorge Juarez",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 69,
+        "pase": 61,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-thiago-penalba",
+      "nombre": "Thiago Peñalba",
+      "posicion": "DEF",
+      "edad": 29,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 70,
+        "pase": 55,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-nahuel-gallardo",
+      "nombre": "Nahuel Gallardo",
+      "posicion": "DEF",
+      "edad": 24,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 77,
+        "pase": 64,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-elias-lopez",
+      "nombre": "Elías López",
+      "posicion": "DEF",
+      "edad": 27,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 59,
+        "defensa": 78,
+        "pase": 66,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-jesus-soraire",
+      "nombre": "Jesús Soraire",
+      "posicion": "MED",
+      "edad": 32,
+      "dorsal": 20,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 78,
+        "defensa": 66,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 530000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-luciano-ferreyra",
+      "nombre": "Luciano Ferreyra",
+      "posicion": "MED",
+      "edad": 21,
+      "dorsal": 21,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 62,
+        "pase": 72,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-nahuel-manganelli",
+      "nombre": "Nahuel Manganelli",
+      "posicion": "ARQ",
+      "edad": 24,
+      "dorsal": 22,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 72,
+        "pase": 69,
+        "fisico": 65,
+        "arquero": 67
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-benjamin-borasi",
+      "nombre": "Benjamín Borasi",
+      "posicion": "MED",
+      "edad": 34,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 60,
+        "pase": 73,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-gonzalo-rodriguez",
+      "nombre": "Gonzalo Rodríguez",
+      "posicion": "DEL",
+      "edad": 35,
+      "dorsal": 24,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 79,
+        "defensa": 58,
+        "pase": 64,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-santiago-brinone",
+      "nombre": "Santiago Briñone",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 25,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 67,
+        "pase": 74,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-nicolas-moreno",
+      "nombre": "Nicolas Moreno",
+      "posicion": "DEL",
+      "edad": 24,
+      "dorsal": 26,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 57,
+        "pase": 68,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-luca-arfaras",
+      "nombre": "Luca Arfaras",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 27,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 49,
+        "pase": 65,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-t-matias-garcia",
+      "nombre": "Matías García",
+      "posicion": "MED",
+      "edad": 35,
+      "dorsal": 28,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 66,
+        "pase": 78,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    }
+  ]
+}

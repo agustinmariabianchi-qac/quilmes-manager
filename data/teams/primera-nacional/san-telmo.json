@@ -1,5 +1,5 @@
 {
-  "nota": "Generado proceduralmente (seed rivals-2026:san-telmo). Rating objetivo: 62. Media real: 61.2.",
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 27 jugadores reales.",
   "equipo": {
     "id": "san-telmo",
     "nombre": "San Telmo",
@@ -11,25 +11,33 @@
       "secundario": "#000000"
     },
     "jugadores": [
-      "san-telmo-kevin-romero",
-      "san-telmo-jorge-leyva",
-      "san-telmo-mauro-pereyra",
-      "san-telmo-alan-nunez",
-      "san-telmo-fernando-insua",
-      "san-telmo-mauro-rojo",
-      "san-telmo-franco-aguirre",
-      "san-telmo-mauro-munoz",
-      "san-telmo-damian-gutierrez",
-      "san-telmo-tomas-tevez",
-      "san-telmo-maximiliano-poblete",
-      "san-telmo-alberto-barrios",
-      "san-telmo-federico-diaz",
-      "san-telmo-agustin-ibanez",
-      "san-telmo-ignacio-ramirez",
-      "san-telmo-ivan-herrera",
-      "san-telmo-rafael-correa",
-      "san-telmo-facundo-romero",
-      "san-telmo-alberto-riquelme"
+      "san-telmo-joaquin-enrico",
+      "san-telmo-leonel-pollacchi",
+      "san-telmo-gabriel-paredes",
+      "san-telmo-facundo-roncaglia",
+      "san-telmo-elias-britez",
+      "san-telmo-fabian-henriquez",
+      "san-telmo-renzo-uriburu",
+      "san-telmo-javier-iritier",
+      "san-telmo-franco-tisera",
+      "san-telmo-elias-peralta",
+      "san-telmo-martin-batallini",
+      "san-telmo-gabriel-ratalin",
+      "san-telmo-jeronimo-porto",
+      "san-telmo-ian-pardo",
+      "san-telmo-matias-salerno",
+      "san-telmo-lucas-baldunciel",
+      "san-telmo-inaki-larthirigoyen",
+      "san-telmo-carlos-casas-sanchez",
+      "san-telmo-juan-ignacio-motroni",
+      "san-telmo-roman-gamarra",
+      "san-telmo-matias-laba",
+      "san-telmo-cristian-nunez",
+      "san-telmo-emanuel-diaz",
+      "san-telmo-martin-gonzalez",
+      "san-telmo-matias-ledesma",
+      "san-telmo-joel-gonzalez",
+      "san-telmo-juan-cruz-zurbriggen"
     ],
     "presupuesto": 200000,
     "reputacion": 40,
@@ -39,18 +47,18 @@
   },
   "jugadores": [
     {
-      "id": "san-telmo-kevin-romero",
-      "nombre": "Kevin Romero",
+      "id": "san-telmo-joaquin-enrico",
+      "nombre": "Joaquin Enrico",
       "posicion": "ARQ",
-      "edad": 27,
+      "edad": 24,
       "dorsal": 1,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 1,
-        "defensa": 64,
-        "pase": 56,
-        "fisico": 64,
-        "arquero": 56
+        "defensa": 66,
+        "pase": 66,
+        "fisico": 65,
+        "arquero": 70
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -59,10 +67,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1243,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 225354,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -70,21 +78,21 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-telmo-jorge-leyva",
-      "nombre": "Jorge Leyva",
-      "posicion": "ARQ",
-      "edad": 20,
+      "id": "san-telmo-leonel-pollacchi",
+      "nombre": "Leonel Pollacchi",
+      "posicion": "DEF",
+      "edad": 24,
       "dorsal": 2,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 1,
-        "defensa": 63,
-        "pase": 71,
-        "fisico": 68,
-        "arquero": 64
+        "ataque": 57,
+        "defensa": 71,
+        "pase": 61,
+        "fisico": 72,
+        "arquero": 1
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -93,10 +101,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1439,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 200910,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -104,20 +112,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-telmo-mauro-pereyra",
-      "nombre": "Mauro Pereyra",
+      "id": "san-telmo-gabriel-paredes",
+      "nombre": "Gabriel Paredes",
       "posicion": "DEF",
-      "edad": 26,
+      "edad": 25,
       "dorsal": 3,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 37,
-        "defensa": 70,
-        "pase": 53,
-        "fisico": 65,
+        "ataque": 55,
+        "defensa": 71,
+        "pase": 61,
+        "fisico": 72,
         "arquero": 1
       },
       "moral": 70,
@@ -127,10 +135,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1006,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 209685,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -138,20 +146,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-telmo-alan-nunez",
-      "nombre": "Alan Núñez",
+      "id": "san-telmo-facundo-roncaglia",
+      "nombre": "Facundo Roncaglia",
       "posicion": "DEF",
-      "edad": 28,
+      "edad": 33,
       "dorsal": 4,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 53,
-        "defensa": 59,
-        "pase": 51,
-        "fisico": 64,
+        "ataque": 58,
+        "defensa": 79,
+        "pase": 69,
+        "fisico": 79,
         "arquero": 1
       },
       "moral": 70,
@@ -161,10 +169,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1173,
-        "expiraTemporada": 2028
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 192184,
+      "valorMercado": 530000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -172,20 +180,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-telmo-fernando-insua",
-      "nombre": "Fernando Insua",
-      "posicion": "DEF",
-      "edad": 28,
+      "id": "san-telmo-elias-britez",
+      "nombre": "Elías Brítez",
+      "posicion": "MED",
+      "edad": 23,
       "dorsal": 5,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 42,
-        "defensa": 63,
-        "pase": 58,
-        "fisico": 68,
+        "ataque": 69,
+        "defensa": 67,
+        "pase": 68,
+        "fisico": 75,
         "arquero": 1
       },
       "moral": 70,
@@ -195,10 +203,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 986,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
       },
-      "valorMercado": 188377,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -206,20 +214,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-telmo-mauro-rojo",
-      "nombre": "Mauro Rojo",
-      "posicion": "DEF",
+      "id": "san-telmo-fabian-henriquez",
+      "nombre": "Fabián Henríquez",
+      "posicion": "MED",
       "edad": 27,
       "dorsal": 6,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 49,
-        "defensa": 62,
-        "pase": 55,
-        "fisico": 57,
+        "ataque": 72,
+        "defensa": 68,
+        "pase": 73,
+        "fisico": 78,
         "arquero": 1
       },
       "moral": 70,
@@ -229,10 +237,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1225,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 200784,
+      "valorMercado": 329000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -240,20 +248,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-telmo-franco-aguirre",
-      "nombre": "Franco Aguirre",
-      "posicion": "DEF",
-      "edad": 26,
+      "id": "san-telmo-renzo-uriburu",
+      "nombre": "Renzo Uriburu",
+      "posicion": "MED",
+      "edad": 24,
       "dorsal": 7,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 48,
-        "defensa": 64,
-        "pase": 53,
-        "fisico": 67,
+        "ataque": 73,
+        "defensa": 59,
+        "pase": 70,
+        "fisico": 72,
         "arquero": 1
       },
       "moral": 70,
@@ -263,10 +271,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1006,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 204698,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -274,121 +282,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-telmo-mauro-munoz",
-      "nombre": "Mauro Muñoz",
-      "posicion": "DEF",
-      "edad": 24,
+      "id": "san-telmo-javier-iritier",
+      "nombre": "Javier Iritier",
+      "posicion": "DEL",
+      "edad": 30,
       "dorsal": 8,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 46,
-        "defensa": 61,
-        "pase": 60,
-        "fisico": 68,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1392,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 218160,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "san-telmo-damian-gutierrez",
-      "nombre": "Damián Gutiérrez",
-      "posicion": "MED",
-      "edad": 18,
-      "dorsal": 9,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 64,
+        "ataque": 77,
         "defensa": 53,
-        "pase": 71,
-        "fisico": 68,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1467,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 217494,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "san-telmo-tomas-tevez",
-      "nombre": "Tomás Tevez",
-      "posicion": "MED",
-      "edad": 30,
-      "dorsal": 10,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 59,
-        "defensa": 48,
-        "pase": 58,
-        "fisico": 80,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 922,
-        "expiraTemporada": 2027
-      },
-      "valorMercado": 184312,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "san-telmo-maximiliano-poblete",
-      "nombre": "Maximiliano Poblete",
-      "posicion": "MED",
-      "edad": 18,
-      "dorsal": 11,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 62,
-        "defensa": 51,
-        "pase": 58,
+        "pase": 63,
         "fisico": 74,
         "arquero": 1
       },
@@ -399,10 +305,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1214,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 202285,
+      "valorMercado": 329000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -410,21 +316,123 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-telmo-alberto-barrios",
-      "nombre": "Alberto Barrios",
+      "id": "san-telmo-franco-tisera",
+      "nombre": "Franco Tisera",
+      "posicion": "DEL",
+      "edad": 35,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 53,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-telmo-elias-peralta",
+      "nombre": "Elias Peralta",
       "posicion": "MED",
-      "edad": 18,
+      "edad": 26,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 61,
+        "pase": 70,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-telmo-martin-batallini",
+      "nombre": "Martín Batallini",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 77,
+        "defensa": 52,
+        "pase": 65,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-telmo-gabriel-ratalin",
+      "nombre": "Gabriel Ratalín",
+      "posicion": "ARQ",
+      "edad": 35,
       "dorsal": 12,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 56,
-        "defensa": 58,
-        "pase": 61,
-        "fisico": 66,
-        "arquero": 1
+        "ataque": 1,
+        "defensa": 72,
+        "pase": 64,
+        "fisico": 67,
+        "arquero": 69
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -433,10 +441,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1276,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 204494,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -444,189 +452,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-telmo-federico-diaz",
-      "nombre": "Federico Díaz",
-      "posicion": "MED",
-      "edad": 25,
+      "id": "san-telmo-jeronimo-porto",
+      "nombre": "Jeronimo Porto",
+      "posicion": "DEL",
+      "edad": 26,
       "dorsal": 13,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 57,
-        "defensa": 60,
+        "ataque": 73,
+        "defensa": 50,
         "pase": 63,
-        "fisico": 63,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1028,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 189491,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "san-telmo-agustin-ibanez",
-      "nombre": "Agustín Ibáñez",
-      "posicion": "MED",
-      "edad": 25,
-      "dorsal": 14,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 68,
-        "defensa": 66,
-        "pase": 52,
-        "fisico": 67,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 962,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 201644,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "san-telmo-ignacio-ramirez",
-      "nombre": "Ignacio Ramírez",
-      "posicion": "DEL",
-      "edad": 21,
-      "dorsal": 15,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 72,
-        "defensa": 48,
-        "pase": 51,
-        "fisico": 70,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1461,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 235542,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "san-telmo-ivan-herrera",
-      "nombre": "Iván Herrera",
-      "posicion": "DEL",
-      "edad": 24,
-      "dorsal": 16,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 66,
-        "defensa": 39,
-        "pase": 40,
-        "fisico": 70,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 985,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 221291,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "san-telmo-rafael-correa",
-      "nombre": "Rafael Correa",
-      "posicion": "DEL",
-      "edad": 18,
-      "dorsal": 17,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 67,
-        "defensa": 44,
-        "pase": 46,
-        "fisico": 62,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1069,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 197711,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "san-telmo-facundo-romero",
-      "nombre": "Facundo Romero",
-      "posicion": "DEL",
-      "edad": 29,
-      "dorsal": 18,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 68,
-        "defensa": 41,
-        "pase": 46,
         "fisico": 71,
         "arquero": 1
       },
@@ -637,10 +475,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 968,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 198971,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -648,19 +486,359 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-telmo-alberto-riquelme",
-      "nombre": "Alberto Riquelme",
+      "id": "san-telmo-ian-pardo",
+      "nombre": "Ian Pardo",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 61,
+        "pase": 69,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-telmo-matias-salerno",
+      "nombre": "Matías Salerno",
       "posicion": "DEL",
-      "edad": 18,
+      "edad": 24,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 50,
+        "pase": 62,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-telmo-lucas-baldunciel",
+      "nombre": "Lucas Baldunciel",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 77,
+        "defensa": 48,
+        "pase": 66,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-telmo-inaki-larthirigoyen",
+      "nombre": "Iñaki Larthirigoyen",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 46,
+        "pase": 59,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-telmo-carlos-casas-sanchez",
+      "nombre": "Carlos Casas Sanchez",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 52,
+        "defensa": 71,
+        "pase": 61,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-telmo-juan-ignacio-motroni",
+      "nombre": "Juan Ignacio Motroni",
+      "posicion": "DEF",
+      "edad": 29,
       "dorsal": 19,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 65,
-        "defensa": 39,
-        "pase": 53,
+        "ataque": 58,
+        "defensa": 68,
+        "pase": 61,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-telmo-roman-gamarra",
+      "nombre": "Román Gamarra",
+      "posicion": "MED",
+      "edad": 30,
+      "dorsal": 20,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 62,
+        "pase": 68,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-telmo-matias-laba",
+      "nombre": "Matías Laba",
+      "posicion": "MED",
+      "edad": 33,
+      "dorsal": 21,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 69,
+        "pase": 77,
+        "fisico": 80,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-telmo-cristian-nunez",
+      "nombre": "Cristian Núñez",
+      "posicion": "DEL",
+      "edad": 29,
+      "dorsal": 22,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 54,
+        "pase": 59,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-telmo-emanuel-diaz",
+      "nombre": "Emanuel Díaz",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 52,
+        "defensa": 72,
+        "pase": 62,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-telmo-martin-gonzalez",
+      "nombre": "Martín González",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 24,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 74,
+        "pase": 60,
         "fisico": 73,
         "arquero": 1
       },
@@ -671,10 +849,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 954,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 194863,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -682,7 +860,109 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-telmo-matias-ledesma",
+      "nombre": "Matías Ledesma",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 25,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 64,
+        "pase": 70,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-telmo-joel-gonzalez",
+      "nombre": "Joel González",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 26,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 50,
+        "pase": 60,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-telmo-juan-cruz-zurbriggen",
+      "nombre": "Juan Cruz Zurbriggen",
+      "posicion": "DEL",
+      "edad": 26,
+      "dorsal": 27,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 75,
+        "defensa": 55,
+        "pase": 62,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
     }
   ]
 }

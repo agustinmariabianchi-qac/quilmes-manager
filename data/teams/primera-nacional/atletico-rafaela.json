@@ -1,5 +1,5 @@
 {
-  "nota": "Generado proceduralmente (seed rivals-2026:atletico-rafaela). Rating objetivo: 66. Media real: 66.5.",
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 27 jugadores reales.",
   "equipo": {
     "id": "atletico-rafaela",
     "nombre": "Atlético de Rafaela",
@@ -11,25 +11,33 @@
       "secundario": "#ffffff"
     },
     "jugadores": [
-      "atletico-rafaela-marco-rodriguez",
-      "atletico-rafaela-german-munoz",
-      "atletico-rafaela-valentin-britez",
-      "atletico-rafaela-nahuel-palacios",
-      "atletico-rafaela-rodrigo-cruz",
-      "atletico-rafaela-dario-leyva",
-      "atletico-rafaela-luis-rojo",
-      "atletico-rafaela-franco-suarez",
-      "atletico-rafaela-emilio-vega",
-      "atletico-rafaela-hernan-luduena",
-      "atletico-rafaela-rafael-morales",
-      "atletico-rafaela-alberto-dominguez",
-      "atletico-rafaela-jorge-veron",
-      "atletico-rafaela-emmanuel-silva",
-      "atletico-rafaela-fernando-gomez",
-      "atletico-rafaela-german-perez",
-      "atletico-rafaela-kevin-dominguez",
-      "atletico-rafaela-eduardo-rios",
-      "atletico-rafaela-marcelo-lopez"
+      "atletico-rafaela-ramiro-martinez",
+      "atletico-rafaela-nicolas-ramos",
+      "atletico-rafaela-enzo-wuattier",
+      "atletico-rafaela-agustin-solveyra",
+      "atletico-rafaela-facundo-soloa",
+      "atletico-rafaela-fernando-ponce",
+      "atletico-rafaela-martiniano-moreno",
+      "atletico-rafaela-nahuel-cainelli",
+      "atletico-rafaela-lucas-albertengo",
+      "atletico-rafaela-agustin-obando",
+      "atletico-rafaela-matias-pardo",
+      "atletico-rafaela-mayco-bergia",
+      "atletico-rafaela-ariel-gonzalez",
+      "atletico-rafaela-luciano-echeverria",
+      "atletico-rafaela-roque-ramirez",
+      "atletico-rafaela-lorenzo-moscoloni",
+      "atletico-rafaela-leonardo-flores",
+      "atletico-rafaela-francisco-nouet",
+      "atletico-rafaela-valentino-arro",
+      "atletico-rafaela-pablo-furtado",
+      "atletico-rafaela-juan-capurro",
+      "atletico-rafaela-damiano-jaime",
+      "atletico-rafaela-thomas-rojas",
+      "atletico-rafaela-marcos-fernandez",
+      "atletico-rafaela-mauro-quiroga",
+      "atletico-rafaela-gabriel-fernandez",
+      "atletico-rafaela-ijiel-protti"
     ],
     "presupuesto": 300000,
     "reputacion": 48,
@@ -39,18 +47,18 @@
   },
   "jugadores": [
     {
-      "id": "atletico-rafaela-marco-rodriguez",
-      "nombre": "Marco Rodríguez",
+      "id": "atletico-rafaela-ramiro-martinez",
+      "nombre": "Ramiro Martínez",
       "posicion": "ARQ",
-      "edad": 26,
+      "edad": 25,
       "dorsal": 1,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 1,
-        "defensa": 67,
-        "pase": 73,
-        "fisico": 70,
-        "arquero": 60
+        "defensa": 76,
+        "pase": 72,
+        "fisico": 67,
+        "arquero": 76
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -59,10 +67,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1038,
-        "expiraTemporada": 2028
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 238899,
+      "valorMercado": 530000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -70,21 +78,21 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "atletico-rafaela-german-munoz",
-      "nombre": "Germán Muñoz",
-      "posicion": "ARQ",
-      "edad": 29,
+      "id": "atletico-rafaela-nicolas-ramos",
+      "nombre": "Nicolás Ramos",
+      "posicion": "DEF",
+      "edad": 28,
       "dorsal": 2,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 1,
-        "defensa": 67,
-        "pase": 65,
-        "fisico": 63,
-        "arquero": 70
+        "ataque": 59,
+        "defensa": 77,
+        "pase": 69,
+        "fisico": 82,
+        "arquero": 1
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -93,10 +101,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1265,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 250331,
+      "valorMercado": 386000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -104,257 +112,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "atletico-rafaela-valentin-britez",
-      "nombre": "Valentín Britez",
+      "id": "atletico-rafaela-enzo-wuattier",
+      "nombre": "Enzo Wuattier",
       "posicion": "DEF",
-      "edad": 18,
+      "edad": 28,
       "dorsal": 3,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 56,
-        "defensa": 66,
-        "pase": 52,
-        "fisico": 69,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 970,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 206397,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "atletico-rafaela-nahuel-palacios",
-      "nombre": "Nahuel Palacios",
-      "posicion": "DEF",
-      "edad": 29,
-      "dorsal": 4,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 48,
-        "defensa": 69,
-        "pase": 58,
-        "fisico": 66,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1312,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 233846,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "atletico-rafaela-rodrigo-cruz",
-      "nombre": "Rodrigo Cruz",
-      "posicion": "DEF",
-      "edad": 27,
-      "dorsal": 5,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 49,
+        "ataque": 52,
         "defensa": 72,
-        "pase": 72,
-        "fisico": 68,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1064,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 210605,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "atletico-rafaela-dario-leyva",
-      "nombre": "Darío Leyva",
-      "posicion": "DEF",
-      "edad": 28,
-      "dorsal": 6,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 58,
-        "defensa": 68,
-        "pase": 65,
-        "fisico": 75,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1144,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 231728,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "atletico-rafaela-luis-rojo",
-      "nombre": "Luis Rojo",
-      "posicion": "DEF",
-      "edad": 27,
-      "dorsal": 7,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 70,
-        "defensa": 68,
-        "pase": 65,
-        "fisico": 77,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1064,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 211433,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "atletico-rafaela-franco-suarez",
-      "nombre": "Franco Suárez",
-      "posicion": "DEF",
-      "edad": 24,
-      "dorsal": 8,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 55,
-        "defensa": 67,
-        "pase": 58,
-        "fisico": 75,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1387,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 232107,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "atletico-rafaela-emilio-vega",
-      "nombre": "Emilio Vega",
-      "posicion": "MED",
-      "edad": 21,
-      "dorsal": 9,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 71,
-        "defensa": 57,
-        "pase": 68,
-        "fisico": 81,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1046,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 253039,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "atletico-rafaela-hernan-luduena",
-      "nombre": "Hernán Ludueña",
-      "posicion": "MED",
-      "edad": 28,
-      "dorsal": 10,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 69,
-        "defensa": 60,
-        "pase": 74,
+        "pase": 59,
         "fisico": 70,
         "arquero": 1
       },
@@ -365,10 +135,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1209,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 207948,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -376,20 +146,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "atletico-rafaela-rafael-morales",
-      "nombre": "Rafael Morales",
-      "posicion": "MED",
-      "edad": 18,
-      "dorsal": 11,
+      "id": "atletico-rafaela-agustin-solveyra",
+      "nombre": "Agustín Solveyra",
+      "posicion": "DEF",
+      "edad": 24,
+      "dorsal": 4,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 48,
-        "defensa": 57,
-        "pase": 69,
-        "fisico": 77,
+        "ataque": 59,
+        "defensa": 74,
+        "pase": 64,
+        "fisico": 72,
         "arquero": 1
       },
       "moral": 70,
@@ -399,10 +169,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1074,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 210357,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -410,20 +180,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "atletico-rafaela-alberto-dominguez",
-      "nombre": "Alberto Domínguez",
+      "id": "atletico-rafaela-facundo-soloa",
+      "nombre": "Facundo Soloa",
       "posicion": "MED",
       "edad": 28,
-      "dorsal": 12,
+      "dorsal": 5,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 69,
-        "defensa": 65,
-        "pase": 63,
-        "fisico": 63,
+        "ataque": 71,
+        "defensa": 69,
+        "pase": 73,
+        "fisico": 72,
         "arquero": 1
       },
       "moral": 70,
@@ -433,10 +203,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1366,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 196238,
+      "valorMercado": 329000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -444,20 +214,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "atletico-rafaela-jorge-veron",
-      "nombre": "Jorge Verón",
-      "posicion": "MED",
-      "edad": 29,
-      "dorsal": 13,
+      "id": "atletico-rafaela-fernando-ponce",
+      "nombre": "Fernando Ponce",
+      "posicion": "DEF",
+      "edad": 33,
+      "dorsal": 6,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 65,
-        "defensa": 44,
-        "pase": 80,
-        "fisico": 79,
+        "ataque": 60,
+        "defensa": 71,
+        "pase": 62,
+        "fisico": 75,
         "arquero": 1
       },
       "moral": 70,
@@ -467,10 +237,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1072,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 221443,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -478,53 +248,53 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "atletico-rafaela-emmanuel-silva",
-      "nombre": "Emmanuel Silva",
-      "posicion": "MED",
-      "edad": 30,
-      "dorsal": 14,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 70,
-        "defensa": 45,
-        "pase": 77,
-        "fisico": 63,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1048,
-        "expiraTemporada": 2027
-      },
-      "valorMercado": 210708,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "atletico-rafaela-fernando-gomez",
-      "nombre": "Fernando Gómez",
+      "id": "atletico-rafaela-martiniano-moreno",
+      "nombre": "Martiniano Moreno",
       "posicion": "DEL",
-      "edad": 18,
-      "dorsal": 15,
+      "edad": 25,
+      "dorsal": 7,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 68,
-        "defensa": 47,
-        "pase": 78,
+        "ataque": 75,
+        "defensa": 49,
+        "pase": 67,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "atletico-rafaela-nahuel-cainelli",
+      "nombre": "Nahuel Cainelli",
+      "posicion": "MED",
+      "edad": 32,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 65,
+        "pase": 70,
         "fisico": 76,
         "arquero": 1
       },
@@ -535,10 +305,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1053,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 227408,
+      "valorMercado": 240000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -546,19 +316,155 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "atletico-rafaela-german-perez",
-      "nombre": "Germán Pérez",
+      "id": "atletico-rafaela-lucas-albertengo",
+      "nombre": "Lucas Albertengo",
       "posicion": "DEL",
-      "edad": 23,
-      "dorsal": 16,
+      "edad": 31,
+      "dorsal": 9,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 67,
-        "defensa": 48,
-        "pase": 56,
+        "ataque": 77,
+        "defensa": 52,
+        "pase": 65,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 386000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "atletico-rafaela-agustin-obando",
+      "nombre": "Agustín Obando",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 64,
+        "pase": 76,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "atletico-rafaela-matias-pardo",
+      "nombre": "Matías Pardo",
+      "posicion": "MED",
+      "edad": 31,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 69,
+        "pase": 75,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "atletico-rafaela-mayco-bergia",
+      "nombre": "Mayco Bergia",
+      "posicion": "ARQ",
+      "edad": 27,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 71,
+        "pase": 68,
+        "fisico": 66,
+        "arquero": 70
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "atletico-rafaela-ariel-gonzalez",
+      "nombre": "Ariel González",
+      "posicion": "DEF",
+      "edad": 19,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 72,
+        "pase": 55,
         "fisico": 68,
         "arquero": 1
       },
@@ -569,10 +475,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1303,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2027
       },
-      "valorMercado": 209856,
+      "valorMercado": 127000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -580,20 +486,122 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "atletico-rafaela-kevin-dominguez",
-      "nombre": "Kevin Domínguez",
-      "posicion": "DEL",
-      "edad": 20,
+      "id": "atletico-rafaela-luciano-echeverria",
+      "nombre": "Luciano Echeverría",
+      "posicion": "DEF",
+      "edad": 21,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 52,
+        "defensa": 72,
+        "pase": 56,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "atletico-rafaela-roque-ramirez",
+      "nombre": "Roque Ramírez",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 61,
+        "defensa": 78,
+        "pase": 62,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "atletico-rafaela-lorenzo-moscoloni",
+      "nombre": "Lorenzo Moscoloni",
+      "posicion": "DEF",
+      "edad": 19,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 71,
+        "pase": 62,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "atletico-rafaela-leonardo-flores",
+      "nombre": "Leonardo Flores",
+      "posicion": "DEF",
+      "edad": 25,
       "dorsal": 17,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 72,
-        "defensa": 55,
-        "pase": 58,
-        "fisico": 74,
+        "ataque": 58,
+        "defensa": 74,
+        "pase": 59,
+        "fisico": 70,
         "arquero": 1
       },
       "moral": 70,
@@ -603,10 +611,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1499,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 243557,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -614,20 +622,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "atletico-rafaela-eduardo-rios",
-      "nombre": "Eduardo Ríos",
+      "id": "atletico-rafaela-francisco-nouet",
+      "nombre": "Francisco Nouet",
       "posicion": "DEL",
-      "edad": 18,
+      "edad": 28,
       "dorsal": 18,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 75,
-        "defensa": 53,
-        "pase": 56,
-        "fisico": 63,
+        "ataque": 72,
+        "defensa": 48,
+        "pase": 64,
+        "fisico": 75,
         "arquero": 1
       },
       "moral": 70,
@@ -637,10 +645,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1306,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 202185,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -648,20 +656,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "atletico-rafaela-marcelo-lopez",
-      "nombre": "Marcelo López",
-      "posicion": "DEL",
-      "edad": 18,
+      "id": "atletico-rafaela-valentino-arro",
+      "nombre": "Valentino Arro",
+      "posicion": "MED",
+      "edad": 30,
       "dorsal": 19,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 69,
-        "defensa": 51,
-        "pase": 48,
-        "fisico": 74,
+        "ataque": 66,
+        "defensa": 62,
+        "pase": 67,
+        "fisico": 70,
         "arquero": 1
       },
       "moral": 70,
@@ -671,10 +679,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1306,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 221876,
+      "valorMercado": 127000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -682,7 +690,279 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
+    },
+    {
+      "id": "atletico-rafaela-pablo-furtado",
+      "nombre": "Pablo Furtado",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 20,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 64,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "atletico-rafaela-juan-capurro",
+      "nombre": "Juan Capurro",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 21,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 64,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "atletico-rafaela-damiano-jaime",
+      "nombre": "Damiano Jaime",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 22,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 60,
+        "pase": 65,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1080,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 108000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "atletico-rafaela-thomas-rojas",
+      "nombre": "Thomas Rojas",
+      "posicion": "MED",
+      "edad": 20,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 66,
+        "pase": 67,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "atletico-rafaela-marcos-fernandez",
+      "nombre": "Marcos Fernández",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 24,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 67,
+        "pase": 71,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "atletico-rafaela-mauro-quiroga",
+      "nombre": "Mauro Quiroga",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 25,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 78,
+        "defensa": 54,
+        "pase": 68,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "atletico-rafaela-gabriel-fernandez",
+      "nombre": "Gabriel Fernández",
+      "posicion": "DEF",
+      "edad": 32,
+      "dorsal": 26,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 75,
+        "pase": 60,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "atletico-rafaela-ijiel-protti",
+      "nombre": "Ijiel Protti",
+      "posicion": "MED",
+      "edad": 30,
+      "dorsal": 27,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 76,
+        "defensa": 69,
+        "pase": 73,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 386000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
     }
   ]
 }

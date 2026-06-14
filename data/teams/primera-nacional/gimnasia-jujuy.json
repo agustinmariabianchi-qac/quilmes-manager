@@ -1,5 +1,5 @@
 {
-  "nota": "Generado proceduralmente (seed rivals-2026:gimnasia-jujuy). Rating objetivo: 65. Media real: 65.7.",
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 25 jugadores reales.",
   "equipo": {
     "id": "gimnasia-jujuy",
     "nombre": "Gimnasia y Esgrima de Jujuy",
@@ -11,25 +11,31 @@
       "secundario": "#ffffff"
     },
     "jugadores": [
-      "gimnasia-jujuy-marcelo-sanchez",
-      "gimnasia-jujuy-ricardo-perez",
-      "gimnasia-jujuy-nahuel-rojas",
-      "gimnasia-jujuy-alexis-fernandez",
-      "gimnasia-jujuy-thiago-perez",
-      "gimnasia-jujuy-fernando-medina",
-      "gimnasia-jujuy-marco-nunez",
-      "gimnasia-jujuy-roberto-poblete",
-      "gimnasia-jujuy-facundo-pereyra",
-      "gimnasia-jujuy-sebastian-quiroga",
-      "gimnasia-jujuy-pablo-riquelme",
-      "gimnasia-jujuy-fernando-sanchez",
-      "gimnasia-jujuy-rafael-leiva",
-      "gimnasia-jujuy-tomas-torres",
-      "gimnasia-jujuy-facundo-munoz",
-      "gimnasia-jujuy-fernando-suarez",
-      "gimnasia-jujuy-thiago-sanchez",
-      "gimnasia-jujuy-hugo-mammana",
-      "gimnasia-jujuy-marcelo-medina"
+      "gimnasia-jujuy-milton-alvarez",
+      "gimnasia-jujuy-guillermo-cosaro",
+      "gimnasia-jujuy-emiliano-endrizzi",
+      "gimnasia-jujuy-delfor-minervino",
+      "gimnasia-jujuy-hugo-soria-sanchez",
+      "gimnasia-jujuy-nicolas-dematei",
+      "gimnasia-jujuy-francisco-maidana",
+      "gimnasia-jujuy-federico-paradela",
+      "gimnasia-jujuy-mauro-cachi",
+      "gimnasia-jujuy-pablo-abel-arganaraz",
+      "gimnasia-jujuy-cristian-menendez",
+      "gimnasia-jujuy-gonzalo-gomez",
+      "gimnasia-jujuy-franco-camargo",
+      "gimnasia-jujuy-sebastian-sanchez",
+      "gimnasia-jujuy-maximiliano-casa",
+      "gimnasia-jujuy-joaquin-varela",
+      "gimnasia-jujuy-gonzalo-villarreal",
+      "gimnasia-jujuy-diego-lopez",
+      "gimnasia-jujuy-david-gallardo",
+      "gimnasia-jujuy-claudio-martin-pombo",
+      "gimnasia-jujuy-octavio-bianchi",
+      "gimnasia-jujuy-matias-ramos-mingo",
+      "gimnasia-jujuy-martin-lazarte",
+      "gimnasia-jujuy-juan-pablo-cordoba",
+      "gimnasia-jujuy-francisco-molina"
     ],
     "presupuesto": 280000,
     "reputacion": 46,
@@ -39,18 +45,18 @@
   },
   "jugadores": [
     {
-      "id": "gimnasia-jujuy-marcelo-sanchez",
-      "nombre": "Marcelo Sánchez",
+      "id": "gimnasia-jujuy-milton-alvarez",
+      "nombre": "Milton Álvarez",
       "posicion": "ARQ",
-      "edad": 27,
+      "edad": 34,
       "dorsal": 1,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 1,
-        "defensa": 56,
-        "pase": 63,
-        "fisico": 75,
-        "arquero": 64
+        "defensa": 78,
+        "pase": 76,
+        "fisico": 73,
+        "arquero": 77
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -59,10 +65,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1041,
-        "expiraTemporada": 2028
+        "salarioSemanal": 7280,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 209475,
+      "valorMercado": 728000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -70,325 +76,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "gimnasia-jujuy-ricardo-perez",
-      "nombre": "Ricardo Pérez",
-      "posicion": "ARQ",
-      "edad": 27,
+      "id": "gimnasia-jujuy-guillermo-cosaro",
+      "nombre": "Guillermo Cosaro",
+      "posicion": "DEF",
+      "edad": 30,
       "dorsal": 2,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 1,
-        "defensa": 60,
-        "pase": 62,
-        "fisico": 61,
-        "arquero": 65
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1359,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 190741,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "gimnasia-jujuy-nahuel-rojas",
-      "nombre": "Nahuel Rojas",
-      "posicion": "DEF",
-      "edad": 24,
-      "dorsal": 3,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 62,
-        "defensa": 68,
-        "pase": 64,
-        "fisico": 74,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1123,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 208085,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "gimnasia-jujuy-alexis-fernandez",
-      "nombre": "Alexis Fernández",
-      "posicion": "DEF",
-      "edad": 30,
-      "dorsal": 4,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 34,
-        "defensa": 68,
-        "pase": 57,
-        "fisico": 70,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1312,
-        "expiraTemporada": 2027
-      },
-      "valorMercado": 199096,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "gimnasia-jujuy-thiago-perez",
-      "nombre": "Thiago Pérez",
-      "posicion": "DEF",
-      "edad": 23,
-      "dorsal": 5,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 55,
-        "defensa": 63,
-        "pase": 48,
-        "fisico": 73,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1304,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 219645,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "gimnasia-jujuy-fernando-medina",
-      "nombre": "Fernando Medina",
-      "posicion": "DEF",
-      "edad": 25,
-      "dorsal": 6,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 39,
-        "defensa": 76,
-        "pase": 57,
-        "fisico": 74,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1022,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 253537,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "gimnasia-jujuy-marco-nunez",
-      "nombre": "Marco Núñez",
-      "posicion": "DEF",
-      "edad": 23,
-      "dorsal": 7,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 51,
-        "defensa": 77,
-        "pase": 59,
-        "fisico": 66,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1374,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 231136,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "gimnasia-jujuy-roberto-poblete",
-      "nombre": "Roberto Poblete",
-      "posicion": "DEF",
-      "edad": 30,
-      "dorsal": 8,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 57,
-        "defensa": 67,
-        "pase": 70,
-        "fisico": 73,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1378,
-        "expiraTemporada": 2027
-      },
-      "valorMercado": 246815,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "gimnasia-jujuy-facundo-pereyra",
-      "nombre": "Facundo Pereyra",
-      "posicion": "MED",
-      "edad": 18,
-      "dorsal": 9,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 66,
-        "defensa": 51,
-        "pase": 66,
-        "fisico": 60,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1354,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 216260,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "gimnasia-jujuy-sebastian-quiroga",
-      "nombre": "Sebastián Quiroga",
-      "posicion": "MED",
-      "edad": 21,
-      "dorsal": 10,
-      "nacionalidad": "ARG",
-      "atributos": {
         "ataque": 60,
-        "defensa": 59,
-        "pase": 72,
-        "fisico": 75,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1272,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 234920,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "gimnasia-jujuy-pablo-riquelme",
-      "nombre": "Pablo Riquelme",
-      "posicion": "MED",
-      "edad": 22,
-      "dorsal": 11,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 72,
-        "defensa": 48,
-        "pase": 72,
+        "defensa": 72,
+        "pase": 66,
         "fisico": 76,
         "arquero": 1
       },
@@ -399,10 +99,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1347,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 226002,
+      "valorMercado": 240000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -410,21 +110,327 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "gimnasia-jujuy-fernando-sanchez",
-      "nombre": "Fernando Sánchez",
+      "id": "gimnasia-jujuy-emiliano-endrizzi",
+      "nombre": "Emiliano Endrizzi",
+      "posicion": "DEF",
+      "edad": 29,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 79,
+        "pase": 63,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "gimnasia-jujuy-delfor-minervino",
+      "nombre": "Delfor Minervino",
+      "posicion": "DEF",
+      "edad": 30,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 75,
+        "pase": 61,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "gimnasia-jujuy-hugo-soria-sanchez",
+      "nombre": "Hugo Soria Sanchez",
       "posicion": "MED",
-      "edad": 25,
+      "edad": 27,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 60,
+        "pase": 74,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "gimnasia-jujuy-nicolas-dematei",
+      "nombre": "Nicolás Dematei",
+      "posicion": "DEF",
+      "edad": 31,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 72,
+        "pase": 64,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "gimnasia-jujuy-francisco-maidana",
+      "nombre": "Francisco Maidana",
+      "posicion": "MED",
+      "edad": 30,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 61,
+        "pase": 72,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "gimnasia-jujuy-federico-paradela",
+      "nombre": "Federico Paradela",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 71,
+        "pase": 71,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "gimnasia-jujuy-mauro-cachi",
+      "nombre": "Mauro Cachi",
+      "posicion": "DEL",
+      "edad": 26,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 75,
+        "defensa": 51,
+        "pase": 66,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "gimnasia-jujuy-pablo-abel-arganaraz",
+      "nombre": "Pablo Abel Argañaraz",
+      "posicion": "DEL",
+      "edad": 30,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 53,
+        "pase": 64,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "gimnasia-jujuy-cristian-menendez",
+      "nombre": "Cristian Menéndez",
+      "posicion": "DEL",
+      "edad": 28,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 78,
+        "defensa": 52,
+        "pase": 70,
+        "fisico": 80,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 530000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "gimnasia-jujuy-gonzalo-gomez",
+      "nombre": "Gonzalo Gómez",
+      "posicion": "ARQ",
+      "edad": 32,
       "dorsal": 12,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 53,
-        "defensa": 76,
-        "pase": 73,
-        "fisico": 64,
-        "arquero": 1
+        "ataque": 1,
+        "defensa": 68,
+        "pase": 65,
+        "fisico": 70,
+        "arquero": 70
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -433,10 +439,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1281,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 228839,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -444,20 +450,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "gimnasia-jujuy-rafael-leiva",
-      "nombre": "Rafael Leiva",
-      "posicion": "MED",
-      "edad": 22,
+      "id": "gimnasia-jujuy-franco-camargo",
+      "nombre": "Franco Camargo",
+      "posicion": "DEF",
+      "edad": 26,
       "dorsal": 13,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 70,
-        "defensa": 49,
-        "pase": 65,
-        "fisico": 69,
+        "ataque": 61,
+        "defensa": 75,
+        "pase": 62,
+        "fisico": 77,
         "arquero": 1
       },
       "moral": 70,
@@ -467,10 +473,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 996,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 241529,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -478,20 +484,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "gimnasia-jujuy-tomas-torres",
-      "nombre": "Tomás Torres",
-      "posicion": "MED",
-      "edad": 27,
+      "id": "gimnasia-jujuy-sebastian-sanchez",
+      "nombre": "Sebastián Sánchez",
+      "posicion": "DEF",
+      "edad": 31,
       "dorsal": 14,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 63,
+        "ataque": 58,
         "defensa": 73,
-        "pase": 69,
-        "fisico": 73,
+        "pase": 67,
+        "fisico": 76,
         "arquero": 1
       },
       "moral": 70,
@@ -501,10 +507,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1427,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 248352,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -512,20 +518,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "gimnasia-jujuy-facundo-munoz",
-      "nombre": "Facundo Muñoz",
+      "id": "gimnasia-jujuy-maximiliano-casa",
+      "nombre": "Maximiliano Casa",
       "posicion": "DEL",
-      "edad": 20,
+      "edad": 24,
       "dorsal": 15,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 79,
-        "defensa": 56,
-        "pase": 57,
-        "fisico": 58,
+        "ataque": 76,
+        "defensa": 51,
+        "pase": 65,
+        "fisico": 74,
         "arquero": 1
       },
       "moral": 70,
@@ -535,10 +541,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1068,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 240591,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -546,20 +552,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "gimnasia-jujuy-fernando-suarez",
-      "nombre": "Fernando Suárez",
-      "posicion": "DEL",
+      "id": "gimnasia-jujuy-joaquin-varela",
+      "nombre": "Joaquín Varela",
+      "posicion": "DEF",
       "edad": 28,
       "dorsal": 16,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 66,
-        "defensa": 40,
-        "pase": 64,
-        "fisico": 71,
+        "ataque": 58,
+        "defensa": 78,
+        "pase": 61,
+        "fisico": 75,
         "arquero": 1
       },
       "moral": 70,
@@ -569,10 +575,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1403,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 197892,
+      "valorMercado": 386000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -580,20 +586,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "gimnasia-jujuy-thiago-sanchez",
-      "nombre": "Thiago Sánchez",
-      "posicion": "DEL",
-      "edad": 23,
+      "id": "gimnasia-jujuy-gonzalo-villarreal",
+      "nombre": "Gonzalo Villarreal",
+      "posicion": "DEF",
+      "edad": 27,
       "dorsal": 17,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 66,
-        "defensa": 51,
-        "pase": 65,
-        "fisico": 73,
+        "ataque": 58,
+        "defensa": 73,
+        "pase": 61,
+        "fisico": 75,
         "arquero": 1
       },
       "moral": 70,
@@ -603,10 +609,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1214,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 218408,
+      "valorMercado": 240000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -614,20 +620,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "gimnasia-jujuy-hugo-mammana",
-      "nombre": "Hugo Mammana",
-      "posicion": "DEL",
-      "edad": 28,
+      "id": "gimnasia-jujuy-diego-lopez",
+      "nombre": "Diego López",
+      "posicion": "DEF",
+      "edad": 25,
       "dorsal": 18,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 70,
-        "defensa": 51,
-        "pase": 53,
-        "fisico": 67,
+        "ataque": 59,
+        "defensa": 77,
+        "pase": 65,
+        "fisico": 79,
         "arquero": 1
       },
       "moral": 70,
@@ -637,10 +643,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1326,
-        "expiraTemporada": 2028
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 209794,
+      "valorMercado": 452000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -648,20 +654,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "gimnasia-jujuy-marcelo-medina",
-      "nombre": "Marcelo Medina",
-      "posicion": "DEL",
-      "edad": 25,
+      "id": "gimnasia-jujuy-david-gallardo",
+      "nombre": "David Gallardo",
+      "posicion": "MED",
+      "edad": 30,
       "dorsal": 19,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 71,
-        "defensa": 54,
-        "pase": 69,
-        "fisico": 63,
+        "ataque": 70,
+        "defensa": 62,
+        "pase": 70,
+        "fisico": 77,
         "arquero": 1
       },
       "moral": 70,
@@ -671,10 +677,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1161,
+        "salarioSemanal": 2400,
         "expiraTemporada": 2028
       },
-      "valorMercado": 204839,
+      "valorMercado": 240000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -682,7 +688,211 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
+    },
+    {
+      "id": "gimnasia-jujuy-claudio-martin-pombo",
+      "nombre": "Claudio Martín Pombo",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 20,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 70,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "gimnasia-jujuy-octavio-bianchi",
+      "nombre": "Octavio Bianchi",
+      "posicion": "DEL",
+      "edad": 29,
+      "dorsal": 21,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 75,
+        "defensa": 52,
+        "pase": 62,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "gimnasia-jujuy-matias-ramos-mingo",
+      "nombre": "Matías Ramos Mingo",
+      "posicion": "ARQ",
+      "edad": 25,
+      "dorsal": 22,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 66,
+        "pase": 66,
+        "fisico": 61,
+        "arquero": 69
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "gimnasia-jujuy-martin-lazarte",
+      "nombre": "Martín Lazarte",
+      "posicion": "DEF",
+      "edad": 18,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 70,
+        "pase": 56,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "gimnasia-jujuy-juan-pablo-cordoba",
+      "nombre": "Juan Pablo Córdoba",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 24,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 62,
+        "pase": 71,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "gimnasia-jujuy-francisco-molina",
+      "nombre": "Francisco Molina",
+      "posicion": "MED",
+      "edad": 30,
+      "dorsal": 25,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 75,
+        "defensa": 65,
+        "pase": 79,
+        "fisico": 80,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 530000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
     }
   ]
 }

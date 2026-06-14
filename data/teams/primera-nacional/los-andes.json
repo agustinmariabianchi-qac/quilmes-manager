@@ -1,5 +1,5 @@
 {
-  "nota": "Generado proceduralmente (seed rivals-2026:los-andes). Rating objetivo: 64. Media real: 64.8.",
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 26 jugadores reales.",
   "equipo": {
     "id": "los-andes",
     "nombre": "Los Andes",
@@ -11,25 +11,32 @@
       "secundario": "#000000"
     },
     "jugadores": [
-      "los-andes-rafael-sosa",
-      "los-andes-alan-olivera",
-      "los-andes-dario-gonzalez",
-      "los-andes-gonzalo-cruz",
-      "los-andes-thiago-olivera",
-      "los-andes-gonzalo-veron",
-      "los-andes-daniel-torres",
-      "los-andes-daniel-veron",
-      "los-andes-facundo-ramirez",
-      "los-andes-federico-romero",
-      "los-andes-kevin-vega",
-      "los-andes-maximiliano-cruz",
-      "los-andes-hugo-insua",
-      "los-andes-kevin-quiroga",
-      "los-andes-daniel-mendez",
-      "los-andes-fernando-ramos",
-      "los-andes-dario-navarro",
-      "los-andes-gonzalo-cruz-2",
-      "los-andes-marcelo-gimenez"
+      "los-andes-sebastian-lopez",
+      "los-andes-brian-leizza",
+      "los-andes-nazareno-fernandez-colombo",
+      "los-andes-aaron-sandoval",
+      "los-andes-gabriel-canete",
+      "los-andes-daniel-franco",
+      "los-andes-tomas-diaz",
+      "los-andes-franco-rodriguez",
+      "los-andes-mauricio-asenjo",
+      "los-andes-juan-manuel-vazquez",
+      "los-andes-mario-galeano",
+      "los-andes-javier-bustillos",
+      "los-andes-gonzalo-cozzoni",
+      "los-andes-matias-gomez",
+      "los-andes-facundo-echevarria",
+      "los-andes-gabriel-carrasco",
+      "los-andes-facundo-villarreal",
+      "los-andes-francisco-funes",
+      "los-andes-tomas-blanco",
+      "los-andes-julian-rodriguez-vuotto",
+      "los-andes-julian-navas",
+      "los-andes-sergio-fabian-ortiz",
+      "los-andes-camilo-viganoni",
+      "los-andes-peter-grance",
+      "los-andes-matias-gonzalez",
+      "los-andes-alex-valdez-chamorro"
     ],
     "presupuesto": 280000,
     "reputacion": 46,
@@ -39,18 +46,18 @@
   },
   "jugadores": [
     {
-      "id": "los-andes-rafael-sosa",
-      "nombre": "Rafael Sosa",
+      "id": "los-andes-sebastian-lopez",
+      "nombre": "Sebastian López",
       "posicion": "ARQ",
-      "edad": 24,
+      "edad": 31,
       "dorsal": 1,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 1,
-        "defensa": 64,
-        "pase": 66,
-        "fisico": 56,
-        "arquero": 66
+        "defensa": 73,
+        "pase": 72,
+        "fisico": 71,
+        "arquero": 70
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -59,10 +66,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1265,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 222004,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -70,21 +77,21 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "los-andes-alan-olivera",
-      "nombre": "Alan Olivera",
-      "posicion": "ARQ",
-      "edad": 21,
+      "id": "los-andes-brian-leizza",
+      "nombre": "Brian Leizza",
+      "posicion": "DEF",
+      "edad": 25,
       "dorsal": 2,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 1,
-        "defensa": 73,
-        "pase": 61,
-        "fisico": 61,
-        "arquero": 66
+        "ataque": 60,
+        "defensa": 79,
+        "pase": 65,
+        "fisico": 77,
+        "arquero": 1
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -93,10 +100,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1257,
-        "expiraTemporada": 2028
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2027
       },
-      "valorMercado": 200221,
+      "valorMercado": 452000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -104,20 +111,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "los-andes-dario-gonzalez",
-      "nombre": "Darío González",
+      "id": "los-andes-nazareno-fernandez-colombo",
+      "nombre": "Nazareno Fernández Colombo",
       "posicion": "DEF",
-      "edad": 21,
+      "edad": 24,
       "dorsal": 3,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 56,
         "defensa": 72,
-        "pase": 54,
-        "fisico": 72,
+        "pase": 64,
+        "fisico": 71,
         "arquero": 1
       },
       "moral": 70,
@@ -127,10 +134,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1214,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 210155,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -138,20 +145,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "los-andes-gonzalo-cruz",
-      "nombre": "Gonzalo Cruz",
+      "id": "los-andes-aaron-sandoval",
+      "nombre": "Aaron Sandoval",
       "posicion": "DEF",
-      "edad": 30,
+      "edad": 25,
       "dorsal": 4,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 41,
-        "defensa": 71,
+        "ataque": 54,
+        "defensa": 74,
         "pase": 62,
-        "fisico": 67,
+        "fisico": 68,
         "arquero": 1
       },
       "moral": 70,
@@ -161,10 +168,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1277,
-        "expiraTemporada": 2027
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 224811,
+      "valorMercado": 149000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -172,20 +179,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "los-andes-thiago-olivera",
-      "nombre": "Thiago Olivera",
-      "posicion": "DEF",
+      "id": "los-andes-gabriel-canete",
+      "nombre": "Gabriel Cañete",
+      "posicion": "MED",
       "edad": 29,
       "dorsal": 5,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 47,
-        "defensa": 75,
-        "pase": 63,
-        "fisico": 69,
+        "ataque": 71,
+        "defensa": 66,
+        "pase": 65,
+        "fisico": 74,
         "arquero": 1
       },
       "moral": 70,
@@ -195,10 +202,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1482,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 242972,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -206,20 +213,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "los-andes-gonzalo-veron",
-      "nombre": "Gonzalo Verón",
+      "id": "los-andes-daniel-franco",
+      "nombre": "Daniel Franco",
       "posicion": "DEF",
-      "edad": 19,
+      "edad": 34,
       "dorsal": 6,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 57,
-        "defensa": 73,
-        "pase": 42,
-        "fisico": 64,
+        "ataque": 62,
+        "defensa": 76,
+        "pase": 60,
+        "fisico": 81,
         "arquero": 1
       },
       "moral": 70,
@@ -229,10 +236,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1272,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 229343,
+      "valorMercado": 386000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -240,20 +247,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "los-andes-daniel-torres",
-      "nombre": "Daniel Torres",
-      "posicion": "DEF",
-      "edad": 30,
+      "id": "los-andes-tomas-diaz",
+      "nombre": "Tomás Díaz",
+      "posicion": "MED",
+      "edad": 25,
       "dorsal": 7,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 57,
-        "defensa": 67,
-        "pase": 62,
-        "fisico": 75,
+        "ataque": 73,
+        "defensa": 63,
+        "pase": 68,
+        "fisico": 71,
         "arquero": 1
       },
       "moral": 70,
@@ -263,10 +270,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1075,
-        "expiraTemporada": 2027
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 218773,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -274,20 +281,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "los-andes-daniel-veron",
-      "nombre": "Daniel Verón",
-      "posicion": "DEF",
-      "edad": 28,
+      "id": "los-andes-franco-rodriguez",
+      "nombre": "Franco Rodríguez",
+      "posicion": "MED",
+      "edad": 27,
       "dorsal": 8,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 71,
-        "defensa": 67,
-        "pase": 62,
-        "fisico": 69,
+        "ataque": 65,
+        "defensa": 64,
+        "pase": 69,
+        "fisico": 76,
         "arquero": 1
       },
       "moral": 70,
@@ -297,10 +304,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1204,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 231917,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -308,20 +315,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "los-andes-facundo-ramirez",
-      "nombre": "Facundo Ramírez",
-      "posicion": "MED",
-      "edad": 18,
+      "id": "los-andes-mauricio-asenjo",
+      "nombre": "Mauricio Asenjo",
+      "posicion": "DEL",
+      "edad": 34,
       "dorsal": 9,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 67,
-        "defensa": 56,
-        "pase": 59,
-        "fisico": 67,
+        "ataque": 73,
+        "defensa": 55,
+        "pase": 68,
+        "fisico": 78,
         "arquero": 1
       },
       "moral": 70,
@@ -331,10 +338,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1268,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 207334,
+      "valorMercado": 329000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -342,155 +349,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "los-andes-federico-romero",
-      "nombre": "Federico Romero",
+      "id": "los-andes-juan-manuel-vazquez",
+      "nombre": "Juan Manuel Vázquez",
       "posicion": "MED",
-      "edad": 28,
+      "edad": 29,
       "dorsal": 10,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 60,
-        "defensa": 70,
-        "pase": 61,
-        "fisico": 64,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1346,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 203932,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "los-andes-kevin-vega",
-      "nombre": "Kevin Vega",
-      "posicion": "MED",
-      "edad": 22,
-      "dorsal": 11,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 67,
-        "defensa": 71,
-        "pase": 63,
-        "fisico": 59,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1246,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 211408,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "los-andes-maximiliano-cruz",
-      "nombre": "Maximiliano Cruz",
-      "posicion": "MED",
-      "edad": 20,
-      "dorsal": 12,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 59,
-        "defensa": 59,
-        "pase": 68,
-        "fisico": 69,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1188,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 208404,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "los-andes-hugo-insua",
-      "nombre": "Hugo Insua",
-      "posicion": "MED",
-      "edad": 23,
-      "dorsal": 13,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 63,
-        "defensa": 57,
-        "pase": 71,
-        "fisico": 75,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1426,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 217238,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "los-andes-kevin-quiroga",
-      "nombre": "Kevin Quiroga",
-      "posicion": "MED",
-      "edad": 18,
-      "dorsal": 14,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 65,
+        "ataque": 68,
         "defensa": 66,
-        "pase": 63,
+        "pase": 74,
         "fisico": 72,
         "arquero": 1
       },
@@ -501,10 +372,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1109,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 207890,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -512,20 +383,156 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "los-andes-daniel-mendez",
-      "nombre": "Daniel Méndez",
+      "id": "los-andes-mario-galeano",
+      "nombre": "Mario Galeano",
       "posicion": "DEL",
-      "edad": 26,
+      "edad": 29,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 54,
+        "pase": 67,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "los-andes-javier-bustillos",
+      "nombre": "Javier Bustillos",
+      "posicion": "ARQ",
+      "edad": 28,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 70,
+        "pase": 64,
+        "fisico": 66,
+        "arquero": 74
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "los-andes-gonzalo-cozzoni",
+      "nombre": "Gonzalo Cozzoni",
+      "posicion": "MED",
+      "edad": 30,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 67,
+        "pase": 69,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "los-andes-matias-gomez",
+      "nombre": "Matías Gómez",
+      "posicion": "MED",
+      "edad": 20,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 65,
+        "defensa": 60,
+        "pase": 73,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "los-andes-facundo-echevarria",
+      "nombre": "Facundo Echevarría",
+      "posicion": "MED",
+      "edad": 22,
       "dorsal": 15,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 61,
-        "defensa": 55,
-        "pase": 63,
-        "fisico": 66,
+        "ataque": 64,
+        "defensa": 61,
+        "pase": 74,
+        "fisico": 77,
         "arquero": 1
       },
       "moral": 70,
@@ -535,10 +542,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 950,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
       },
-      "valorMercado": 234788,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -546,20 +553,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "los-andes-fernando-ramos",
-      "nombre": "Fernando Ramos",
-      "posicion": "DEL",
-      "edad": 19,
+      "id": "los-andes-gabriel-carrasco",
+      "nombre": "Gabriel Carrasco",
+      "posicion": "DEF",
+      "edad": 24,
       "dorsal": 16,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 72,
-        "defensa": 37,
-        "pase": 49,
-        "fisico": 64,
+        "ataque": 61,
+        "defensa": 79,
+        "pase": 63,
+        "fisico": 78,
         "arquero": 1
       },
       "moral": 70,
@@ -569,10 +576,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 964,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 199908,
+      "valorMercado": 386000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -580,53 +587,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "los-andes-dario-navarro",
-      "nombre": "Darío Navarro",
-      "posicion": "DEL",
-      "edad": 28,
+      "id": "los-andes-facundo-villarreal",
+      "nombre": "Facundo Villarreal",
+      "posicion": "MED",
+      "edad": 25,
       "dorsal": 17,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 71,
-        "defensa": 55,
-        "pase": 66,
-        "fisico": 62,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1407,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 237245,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "los-andes-gonzalo-cruz-2",
-      "nombre": "Gonzalo Cruz",
-      "posicion": "DEL",
-      "edad": 22,
-      "dorsal": 18,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 69,
-        "defensa": 54,
-        "pase": 58,
+        "ataque": 64,
+        "defensa": 62,
+        "pase": 71,
         "fisico": 67,
         "arquero": 1
       },
@@ -637,10 +610,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 984,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 208675,
+      "valorMercado": 127000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -648,20 +621,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "los-andes-marcelo-gimenez",
-      "nombre": "Marcelo Giménez",
-      "posicion": "DEL",
-      "edad": 27,
-      "dorsal": 19,
+      "id": "los-andes-francisco-funes",
+      "nombre": "Francisco Funes",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 18,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 65,
-        "defensa": 53,
-        "pase": 65,
-        "fisico": 62,
+        "ataque": 70,
+        "defensa": 64,
+        "pase": 66,
+        "fisico": 73,
         "arquero": 1
       },
       "moral": 70,
@@ -671,10 +644,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1115,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 196901,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -682,7 +655,279 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
+    },
+    {
+      "id": "los-andes-tomas-blanco",
+      "nombre": "Tomás Blanco",
+      "posicion": "DEL",
+      "edad": 23,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 76,
+        "defensa": 51,
+        "pase": 59,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "los-andes-julian-rodriguez-vuotto",
+      "nombre": "Julián Rodríguez Vuotto",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 20,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 71,
+        "pase": 58,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "los-andes-julian-navas",
+      "nombre": "Julián Navas",
+      "posicion": "DEF",
+      "edad": 32,
+      "dorsal": 21,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 59,
+        "defensa": 76,
+        "pase": 64,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 386000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "los-andes-sergio-fabian-ortiz",
+      "nombre": "Sergio Fabián Ortíz",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 22,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 65,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "los-andes-camilo-viganoni",
+      "nombre": "Camilo Viganoni",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 48,
+        "pase": 65,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "los-andes-peter-grance",
+      "nombre": "Peter Grance",
+      "posicion": "DEF",
+      "edad": 21,
+      "dorsal": 24,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 71,
+        "pase": 59,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "los-andes-matias-gonzalez",
+      "nombre": "Matías González",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 25,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 64,
+        "pase": 72,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "los-andes-alex-valdez-chamorro",
+      "nombre": "Alex Valdez Chamorro",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 26,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 57,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
     }
   ]
 }

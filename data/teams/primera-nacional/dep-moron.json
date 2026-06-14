@@ -1,5 +1,5 @@
 {
-  "nota": "Generado proceduralmente (seed rivals-2026:dep-moron). Rating objetivo: 66. Media real: 65.7.",
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 27 jugadores reales.",
   "equipo": {
     "id": "dep-moron",
     "nombre": "Deportivo Morón",
@@ -11,25 +11,33 @@
       "secundario": "#ffffff"
     },
     "jugadores": [
-      "dep-moron-leandro-mansilla",
-      "dep-moron-santiago-silva",
-      "dep-moron-sergio-britez",
-      "dep-moron-mauro-navarro",
-      "dep-moron-fernando-gimenez",
-      "dep-moron-gaston-gimenez",
-      "dep-moron-hugo-navarro",
-      "dep-moron-german-medina",
-      "dep-moron-luis-zarate",
-      "dep-moron-dario-fernandez",
-      "dep-moron-carlos-herrera",
-      "dep-moron-dario-palacios",
-      "dep-moron-nahuel-rojo",
-      "dep-moron-nahuel-miranda",
-      "dep-moron-daniel-ponce",
-      "dep-moron-braian-palacios",
-      "dep-moron-alberto-dominguez",
-      "dep-moron-lautaro-suarez",
-      "dep-moron-alberto-diaz"
+      "dep-moron-julio-salva",
+      "dep-moron-braian-salvareschi",
+      "dep-moron-joaquin-livera",
+      "dep-moron-elias-contreras",
+      "dep-moron-mauro-burruchaga",
+      "dep-moron-franco-vazquez",
+      "dep-moron-gonzalo-berterame",
+      "dep-moron-santiago-kubiszyn",
+      "dep-moron-franco-toloza",
+      "dep-moron-juan-manuel-olivares",
+      "dep-moron-mariano-bittolo",
+      "dep-moron-federico-diaz",
+      "dep-moron-gaston-gonzalez",
+      "dep-moron-thiago-lauro",
+      "dep-moron-francisco-flores",
+      "dep-moron-ivan-vaquero",
+      "dep-moron-leonel-cardozo",
+      "dep-moron-maximiliano-gonzalez",
+      "dep-moron-juan-cruz-esquivel",
+      "dep-moron-lautaro-disanto",
+      "dep-moron-sergio-ulibarri",
+      "dep-moron-facundo-baez",
+      "dep-moron-franco-fagundez",
+      "dep-moron-leonel-ramirez",
+      "dep-moron-tomas-ramirez",
+      "dep-moron-matias-benitez",
+      "dep-moron-ezequiel-bulacio"
     ],
     "presupuesto": 380000,
     "reputacion": 51,
@@ -39,51 +47,17 @@
   },
   "jugadores": [
     {
-      "id": "dep-moron-leandro-mansilla",
-      "nombre": "Leandro Mansilla",
+      "id": "dep-moron-julio-salva",
+      "nombre": "Julio Salvá",
       "posicion": "ARQ",
-      "edad": 24,
+      "edad": 28,
       "dorsal": 1,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 1,
-        "defensa": 71,
-        "pase": 68,
-        "fisico": 70,
-        "arquero": 61
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1456,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 195076,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "dep-moron-santiago-silva",
-      "nombre": "Santiago Silva",
-      "posicion": "ARQ",
-      "edad": 24,
-      "dorsal": 2,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 1,
-        "defensa": 69,
-        "pase": 64,
-        "fisico": 70,
+        "defensa": 76,
+        "pase": 65,
+        "fisico": 73,
         "arquero": 70
       },
       "moral": 70,
@@ -93,10 +67,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1036,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 224828,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -104,20 +78,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "dep-moron-sergio-britez",
-      "nombre": "Sergio Britez",
+      "id": "dep-moron-braian-salvareschi",
+      "nombre": "Braian Salvareschi",
       "posicion": "DEF",
-      "edad": 30,
-      "dorsal": 3,
+      "edad": 24,
+      "dorsal": 2,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 49,
-        "defensa": 73,
-        "pase": 53,
-        "fisico": 70,
+        "ataque": 60,
+        "defensa": 75,
+        "pase": 63,
+        "fisico": 74,
         "arquero": 1
       },
       "moral": 70,
@@ -127,10 +101,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1175,
+        "salarioSemanal": 2810,
         "expiraTemporada": 2027
       },
-      "valorMercado": 215890,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -138,18 +112,698 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "dep-moron-mauro-navarro",
-      "nombre": "Mauro Navarro",
+      "id": "dep-moron-joaquin-livera",
+      "nombre": "Joaquín Livera",
       "posicion": "DEF",
       "edad": 24,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 75,
+        "pase": 62,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-elias-contreras",
+      "nombre": "Elías Contreras",
+      "posicion": "MED",
+      "edad": 34,
       "dorsal": 4,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 53,
-        "defensa": 60,
+        "ataque": 72,
+        "defensa": 68,
+        "pase": 65,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-mauro-burruchaga",
+      "nombre": "Mauro Burruchaga",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 67,
+        "pase": 71,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-franco-vazquez",
+      "nombre": "Franco Vázquez",
+      "posicion": "DEF",
+      "edad": 21,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 52,
+        "defensa": 71,
+        "pase": 60,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-gonzalo-berterame",
+      "nombre": "Gonzalo Berterame",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 69,
+        "pase": 76,
+        "fisico": 80,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-santiago-kubiszyn",
+      "nombre": "Santiago Kubiszyn",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 61,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-franco-toloza",
+      "nombre": "Franco Toloza",
+      "posicion": "DEL",
+      "edad": 30,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-juan-manuel-olivares",
+      "nombre": "Juan Manuel Olivares",
+      "posicion": "MED",
+      "edad": 30,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 68,
+        "pase": 75,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-mariano-bittolo",
+      "nombre": "Mariano Bíttolo",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 61,
+        "defensa": 83,
+        "pase": 67,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 7280,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 728000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-federico-diaz",
+      "nombre": "Federico Díaz",
+      "posicion": "ARQ",
+      "edad": 30,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 69,
+        "pase": 65,
+        "fisico": 70,
+        "arquero": 72
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-gaston-gonzalez",
+      "nombre": "Gastón González",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 64,
+        "pase": 73,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-thiago-lauro",
+      "nombre": "Thiago Lauro",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 59,
+        "pase": 71,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-francisco-flores",
+      "nombre": "Francisco Flores",
+      "posicion": "DEF",
+      "edad": 24,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 59,
+        "defensa": 76,
+        "pase": 65,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-ivan-vaquero",
+      "nombre": "Iván Vaquero",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 72,
+        "pase": 60,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-leonel-cardozo",
+      "nombre": "Leonel Cardozo",
+      "posicion": "DEF",
+      "edad": 19,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 70,
+        "pase": 60,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-maximiliano-gonzalez",
+      "nombre": "Maximiliano González",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 61,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-juan-cruz-esquivel",
+      "nombre": "Juan Cruz Esquivel",
+      "posicion": "DEL",
+      "edad": 21,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 77,
+        "defensa": 47,
+        "pase": 68,
+        "fisico": 80,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-lautaro-disanto",
+      "nombre": "Lautaro Disanto",
+      "posicion": "MED",
+      "edad": 21,
+      "dorsal": 20,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 76,
+        "defensa": 69,
+        "pase": 70,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-sergio-ulibarri",
+      "nombre": "Sergio Ulibarri",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 21,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 72,
+        "pase": 59,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-facundo-baez",
+      "nombre": "Facundo Báez",
+      "posicion": "DEL",
+      "edad": 18,
+      "dorsal": 22,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 46,
+        "pase": 64,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-franco-fagundez",
+      "nombre": "Franco Fagúndez",
+      "posicion": "DEL",
+      "edad": 28,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 47,
         "pase": 62,
         "fisico": 73,
         "arquero": 1
@@ -161,78 +815,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1126,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 224612,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "dep-moron-fernando-gimenez",
-      "nombre": "Fernando Giménez",
-      "posicion": "DEF",
-      "edad": 21,
-      "dorsal": 5,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 37,
-        "defensa": 74,
-        "pase": 48,
-        "fisico": 69,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 990,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 201231,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "dep-moron-gaston-gimenez",
-      "nombre": "Gastón Giménez",
-      "posicion": "DEF",
-      "edad": 30,
-      "dorsal": 6,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 42,
-        "defensa": 65,
-        "pase": 64,
-        "fisico": 68,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1205,
+        "salarioSemanal": 1740,
         "expiraTemporada": 2027
       },
-      "valorMercado": 199195,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -240,325 +826,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "dep-moron-hugo-navarro",
-      "nombre": "Hugo Navarro",
+      "id": "dep-moron-leonel-ramirez",
+      "nombre": "Leonel Ramírez",
       "posicion": "DEF",
-      "edad": 19,
-      "dorsal": 7,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 65,
-        "defensa": 70,
-        "pase": 50,
-        "fisico": 80,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1483,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 236792,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "dep-moron-german-medina",
-      "nombre": "Germán Medina",
-      "posicion": "DEF",
-      "edad": 18,
-      "dorsal": 8,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 47,
-        "defensa": 76,
-        "pase": 56,
-        "fisico": 75,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1233,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 224982,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "dep-moron-luis-zarate",
-      "nombre": "Luis Zárate",
-      "posicion": "MED",
-      "edad": 24,
-      "dorsal": 9,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 72,
-        "defensa": 70,
-        "pase": 61,
-        "fisico": 74,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1223,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 231369,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "dep-moron-dario-fernandez",
-      "nombre": "Darío Fernández",
-      "posicion": "MED",
-      "edad": 18,
-      "dorsal": 10,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 60,
-        "defensa": 63,
-        "pase": 62,
-        "fisico": 68,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1015,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 192855,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "dep-moron-carlos-herrera",
-      "nombre": "Carlos Herrera",
-      "posicion": "MED",
-      "edad": 20,
-      "dorsal": 11,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 59,
-        "defensa": 52,
-        "pase": 73,
-        "fisico": 61,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1374,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 195759,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "dep-moron-dario-palacios",
-      "nombre": "Darío Palacios",
-      "posicion": "MED",
-      "edad": 18,
-      "dorsal": 12,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 72,
-        "defensa": 60,
-        "pase": 68,
-        "fisico": 80,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1492,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 247463,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "dep-moron-nahuel-rojo",
-      "nombre": "Nahuel Rojo",
-      "posicion": "MED",
-      "edad": 20,
-      "dorsal": 13,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 70,
-        "defensa": 56,
-        "pase": 64,
-        "fisico": 69,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1140,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 205122,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "dep-moron-nahuel-miranda",
-      "nombre": "Nahuel Miranda",
-      "posicion": "MED",
       "edad": 29,
-      "dorsal": 14,
+      "dorsal": 24,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 67,
-        "defensa": 65,
-        "pase": 66,
-        "fisico": 70,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1436,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 217334,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "dep-moron-daniel-ponce",
-      "nombre": "Daniel Ponce",
-      "posicion": "DEL",
-      "edad": 26,
-      "dorsal": 15,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 72,
-        "defensa": 45,
-        "pase": 39,
-        "fisico": 69,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1301,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 202392,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "dep-moron-braian-palacios",
-      "nombre": "Braian Palacios",
-      "posicion": "DEL",
-      "edad": 26,
-      "dorsal": 16,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 71,
-        "defensa": 51,
-        "pase": 60,
+        "ataque": 52,
+        "defensa": 73,
+        "pase": 54,
         "fisico": 72,
         "arquero": 1
       },
@@ -569,10 +849,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1499,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 236331,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -580,20 +860,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "dep-moron-alberto-dominguez",
-      "nombre": "Alberto Domínguez",
-      "posicion": "DEL",
-      "edad": 25,
-      "dorsal": 17,
+      "id": "dep-moron-tomas-ramirez",
+      "nombre": "Tomás Ramírez",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 25,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 68,
-        "defensa": 56,
-        "pase": 64,
-        "fisico": 76,
+        "ataque": 69,
+        "defensa": 61,
+        "pase": 72,
+        "fisico": 74,
         "arquero": 1
       },
       "moral": 70,
@@ -603,10 +883,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1330,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 245689,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -614,54 +894,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "dep-moron-lautaro-suarez",
-      "nombre": "Lautaro Suárez",
-      "posicion": "DEL",
-      "edad": 23,
-      "dorsal": 18,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 70,
-        "defensa": 46,
-        "pase": 53,
-        "fisico": 66,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1287,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 192693,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "dep-moron-alberto-diaz",
-      "nombre": "Alberto Díaz",
+      "id": "dep-moron-matias-benitez",
+      "nombre": "Matías Benítez",
       "posicion": "DEL",
       "edad": 23,
-      "dorsal": 19,
+      "dorsal": 26,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 70,
-        "defensa": 49,
-        "pase": 58,
-        "fisico": 69,
+        "ataque": 75,
+        "defensa": 52,
+        "pase": 70,
+        "fisico": 77,
         "arquero": 1
       },
       "moral": 70,
@@ -671,10 +917,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1139,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2027
       },
-      "valorMercado": 233862,
+      "valorMercado": 329000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -682,7 +928,41 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
+    },
+    {
+      "id": "dep-moron-ezequiel-bulacio",
+      "nombre": "Ezequiel Bulacio",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 27,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 51,
+        "pase": 65,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
     }
   ]
 }

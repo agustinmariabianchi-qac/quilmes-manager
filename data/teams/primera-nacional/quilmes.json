@@ -1,5 +1,5 @@
 {
-  "nota": "Golden file Fase 1. Identidad real (transfermarkt.com.ar/verein/1826, plantel 2026); atributos generados por proceduralGen calibrados al ratingObjetivo (seed quilmes-2026:gen-v1). Dorsales PROVISORIOS: transfermarkt no los publica para Quilmes 2026. Regenerar: npm run build:quilmes.",
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 23 jugadores reales.",
   "equipo": {
     "id": "quilmes",
     "nombre": "Quilmes Atlético Club",
@@ -12,32 +12,29 @@
       "secundario": "#ffffff"
     },
     "jugadores": [
-      "quilmes-esteban-glellel",
       "quilmes-gonzalo-marinelli",
-      "quilmes-luciano-recalde",
       "quilmes-ariel-kippes",
-      "quilmes-ian-rasso",
-      "quilmes-mirko-juarez",
-      "quilmes-lucas-romeo",
       "quilmes-thomas-ortega",
-      "quilmes-agustin-bindella",
-      "quilmes-julian-gurzi",
       "quilmes-martin-vallejos",
       "quilmes-agustin-bolivar",
-      "quilmes-joaquin-postigo",
-      "quilmes-ulises-vera",
-      "quilmes-juan-yangali",
-      "quilmes-maximo-paredes",
-      "quilmes-ramiro-luna",
-      "quilmes-ramiro-martinez",
-      "quilmes-axel-batista",
-      "quilmes-jose-barreto",
-      "quilmes-mauro-fernandez",
+      "quilmes-luciano-recalde",
       "quilmes-agustin-lavezzi",
+      "quilmes-ramiro-martinez",
       "quilmes-alexis-dominguez",
-      "quilmes-gabriel-vazquez",
+      "quilmes-ulises-vera",
+      "quilmes-ramiro-luna",
+      "quilmes-esteban-glellel",
+      "quilmes-jose-alberto-barreto",
+      "quilmes-joaquin-postigo",
+      "quilmes-aaron-spetale",
+      "quilmes-agustin-bindella",
       "quilmes-jano-coronel",
-      "quilmes-aaron-spetale"
+      "quilmes-maximo-paredes",
+      "quilmes-juan-yangali",
+      "quilmes-axel-batista",
+      "quilmes-mauro-fernandez",
+      "quilmes-ian-rasso",
+      "quilmes-lucas-romeo"
     ],
     "presupuesto": 500000,
     "reputacion": 55,
@@ -47,18 +44,18 @@
   },
   "jugadores": [
     {
-      "id": "quilmes-esteban-glellel",
-      "nombre": "Esteban Glellel",
+      "id": "quilmes-gonzalo-marinelli",
+      "nombre": "Gonzalo Marinelli",
       "posicion": "ARQ",
-      "edad": 27,
+      "edad": 35,
       "dorsal": 1,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 1,
-        "defensa": 81,
-        "pase": 78,
-        "fisico": 61,
-        "arquero": 69
+        "defensa": 74,
+        "pase": 67,
+        "fisico": 74,
+        "arquero": 74
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -67,10 +64,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 2750,
-        "expiraTemporada": 2028
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 275000,
+      "valorMercado": 452000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -78,88 +75,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-gonzalo-marinelli",
-      "nombre": "Gonzalo Marinelli",
-      "posicion": "ARQ",
-      "edad": 37,
-      "dorsal": 12,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 1,
-        "defensa": 69,
-        "pase": 60,
-        "fisico": 64,
-        "arquero": 56
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 500,
-        "expiraTemporada": 2027
-      },
-      "valorMercado": 50000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-luciano-recalde",
-      "nombre": "Luciano Recalde",
-      "posicion": "DEF",
-      "edad": 30,
-      "dorsal": 2,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 50,
-        "defensa": 75,
-        "pase": 71,
-        "fisico": 73,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 2750,
-        "expiraTemporada": 2027
-      },
-      "valorMercado": 275000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
       "id": "quilmes-ariel-kippes",
       "nombre": "Ariel Kippes",
       "posicion": "DEF",
-      "edad": 32,
-      "dorsal": 6,
+      "edad": 33,
+      "dorsal": 2,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 61,
-        "defensa": 68,
-        "pase": 59,
-        "fisico": 85,
+        "ataque": 60,
+        "defensa": 77,
+        "pase": 64,
+        "fisico": 79,
         "arquero": 1
       },
       "moral": 70,
@@ -169,10 +98,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 2500,
-        "expiraTemporada": 2027
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 250000,
+      "valorMercado": 329000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -180,121 +109,121 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-ian-rasso",
-      "nombre": "Ián Rasso",
-      "posicion": "DEF",
-      "edad": 25,
-      "dorsal": 13,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 63,
-        "defensa": 66,
-        "pase": 56,
-        "fisico": 64,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 750,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 75000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-mirko-juarez",
-      "nombre": "Mirko Juárez",
-      "posicion": "DEF",
-      "edad": 20,
-      "dorsal": 26,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 37,
-        "defensa": 61,
-        "pase": 48,
-        "fisico": 69,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 500,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 25000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-lucas-romeo",
-      "nombre": "Lucas Romeo",
-      "posicion": "DEF",
-      "edad": 22,
-      "dorsal": 31,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 42,
-        "defensa": 66,
-        "pase": 49,
-        "fisico": 58,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 500,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 10000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
       "id": "quilmes-thomas-ortega",
       "nombre": "Thomas Ortega",
       "posicion": "DEF",
-      "edad": 25,
+      "edad": 24,
       "dorsal": 3,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 64,
-        "defensa": 68,
+        "ataque": 59,
+        "defensa": 75,
+        "pase": 66,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "quilmes-martin-vallejos",
+      "nombre": "Martin Vallejos",
+      "posicion": "DEF",
+      "edad": 30,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 59,
+        "defensa": 73,
         "pase": 58,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "quilmes-agustin-bolivar",
+      "nombre": "Agustín Bolívar",
+      "posicion": "MED",
+      "edad": 31,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 66,
+        "pase": 76,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "quilmes-luciano-recalde",
+      "nombre": "Luciano Recalde",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 78,
+        "pase": 70,
         "fisico": 77,
         "arquero": 1
       },
@@ -305,10 +234,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1750,
-        "expiraTemporada": 2028
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 175000,
+      "valorMercado": 452000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -316,494 +245,18 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-agustin-bindella",
-      "nombre": "Agustín Bindella",
-      "posicion": "DEF",
-      "edad": 25,
-      "dorsal": 16,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 41,
-        "defensa": 71,
-        "pase": 43,
-        "fisico": 73,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 750,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 75000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-julian-gurzi",
-      "nombre": "Julián Gurzi",
-      "posicion": "DEF",
-      "edad": 21,
-      "dorsal": 33,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 52,
-        "defensa": 62,
-        "pase": 47,
-        "fisico": 62,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 500,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 25000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-martin-vallejos",
-      "nombre": "Martín Vallejos",
-      "posicion": "DEF",
-      "edad": 25,
-      "dorsal": 4,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 48,
-        "defensa": 73,
-        "pase": 75,
-        "fisico": 61,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1750,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 175000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-agustin-bolivar",
-      "nombre": "Agustín Bolívar",
-      "posicion": "MED",
-      "edad": 30,
-      "dorsal": 5,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 63,
-        "defensa": 71,
-        "pase": 73,
-        "fisico": 67,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 2000,
-        "expiraTemporada": 2027
-      },
-      "valorMercado": 200000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-joaquin-postigo",
-      "nombre": "Joaquín Postigo",
-      "posicion": "MED",
-      "edad": 22,
-      "dorsal": 20,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 62,
-        "defensa": 65,
-        "pase": 54,
-        "fisico": 64,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 500,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 50000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-ulises-vera",
-      "nombre": "Ulises Vera",
-      "posicion": "MED",
-      "edad": 22,
-      "dorsal": 8,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 71,
-        "defensa": 64,
-        "pase": 66,
-        "fisico": 72,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1750,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 175000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-juan-yangali",
-      "nombre": "Juan Yangali",
-      "posicion": "MED",
-      "edad": 26,
-      "dorsal": 15,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 60,
-        "defensa": 64,
-        "pase": 63,
-        "fisico": 66,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 750,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 75000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-maximo-paredes",
-      "nombre": "Máximo Paredes",
-      "posicion": "MED",
-      "edad": 21,
-      "dorsal": 30,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 61,
-        "defensa": 50,
-        "pase": 59,
-        "fisico": 60,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 500,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 10000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-ramiro-luna",
-      "nombre": "Ramiro Luna",
-      "posicion": "MED",
-      "edad": 30,
-      "dorsal": 14,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 65,
-        "defensa": 69,
-        "pase": 68,
-        "fisico": 70,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1750,
-        "expiraTemporada": 2027
-      },
-      "valorMercado": 175000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-ramiro-martinez",
-      "nombre": "Ramiro Martínez",
-      "posicion": "MED",
-      "edad": 22,
-      "dorsal": 17,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 71,
-        "defensa": 63,
-        "pase": 69,
-        "fisico": 63,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1500,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 150000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-axel-batista",
-      "nombre": "Axel Batista",
-      "posicion": "MED",
-      "edad": 24,
-      "dorsal": 10,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 65,
-        "defensa": 70,
-        "pase": 71,
-        "fisico": 69,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 2000,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 200000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-jose-barreto",
-      "nombre": "José Barreto",
-      "posicion": "DEL",
-      "edad": 26,
-      "dorsal": 11,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 69,
-        "defensa": 47,
-        "pase": 54,
-        "fisico": 70,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1000,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 100000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-mauro-fernandez",
-      "nombre": "Mauro Fernández",
-      "posicion": "DEL",
-      "edad": 37,
-      "dorsal": 7,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 62,
-        "defensa": 45,
-        "pase": 46,
-        "fisico": 66,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 500,
-        "expiraTemporada": 2027
-      },
-      "valorMercado": 25000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
       "id": "quilmes-agustin-lavezzi",
-      "nombre": "Agustín Lavezzi",
+      "nombre": "Agustin Lavezzi",
       "posicion": "DEL",
-      "edad": 30,
-      "dorsal": 9,
+      "edad": 33,
+      "dorsal": 7,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 70,
-        "defensa": 55,
-        "pase": 70,
-        "fisico": 84,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 3500,
-        "expiraTemporada": 2027
-      },
-      "valorMercado": 350000,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "quilmes-alexis-dominguez",
-      "nombre": "Alexis Domínguez",
-      "posicion": "DEL",
-      "edad": 29,
-      "dorsal": 19,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 75,
-        "defensa": 49,
+        "ataque": 76,
+        "defensa": 51,
         "pase": 67,
         "fisico": 76,
         "arquero": 1
@@ -815,10 +268,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 3000,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 300000,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -826,20 +279,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "quilmes-gabriel-vazquez",
-      "nombre": "Gabriel Vázquez",
-      "posicion": "DEL",
-      "edad": 18,
-      "dorsal": 29,
+      "id": "quilmes-ramiro-martinez",
+      "nombre": "Ramiro Martínez",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 8,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 65,
-        "defensa": 52,
-        "pase": 72,
-        "fisico": 73,
+        "ataque": 68,
+        "defensa": 62,
+        "pase": 69,
+        "fisico": 66,
         "arquero": 1
       },
       "moral": 70,
@@ -849,10 +302,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1500,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 150000,
+      "valorMercado": 149000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -860,19 +313,223 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "quilmes-jano-coronel",
-      "nombre": "Jano Coronel",
+      "id": "quilmes-alexis-dominguez",
+      "nombre": "Alexis Domínguez",
       "posicion": "DEL",
-      "edad": 22,
-      "dorsal": 18,
+      "edad": 29,
+      "dorsal": 9,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 64,
-        "defensa": 42,
-        "pase": 67,
+        "ataque": 75,
+        "defensa": 50,
+        "pase": 66,
+        "fisico": 80,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "quilmes-ulises-vera",
+      "nombre": "Ulises Vera",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 65,
+        "defensa": 62,
+        "pase": 70,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "quilmes-ramiro-luna",
+      "nombre": "Ramiro Luna",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 48,
+        "pase": 57,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "quilmes-esteban-glellel",
+      "nombre": "Esteban Glellel",
+      "posicion": "ARQ",
+      "edad": 30,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 64,
+        "pase": 68,
+        "fisico": 64,
+        "arquero": 68
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "quilmes-jose-alberto-barreto",
+      "nombre": "José Alberto Barreto",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 51,
+        "pase": 63,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "quilmes-joaquin-postigo",
+      "nombre": "Joaquin Postigo",
+      "posicion": "DEF",
+      "edad": 26,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 52,
+        "defensa": 72,
+        "pase": 59,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "quilmes-aaron-spetale",
+      "nombre": "Aaron Spetale",
+      "posicion": "DEL",
+      "edad": 29,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 52,
+        "pase": 60,
         "fisico": 77,
         "arquero": 1
       },
@@ -883,10 +540,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1250,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 125000,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -894,20 +551,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "quilmes-aaron-spetale",
-      "nombre": "Aaron Spetale",
-      "posicion": "DEL",
-      "edad": 26,
-      "dorsal": 21,
+      "id": "quilmes-agustin-bindella",
+      "nombre": "Agustin Bindella",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 16,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 69,
-        "defensa": 42,
-        "pase": 60,
-        "fisico": 64,
+        "ataque": 58,
+        "defensa": 72,
+        "pase": 57,
+        "fisico": 73,
         "arquero": 1
       },
       "moral": 70,
@@ -917,10 +574,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 750,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 75000,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -928,7 +585,245 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
+    },
+    {
+      "id": "quilmes-jano-coronel",
+      "nombre": "Jano Coronel",
+      "posicion": "DEL",
+      "edad": 24,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 55,
+        "pase": 68,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "quilmes-maximo-paredes",
+      "nombre": "Máximo Paredes",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 59,
+        "pase": 76,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "quilmes-juan-yangali",
+      "nombre": "Juan Yangali",
+      "posicion": "MED",
+      "edad": 22,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 76,
+        "defensa": 65,
+        "pase": 76,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 386000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "quilmes-axel-batista",
+      "nombre": "Axel Batista",
+      "posicion": "MED",
+      "edad": 22,
+      "dorsal": 20,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 61,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "quilmes-mauro-fernandez",
+      "nombre": "Mauro Fernández",
+      "posicion": "DEL",
+      "edad": 32,
+      "dorsal": 21,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 75,
+        "defensa": 52,
+        "pase": 66,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "quilmes-ian-rasso",
+      "nombre": "Ian Rasso",
+      "posicion": "DEF",
+      "edad": 29,
+      "dorsal": 22,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 73,
+        "pase": 61,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "quilmes-lucas-romeo",
+      "nombre": "Lucas Romeo",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 70,
+        "pase": 60,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
     }
   ]
 }

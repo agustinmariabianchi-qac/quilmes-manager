@@ -1,5 +1,5 @@
 {
-  "nota": "Generado proceduralmente (seed rivals-2026:san-martin-sj). Rating objetivo: 68. Media real: 68.5.",
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 28 jugadores reales.",
   "equipo": {
     "id": "san-martin-sj",
     "nombre": "San Martín de San Juan",
@@ -11,25 +11,34 @@
       "secundario": "#000000"
     },
     "jugadores": [
-      "san-martin-sj-alexis-rojo",
-      "san-martin-sj-marcelo-correa",
-      "san-martin-sj-dario-mammana",
-      "san-martin-sj-jonas-carballo",
-      "san-martin-sj-alexis-luduena",
-      "san-martin-sj-carlos-martinez",
-      "san-martin-sj-eduardo-soria",
-      "san-martin-sj-ivan-quiroga",
-      "san-martin-sj-hernan-mammana",
-      "san-martin-sj-ignacio-fernandez",
-      "san-martin-sj-german-palavecino",
-      "san-martin-sj-javier-diaz",
-      "san-martin-sj-sebastian-riquelme",
-      "san-martin-sj-damian-fernandez",
-      "san-martin-sj-marcelo-poblete",
-      "san-martin-sj-valentin-herrera",
-      "san-martin-sj-rodrigo-acosta",
-      "san-martin-sj-gaston-romero",
-      "san-martin-sj-roberto-poblete"
+      "san-martin-sj-maximiliano-velazco",
+      "san-martin-sj-mauro-gabriel-osores",
+      "san-martin-sj-hernan-zuliani",
+      "san-martin-sj-federico-murillo",
+      "san-martin-sj-nicolas-pelaitay",
+      "san-martin-sj-emanuel-aguilera",
+      "san-martin-sj-leonardo-monje",
+      "san-martin-sj-lucas-acosta",
+      "san-martin-sj-nazareno-funez",
+      "san-martin-sj-gabriel-hachen",
+      "san-martin-sj-carlo-lattanzio",
+      "san-martin-sj-federico-bonansea",
+      "san-martin-sj-gonzalo-matias-lucero",
+      "san-martin-sj-santiago-barrera",
+      "san-martin-sj-bruno-juncos",
+      "san-martin-sj-julian-marchio",
+      "san-martin-sj-facundo-nadalin",
+      "san-martin-sj-manuel-cocca",
+      "san-martin-sj-ramiro-rumbolo",
+      "san-martin-sj-sebastian-jaurena",
+      "san-martin-sj-nahuel-acosta",
+      "san-martin-sj-lautaro-garzon",
+      "san-martin-sj-leonel-dante-alvarez",
+      "san-martin-sj-genaro-rossi",
+      "san-martin-sj-diego-mercado",
+      "san-martin-sj-guillermo-acosta",
+      "san-martin-sj-sebastian-gonzalez",
+      "san-martin-sj-nicolas-iachetti"
     ],
     "presupuesto": 350000,
     "reputacion": 52,
@@ -39,18 +48,18 @@
   },
   "jugadores": [
     {
-      "id": "san-martin-sj-alexis-rojo",
-      "nombre": "Alexis Rojo",
+      "id": "san-martin-sj-maximiliano-velazco",
+      "nombre": "Maximiliano Velazco",
       "posicion": "ARQ",
-      "edad": 27,
+      "edad": 29,
       "dorsal": 1,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 1,
-        "defensa": 77,
-        "pase": 79,
+        "defensa": 72,
+        "pase": 69,
         "fisico": 62,
-        "arquero": 68
+        "arquero": 66
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -59,10 +68,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1207,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 251865,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -70,54 +79,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-martin-sj-marcelo-correa",
-      "nombre": "Marcelo Correa",
-      "posicion": "ARQ",
-      "edad": 28,
+      "id": "san-martin-sj-mauro-gabriel-osores",
+      "nombre": "Mauro Gabriel Osores",
+      "posicion": "DEF",
+      "edad": 29,
       "dorsal": 2,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 1,
-        "defensa": 70,
-        "pase": 73,
-        "fisico": 70,
-        "arquero": 68
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1289,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 235182,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "san-martin-sj-dario-mammana",
-      "nombre": "Darío Mammana",
-      "posicion": "DEF",
-      "edad": 21,
-      "dorsal": 3,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 54,
-        "defensa": 70,
+        "ataque": 60,
+        "defensa": 75,
         "pase": 66,
-        "fisico": 72,
+        "fisico": 77,
         "arquero": 1
       },
       "moral": 70,
@@ -127,10 +102,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1400,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 234885,
+      "valorMercado": 329000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -138,19 +113,121 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-martin-sj-jonas-carballo",
-      "nombre": "Jonás Carballo",
+      "id": "san-martin-sj-hernan-zuliani",
+      "nombre": "Hernán Zuliani",
       "posicion": "DEF",
-      "edad": 22,
+      "edad": 21,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 72,
+        "pase": 63,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-sj-federico-murillo",
+      "nombre": "Federico Murillo",
+      "posicion": "MED",
+      "edad": 28,
       "dorsal": 4,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 64,
-        "defensa": 72,
-        "pase": 59,
+        "ataque": 65,
+        "defensa": 57,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-sj-nicolas-pelaitay",
+      "nombre": "Nicolás Pelaitay",
+      "posicion": "MED",
+      "edad": 33,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 58,
+        "pase": 70,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-sj-emanuel-aguilera",
+      "nombre": "Emanuel Aguilera",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 61,
+        "defensa": 80,
+        "pase": 68,
         "fisico": 82,
         "arquero": 1
       },
@@ -161,10 +238,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1524,
-        "expiraTemporada": 2028
+        "salarioSemanal": 7280,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 225674,
+      "valorMercado": 728000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -172,19 +249,121 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-martin-sj-alexis-luduena",
-      "nombre": "Alexis Ludueña",
-      "posicion": "DEF",
-      "edad": 30,
-      "dorsal": 5,
+      "id": "san-martin-sj-leonardo-monje",
+      "nombre": "Leonardo Monje",
+      "posicion": "MED",
+      "edad": 21,
+      "dorsal": 7,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 54,
-        "defensa": 63,
-        "pase": 59,
+        "ataque": 71,
+        "defensa": 65,
+        "pase": 70,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-sj-lucas-acosta",
+      "nombre": "Lucas Acosta",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 65,
+        "pase": 71,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-sj-nazareno-funez",
+      "nombre": "Nazareno Funez",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 77,
+        "defensa": 51,
+        "pase": 61,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-sj-gabriel-hachen",
+      "nombre": "Gabriel Hachen",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 66,
+        "pase": 72,
         "fisico": 78,
         "arquero": 1
       },
@@ -195,10 +374,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1407,
-        "expiraTemporada": 2027
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 198502,
+      "valorMercado": 329000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -206,189 +385,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-martin-sj-carlos-martinez",
-      "nombre": "Carlos Martínez",
-      "posicion": "DEF",
-      "edad": 25,
-      "dorsal": 6,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 50,
-        "defensa": 73,
-        "pase": 50,
-        "fisico": 74,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1025,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 219279,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "san-martin-sj-eduardo-soria",
-      "nombre": "Eduardo Soria",
-      "posicion": "DEF",
-      "edad": 27,
-      "dorsal": 7,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 58,
-        "defensa": 72,
-        "pase": 58,
-        "fisico": 65,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1363,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 208525,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "san-martin-sj-ivan-quiroga",
-      "nombre": "Iván Quiroga",
-      "posicion": "DEF",
-      "edad": 28,
-      "dorsal": 8,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 51,
-        "defensa": 78,
-        "pase": 63,
-        "fisico": 69,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1358,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 246742,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "san-martin-sj-hernan-mammana",
-      "nombre": "Hernán Mammana",
-      "posicion": "MED",
-      "edad": 19,
-      "dorsal": 9,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 70,
-        "defensa": 64,
-        "pase": 74,
-        "fisico": 74,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1331,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 247877,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "san-martin-sj-ignacio-fernandez",
-      "nombre": "Ignacio Fernández",
-      "posicion": "MED",
-      "edad": 25,
-      "dorsal": 10,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 62,
-        "defensa": 64,
-        "pase": 68,
-        "fisico": 69,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1310,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 224669,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "san-martin-sj-german-palavecino",
-      "nombre": "Germán Palavecino",
+      "id": "san-martin-sj-carlo-lattanzio",
+      "nombre": "Carlo Lattanzio",
       "posicion": "MED",
       "edad": 27,
       "dorsal": 11,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 69,
-        "defensa": 71,
-        "pase": 67,
+        "ataque": 67,
+        "defensa": 65,
+        "pase": 76,
         "fisico": 70,
         "arquero": 1
       },
@@ -399,10 +408,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1313,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 207136,
+      "valorMercado": 329000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -410,21 +419,21 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-martin-sj-javier-diaz",
-      "nombre": "Javier Díaz",
-      "posicion": "MED",
-      "edad": 28,
+      "id": "san-martin-sj-federico-bonansea",
+      "nombre": "Federico Bonansea",
+      "posicion": "ARQ",
+      "edad": 26,
       "dorsal": 12,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 61,
-        "defensa": 68,
-        "pase": 74,
+        "ataque": 1,
+        "defensa": 70,
+        "pase": 66,
         "fisico": 67,
-        "arquero": 1
+        "arquero": 72
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -433,10 +442,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1065,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 235310,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -444,20 +453,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-martin-sj-sebastian-riquelme",
-      "nombre": "Sebastián Riquelme",
-      "posicion": "MED",
-      "edad": 19,
+      "id": "san-martin-sj-gonzalo-matias-lucero",
+      "nombre": "Gonzalo Matías Lucero",
+      "posicion": "DEF",
+      "edad": 26,
       "dorsal": 13,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 66,
-        "defensa": 61,
-        "pase": 79,
-        "fisico": 68,
+        "ataque": 57,
+        "defensa": 73,
+        "pase": 56,
+        "fisico": 66,
         "arquero": 1
       },
       "moral": 70,
@@ -467,10 +476,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1327,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 221185,
+      "valorMercado": 127000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -478,20 +487,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-martin-sj-damian-fernandez",
-      "nombre": "Damián Fernández",
-      "posicion": "MED",
-      "edad": 24,
+      "id": "san-martin-sj-santiago-barrera",
+      "nombre": "Santiago Barrera",
+      "posicion": "DEL",
+      "edad": 26,
       "dorsal": 14,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 70,
-        "defensa": 62,
+        "defensa": 47,
         "pase": 66,
-        "fisico": 65,
+        "fisico": 71,
         "arquero": 1
       },
       "moral": 70,
@@ -501,10 +510,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1305,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 202833,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -512,20 +521,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-martin-sj-marcelo-poblete",
-      "nombre": "Marcelo Poblete",
+      "id": "san-martin-sj-bruno-juncos",
+      "nombre": "Bruno Juncos",
       "posicion": "DEL",
-      "edad": 26,
+      "edad": 30,
       "dorsal": 15,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 67,
-        "defensa": 54,
-        "pase": 67,
-        "fisico": 84,
+        "ataque": 72,
+        "defensa": 52,
+        "pase": 62,
+        "fisico": 74,
         "arquero": 1
       },
       "moral": 70,
@@ -535,10 +544,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1439,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 247380,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -546,19 +555,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-martin-sj-valentin-herrera",
-      "nombre": "Valentín Herrera",
-      "posicion": "DEL",
-      "edad": 20,
+      "id": "san-martin-sj-julian-marchio",
+      "nombre": "Julián Marchio",
+      "posicion": "DEF",
+      "edad": 24,
       "dorsal": 16,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 66,
-        "defensa": 43,
-        "pase": 68,
+        "ataque": 59,
+        "defensa": 73,
+        "pase": 59,
         "fisico": 74,
         "arquero": 1
       },
@@ -569,10 +578,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1403,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 243418,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -580,19 +589,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-martin-sj-rodrigo-acosta",
-      "nombre": "Rodrigo Acosta",
-      "posicion": "DEL",
-      "edad": 27,
+      "id": "san-martin-sj-facundo-nadalin",
+      "nombre": "Facundo Nadalin",
+      "posicion": "DEF",
+      "edad": 29,
       "dorsal": 17,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 72,
-        "defensa": 46,
-        "pase": 68,
+        "ataque": 57,
+        "defensa": 74,
+        "pase": 63,
         "fisico": 74,
         "arquero": 1
       },
@@ -603,10 +612,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1248,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 213035,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -614,19 +623,291 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-martin-sj-gaston-romero",
-      "nombre": "Gastón Romero",
-      "posicion": "DEL",
-      "edad": 26,
+      "id": "san-martin-sj-manuel-cocca",
+      "nombre": "Manuel Cocca",
+      "posicion": "DEF",
+      "edad": 29,
       "dorsal": 18,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 76,
-        "defensa": 55,
+        "ataque": 57,
+        "defensa": 70,
         "pase": 61,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-sj-ramiro-rumbolo",
+      "nombre": "Ramiro Rumbolo",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 62,
+        "pase": 66,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-sj-sebastian-jaurena",
+      "nombre": "Sebastián Jaurena",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 20,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 62,
+        "pase": 71,
+        "fisico": 80,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-sj-nahuel-acosta",
+      "nombre": "Nahuel Acosta",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 21,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 50,
+        "pase": 65,
+        "fisico": 82,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 386000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-sj-lautaro-garzon",
+      "nombre": "Lautaro Garzón",
+      "posicion": "ARQ",
+      "edad": 22,
+      "dorsal": 22,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 72,
+        "pase": 71,
+        "fisico": 70,
+        "arquero": 71
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-sj-leonel-dante-alvarez",
+      "nombre": "Leonel Dante Álvarez",
+      "posicion": "DEF",
+      "edad": 32,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 75,
+        "pase": 59,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-sj-genaro-rossi",
+      "nombre": "Genaro Rossi",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 24,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 75,
+        "defensa": 55,
+        "pase": 63,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-sj-diego-mercado",
+      "nombre": "Diego Mercado",
+      "posicion": "MED",
+      "edad": 32,
+      "dorsal": 25,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 61,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-sj-guillermo-acosta",
+      "nombre": "Guillermo Acosta",
+      "posicion": "MED",
+      "edad": 35,
+      "dorsal": 26,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 75,
+        "defensa": 68,
+        "pase": 76,
         "fisico": 79,
         "arquero": 1
       },
@@ -637,10 +918,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1162,
-        "expiraTemporada": 2028
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 244339,
+      "valorMercado": 530000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -648,20 +929,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "san-martin-sj-roberto-poblete",
-      "nombre": "Roberto Poblete",
-      "posicion": "DEL",
-      "edad": 18,
-      "dorsal": 19,
+      "id": "san-martin-sj-sebastian-gonzalez",
+      "nombre": "Sebastián Gonzalez",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 27,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 69,
-        "defensa": 49,
-        "pase": 65,
-        "fisico": 83,
+        "ataque": 74,
+        "defensa": 63,
+        "pase": 73,
+        "fisico": 73,
         "arquero": 1
       },
       "moral": 70,
@@ -671,10 +952,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1101,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 228069,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -682,7 +963,41 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
+    },
+    {
+      "id": "san-martin-sj-nicolas-iachetti",
+      "nombre": "Nicolás Iachetti",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 28,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 56,
+        "pase": 67,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 920,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 92000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
     }
   ]
 }

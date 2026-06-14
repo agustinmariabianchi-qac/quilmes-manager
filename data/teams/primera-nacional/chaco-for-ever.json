@@ -1,5 +1,5 @@
 {
-  "nota": "Generado proceduralmente (seed rivals-2026:chaco-for-ever). Rating objetivo: 63. Media real: 62.5.",
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 31 jugadores reales.",
   "equipo": {
     "id": "chaco-for-ever",
     "nombre": "Chaco For Ever",
@@ -10,25 +10,37 @@
       "secundario": "#ffffff"
     },
     "jugadores": [
-      "chaco-for-ever-leandro-nunez",
-      "chaco-for-ever-federico-sosa",
-      "chaco-for-ever-alexis-vega",
-      "chaco-for-ever-german-vargas",
-      "chaco-for-ever-emmanuel-perez",
-      "chaco-for-ever-alberto-medina",
-      "chaco-for-ever-hernan-navarro",
-      "chaco-for-ever-lautaro-gutierrez",
-      "chaco-for-ever-santiago-luduena",
-      "chaco-for-ever-jonathan-fazio",
-      "chaco-for-ever-andres-fernandez",
-      "chaco-for-ever-ricardo-diaz",
-      "chaco-for-ever-hugo-poblete",
-      "chaco-for-ever-federico-vega",
-      "chaco-for-ever-roberto-aguirre",
-      "chaco-for-ever-rafael-diaz",
-      "chaco-for-ever-braian-ortiz",
-      "chaco-for-ever-pablo-palacios",
-      "chaco-for-ever-ricardo-tevez"
+      "chaco-for-ever-gaston-canuto",
+      "chaco-for-ever-david-valdez",
+      "chaco-for-ever-agustin-ojeda",
+      "chaco-for-ever-alan-luque",
+      "chaco-for-ever-brian-nievas",
+      "chaco-for-ever-mathias-silvera",
+      "chaco-for-ever-juan-carrizo",
+      "chaco-for-ever-andres-lioi",
+      "chaco-for-ever-tomas-bolzicco",
+      "chaco-for-ever-ezequiel-pacheco",
+      "chaco-for-ever-gonzalo-melgarejo",
+      "chaco-for-ever-nicolas-caprio",
+      "chaco-for-ever-tiago-chamorro",
+      "chaco-for-ever-santiago-valenzuela",
+      "chaco-for-ever-agustin-zabaleta",
+      "chaco-for-ever-juan-cruz-cerrudo",
+      "chaco-for-ever-santiago-villalba",
+      "chaco-for-ever-lucas-mihovilcevich",
+      "chaco-for-ever-lucas-pruzzo",
+      "chaco-for-ever-gabriel-ramirez",
+      "chaco-for-ever-bahiano-garcia",
+      "chaco-for-ever-mateo-diaz-chaves",
+      "chaco-for-ever-matias-noble",
+      "chaco-for-ever-agustin-alonso",
+      "chaco-for-ever-imanol-enriquez",
+      "chaco-for-ever-ricardo-garay",
+      "chaco-for-ever-raul-zules-caicedo",
+      "chaco-for-ever-joaquin-jara",
+      "chaco-for-ever-leonardo-marinucci",
+      "chaco-for-ever-leandro-espejo",
+      "chaco-for-ever-brian-guerra"
     ],
     "presupuesto": 220000,
     "reputacion": 42,
@@ -38,18 +50,18 @@
   },
   "jugadores": [
     {
-      "id": "chaco-for-ever-leandro-nunez",
-      "nombre": "Leandro Núñez",
+      "id": "chaco-for-ever-gaston-canuto",
+      "nombre": "Gaston Canuto",
       "posicion": "ARQ",
-      "edad": 21,
+      "edad": 29,
       "dorsal": 1,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 1,
-        "defensa": 64,
-        "pase": 71,
-        "fisico": 64,
-        "arquero": 61
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 69,
+        "arquero": 69
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -58,10 +70,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1318,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 212511,
+      "valorMercado": 240000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -69,21 +81,21 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chaco-for-ever-federico-sosa",
-      "nombre": "Federico Sosa",
-      "posicion": "ARQ",
-      "edad": 19,
+      "id": "chaco-for-ever-david-valdez",
+      "nombre": "David Valdez",
+      "posicion": "DEF",
+      "edad": 25,
       "dorsal": 2,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 1,
-        "defensa": 69,
+        "ataque": 60,
+        "defensa": 73,
         "pase": 62,
-        "fisico": 75,
-        "arquero": 58
+        "fisico": 73,
+        "arquero": 1
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -92,10 +104,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1325,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 218726,
+      "valorMercado": 240000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -103,20 +115,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chaco-for-ever-alexis-vega",
-      "nombre": "Alexis Vega",
+      "id": "chaco-for-ever-agustin-ojeda",
+      "nombre": "Agustín Ojeda",
       "posicion": "DEF",
-      "edad": 26,
+      "edad": 24,
       "dorsal": 3,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 41,
-        "defensa": 67,
-        "pase": 65,
-        "fisico": 68,
+        "ataque": 58,
+        "defensa": 72,
+        "pase": 57,
+        "fisico": 73,
         "arquero": 1
       },
       "moral": 70,
@@ -126,10 +138,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1390,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
       },
-      "valorMercado": 229143,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -137,20 +149,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chaco-for-ever-german-vargas",
-      "nombre": "Germán Vargas",
+      "id": "chaco-for-ever-alan-luque",
+      "nombre": "Alan Luque",
       "posicion": "DEF",
-      "edad": 22,
+      "edad": 26,
       "dorsal": 4,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 48,
-        "defensa": 66,
-        "pase": 52,
-        "fisico": 64,
+        "ataque": 59,
+        "defensa": 71,
+        "pase": 63,
+        "fisico": 78,
         "arquero": 1
       },
       "moral": 70,
@@ -160,10 +172,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1244,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 190393,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -171,257 +183,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chaco-for-ever-emmanuel-perez",
-      "nombre": "Emmanuel Pérez",
-      "posicion": "DEF",
-      "edad": 27,
+      "id": "chaco-for-ever-brian-nievas",
+      "nombre": "Brian Nievas",
+      "posicion": "MED",
+      "edad": 26,
       "dorsal": 5,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 53,
-        "defensa": 69,
-        "pase": 54,
-        "fisico": 74,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1425,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 239547,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "chaco-for-ever-alberto-medina",
-      "nombre": "Alberto Medina",
-      "posicion": "DEF",
-      "edad": 20,
-      "dorsal": 6,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 42,
-        "defensa": 63,
-        "pase": 59,
-        "fisico": 71,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1040,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 203917,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "chaco-for-ever-hernan-navarro",
-      "nombre": "Hernán Navarro",
-      "posicion": "DEF",
-      "edad": 28,
-      "dorsal": 7,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 46,
-        "defensa": 65,
-        "pase": 53,
-        "fisico": 66,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1196,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 203310,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "chaco-for-ever-lautaro-gutierrez",
-      "nombre": "Lautaro Gutiérrez",
-      "posicion": "DEF",
-      "edad": 29,
-      "dorsal": 8,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 43,
-        "defensa": 70,
-        "pase": 52,
-        "fisico": 55,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1302,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 207531,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "chaco-for-ever-santiago-luduena",
-      "nombre": "Santiago Ludueña",
-      "posicion": "MED",
-      "edad": 25,
-      "dorsal": 9,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 70,
-        "defensa": 66,
-        "pase": 69,
-        "fisico": 56,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1013,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 208279,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "chaco-for-ever-jonathan-fazio",
-      "nombre": "Jonathan Fazio",
-      "posicion": "MED",
-      "edad": 20,
-      "dorsal": 10,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 55,
-        "defensa": 49,
-        "pase": 69,
-        "fisico": 57,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1262,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 219491,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "chaco-for-ever-andres-fernandez",
-      "nombre": "Andrés Fernández",
-      "posicion": "MED",
-      "edad": 21,
-      "dorsal": 11,
-      "nacionalidad": "ARG",
-      "atributos": {
         "ataque": 71,
-        "defensa": 59,
-        "pase": 63,
-        "fisico": 62,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 983,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 239527,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "chaco-for-ever-ricardo-diaz",
-      "nombre": "Ricardo Díaz",
-      "posicion": "MED",
-      "edad": 29,
-      "dorsal": 12,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 65,
-        "defensa": 75,
-        "pase": 59,
+        "defensa": 64,
+        "pase": 73,
         "fisico": 72,
         "arquero": 1
       },
@@ -432,10 +206,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1218,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2027
       },
-      "valorMercado": 209450,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -443,20 +217,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chaco-for-ever-hugo-poblete",
-      "nombre": "Hugo Poblete",
-      "posicion": "MED",
-      "edad": 20,
-      "dorsal": 13,
+      "id": "chaco-for-ever-mathias-silvera",
+      "nombre": "Mathias Silvera",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 6,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 65,
-        "defensa": 57,
-        "pase": 56,
-        "fisico": 65,
+        "ataque": 54,
+        "defensa": 74,
+        "pase": 57,
+        "fisico": 75,
         "arquero": 1
       },
       "moral": 70,
@@ -466,10 +240,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1246,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 185505,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -477,20 +251,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chaco-for-ever-federico-vega",
-      "nombre": "Federico Vega",
+      "id": "chaco-for-ever-juan-carrizo",
+      "nombre": "Juan Carrizo",
       "posicion": "MED",
-      "edad": 22,
-      "dorsal": 14,
+      "edad": 26,
+      "dorsal": 7,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 69,
-        "defensa": 42,
-        "pase": 68,
-        "fisico": 64,
+        "defensa": 62,
+        "pase": 66,
+        "fisico": 73,
         "arquero": 1
       },
       "moral": 70,
@@ -500,10 +274,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 987,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 190250,
+      "valorMercado": 149000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -511,20 +285,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chaco-for-ever-roberto-aguirre",
-      "nombre": "Roberto Aguirre",
-      "posicion": "DEL",
-      "edad": 28,
-      "dorsal": 15,
+      "id": "chaco-for-ever-andres-lioi",
+      "nombre": "Andrés Lioi",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 8,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 64,
-        "defensa": 48,
-        "pase": 60,
-        "fisico": 66,
+        "ataque": 71,
+        "defensa": 72,
+        "pase": 71,
+        "fisico": 78,
         "arquero": 1
       },
       "moral": 70,
@@ -534,10 +308,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1400,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 187282,
+      "valorMercado": 386000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -545,20 +319,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chaco-for-ever-rafael-diaz",
-      "nombre": "Rafael Díaz",
+      "id": "chaco-for-ever-tomas-bolzicco",
+      "nombre": "Tomás Bolzicco",
       "posicion": "DEL",
-      "edad": 25,
-      "dorsal": 16,
+      "edad": 29,
+      "dorsal": 9,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 68,
-        "defensa": 51,
-        "pase": 63,
-        "fisico": 66,
+        "ataque": 76,
+        "defensa": 55,
+        "pase": 66,
+        "fisico": 76,
         "arquero": 1
       },
       "moral": 70,
@@ -568,10 +342,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1412,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 213002,
+      "valorMercado": 329000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -579,19 +353,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chaco-for-ever-braian-ortiz",
-      "nombre": "Braian Ortiz",
+      "id": "chaco-for-ever-ezequiel-pacheco",
+      "nombre": "Ezequiel Pacheco",
       "posicion": "DEL",
-      "edad": 19,
-      "dorsal": 17,
+      "edad": 27,
+      "dorsal": 10,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 57,
-        "defensa": 46,
-        "pase": 58,
+        "ataque": 71,
+        "defensa": 53,
+        "pase": 65,
         "fisico": 69,
         "arquero": 1
       },
@@ -602,10 +376,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1099,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 222997,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -613,20 +387,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chaco-for-ever-pablo-palacios",
-      "nombre": "Pablo Palacios",
-      "posicion": "DEL",
-      "edad": 22,
-      "dorsal": 18,
+      "id": "chaco-for-ever-gonzalo-melgarejo",
+      "nombre": "Gonzalo Melgarejo",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 11,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 63,
-        "defensa": 34,
-        "pase": 63,
-        "fisico": 61,
+        "ataque": 66,
+        "defensa": 67,
+        "pase": 72,
+        "fisico": 70,
         "arquero": 1
       },
       "moral": 70,
@@ -636,10 +410,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1307,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 206159,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -647,19 +421,53 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chaco-for-ever-ricardo-tevez",
-      "nombre": "Ricardo Tevez",
-      "posicion": "DEL",
-      "edad": 22,
-      "dorsal": 19,
+      "id": "chaco-for-ever-nicolas-caprio",
+      "nombre": "Nicolás Caprio",
+      "posicion": "ARQ",
+      "edad": 33,
+      "dorsal": 12,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 71,
-        "defensa": 36,
-        "pase": 67,
+        "ataque": 1,
+        "defensa": 75,
+        "pase": 68,
+        "fisico": 65,
+        "arquero": 69
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-tiago-chamorro",
+      "nombre": "Tiago Chamorro",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 62,
+        "pase": 68,
         "fisico": 65,
         "arquero": 1
       },
@@ -670,10 +478,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1173,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 223156,
+      "valorMercado": 127000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -681,7 +489,619 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-santiago-valenzuela",
+      "nombre": "Santiago Valenzuela",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 64,
+        "pase": 67,
+        "fisico": 66,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-agustin-zabaleta",
+      "nombre": "Agustín Zabaleta",
+      "posicion": "DEL",
+      "edad": 29,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 50,
+        "pase": 65,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-juan-cruz-cerrudo",
+      "nombre": "Juan Cruz Cerrudo",
+      "posicion": "DEL",
+      "edad": 31,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 49,
+        "pase": 61,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-santiago-villalba",
+      "nombre": "Santiago Villalba",
+      "posicion": "MED",
+      "edad": 22,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 65,
+        "defensa": 58,
+        "pase": 65,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-lucas-mihovilcevich",
+      "nombre": "Lucas Mihovilcevich",
+      "posicion": "DEF",
+      "edad": 26,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 67,
+        "pase": 60,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1080,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 108000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-lucas-pruzzo",
+      "nombre": "Lucas Pruzzo",
+      "posicion": "DEF",
+      "edad": 26,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 73,
+        "pase": 64,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-gabriel-ramirez",
+      "nombre": "Gabriel Ramírez",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 20,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 67,
+        "pase": 72,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 386000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-bahiano-garcia",
+      "nombre": "Bahiano García",
+      "posicion": "MED",
+      "edad": 22,
+      "dorsal": 21,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 76,
+        "defensa": 68,
+        "pase": 75,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-mateo-diaz-chaves",
+      "nombre": "Mateo Díaz Chaves",
+      "posicion": "ARQ",
+      "edad": 18,
+      "dorsal": 22,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 68,
+        "pase": 68,
+        "fisico": 66,
+        "arquero": 67
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-matias-noble",
+      "nombre": "Matías Noble",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 68,
+        "pase": 75,
+        "fisico": 83,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-agustin-alonso",
+      "nombre": "Agustin Alonso",
+      "posicion": "MED",
+      "edad": 22,
+      "dorsal": 24,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 64,
+        "pase": 68,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-imanol-enriquez",
+      "nombre": "Imanol Enriquez",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 25,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 48,
+        "pase": 60,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-ricardo-garay",
+      "nombre": "Ricardo Garay",
+      "posicion": "DEF",
+      "edad": 27,
+      "dorsal": 26,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 57,
+        "defensa": 77,
+        "pase": 66,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-raul-zules-caicedo",
+      "nombre": "Raúl Zules Caicedo",
+      "posicion": "DEF",
+      "edad": 29,
+      "dorsal": 27,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 73,
+        "pase": 58,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-joaquin-jara",
+      "nombre": "Joaquín Jara",
+      "posicion": "MED",
+      "edad": 26,
+      "dorsal": 28,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 64,
+        "defensa": 63,
+        "pase": 71,
+        "fisico": 63,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-leonardo-marinucci",
+      "nombre": "Leonardo Marinucci",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 29,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 62,
+        "pase": 68,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-leandro-espejo",
+      "nombre": "Leandro Espejo",
+      "posicion": "DEL",
+      "edad": 24,
+      "dorsal": 30,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 52,
+        "pase": 64,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chaco-for-ever-brian-guerra",
+      "nombre": "Brian Guerra",
+      "posicion": "DEL",
+      "edad": 24,
+      "dorsal": 31,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 53,
+        "pase": 65,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
     }
   ]
 }

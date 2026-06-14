@@ -1,5 +1,5 @@
 {
-  "nota": "Generado proceduralmente (seed rivals-2026:chacarita). Rating objetivo: 69. Media real: 69.3.",
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 26 jugadores reales.",
   "equipo": {
     "id": "chacarita",
     "nombre": "Chacarita Juniors",
@@ -11,25 +11,32 @@
       "secundario": "#cc0000"
     },
     "jugadores": [
-      "chacarita-dario-silva",
-      "chacarita-jonathan-mendez",
-      "chacarita-facundo-palacios",
-      "chacarita-pablo-montoya",
-      "chacarita-lautaro-palacios",
-      "chacarita-franco-gimenez",
-      "chacarita-lucas-insua",
-      "chacarita-ivan-ortiz",
-      "chacarita-braian-molina",
-      "chacarita-jonathan-palacios",
-      "chacarita-jonas-nunez",
-      "chacarita-franco-leiva",
-      "chacarita-claudio-martinez",
-      "chacarita-mauro-ramirez",
-      "chacarita-pablo-veron",
-      "chacarita-luis-tevez",
-      "chacarita-thiago-palacios",
-      "chacarita-jorge-riquelme",
-      "chacarita-claudio-rojas"
+      "chacarita-enrique-bologna",
+      "chacarita-julian-velazquez",
+      "chacarita-brian-calderara",
+      "chacarita-milton-leyendeker",
+      "chacarita-tomas-perez-serra",
+      "chacarita-nicolas-pantaleone",
+      "chacarita-maximiliano-melendez",
+      "chacarita-alvaro-cuello",
+      "chacarita-juan-barbieri",
+      "chacarita-ezequiel-cuevas",
+      "chacarita-francisco-ramirez",
+      "chacarita-sebastian-anchoverri",
+      "chacarita-nicolas-chaves",
+      "chacarita-luciano-perdomo",
+      "chacarita-misael-jaime",
+      "chacarita-francisco-facello",
+      "chacarita-dylan-duran",
+      "chacarita-lisandro-montenegro",
+      "chacarita-mario-sanabria",
+      "chacarita-gonzalo-mottes",
+      "chacarita-favio-cabral",
+      "chacarita-lucas-bustos",
+      "chacarita-federico-losas",
+      "chacarita-tomas-migliore",
+      "chacarita-miguel-mellado",
+      "chacarita-francisco-cristaldo"
     ],
     "presupuesto": 420000,
     "reputacion": 55,
@@ -39,18 +46,18 @@
   },
   "jugadores": [
     {
-      "id": "chacarita-dario-silva",
-      "nombre": "Darío Silva",
+      "id": "chacarita-enrique-bologna",
+      "nombre": "Enrique Bologna",
       "posicion": "ARQ",
       "edad": 28,
       "dorsal": 1,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 1,
-        "defensa": 67,
-        "pase": 75,
-        "fisico": 70,
-        "arquero": 72
+        "defensa": 76,
+        "pase": 68,
+        "fisico": 71,
+        "arquero": 76
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -59,10 +66,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1121,
-        "expiraTemporada": 2028
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 259193,
+      "valorMercado": 530000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -70,21 +77,21 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chacarita-jonathan-mendez",
-      "nombre": "Jonathan Méndez",
-      "posicion": "ARQ",
+      "id": "chacarita-julian-velazquez",
+      "nombre": "Julián Velázquez",
+      "posicion": "DEF",
       "edad": 28,
       "dorsal": 2,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 1,
-        "defensa": 66,
-        "pase": 65,
+        "ataque": 57,
+        "defensa": 80,
+        "pase": 63,
         "fisico": 79,
-        "arquero": 63
+        "arquero": 1
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -93,10 +100,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1398,
-        "expiraTemporada": 2028
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 225574,
+      "valorMercado": 452000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -104,20 +111,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chacarita-facundo-palacios",
-      "nombre": "Facundo Palacios",
-      "posicion": "DEF",
-      "edad": 27,
+      "id": "chacarita-brian-calderara",
+      "nombre": "Brian Calderara",
+      "posicion": "MED",
+      "edad": 33,
       "dorsal": 3,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 63,
-        "defensa": 72,
-        "pase": 71,
-        "fisico": 80,
+        "ataque": 68,
+        "defensa": 67,
+        "pase": 70,
+        "fisico": 71,
         "arquero": 1
       },
       "moral": 70,
@@ -127,10 +134,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1102,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 258588,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -138,20 +145,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chacarita-pablo-montoya",
-      "nombre": "Pablo Montoya",
+      "id": "chacarita-milton-leyendeker",
+      "nombre": "Milton Leyendeker",
       "posicion": "DEF",
-      "edad": 29,
+      "edad": 28,
       "dorsal": 4,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 57,
-        "defensa": 70,
+        "ataque": 52,
+        "defensa": 76,
         "pase": 59,
-        "fisico": 68,
+        "fisico": 78,
         "arquero": 1
       },
       "moral": 70,
@@ -161,10 +168,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1105,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 219312,
+      "valorMercado": 240000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -172,20 +179,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chacarita-lautaro-palacios",
-      "nombre": "Lautaro Palacios",
-      "posicion": "DEF",
-      "edad": 30,
+      "id": "chacarita-tomas-perez-serra",
+      "nombre": "Tomás Pérez Serra",
+      "posicion": "MED",
+      "edad": 29,
       "dorsal": 5,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 56,
-        "defensa": 75,
-        "pase": 68,
-        "fisico": 68,
+        "ataque": 72,
+        "defensa": 58,
+        "pase": 72,
+        "fisico": 67,
         "arquero": 1
       },
       "moral": 70,
@@ -195,10 +202,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1278,
-        "expiraTemporada": 2027
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 224349,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -206,19 +213,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chacarita-franco-gimenez",
-      "nombre": "Franco Giménez",
+      "id": "chacarita-nicolas-pantaleone",
+      "nombre": "Nicolás Pantaleone",
       "posicion": "DEF",
       "edad": 28,
       "dorsal": 6,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 52,
-        "defensa": 73,
-        "pase": 47,
+        "ataque": 54,
+        "defensa": 72,
+        "pase": 61,
         "fisico": 74,
         "arquero": 1
       },
@@ -229,10 +236,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1193,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 228459,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -240,19 +247,121 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chacarita-lucas-insua",
-      "nombre": "Lucas Insua",
-      "posicion": "DEF",
-      "edad": 23,
+      "id": "chacarita-maximiliano-melendez",
+      "nombre": "Maximiliano Meléndez",
+      "posicion": "MED",
+      "edad": 28,
       "dorsal": 7,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 53,
-        "defensa": 74,
-        "pase": 73,
+        "ataque": 71,
+        "defensa": 62,
+        "pase": 71,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chacarita-alvaro-cuello",
+      "nombre": "Álvaro Cuello",
+      "posicion": "MED",
+      "edad": 32,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 58,
+        "pase": 71,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chacarita-juan-barbieri",
+      "nombre": "Juan Barbieri",
+      "posicion": "DEL",
+      "edad": 28,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 75,
+        "defensa": 50,
+        "pase": 61,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chacarita-ezequiel-cuevas",
+      "nombre": "Ezequiel Cuevas",
+      "posicion": "DEL",
+      "edad": 30,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 78,
+        "defensa": 54,
+        "pase": 64,
         "fisico": 80,
         "arquero": 1
       },
@@ -263,10 +372,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1182,
-        "expiraTemporada": 2028
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 242620,
+      "valorMercado": 452000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -274,325 +383,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chacarita-ivan-ortiz",
-      "nombre": "Iván Ortiz",
-      "posicion": "DEF",
-      "edad": 24,
-      "dorsal": 8,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 60,
-        "defensa": 69,
-        "pase": 53,
-        "fisico": 73,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1277,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 234752,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "chacarita-braian-molina",
-      "nombre": "Braian Molina",
-      "posicion": "MED",
-      "edad": 19,
-      "dorsal": 9,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 70,
-        "defensa": 63,
-        "pase": 72,
-        "fisico": 68,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1445,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 225891,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "chacarita-jonathan-palacios",
-      "nombre": "Jonathan Palacios",
-      "posicion": "MED",
-      "edad": 23,
-      "dorsal": 10,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 60,
-        "defensa": 71,
-        "pase": 72,
-        "fisico": 68,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1038,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 208798,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "chacarita-jonas-nunez",
-      "nombre": "Jonás Núñez",
-      "posicion": "MED",
-      "edad": 18,
+      "id": "chacarita-francisco-ramirez",
+      "nombre": "Francisco Ramírez",
+      "posicion": "DEL",
+      "edad": 22,
       "dorsal": 11,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 72,
-        "defensa": 67,
-        "pase": 69,
-        "fisico": 73,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1240,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 223119,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "chacarita-franco-leiva",
-      "nombre": "Franco Leiva",
-      "posicion": "MED",
-      "edad": 25,
-      "dorsal": 12,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 58,
-        "defensa": 57,
-        "pase": 73,
-        "fisico": 81,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1343,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 236894,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "chacarita-claudio-martinez",
-      "nombre": "Claudio Martínez",
-      "posicion": "MED",
-      "edad": 23,
-      "dorsal": 13,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 75,
+        "ataque": 74,
         "defensa": 52,
-        "pase": 80,
-        "fisico": 79,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1117,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 255325,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "chacarita-mauro-ramirez",
-      "nombre": "Mauro Ramírez",
-      "posicion": "MED",
-      "edad": 18,
-      "dorsal": 14,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 69,
-        "defensa": 59,
-        "pase": 71,
-        "fisico": 75,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1415,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 227066,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "chacarita-pablo-veron",
-      "nombre": "Pablo Verón",
-      "posicion": "DEL",
-      "edad": 21,
-      "dorsal": 15,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 84,
-        "defensa": 48,
         "pase": 67,
-        "fisico": 64,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1151,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 252834,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "chacarita-luis-tevez",
-      "nombre": "Luis Tevez",
-      "posicion": "DEL",
-      "edad": 19,
-      "dorsal": 16,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 70,
-        "defensa": 48,
-        "pase": 71,
-        "fisico": 69,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1147,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 215569,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "chacarita-thiago-palacios",
-      "nombre": "Thiago Palacios",
-      "posicion": "DEL",
-      "edad": 18,
-      "dorsal": 17,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 67,
-        "defensa": 46,
-        "pase": 59,
         "fisico": 77,
         "arquero": 1
       },
@@ -603,10 +406,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1472,
+        "salarioSemanal": 2400,
         "expiraTemporada": 2028
       },
-      "valorMercado": 206901,
+      "valorMercado": 240000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -614,20 +417,224 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chacarita-jorge-riquelme",
-      "nombre": "Jorge Riquelme",
-      "posicion": "DEL",
+      "id": "chacarita-sebastian-anchoverri",
+      "nombre": "Sebastián Anchoverri",
+      "posicion": "ARQ",
+      "edad": 28,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 68,
+        "pase": 69,
+        "fisico": 63,
+        "arquero": 70
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chacarita-nicolas-chaves",
+      "nombre": "Nicolas Chaves",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 60,
+        "defensa": 76,
+        "pase": 64,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chacarita-luciano-perdomo",
+      "nombre": "Luciano Perdomo",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 67,
+        "pase": 68,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chacarita-misael-jaime",
+      "nombre": "Misael Jaime",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 66,
+        "defensa": 60,
+        "pase": 68,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chacarita-francisco-facello",
+      "nombre": "Francisco Facello",
+      "posicion": "DEF",
+      "edad": 21,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 73,
+        "pase": 61,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chacarita-dylan-duran",
+      "nombre": "Dylan Duran",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 66,
+        "pase": 67,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chacarita-lisandro-montenegro",
+      "nombre": "Lisandro Montenegro",
+      "posicion": "MED",
       "edad": 27,
       "dorsal": 18,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 81,
-        "defensa": 42,
-        "pase": 58,
-        "fisico": 75,
+        "ataque": 69,
+        "defensa": 65,
+        "pase": 72,
+        "fisico": 78,
         "arquero": 1
       },
       "moral": 70,
@@ -637,10 +644,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1275,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 245903,
+      "valorMercado": 240000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -648,20 +655,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "chacarita-claudio-rojas",
-      "nombre": "Claudio Rojas",
-      "posicion": "DEL",
-      "edad": 20,
+      "id": "chacarita-mario-sanabria",
+      "nombre": "Mario Sanabria",
+      "posicion": "MED",
+      "edad": 25,
       "dorsal": 19,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 81,
-        "defensa": 52,
-        "pase": 59,
-        "fisico": 70,
+        "ataque": 75,
+        "defensa": 71,
+        "pase": 78,
+        "fisico": 79,
         "arquero": 1
       },
       "moral": 70,
@@ -671,10 +678,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1129,
-        "expiraTemporada": 2028
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 253814,
+      "valorMercado": 530000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -682,7 +689,245 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
+    },
+    {
+      "id": "chacarita-gonzalo-mottes",
+      "nombre": "Gonzalo Mottes",
+      "posicion": "DEF",
+      "edad": 29,
+      "dorsal": 20,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 62,
+        "defensa": 80,
+        "pase": 68,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 6210,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 621000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chacarita-favio-cabral",
+      "nombre": "Favio Cabral",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 21,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 79,
+        "defensa": 50,
+        "pase": 61,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chacarita-lucas-bustos",
+      "nombre": "Lucas Bustos",
+      "posicion": "MED",
+      "edad": 21,
+      "dorsal": 22,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 59,
+        "pase": 65,
+        "fisico": 65,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chacarita-federico-losas",
+      "nombre": "Federico Losas",
+      "posicion": "ARQ",
+      "edad": 25,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 68,
+        "fisico": 67,
+        "arquero": 66
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chacarita-tomas-migliore",
+      "nombre": "Tomás Migliore",
+      "posicion": "DEF",
+      "edad": 26,
+      "dorsal": 24,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 71,
+        "pase": 60,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chacarita-miguel-mellado",
+      "nombre": "Miguel Mellado",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 25,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 76,
+        "defensa": 67,
+        "pase": 73,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "chacarita-francisco-cristaldo",
+      "nombre": "Francisco Cristaldo",
+      "posicion": "DEL",
+      "edad": 22,
+      "dorsal": 26,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 74,
+        "defensa": 51,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
     }
   ]
 }

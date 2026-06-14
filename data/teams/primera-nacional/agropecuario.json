@@ -1,5 +1,5 @@
 {
-  "nota": "Generado proceduralmente (seed rivals-2026:agropecuario). Rating objetivo: 62. Media real: 62.2.",
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 23 jugadores reales.",
   "equipo": {
     "id": "agropecuario",
     "nombre": "Agropecuario Argentino",
@@ -11,25 +11,29 @@
       "secundario": "#ffffff"
     },
     "jugadores": [
-      "agropecuario-braian-luduena",
-      "agropecuario-ezequiel-vega",
-      "agropecuario-damian-garcia",
-      "agropecuario-marco-aguirre",
-      "agropecuario-santiago-luduena",
-      "agropecuario-rodrigo-rios",
-      "agropecuario-diego-montoya",
-      "agropecuario-ignacio-molina",
-      "agropecuario-jonathan-ibanez",
-      "agropecuario-emmanuel-gimenez",
-      "agropecuario-ramiro-villalba",
-      "agropecuario-nicolas-mammana",
-      "agropecuario-diego-miranda",
-      "agropecuario-ezequiel-gutierrez",
-      "agropecuario-gaston-diaz",
-      "agropecuario-hernan-vargas",
-      "agropecuario-daniel-ibanez",
-      "agropecuario-federico-torres",
-      "agropecuario-diego-palacios"
+      "agropecuario-luciano-acosta",
+      "agropecuario-facundo-sanchez",
+      "agropecuario-rodrigo-mosqueira",
+      "agropecuario-federico-perez",
+      "agropecuario-santiago-gallucci",
+      "agropecuario-alan-aguirre",
+      "agropecuario-brian-blando",
+      "agropecuario-jorge-valdez-chamarro",
+      "agropecuario-alejandro-gagliardi",
+      "agropecuario-milton-ramos",
+      "agropecuario-carlos-auzqui",
+      "agropecuario-german-salort",
+      "agropecuario-rodrigo-castro",
+      "agropecuario-diego-vasquez",
+      "agropecuario-danilo-ruiz-diaz",
+      "agropecuario-tomas-lecanda",
+      "agropecuario-matias-molina",
+      "agropecuario-braian-rojas",
+      "agropecuario-antonio-napolitano",
+      "agropecuario-braian-aranda",
+      "agropecuario-enzo-aguirre",
+      "agropecuario-jorge-cabello",
+      "agropecuario-danilo-actis"
     ],
     "presupuesto": 200000,
     "reputacion": 40,
@@ -39,18 +43,18 @@
   },
   "jugadores": [
     {
-      "id": "agropecuario-braian-luduena",
-      "nombre": "Braian Ludueña",
+      "id": "agropecuario-luciano-acosta",
+      "nombre": "Luciano Acosta",
       "posicion": "ARQ",
-      "edad": 27,
+      "edad": 26,
       "dorsal": 1,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 1,
-        "defensa": 63,
-        "pase": 51,
-        "fisico": 51,
-        "arquero": 65
+        "defensa": 70,
+        "pase": 70,
+        "fisico": 73,
+        "arquero": 69
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -59,10 +63,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1246,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 225850,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -70,20 +74,360 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "agropecuario-ezequiel-vega",
-      "nombre": "Ezequiel Vega",
-      "posicion": "ARQ",
-      "edad": 20,
+      "id": "agropecuario-facundo-sanchez",
+      "nombre": "Facundo Sánchez",
+      "posicion": "DEF",
+      "edad": 24,
       "dorsal": 2,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 1,
+        "ataque": 53,
+        "defensa": 73,
+        "pase": 60,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "agropecuario-rodrigo-mosqueira",
+      "nombre": "Rodrigo Mosqueira",
+      "posicion": "MED",
+      "edad": 35,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 62,
+        "pase": 71,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "agropecuario-federico-perez",
+      "nombre": "Federico Pérez",
+      "posicion": "DEF",
+      "edad": 29,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 57,
+        "defensa": 69,
+        "pase": 57,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "agropecuario-santiago-gallucci",
+      "nombre": "Santiago Gallucci",
+      "posicion": "MED",
+      "edad": 32,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 68,
+        "pase": 73,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "agropecuario-alan-aguirre",
+      "nombre": "Alan Aguirre",
+      "posicion": "DEF",
+      "edad": 30,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 76,
+        "pase": 65,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "agropecuario-brian-blando",
+      "nombre": "Brian Blando",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 78,
+        "defensa": 50,
+        "pase": 67,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 386000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "agropecuario-jorge-valdez-chamarro",
+      "nombre": "Jorge Valdéz Chamarro",
+      "posicion": "MED",
+      "edad": 34,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 65,
+        "pase": 71,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "agropecuario-alejandro-gagliardi",
+      "nombre": "Alejandro Gagliardi",
+      "posicion": "DEL",
+      "edad": 30,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 79,
         "defensa": 56,
         "pase": 67,
-        "fisico": 65,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "agropecuario-milton-ramos",
+      "nombre": "Milton Ramos",
+      "posicion": "DEF",
+      "edad": 27,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 72,
+        "pase": 65,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "agropecuario-carlos-auzqui",
+      "nombre": "Carlos Auzqui",
+      "posicion": "MED",
+      "edad": 33,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 77,
+        "defensa": 67,
+        "pase": 75,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 6210,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 621000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "agropecuario-german-salort",
+      "nombre": "Germán Salort",
+      "posicion": "ARQ",
+      "edad": 34,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 70,
+        "pase": 67,
+        "fisico": 74,
         "arquero": 68
       },
       "moral": 70,
@@ -93,10 +437,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1124,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 199140,
+      "valorMercado": 240000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -104,256 +448,52 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "agropecuario-damian-garcia",
-      "nombre": "Damián García",
-      "posicion": "DEF",
+      "id": "agropecuario-rodrigo-castro",
+      "nombre": "Rodrigo Castro",
+      "posicion": "MED",
+      "edad": 31,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 78,
+        "defensa": 69,
+        "pase": 77,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "agropecuario-diego-vasquez",
+      "nombre": "Diego Vásquez",
+      "posicion": "DEL",
       "edad": 26,
-      "dorsal": 3,
+      "dorsal": 14,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 49,
-        "defensa": 63,
-        "pase": 70,
-        "fisico": 67,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1213,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 201884,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "agropecuario-marco-aguirre",
-      "nombre": "Marco Aguirre",
-      "posicion": "DEF",
-      "edad": 21,
-      "dorsal": 4,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 55,
-        "defensa": 63,
-        "pase": 59,
-        "fisico": 69,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 963,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 230826,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "agropecuario-santiago-luduena",
-      "nombre": "Santiago Ludueña",
-      "posicion": "DEF",
-      "edad": 27,
-      "dorsal": 5,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 43,
-        "defensa": 66,
-        "pase": 74,
-        "fisico": 65,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1062,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 221214,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "agropecuario-rodrigo-rios",
-      "nombre": "Rodrigo Ríos",
-      "posicion": "DEF",
-      "edad": 24,
-      "dorsal": 6,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 47,
-        "defensa": 74,
-        "pase": 46,
-        "fisico": 63,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1333,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 196030,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "agropecuario-diego-montoya",
-      "nombre": "Diego Montoya",
-      "posicion": "DEF",
-      "edad": 20,
-      "dorsal": 7,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 50,
-        "defensa": 73,
-        "pase": 45,
-        "fisico": 53,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 926,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 226857,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "agropecuario-ignacio-molina",
-      "nombre": "Ignacio Molina",
-      "posicion": "DEF",
-      "edad": 24,
-      "dorsal": 8,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 64,
-        "defensa": 65,
-        "pase": 62,
-        "fisico": 67,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1145,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 217691,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "agropecuario-jonathan-ibanez",
-      "nombre": "Jonathan Ibáñez",
-      "posicion": "MED",
-      "edad": 19,
-      "dorsal": 9,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 60,
-        "defensa": 59,
-        "pase": 59,
-        "fisico": 61,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1026,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 222049,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "agropecuario-emmanuel-gimenez",
-      "nombre": "Emmanuel Giménez",
-      "posicion": "MED",
-      "edad": 29,
-      "dorsal": 10,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 67,
-        "defensa": 47,
+        "ataque": 75,
+        "defensa": 49,
         "pase": 61,
         "fisico": 71,
         "arquero": 1
@@ -365,10 +505,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1329,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 211605,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -376,88 +516,122 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "agropecuario-ramiro-villalba",
-      "nombre": "Ramiro Villalba",
-      "posicion": "MED",
-      "edad": 19,
-      "dorsal": 11,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 62,
-        "defensa": 59,
-        "pase": 65,
-        "fisico": 61,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1397,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 186895,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "agropecuario-nicolas-mammana",
-      "nombre": "Nicolás Mammana",
-      "posicion": "MED",
-      "edad": 29,
-      "dorsal": 12,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 59,
-        "defensa": 53,
-        "pase": 61,
-        "fisico": 65,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 979,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 226275,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "agropecuario-diego-miranda",
-      "nombre": "Diego Miranda",
-      "posicion": "MED",
+      "id": "agropecuario-danilo-ruiz-diaz",
+      "nombre": "Danilo Ruiz Díaz",
+      "posicion": "DEL",
       "edad": 25,
-      "dorsal": 13,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 50,
+        "pase": 64,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "agropecuario-tomas-lecanda",
+      "nombre": "Tomás Lecanda",
+      "posicion": "DEF",
+      "edad": 21,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 60,
+        "defensa": 76,
+        "pase": 68,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2029
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "agropecuario-matias-molina",
+      "nombre": "Matías Molina",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 73,
+        "pase": 65,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "agropecuario-braian-rojas",
+      "nombre": "Braian Rojas",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 18,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 67,
         "defensa": 64,
-        "pase": 49,
-        "fisico": 62,
+        "pase": 66,
+        "fisico": 68,
         "arquero": 1
       },
       "moral": 70,
@@ -467,10 +641,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1285,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 204336,
+      "valorMercado": 127000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -478,121 +652,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "agropecuario-ezequiel-gutierrez",
-      "nombre": "Ezequiel Gutiérrez",
+      "id": "agropecuario-antonio-napolitano",
+      "nombre": "Antonio Napolitano",
       "posicion": "MED",
-      "edad": 29,
-      "dorsal": 14,
+      "edad": 24,
+      "dorsal": 19,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 60,
-        "defensa": 65,
-        "pase": 67,
-        "fisico": 56,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1187,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 200317,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "agropecuario-gaston-diaz",
-      "nombre": "Gastón Díaz",
-      "posicion": "DEL",
-      "edad": 20,
-      "dorsal": 15,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 59,
-        "defensa": 46,
-        "pase": 64,
-        "fisico": 57,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 933,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 220497,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "agropecuario-hernan-vargas",
-      "nombre": "Hernán Vargas",
-      "posicion": "DEL",
-      "edad": 29,
-      "dorsal": 16,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 72,
-        "defensa": 45,
-        "pase": 60,
-        "fisico": 64,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1356,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 241455,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "agropecuario-daniel-ibanez",
-      "nombre": "Daniel Ibáñez",
-      "posicion": "DEL",
-      "edad": 26,
-      "dorsal": 17,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 70,
-        "defensa": 38,
-        "pase": 52,
+        "ataque": 67,
+        "defensa": 66,
+        "pase": 73,
         "fisico": 74,
         "arquero": 1
       },
@@ -603,10 +675,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1080,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 215846,
+      "valorMercado": 240000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -614,19 +686,53 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "agropecuario-federico-torres",
-      "nombre": "Federico Torres",
-      "posicion": "DEL",
-      "edad": 26,
-      "dorsal": 18,
+      "id": "agropecuario-braian-aranda",
+      "nombre": "Braian Aranda",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 20,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 63,
-        "defensa": 42,
-        "pase": 58,
+        "ataque": 66,
+        "defensa": 58,
+        "pase": 68,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "agropecuario-enzo-aguirre",
+      "nombre": "Enzo Aguirre",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 21,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 73,
+        "pase": 62,
         "fisico": 67,
         "arquero": 1
       },
@@ -637,10 +743,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1397,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 184668,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -648,20 +754,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "agropecuario-diego-palacios",
-      "nombre": "Diego Palacios",
-      "posicion": "DEL",
-      "edad": 18,
-      "dorsal": 19,
+      "id": "agropecuario-jorge-cabello",
+      "nombre": "Jorge Cabello",
+      "posicion": "DEF",
+      "edad": 24,
+      "dorsal": 22,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 65,
-        "defensa": 42,
-        "pase": 61,
-        "fisico": 61,
+        "ataque": 57,
+        "defensa": 72,
+        "pase": 63,
+        "fisico": 72,
         "arquero": 1
       },
       "moral": 70,
@@ -671,10 +777,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1385,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 219662,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -682,7 +788,41 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
+    },
+    {
+      "id": "agropecuario-danilo-actis",
+      "nombre": "Danilo Actis",
+      "posicion": "DEF",
+      "edad": 26,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 52,
+        "defensa": 70,
+        "pase": 57,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
     }
   ]
 }

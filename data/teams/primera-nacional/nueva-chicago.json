@@ -1,5 +1,5 @@
 {
-  "nota": "Generado proceduralmente (seed rivals-2026:nueva-chicago). Rating objetivo: 65. Media real: 64.7.",
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 29 jugadores reales.",
   "equipo": {
     "id": "nueva-chicago",
     "nombre": "Nueva Chicago",
@@ -11,25 +11,35 @@
       "secundario": "#ffffff"
     },
     "jugadores": [
-      "nueva-chicago-franco-palacios",
-      "nueva-chicago-thiago-benitez",
-      "nueva-chicago-pablo-pereyra",
-      "nueva-chicago-thiago-rios",
-      "nueva-chicago-german-navarro",
-      "nueva-chicago-brian-palavecino",
-      "nueva-chicago-marco-vargas",
-      "nueva-chicago-ignacio-suarez",
-      "nueva-chicago-ignacio-aguirre",
-      "nueva-chicago-gonzalo-zarate",
-      "nueva-chicago-leandro-vega",
-      "nueva-chicago-jonathan-miranda",
-      "nueva-chicago-hugo-gutierrez",
-      "nueva-chicago-tomas-suarez",
-      "nueva-chicago-brian-fernandez",
-      "nueva-chicago-german-ponce",
-      "nueva-chicago-valentin-montoya",
-      "nueva-chicago-nahuel-palacios",
-      "nueva-chicago-valentin-riquelme"
+      "nueva-chicago-facundo-masuero",
+      "nueva-chicago-bruno-palazzo",
+      "nueva-chicago-gonzalo-trindade",
+      "nueva-chicago-matias-vera",
+      "nueva-chicago-emiliano-mendez",
+      "nueva-chicago-guillermo-ferracuti",
+      "nueva-chicago-ramiro-balbuena",
+      "nueva-chicago-tomas-rodriguez",
+      "nueva-chicago-matias-romero",
+      "nueva-chicago-diego-barros",
+      "nueva-chicago-rodrigo-ramirez",
+      "nueva-chicago-luciano-jachfe",
+      "nueva-chicago-tomas-orqueida",
+      "nueva-chicago-lucas-vazquez",
+      "nueva-chicago-german-mansilla",
+      "nueva-chicago-diego-arroyo",
+      "nueva-chicago-evelio-cardozo",
+      "nueva-chicago-lucas-lopez",
+      "nueva-chicago-dylan-gissi",
+      "nueva-chicago-gonzalo-paz",
+      "nueva-chicago-lucas-ambrogio",
+      "nueva-chicago-gabriel-vega",
+      "nueva-chicago-matias-bergara",
+      "nueva-chicago-sebastian-cocimano",
+      "nueva-chicago-roman-zalazar",
+      "nueva-chicago-federico-moreno",
+      "nueva-chicago-alan-nahuel-ruiz",
+      "nueva-chicago-elias-machuca",
+      "nueva-chicago-mauro-perez"
     ],
     "presupuesto": 310000,
     "reputacion": 48,
@@ -39,18 +49,18 @@
   },
   "jugadores": [
     {
-      "id": "nueva-chicago-franco-palacios",
-      "nombre": "Franco Palacios",
+      "id": "nueva-chicago-facundo-masuero",
+      "nombre": "Facundo Masuero",
       "posicion": "ARQ",
       "edad": 21,
       "dorsal": 1,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 1,
-        "defensa": 65,
-        "pase": 72,
-        "fisico": 65,
-        "arquero": 62
+        "defensa": 69,
+        "pase": 71,
+        "fisico": 68,
+        "arquero": 69
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -59,10 +69,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1408,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
       },
-      "valorMercado": 206021,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -70,54 +80,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "nueva-chicago-thiago-benitez",
-      "nombre": "Thiago Benítez",
-      "posicion": "ARQ",
-      "edad": 31,
+      "id": "nueva-chicago-bruno-palazzo",
+      "nombre": "Bruno Palazzo",
+      "posicion": "DEF",
+      "edad": 24,
       "dorsal": 2,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 1,
-        "defensa": 59,
-        "pase": 61,
-        "fisico": 70,
-        "arquero": 61
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1339,
-        "expiraTemporada": 2027
-      },
-      "valorMercado": 204530,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "nueva-chicago-pablo-pereyra",
-      "nombre": "Pablo Pereyra",
-      "posicion": "DEF",
-      "edad": 22,
-      "dorsal": 3,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 46,
-        "defensa": 63,
-        "pase": 65,
-        "fisico": 77,
+        "ataque": 55,
+        "defensa": 72,
+        "pase": 68,
+        "fisico": 78,
         "arquero": 1
       },
       "moral": 70,
@@ -127,10 +103,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1377,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 220970,
+      "valorMercado": 240000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -138,19 +114,359 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "nueva-chicago-thiago-rios",
-      "nombre": "Thiago Ríos",
+      "id": "nueva-chicago-gonzalo-trindade",
+      "nombre": "Gonzalo Trindade",
       "posicion": "DEF",
-      "edad": 19,
+      "edad": 22,
+      "dorsal": 3,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 71,
+        "pase": 63,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-matias-vera",
+      "nombre": "Matías Vera",
+      "posicion": "DEF",
+      "edad": 27,
       "dorsal": 4,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 50,
+        "ataque": 57,
+        "defensa": 76,
+        "pase": 64,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-emiliano-mendez",
+      "nombre": "Emiliano Méndez",
+      "posicion": "MED",
+      "edad": 30,
+      "dorsal": 5,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 76,
+        "defensa": 67,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-guillermo-ferracuti",
+      "nombre": "Guillermo Ferracuti",
+      "posicion": "DEF",
+      "edad": 29,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 57,
+        "defensa": 79,
+        "pase": 64,
+        "fisico": 85,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-ramiro-balbuena",
+      "nombre": "Ramiro Balbuena",
+      "posicion": "MED",
+      "edad": 32,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 67,
+        "pase": 74,
+        "fisico": 80,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-tomas-rodriguez",
+      "nombre": "Tomas Rodriguez",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 63,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-matias-romero",
+      "nombre": "Matias Romero",
+      "posicion": "DEL",
+      "edad": 26,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 49,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-diego-barros",
+      "nombre": "Diego Barros",
+      "posicion": "DEL",
+      "edad": 19,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 54,
+        "pase": 62,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-rodrigo-ramirez",
+      "nombre": "Rodrigo Ramírez",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 11,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
         "defensa": 65,
-        "pase": 51,
+        "pase": 66,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-luciano-jachfe",
+      "nombre": "Luciano Jachfe",
+      "posicion": "ARQ",
+      "edad": 23,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 71,
+        "pase": 73,
+        "fisico": 65,
+        "arquero": 72
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-tomas-orqueida",
+      "nombre": "Tomás Orqueida",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 64,
+        "pase": 68,
         "fisico": 71,
         "arquero": 1
       },
@@ -161,10 +477,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1167,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 235120,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -172,393 +488,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "nueva-chicago-german-navarro",
-      "nombre": "Germán Navarro",
-      "posicion": "DEF",
-      "edad": 28,
-      "dorsal": 5,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 58,
-        "defensa": 74,
-        "pase": 47,
-        "fisico": 62,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1337,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 222139,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "nueva-chicago-brian-palavecino",
-      "nombre": "Brian Palavecino",
-      "posicion": "DEF",
-      "edad": 23,
-      "dorsal": 6,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 62,
-        "defensa": 69,
-        "pase": 45,
-        "fisico": 82,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1017,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 249207,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "nueva-chicago-marco-vargas",
-      "nombre": "Marco Vargas",
-      "posicion": "DEF",
-      "edad": 31,
-      "dorsal": 7,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 63,
-        "defensa": 71,
-        "pase": 60,
-        "fisico": 70,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1045,
-        "expiraTemporada": 2027
-      },
-      "valorMercado": 217128,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "nueva-chicago-ignacio-suarez",
-      "nombre": "Ignacio Suárez",
-      "posicion": "DEF",
-      "edad": 23,
-      "dorsal": 8,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 56,
-        "defensa": 69,
-        "pase": 58,
-        "fisico": 60,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1244,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 195066,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "nueva-chicago-ignacio-aguirre",
-      "nombre": "Ignacio Aguirre",
-      "posicion": "MED",
-      "edad": 26,
-      "dorsal": 9,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 62,
-        "defensa": 56,
-        "pase": 60,
-        "fisico": 77,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1244,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 202309,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "nueva-chicago-gonzalo-zarate",
-      "nombre": "Gonzalo Zárate",
-      "posicion": "MED",
-      "edad": 19,
-      "dorsal": 10,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 54,
-        "defensa": 67,
-        "pase": 60,
-        "fisico": 70,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 953,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 205778,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "nueva-chicago-leandro-vega",
-      "nombre": "Leandro Vega",
+      "id": "nueva-chicago-lucas-vazquez",
+      "nombre": "Lucas Vázquez",
       "posicion": "MED",
       "edad": 27,
-      "dorsal": 11,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 64,
-        "defensa": 67,
-        "pase": 68,
-        "fisico": 74,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1102,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 228209,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "nueva-chicago-jonathan-miranda",
-      "nombre": "Jonathan Miranda",
-      "posicion": "MED",
-      "edad": 20,
-      "dorsal": 12,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 52,
-        "defensa": 66,
-        "pase": 69,
-        "fisico": 73,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1442,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 205212,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "nueva-chicago-hugo-gutierrez",
-      "nombre": "Hugo Gutiérrez",
-      "posicion": "MED",
-      "edad": 30,
-      "dorsal": 13,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 59,
-        "defensa": 60,
-        "pase": 78,
-        "fisico": 69,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1330,
-        "expiraTemporada": 2027
-      },
-      "valorMercado": 249570,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "nueva-chicago-tomas-suarez",
-      "nombre": "Tomás Suárez",
-      "posicion": "MED",
-      "edad": 19,
       "dorsal": 14,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 73,
-        "defensa": 51,
-        "pase": 60,
-        "fisico": 68,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1326,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 230478,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "nueva-chicago-brian-fernandez",
-      "nombre": "Brian Fernández",
-      "posicion": "DEL",
-      "edad": 23,
-      "dorsal": 15,
-      "nacionalidad": "ARG",
-      "atributos": {
         "ataque": 66,
-        "defensa": 50,
-        "pase": 66,
-        "fisico": 69,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1136,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 218174,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "nueva-chicago-german-ponce",
-      "nombre": "Germán Ponce",
-      "posicion": "DEL",
-      "edad": 30,
-      "dorsal": 16,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 70,
-        "defensa": 45,
-        "pase": 50,
+        "defensa": 65,
+        "pase": 71,
         "fisico": 72,
         "arquero": 1
       },
@@ -569,10 +511,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1209,
-        "expiraTemporada": 2027
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 204963,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -580,87 +522,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "nueva-chicago-valentin-montoya",
-      "nombre": "Valentín Montoya",
-      "posicion": "DEL",
-      "edad": 27,
-      "dorsal": 17,
+      "id": "nueva-chicago-german-mansilla",
+      "nombre": "Germán Mansilla",
+      "posicion": "MED",
+      "edad": 30,
+      "dorsal": 15,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 66,
-        "defensa": 49,
-        "pase": 72,
-        "fisico": 71,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1400,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 218249,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "nueva-chicago-nahuel-palacios",
-      "nombre": "Nahuel Palacios",
-      "posicion": "DEL",
-      "edad": 23,
-      "dorsal": 18,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 65,
-        "defensa": 45,
-        "pase": 72,
-        "fisico": 64,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1160,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 193051,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "nueva-chicago-valentin-riquelme",
-      "nombre": "Valentín Riquelme",
-      "posicion": "DEL",
-      "edad": 18,
-      "dorsal": 19,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 78,
-        "defensa": 43,
-        "pase": 47,
+        "ataque": 68,
+        "defensa": 62,
+        "pase": 69,
         "fisico": 70,
         "arquero": 1
       },
@@ -671,10 +545,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1374,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 240863,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -682,7 +556,483 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-diego-arroyo",
+      "nombre": "Diego Arroyo",
+      "posicion": "DEF",
+      "edad": 26,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 72,
+        "pase": 62,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-evelio-cardozo",
+      "nombre": "Evelio Cardozo",
+      "posicion": "MED",
+      "edad": 24,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 60,
+        "pase": 70,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-lucas-lopez",
+      "nombre": "Lucas López",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 62,
+        "pase": 71,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-dylan-gissi",
+      "nombre": "Dylan Gissi",
+      "posicion": "DEF",
+      "edad": 34,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 79,
+        "pase": 62,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 386000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-gonzalo-paz",
+      "nombre": "Gonzalo Paz",
+      "posicion": "DEF",
+      "edad": 31,
+      "dorsal": 20,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 59,
+        "defensa": 80,
+        "pase": 65,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-lucas-ambrogio",
+      "nombre": "Lucas Ambrogio",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 21,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 63,
+        "pase": 69,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-gabriel-vega",
+      "nombre": "Gabriel Vega",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 22,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 65,
+        "pase": 72,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-matias-bergara",
+      "nombre": "Matías Bergara",
+      "posicion": "DEL",
+      "edad": 19,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 43,
+        "pase": 58,
+        "fisico": 70,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 920,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 92000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-sebastian-cocimano",
+      "nombre": "Sebastían Cocimano",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 24,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 76,
+        "defensa": 51,
+        "pase": 64,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-roman-zalazar",
+      "nombre": "Román Zalazar",
+      "posicion": "DEF",
+      "edad": 18,
+      "dorsal": 25,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 74,
+        "pase": 63,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-federico-moreno",
+      "nombre": "Federico Moreno",
+      "posicion": "DEF",
+      "edad": 26,
+      "dorsal": 26,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 74,
+        "pase": 64,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-alan-nahuel-ruiz",
+      "nombre": "Alan Nahuel Ruiz",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 27,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 75,
+        "defensa": 69,
+        "pase": 77,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 530000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-elias-machuca",
+      "nombre": "Elías Machuca",
+      "posicion": "DEF",
+      "edad": 27,
+      "dorsal": 28,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 70,
+        "pase": 61,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "nueva-chicago-mauro-perez",
+      "nombre": "Mauro Pérez",
+      "posicion": "DEL",
+      "edad": 24,
+      "dorsal": 29,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 46,
+        "pase": 65,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
     }
   ]
 }

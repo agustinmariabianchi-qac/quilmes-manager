@@ -1,5 +1,5 @@
 {
-  "nota": "Generado proceduralmente (seed rivals-2026:ferro). Rating objetivo: 70. Media real: 70.6.",
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 27 jugadores reales.",
   "equipo": {
     "id": "ferro",
     "nombre": "Ferro Carril Oeste",
@@ -11,25 +11,33 @@
       "secundario": "#ffffff"
     },
     "jugadores": [
-      "ferro-german-quiroga",
-      "ferro-diego-palacios",
-      "ferro-nicolas-arancibia",
-      "ferro-ramiro-pereyra",
-      "ferro-damian-martinez",
-      "ferro-facundo-zarate",
-      "ferro-jonas-herrera",
-      "ferro-hernan-mendez",
-      "ferro-nicolas-morales",
-      "ferro-nicolas-ortiz",
-      "ferro-eduardo-ponce",
-      "ferro-sebastian-medina",
-      "ferro-fernando-gomez",
-      "ferro-alan-gomez",
-      "ferro-ricardo-britez",
-      "ferro-alberto-rojas",
-      "ferro-ricardo-cruz",
-      "ferro-luis-silva",
-      "ferro-jonas-arancibia"
+      "ferro-fernando-monetti",
+      "ferro-federico-tevez",
+      "ferro-sebastian-corda",
+      "ferro-nazareno-kihm",
+      "ferro-felipe-obradovich",
+      "ferro-gustavo-canto",
+      "ferro-emanuel-dening",
+      "ferro-matias-kabalin",
+      "ferro-mateo-acosta",
+      "ferro-gonzalo-castellani",
+      "ferro-angel-gonzalez",
+      "ferro-lucas-ruiz",
+      "ferro-nicolas-gomez",
+      "ferro-martin-campos",
+      "ferro-lautaro-parisi",
+      "ferro-misael-taron",
+      "ferro-gino-olguin",
+      "ferro-juan-orellana",
+      "ferro-laureano-marra",
+      "ferro-fernando-torrent",
+      "ferro-tiago-esidin-gonzalez",
+      "ferro-enzo-hoyos",
+      "ferro-jonathan-menendez",
+      "ferro-tomas-martinez",
+      "ferro-franco-garcia",
+      "ferro-emiliano-ozuna",
+      "ferro-santiago-garcia"
     ],
     "presupuesto": 450000,
     "reputacion": 58,
@@ -39,18 +47,18 @@
   },
   "jugadores": [
     {
-      "id": "ferro-german-quiroga",
-      "nombre": "Germán Quiroga",
+      "id": "ferro-fernando-monetti",
+      "nombre": "Fernando Monetti",
       "posicion": "ARQ",
-      "edad": 27,
+      "edad": 32,
       "dorsal": 1,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 1,
-        "defensa": 73,
-        "pase": 74,
-        "fisico": 57,
-        "arquero": 70
+        "defensa": 78,
+        "pase": 73,
+        "fisico": 71,
+        "arquero": 73
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -59,10 +67,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1265,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2029
       },
-      "valorMercado": 215737,
+      "valorMercado": 386000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -70,21 +78,21 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "ferro-diego-palacios",
-      "nombre": "Diego Palacios",
-      "posicion": "ARQ",
-      "edad": 22,
+      "id": "ferro-federico-tevez",
+      "nombre": "Federico Tevez",
+      "posicion": "DEF",
+      "edad": 32,
       "dorsal": 2,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 1,
-        "defensa": 61,
-        "pase": 65,
-        "fisico": 71,
-        "arquero": 68
+        "ataque": 57,
+        "defensa": 77,
+        "pase": 66,
+        "fisico": 81,
+        "arquero": 1
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -93,10 +101,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1266,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2027
       },
-      "valorMercado": 233416,
+      "valorMercado": 386000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -104,19 +112,53 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "ferro-nicolas-arancibia",
-      "nombre": "Nicolás Arancibia",
+      "id": "ferro-sebastian-corda",
+      "nombre": "Sebastián Corda",
       "posicion": "DEF",
-      "edad": 28,
+      "edad": 29,
       "dorsal": 3,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 58,
-        "defensa": 75,
-        "pase": 71,
+        "ataque": 60,
+        "defensa": 76,
+        "pase": 68,
+        "fisico": 81,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-nazareno-kihm",
+      "nombre": "Nazareno Kihm",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 4,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 70,
+        "pase": 60,
         "fisico": 76,
         "arquero": 1
       },
@@ -127,10 +169,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1116,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 256721,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -138,19 +180,189 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "ferro-ramiro-pereyra",
-      "nombre": "Ramiro Pereyra",
-      "posicion": "DEF",
-      "edad": 25,
-      "dorsal": 4,
+      "id": "ferro-felipe-obradovich",
+      "nombre": "Felipe Obradovich",
+      "posicion": "MED",
+      "edad": 20,
+      "dorsal": 5,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 44,
-        "defensa": 77,
-        "pase": 63,
+        "ataque": 69,
+        "defensa": 64,
+        "pase": 73,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-gustavo-canto",
+      "nombre": "Gustavo Canto",
+      "posicion": "DEF",
+      "edad": 34,
+      "dorsal": 6,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 76,
+        "pase": 67,
+        "fisico": 80,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 386000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-emanuel-dening",
+      "nombre": "Emanuel Dening",
+      "posicion": "DEL",
+      "edad": 30,
+      "dorsal": 7,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 79,
+        "defensa": 55,
+        "pase": 66,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-matias-kabalin",
+      "nombre": "Matias Kabalin",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 8,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 67,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-mateo-acosta",
+      "nombre": "Mateo Acosta",
+      "posicion": "DEL",
+      "edad": 29,
+      "dorsal": 9,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 52,
+        "pase": 66,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-gonzalo-castellani",
+      "nombre": "Gonzalo Castellani",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 10,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 70,
+        "pase": 78,
         "fisico": 79,
         "arquero": 1
       },
@@ -161,10 +373,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1263,
-        "expiraTemporada": 2028
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 259880,
+      "valorMercado": 530000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -172,224 +384,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "ferro-damian-martinez",
-      "nombre": "Damián Martínez",
-      "posicion": "DEF",
-      "edad": 23,
-      "dorsal": 5,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 48,
-        "defensa": 81,
-        "pase": 61,
-        "fisico": 74,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1129,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 232007,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "ferro-facundo-zarate",
-      "nombre": "Facundo Zárate",
-      "posicion": "DEF",
-      "edad": 28,
-      "dorsal": 6,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 63,
-        "defensa": 75,
-        "pase": 64,
-        "fisico": 65,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1145,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 212779,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "ferro-jonas-herrera",
-      "nombre": "Jonás Herrera",
-      "posicion": "DEF",
-      "edad": 24,
-      "dorsal": 7,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 58,
-        "defensa": 76,
-        "pase": 56,
-        "fisico": 84,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1276,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 235583,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "ferro-hernan-mendez",
-      "nombre": "Hernán Méndez",
-      "posicion": "DEF",
-      "edad": 20,
-      "dorsal": 8,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 48,
-        "defensa": 81,
-        "pase": 46,
-        "fisico": 74,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1404,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 213800,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "ferro-nicolas-morales",
-      "nombre": "Nicolás Morales",
+      "id": "ferro-angel-gonzalez",
+      "nombre": "Ángel González",
       "posicion": "MED",
-      "edad": 26,
-      "dorsal": 9,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 56,
-        "defensa": 61,
-        "pase": 78,
-        "fisico": 66,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1323,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 207498,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "ferro-nicolas-ortiz",
-      "nombre": "Nicolás Ortiz",
-      "posicion": "MED",
-      "edad": 29,
-      "dorsal": 10,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 74,
-        "defensa": 60,
-        "pase": 76,
-        "fisico": 75,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1113,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 252746,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "ferro-eduardo-ponce",
-      "nombre": "Eduardo Ponce",
-      "posicion": "MED",
-      "edad": 29,
+      "edad": 32,
       "dorsal": 11,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 68,
-        "defensa": 78,
-        "pase": 77,
-        "fisico": 72,
+        "ataque": 74,
+        "defensa": 65,
+        "pase": 76,
+        "fisico": 79,
         "arquero": 1
       },
       "moral": 70,
@@ -399,10 +407,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1578,
-        "expiraTemporada": 2028
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 235198,
+      "valorMercado": 530000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -410,19 +418,53 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "ferro-sebastian-medina",
-      "nombre": "Sebastián Medina",
-      "posicion": "MED",
-      "edad": 18,
+      "id": "ferro-lucas-ruiz",
+      "nombre": "Lucas Ruíz",
+      "posicion": "ARQ",
+      "edad": 25,
       "dorsal": 12,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 83,
-        "defensa": 49,
-        "pase": 71,
+        "ataque": 1,
+        "defensa": 69,
+        "pase": 65,
+        "fisico": 61,
+        "arquero": 70
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-nicolas-gomez",
+      "nombre": "Nicolás Gómez",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 60,
+        "pase": 72,
         "fisico": 72,
         "arquero": 1
       },
@@ -433,10 +475,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1323,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 239600,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -444,18 +486,18 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "ferro-fernando-gomez",
-      "nombre": "Fernando Gómez",
+      "id": "ferro-martin-campos",
+      "nombre": "Martin Campos",
       "posicion": "MED",
-      "edad": 28,
-      "dorsal": 13,
+      "edad": 26,
+      "dorsal": 14,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 77,
-        "defensa": 70,
+        "ataque": 67,
+        "defensa": 64,
         "pase": 70,
         "fisico": 75,
         "arquero": 1
@@ -467,10 +509,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1364,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 261396,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -478,87 +520,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "ferro-alan-gomez",
-      "nombre": "Alan Gómez",
-      "posicion": "MED",
-      "edad": 19,
-      "dorsal": 14,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 64,
-        "defensa": 66,
-        "pase": 71,
-        "fisico": 75,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1077,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 245033,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "ferro-ricardo-britez",
-      "nombre": "Ricardo Britez",
+      "id": "ferro-lautaro-parisi",
+      "nombre": "Lautaro Parisi",
       "posicion": "DEL",
-      "edad": 20,
+      "edad": 27,
       "dorsal": 15,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 80,
-        "defensa": 49,
-        "pase": 67,
-        "fisico": 79,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1465,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 242269,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "ferro-alberto-rojas",
-      "nombre": "Alberto Rojas",
-      "posicion": "DEL",
-      "edad": 18,
-      "dorsal": 16,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 72,
-        "defensa": 53,
-        "pase": 62,
+        "ataque": 78,
+        "defensa": 50,
+        "pase": 65,
         "fisico": 75,
         "arquero": 1
       },
@@ -569,10 +543,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1113,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 211520,
+      "valorMercado": 329000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -580,86 +554,18 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "ferro-ricardo-cruz",
-      "nombre": "Ricardo Cruz",
-      "posicion": "DEL",
-      "edad": 29,
-      "dorsal": 17,
+      "id": "ferro-misael-taron",
+      "nombre": "Misael Tarón",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 16,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 74,
-        "defensa": 56,
-        "pase": 78,
-        "fisico": 66,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1522,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 244331,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "ferro-luis-silva",
-      "nombre": "Luis Silva",
-      "posicion": "DEL",
-      "edad": 28,
-      "dorsal": 18,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 83,
-        "defensa": 57,
-        "pase": 59,
-        "fisico": 76,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1138,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 243664,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "ferro-jonas-arancibia",
-      "nombre": "Jonás Arancibia",
-      "posicion": "DEL",
-      "edad": 23,
-      "dorsal": 19,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 66,
-        "defensa": 51,
+        "ataque": 51,
+        "defensa": 69,
         "pase": 64,
         "fisico": 77,
         "arquero": 1
@@ -671,10 +577,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1296,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 216504,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -682,7 +588,381 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-gino-olguin",
+      "nombre": "Gino Olguin",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 75,
+        "defensa": 66,
+        "pase": 67,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-juan-orellana",
+      "nombre": "Juan Orellana",
+      "posicion": "DEF",
+      "edad": 23,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 53,
+        "defensa": 73,
+        "pase": 59,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-laureano-marra",
+      "nombre": "Laureano Marra",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 64,
+        "pase": 70,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-fernando-torrent",
+      "nombre": "Fernando Torrent",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 20,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 56,
+        "defensa": 80,
+        "pase": 64,
+        "fisico": 76,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-tiago-esidin-gonzalez",
+      "nombre": "Tiago Esidín González",
+      "posicion": "MED",
+      "edad": 30,
+      "dorsal": 21,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 62,
+        "pase": 69,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-enzo-hoyos",
+      "nombre": "Enzo Hoyos",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 22,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 62,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-jonathan-menendez",
+      "nombre": "Jonathan Menéndez",
+      "posicion": "MED",
+      "edad": 31,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 75,
+        "defensa": 69,
+        "pase": 81,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 6210,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 621000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-tomas-martinez",
+      "nombre": "Tomás Martinez",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 24,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 64,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-franco-garcia",
+      "nombre": "Franco García",
+      "posicion": "DEL",
+      "edad": 28,
+      "dorsal": 25,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 78,
+        "defensa": 51,
+        "pase": 62,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-emiliano-ozuna",
+      "nombre": "Emiliano Ozuna",
+      "posicion": "MED",
+      "edad": 27,
+      "dorsal": 26,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 64,
+        "pase": 72,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "ferro-santiago-garcia",
+      "nombre": "Santiago García",
+      "posicion": "MED",
+      "edad": 30,
+      "dorsal": 27,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 68,
+        "defensa": 61,
+        "pase": 70,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
     }
   ]
 }

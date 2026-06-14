@@ -1,5 +1,5 @@
 {
-  "nota": "Generado proceduralmente (seed rivals-2026:tristan-suarez). Rating objetivo: 61. Media real: 61.4.",
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 27 jugadores reales.",
   "equipo": {
     "id": "tristan-suarez",
     "nombre": "Tristán Suárez",
@@ -10,25 +10,33 @@
       "secundario": "#ffff00"
     },
     "jugadores": [
-      "tristan-suarez-dario-lopez",
-      "tristan-suarez-matias-aguirre",
-      "tristan-suarez-nicolas-ramirez",
-      "tristan-suarez-leandro-suarez",
-      "tristan-suarez-valentin-miranda",
-      "tristan-suarez-gaston-benitez",
-      "tristan-suarez-santiago-gonzalez",
-      "tristan-suarez-javier-mansilla",
-      "tristan-suarez-nicolas-lopez",
-      "tristan-suarez-alexis-ortiz",
-      "tristan-suarez-ezequiel-correa",
-      "tristan-suarez-diego-perez",
-      "tristan-suarez-gonzalo-alvarez",
-      "tristan-suarez-german-suarez",
-      "tristan-suarez-marcelo-ortiz",
-      "tristan-suarez-marcelo-pereyra",
-      "tristan-suarez-diego-palacios",
-      "tristan-suarez-hernan-palavecino",
-      "tristan-suarez-sebastian-fazio"
+      "tristan-suarez-joaquin-bigo",
+      "tristan-suarez-brian-aguilar",
+      "tristan-suarez-nicolas-fernandez",
+      "tristan-suarez-matias-olguin",
+      "tristan-suarez-nicolas-del-priore",
+      "tristan-suarez-agustin-baldi",
+      "tristan-suarez-alejandro-molina",
+      "tristan-suarez-nicolas-sanchez",
+      "tristan-suarez-maximiliano-alvarez",
+      "tristan-suarez-kevin-colli",
+      "tristan-suarez-jonathan-beron",
+      "tristan-suarez-joaquin-mendive",
+      "tristan-suarez-lucas-meza",
+      "tristan-suarez-angel-almada",
+      "tristan-suarez-santiago-magnotta",
+      "tristan-suarez-ayrton-sanchez",
+      "tristan-suarez-renzo-conechny",
+      "tristan-suarez-maximiliano-luayza",
+      "tristan-suarez-alvaro-veliez",
+      "tristan-suarez-joaquin-trasante",
+      "tristan-suarez-mateo-perez",
+      "tristan-suarez-daniel-monllor",
+      "tristan-suarez-mauricio-manuel-guzman",
+      "tristan-suarez-nicolas-henry",
+      "tristan-suarez-diego-becker",
+      "tristan-suarez-augusto-berrondo",
+      "tristan-suarez-manuel-guillen"
     ],
     "presupuesto": 180000,
     "reputacion": 37,
@@ -38,18 +46,18 @@
   },
   "jugadores": [
     {
-      "id": "tristan-suarez-dario-lopez",
-      "nombre": "Darío López",
+      "id": "tristan-suarez-joaquin-bigo",
+      "nombre": "Joaquín Bigo",
       "posicion": "ARQ",
-      "edad": 23,
+      "edad": 27,
       "dorsal": 1,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 1,
-        "defensa": 62,
-        "pase": 68,
-        "fisico": 76,
-        "arquero": 59
+        "defensa": 70,
+        "pase": 73,
+        "fisico": 68,
+        "arquero": 72
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -58,10 +66,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1019,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 214550,
+      "valorMercado": 329000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -69,21 +77,21 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "tristan-suarez-matias-aguirre",
-      "nombre": "Matías Aguirre",
-      "posicion": "ARQ",
-      "edad": 30,
+      "id": "tristan-suarez-brian-aguilar",
+      "nombre": "Brian Aguilar",
+      "posicion": "DEF",
+      "edad": 26,
       "dorsal": 2,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 1,
-        "defensa": 67,
-        "pase": 61,
-        "fisico": 72,
-        "arquero": 63
+        "ataque": 56,
+        "defensa": 75,
+        "pase": 59,
+        "fisico": 71,
+        "arquero": 1
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -92,10 +100,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1411,
-        "expiraTemporada": 2027
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 236179,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -103,20 +111,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "tristan-suarez-nicolas-ramirez",
-      "nombre": "Nicolás Ramírez",
+      "id": "tristan-suarez-nicolas-fernandez",
+      "nombre": "Nicolás Fernández",
       "posicion": "DEF",
-      "edad": 24,
+      "edad": 28,
       "dorsal": 3,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 23,
-        "defensa": 62,
-        "pase": 64,
-        "fisico": 60,
+        "ataque": 61,
+        "defensa": 75,
+        "pase": 63,
+        "fisico": 74,
         "arquero": 1
       },
       "moral": 70,
@@ -126,10 +134,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1211,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 181258,
+      "valorMercado": 329000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -137,20 +145,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "tristan-suarez-leandro-suarez",
-      "nombre": "Leandro Suárez",
+      "id": "tristan-suarez-matias-olguin",
+      "nombre": "Matías Olguín",
       "posicion": "DEF",
-      "edad": 28,
+      "edad": 24,
       "dorsal": 4,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 56,
-        "defensa": 65,
-        "pase": 59,
-        "fisico": 66,
+        "ataque": 55,
+        "defensa": 73,
+        "pase": 60,
+        "fisico": 74,
         "arquero": 1
       },
       "moral": 70,
@@ -160,10 +168,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1411,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 237227,
+      "valorMercado": 240000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -171,20 +179,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "tristan-suarez-valentin-miranda",
-      "nombre": "Valentín Miranda",
-      "posicion": "DEF",
-      "edad": 21,
+      "id": "tristan-suarez-nicolas-del-priore",
+      "nombre": "Nicolás Del Priore",
+      "posicion": "MED",
+      "edad": 27,
       "dorsal": 5,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 64,
-        "defensa": 65,
-        "pase": 44,
-        "fisico": 67,
+        "ataque": 73,
+        "defensa": 64,
+        "pase": 74,
+        "fisico": 76,
         "arquero": 1
       },
       "moral": 70,
@@ -194,10 +202,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1168,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 216406,
+      "valorMercado": 329000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -205,20 +213,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "tristan-suarez-gaston-benitez",
-      "nombre": "Gastón Benítez",
+      "id": "tristan-suarez-agustin-baldi",
+      "nombre": "Agustín Baldi",
       "posicion": "DEF",
-      "edad": 28,
+      "edad": 23,
       "dorsal": 6,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 50,
-        "defensa": 73,
-        "pase": 54,
-        "fisico": 63,
+        "ataque": 61,
+        "defensa": 76,
+        "pase": 61,
+        "fisico": 77,
         "arquero": 1
       },
       "moral": 70,
@@ -228,10 +236,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1141,
-        "expiraTemporada": 2028
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2027
       },
-      "valorMercado": 210005,
+      "valorMercado": 329000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -239,20 +247,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "tristan-suarez-santiago-gonzalez",
-      "nombre": "Santiago González",
+      "id": "tristan-suarez-alejandro-molina",
+      "nombre": "Alejandro Molina",
       "posicion": "DEF",
-      "edad": 24,
+      "edad": 31,
       "dorsal": 7,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 46,
-        "defensa": 67,
-        "pase": 46,
-        "fisico": 68,
+        "ataque": 63,
+        "defensa": 76,
+        "pase": 63,
+        "fisico": 74,
         "arquero": 1
       },
       "moral": 70,
@@ -262,10 +270,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 923,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 189976,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -273,20 +281,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "tristan-suarez-javier-mansilla",
-      "nombre": "Javier Mansilla",
-      "posicion": "DEF",
-      "edad": 25,
+      "id": "tristan-suarez-nicolas-sanchez",
+      "nombre": "Nicolás Sánchez",
+      "posicion": "MED",
+      "edad": 29,
       "dorsal": 8,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 57,
-        "defensa": 67,
-        "pase": 59,
-        "fisico": 62,
+        "ataque": 75,
+        "defensa": 69,
+        "pase": 77,
+        "fisico": 76,
         "arquero": 1
       },
       "moral": 70,
@@ -296,10 +304,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1114,
-        "expiraTemporada": 2028
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 209758,
+      "valorMercado": 530000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -307,20 +315,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "tristan-suarez-nicolas-lopez",
-      "nombre": "Nicolás López",
-      "posicion": "MED",
-      "edad": 19,
+      "id": "tristan-suarez-maximiliano-alvarez",
+      "nombre": "Maximiliano Álvarez",
+      "posicion": "DEL",
+      "edad": 30,
       "dorsal": 9,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 68,
-        "defensa": 56,
-        "pase": 67,
-        "fisico": 66,
+        "ataque": 72,
+        "defensa": 48,
+        "pase": 59,
+        "fisico": 73,
         "arquero": 1
       },
       "moral": 70,
@@ -330,10 +338,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1259,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 215719,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -341,257 +349,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "tristan-suarez-alexis-ortiz",
-      "nombre": "Alexis Ortiz",
+      "id": "tristan-suarez-kevin-colli",
+      "nombre": "Kevin Colli",
       "posicion": "MED",
-      "edad": 18,
+      "edad": 27,
       "dorsal": 10,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 64,
-        "defensa": 56,
-        "pase": 63,
-        "fisico": 69,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 966,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 214960,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "tristan-suarez-ezequiel-correa",
-      "nombre": "Ezequiel Correa",
-      "posicion": "MED",
-      "edad": 20,
-      "dorsal": 11,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 70,
-        "defensa": 54,
-        "pase": 60,
-        "fisico": 68,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1223,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 225626,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "tristan-suarez-diego-perez",
-      "nombre": "Diego Pérez",
-      "posicion": "MED",
-      "edad": 26,
-      "dorsal": 12,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 65,
-        "defensa": 66,
-        "pase": 50,
-        "fisico": 60,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1346,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 215508,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "tristan-suarez-gonzalo-alvarez",
-      "nombre": "Gonzalo Álvarez",
-      "posicion": "MED",
-      "edad": 23,
-      "dorsal": 13,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 59,
-        "defensa": 67,
-        "pase": 55,
-        "fisico": 68,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1323,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 211740,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "tristan-suarez-german-suarez",
-      "nombre": "Germán Suárez",
-      "posicion": "MED",
-      "edad": 18,
-      "dorsal": 14,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 61,
-        "defensa": 65,
-        "pase": 55,
-        "fisico": 54,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1142,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 214864,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "tristan-suarez-marcelo-ortiz",
-      "nombre": "Marcelo Ortiz",
-      "posicion": "DEL",
-      "edad": 24,
-      "dorsal": 15,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 60,
-        "defensa": 46,
-        "pase": 69,
-        "fisico": 54,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1120,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 210450,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "tristan-suarez-marcelo-pereyra",
-      "nombre": "Marcelo Pereyra",
-      "posicion": "DEL",
-      "edad": 21,
-      "dorsal": 16,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 62,
-        "defensa": 40,
-        "pase": 56,
-        "fisico": 67,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1400,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 206860,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "tristan-suarez-diego-palacios",
-      "nombre": "Diego Palacios",
-      "posicion": "DEL",
-      "edad": 30,
-      "dorsal": 17,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 59,
-        "defensa": 48,
-        "pase": 40,
+        "ataque": 71,
+        "defensa": 61,
+        "pase": 68,
         "fisico": 75,
         "arquero": 1
       },
@@ -602,10 +372,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1365,
-        "expiraTemporada": 2027
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 199852,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -613,19 +383,155 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "tristan-suarez-hernan-palavecino",
-      "nombre": "Hernán Palavecino",
+      "id": "tristan-suarez-jonathan-beron",
+      "nombre": "Jonathan Berón",
       "posicion": "DEL",
-      "edad": 19,
-      "dorsal": 18,
+      "edad": 24,
+      "dorsal": 11,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 62,
-        "defensa": 36,
-        "pase": 63,
+        "ataque": 74,
+        "defensa": 52,
+        "pase": 60,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "tristan-suarez-joaquin-mendive",
+      "nombre": "Joaquin Mendive",
+      "posicion": "ARQ",
+      "edad": 25,
+      "dorsal": 12,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 68,
+        "pase": 73,
+        "fisico": 63,
+        "arquero": 70
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "tristan-suarez-lucas-meza",
+      "nombre": "Lucas Meza",
+      "posicion": "DEF",
+      "edad": 33,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 55,
+        "defensa": 70,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "tristan-suarez-angel-almada",
+      "nombre": "Angel Almada",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 14,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 61,
+        "pase": 70,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "tristan-suarez-santiago-magnotta",
+      "nombre": "Santiago Magnotta",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 61,
+        "defensa": 54,
+        "pase": 70,
         "fisico": 67,
         "arquero": 1
       },
@@ -636,10 +542,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 931,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1080,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 218044,
+      "valorMercado": 108000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -647,20 +553,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "tristan-suarez-sebastian-fazio",
-      "nombre": "Sebastián Fazio",
-      "posicion": "DEL",
-      "edad": 27,
-      "dorsal": 19,
+      "id": "tristan-suarez-ayrton-sanchez",
+      "nombre": "Ayrton Sánchez",
+      "posicion": "DEF",
+      "edad": 28,
+      "dorsal": 16,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 64,
-        "defensa": 38,
-        "pase": 61,
-        "fisico": 66,
+        "ataque": 58,
+        "defensa": 75,
+        "pase": 64,
+        "fisico": 75,
         "arquero": 1
       },
       "moral": 70,
@@ -670,10 +576,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1187,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 213885,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -681,7 +587,381 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
+    },
+    {
+      "id": "tristan-suarez-renzo-conechny",
+      "nombre": "Renzo Conechny",
+      "posicion": "DEL",
+      "edad": 29,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 70,
+        "defensa": 51,
+        "pase": 63,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "tristan-suarez-maximiliano-luayza",
+      "nombre": "Maximiliano Luayza",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 63,
+        "pase": 73,
+        "fisico": 68,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "tristan-suarez-alvaro-veliez",
+      "nombre": "Álvaro Veliez",
+      "posicion": "DEL",
+      "edad": 34,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 78,
+        "defensa": 49,
+        "pase": 68,
+        "fisico": 78,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "tristan-suarez-joaquin-trasante",
+      "nombre": "Joaquín Trasante",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 20,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 79,
+        "defensa": 65,
+        "pase": 72,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "tristan-suarez-mateo-perez",
+      "nombre": "Mateo Pérez",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 21,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 74,
+        "pase": 64,
+        "fisico": 72,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "tristan-suarez-daniel-monllor",
+      "nombre": "Daniel Monllor",
+      "posicion": "ARQ",
+      "edad": 31,
+      "dorsal": 22,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 76,
+        "pase": 71,
+        "fisico": 67,
+        "arquero": 71
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "tristan-suarez-mauricio-manuel-guzman",
+      "nombre": "Mauricio Manuel Guzmán",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 65,
+        "defensa": 74,
+        "pase": 66,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "tristan-suarez-nicolas-henry",
+      "nombre": "Nicolás Henry",
+      "posicion": "DEF",
+      "edad": 29,
+      "dorsal": 24,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 61,
+        "defensa": 75,
+        "pase": 62,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "tristan-suarez-diego-becker",
+      "nombre": "Diego Becker",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 25,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 75,
+        "defensa": 65,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 530000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "tristan-suarez-augusto-berrondo",
+      "nombre": "Augusto Berrondo",
+      "posicion": "MED",
+      "edad": 29,
+      "dorsal": 26,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 63,
+        "pase": 71,
+        "fisico": 69,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "tristan-suarez-manuel-guillen",
+      "nombre": "Manuel Guillén",
+      "posicion": "DEF",
+      "edad": 23,
+      "dorsal": 27,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 60,
+        "defensa": 78,
+        "pase": 71,
+        "fisico": 85,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 5300,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 530000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
     }
   ]
 }

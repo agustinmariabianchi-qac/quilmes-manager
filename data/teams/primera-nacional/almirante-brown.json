@@ -1,5 +1,5 @@
 {
-  "nota": "Generado proceduralmente (seed rivals-2026:almirante-brown). Rating objetivo: 65. Media real: 64.5.",
+  "nota": "Generado desde LTA MOD 26 V2 (PlayerIDS). 32 jugadores reales.",
   "equipo": {
     "id": "almirante-brown",
     "nombre": "Club Social y Deportivo Almirante Brown",
@@ -11,25 +11,38 @@
       "secundario": "#ffffff"
     },
     "jugadores": [
-      "almirante-brown-federico-munoz",
-      "almirante-brown-matias-arancibia",
-      "almirante-brown-diego-leyva",
-      "almirante-brown-leandro-villalba",
-      "almirante-brown-marcelo-perez",
-      "almirante-brown-sebastian-ramos",
-      "almirante-brown-nicolas-navarro",
-      "almirante-brown-lautaro-vega",
-      "almirante-brown-hugo-gutierrez",
-      "almirante-brown-facundo-diaz",
-      "almirante-brown-jorge-sosa",
-      "almirante-brown-nicolas-munoz",
-      "almirante-brown-braian-vega",
-      "almirante-brown-cristian-insua",
-      "almirante-brown-leandro-veron",
-      "almirante-brown-diego-insua",
-      "almirante-brown-emmanuel-luduena",
-      "almirante-brown-diego-molina",
-      "almirante-brown-daniel-mendez"
+      "almirante-brown-bruno-galvan",
+      "almirante-brown-maximo-levi",
+      "almirante-brown-tomas-villoldo",
+      "almirante-brown-gerardo-alegre-rojas",
+      "almirante-brown-joaquin-velazquez",
+      "almirante-brown-gustavo-cabral",
+      "almirante-brown-marcos-abreliano",
+      "almirante-brown-leandro-iglesias",
+      "almirante-brown-santiago-vera",
+      "almirante-brown-tomas-almada",
+      "almirante-brown-ramon-gonzalez",
+      "almirante-brown-augusto-bottini",
+      "almirante-brown-leonardo-escalante",
+      "almirante-brown-enzo-cardozo",
+      "almirante-brown-nazareno-bazan",
+      "almirante-brown-ramiro-fernandez",
+      "almirante-brown-fernando-rodriguez",
+      "almirante-brown-leonardo-jara",
+      "almirante-brown-facundo-quignon",
+      "almirante-brown-gabriel-altamirano",
+      "almirante-brown-hernan-perrone",
+      "almirante-brown-alexis-martinez",
+      "almirante-brown-jonatan-goya",
+      "almirante-brown-javier-martinez",
+      "almirante-brown-carlos-gugenheim",
+      "almirante-brown-matias-belloso",
+      "almirante-brown-gaston-moreyra",
+      "almirante-brown-agustin-dattola",
+      "almirante-brown-santiago-gauna",
+      "almirante-brown-tobias-zarate",
+      "almirante-brown-milton-zanotti",
+      "almirante-brown-eric-tovo"
     ],
     "presupuesto": 300000,
     "reputacion": 48,
@@ -39,18 +52,18 @@
   },
   "jugadores": [
     {
-      "id": "almirante-brown-federico-munoz",
-      "nombre": "Federico Muñoz",
+      "id": "almirante-brown-bruno-galvan",
+      "nombre": "Bruno Galván",
       "posicion": "ARQ",
       "edad": 25,
       "dorsal": 1,
       "nacionalidad": "ARG",
       "atributos": {
         "ataque": 1,
-        "defensa": 71,
-        "pase": 76,
-        "fisico": 57,
-        "arquero": 61
+        "defensa": 69,
+        "pase": 67,
+        "fisico": 66,
+        "arquero": 71
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -59,10 +72,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1247,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 199861,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -70,21 +83,21 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "almirante-brown-matias-arancibia",
-      "nombre": "Matías Arancibia",
-      "posicion": "ARQ",
-      "edad": 30,
+      "id": "almirante-brown-maximo-levi",
+      "nombre": "Máximo Levi",
+      "posicion": "DEF",
+      "edad": 34,
       "dorsal": 2,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 1,
-        "defensa": 71,
-        "pase": 62,
-        "fisico": 65,
-        "arquero": 67
+        "ataque": 57,
+        "defensa": 74,
+        "pase": 59,
+        "fisico": 77,
+        "arquero": 1
       },
       "moral": 70,
       "condicionFisica": 100,
@@ -93,10 +106,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1287,
-        "expiraTemporada": 2027
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 250524,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -104,20 +117,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "almirante-brown-diego-leyva",
-      "nombre": "Diego Leyva",
+      "id": "almirante-brown-tomas-villoldo",
+      "nombre": "Tomas Villoldo",
       "posicion": "DEF",
-      "edad": 25,
+      "edad": 30,
       "dorsal": 3,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 56,
-        "defensa": 69,
-        "pase": 55,
-        "fisico": 58,
+        "ataque": 59,
+        "defensa": 77,
+        "pase": 61,
+        "fisico": 73,
         "arquero": 1
       },
       "moral": 70,
@@ -127,10 +140,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1159,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 190644,
+      "valorMercado": 281000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -138,20 +151,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "almirante-brown-leandro-villalba",
-      "nombre": "Leandro Villalba",
+      "id": "almirante-brown-gerardo-alegre-rojas",
+      "nombre": "Gerardo Alegre Rojas",
       "posicion": "DEF",
-      "edad": 19,
+      "edad": 30,
       "dorsal": 4,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 63,
-        "defensa": 72,
-        "pase": 64,
-        "fisico": 70,
+        "ataque": 54,
+        "defensa": 71,
+        "pase": 65,
+        "fisico": 81,
         "arquero": 1
       },
       "moral": 70,
@@ -161,10 +174,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1191,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 226605,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -172,20 +185,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "almirante-brown-marcelo-perez",
-      "nombre": "Marcelo Pérez",
-      "posicion": "DEF",
-      "edad": 27,
+      "id": "almirante-brown-joaquin-velazquez",
+      "nombre": "Joaquín Velázquez",
+      "posicion": "MED",
+      "edad": 26,
       "dorsal": 5,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 69,
-        "defensa": 68,
-        "pase": 49,
-        "fisico": 71,
+        "ataque": 67,
+        "defensa": 62,
+        "pase": 66,
+        "fisico": 75,
         "arquero": 1
       },
       "moral": 70,
@@ -195,10 +208,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1142,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 234119,
+      "valorMercado": 149000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -206,20 +219,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "almirante-brown-sebastian-ramos",
-      "nombre": "Sebastián Ramos",
+      "id": "almirante-brown-gustavo-cabral",
+      "nombre": "Gustavo Cabral",
       "posicion": "DEF",
-      "edad": 27,
+      "edad": 33,
       "dorsal": 6,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 51,
-        "defensa": 72,
-        "pase": 55,
-        "fisico": 65,
+        "ataque": 64,
+        "defensa": 80,
+        "pase": 67,
+        "fisico": 82,
         "arquero": 1
       },
       "moral": 70,
@@ -229,10 +242,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1331,
-        "expiraTemporada": 2028
+        "salarioSemanal": 7280,
+        "expiraTemporada": 2027
       },
-      "valorMercado": 243410,
+      "valorMercado": 728000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -240,20 +253,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "almirante-brown-nicolas-navarro",
-      "nombre": "Nicolás Navarro",
+      "id": "almirante-brown-marcos-abreliano",
+      "nombre": "Marcos Abreliano",
       "posicion": "DEF",
-      "edad": 25,
+      "edad": 28,
       "dorsal": 7,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 55,
+        "ataque": 54,
         "defensa": 69,
-        "pase": 60,
-        "fisico": 61,
+        "pase": 64,
+        "fisico": 74,
         "arquero": 1
       },
       "moral": 70,
@@ -263,10 +276,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1106,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 235960,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -274,189 +287,19 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "almirante-brown-lautaro-vega",
-      "nombre": "Lautaro Vega",
-      "posicion": "DEF",
-      "edad": 22,
+      "id": "almirante-brown-leandro-iglesias",
+      "nombre": "Leandro Iglesias",
+      "posicion": "MED",
+      "edad": 28,
       "dorsal": 8,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 50,
-        "defensa": 69,
-        "pase": 61,
-        "fisico": 63,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1088,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 236783,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "almirante-brown-hugo-gutierrez",
-      "nombre": "Hugo Gutiérrez",
-      "posicion": "MED",
-      "edad": 29,
-      "dorsal": 9,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 71,
-        "defensa": 56,
-        "pase": 65,
-        "fisico": 61,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1257,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 217136,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "almirante-brown-facundo-diaz",
-      "nombre": "Facundo Díaz",
-      "posicion": "MED",
-      "edad": 21,
-      "dorsal": 10,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 59,
-        "defensa": 73,
-        "pase": 60,
-        "fisico": 68,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1026,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 194534,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "almirante-brown-jorge-sosa",
-      "nombre": "Jorge Sosa",
-      "posicion": "MED",
-      "edad": 30,
-      "dorsal": 11,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 69,
-        "defensa": 48,
-        "pase": 66,
-        "fisico": 65,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 997,
-        "expiraTemporada": 2027
-      },
-      "valorMercado": 189099,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "almirante-brown-nicolas-munoz",
-      "nombre": "Nicolás Muñoz",
-      "posicion": "MED",
-      "edad": 25,
-      "dorsal": 12,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 64,
-        "defensa": 56,
-        "pase": 59,
-        "fisico": 65,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1268,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 200465,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "almirante-brown-braian-vega",
-      "nombre": "Braian Vega",
-      "posicion": "MED",
-      "edad": 18,
-      "dorsal": 13,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 53,
-        "defensa": 59,
-        "pase": 68,
+        "ataque": 65,
+        "defensa": 61,
+        "pase": 67,
         "fisico": 71,
         "arquero": 1
       },
@@ -467,10 +310,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1291,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 205307,
+      "valorMercado": 149000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -478,20 +321,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "almirante-brown-cristian-insua",
-      "nombre": "Cristian Insua",
+      "id": "almirante-brown-santiago-vera",
+      "nombre": "Santiago Vera",
       "posicion": "MED",
-      "edad": 18,
-      "dorsal": 14,
+      "edad": 34,
+      "dorsal": 9,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 75,
-        "defensa": 57,
-        "pase": 70,
-        "fisico": 58,
+        "ataque": 62,
+        "defensa": 63,
+        "pase": 68,
+        "fisico": 73,
         "arquero": 1
       },
       "moral": 70,
@@ -501,10 +344,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1085,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 235152,
+      "valorMercado": 149000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -512,20 +355,20 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "almirante-brown-leandro-veron",
-      "nombre": "Leandro Verón",
+      "id": "almirante-brown-tomas-almada",
+      "nombre": "Tomas Almada",
       "posicion": "DEL",
-      "edad": 24,
-      "dorsal": 15,
+      "edad": 30,
+      "dorsal": 10,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 67,
-        "defensa": 46,
+        "ataque": 74,
+        "defensa": 51,
         "pase": 61,
-        "fisico": 60,
+        "fisico": 77,
         "arquero": 1
       },
       "moral": 70,
@@ -535,10 +378,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1166,
-        "expiraTemporada": 2028
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 210943,
+      "valorMercado": 204000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -546,52 +389,18 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "almirante-brown-diego-insua",
-      "nombre": "Diego Insua",
+      "id": "almirante-brown-ramon-gonzalez",
+      "nombre": "Ramon Gonzalez",
       "posicion": "DEL",
-      "edad": 18,
-      "dorsal": 16,
+      "edad": 22,
+      "dorsal": 11,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 61,
-        "defensa": 42,
-        "pase": 59,
-        "fisico": 70,
-        "arquero": 1
-      },
-      "moral": 70,
-      "condicionFisica": 100,
-      "lesionado": {
-        "activa": false,
-        "semanasRestantes": 0
-      },
-      "contrato": {
-        "salarioSemanal": 1337,
-        "expiraTemporada": 2028
-      },
-      "valorMercado": 191467,
-      "statsTemporada": {
-        "partidos": 0,
-        "goles": 0,
-        "asistencias": 0,
-        "amarillas": 0,
-        "rojas": 0
-      },
-      "esStatGenerado": true
-    },
-    {
-      "id": "almirante-brown-emmanuel-luduena",
-      "nombre": "Emmanuel Ludueña",
-      "posicion": "DEL",
-      "edad": 19,
-      "dorsal": 17,
-      "nacionalidad": "ARG",
-      "atributos": {
-        "ataque": 73,
-        "defensa": 52,
+        "ataque": 70,
+        "defensa": 51,
         "pase": 63,
         "fisico": 74,
         "arquero": 1
@@ -603,10 +412,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1300,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2027
       },
-      "valorMercado": 207238,
+      "valorMercado": 127000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -614,19 +423,53 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "almirante-brown-diego-molina",
-      "nombre": "Diego Molina",
-      "posicion": "DEL",
-      "edad": 26,
-      "dorsal": 18,
+      "id": "almirante-brown-augusto-bottini",
+      "nombre": "Augusto Bottini",
+      "posicion": "ARQ",
+      "edad": 29,
+      "dorsal": 12,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 67,
-        "defensa": 53,
-        "pase": 53,
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 70,
+        "fisico": 66,
+        "arquero": 69
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-leonardo-escalante",
+      "nombre": "Leonardo Escalante",
+      "posicion": "DEF",
+      "edad": 26,
+      "dorsal": 13,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 52,
+        "defensa": 72,
+        "pase": 61,
         "fisico": 72,
         "arquero": 1
       },
@@ -637,10 +480,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1289,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 199655,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -648,19 +491,121 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
     },
     {
-      "id": "almirante-brown-daniel-mendez",
-      "nombre": "Daniel Méndez",
-      "posicion": "DEL",
-      "edad": 20,
-      "dorsal": 19,
+      "id": "almirante-brown-enzo-cardozo",
+      "nombre": "Enzo Cardozo",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 14,
       "nacionalidad": "ARG",
       "atributos": {
-        "ataque": 72,
-        "defensa": 48,
+        "ataque": 55,
+        "defensa": 71,
+        "pase": 60,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-nazareno-bazan",
+      "nombre": "Nazareno Bazán",
+      "posicion": "DEL",
+      "edad": 21,
+      "dorsal": 15,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 77,
+        "defensa": 53,
         "pase": 66,
+        "fisico": 77,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3290,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 329000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-ramiro-fernandez",
+      "nombre": "Ramiro Fernández",
+      "posicion": "DEF",
+      "edad": 30,
+      "dorsal": 16,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 58,
+        "defensa": 75,
+        "pase": 65,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2400,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 240000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-fernando-rodriguez",
+      "nombre": "Fernando Rodríguez",
+      "posicion": "DEF",
+      "edad": 29,
+      "dorsal": 17,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 53,
+        "defensa": 72,
+        "pase": 56,
         "fisico": 74,
         "arquero": 1
       },
@@ -671,10 +616,10 @@
         "semanasRestantes": 0
       },
       "contrato": {
-        "salarioSemanal": 1265,
-        "expiraTemporada": 2028
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
       },
-      "valorMercado": 252919,
+      "valorMercado": 174000,
       "statsTemporada": {
         "partidos": 0,
         "goles": 0,
@@ -682,7 +627,517 @@
         "amarillas": 0,
         "rojas": 0
       },
-      "esStatGenerado": true
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-leonardo-jara",
+      "nombre": "Leonardo Jara",
+      "posicion": "DEF",
+      "edad": 30,
+      "dorsal": 18,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 63,
+        "defensa": 80,
+        "pase": 68,
+        "fisico": 81,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 6210,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 621000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-facundo-quignon",
+      "nombre": "Facundo Quignon",
+      "posicion": "MED",
+      "edad": 35,
+      "dorsal": 19,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 79,
+        "defensa": 70,
+        "pase": 79,
+        "fisico": 80,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 8530,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 853000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-gabriel-altamirano",
+      "nombre": "Gabriel Altamirano",
+      "posicion": "MED",
+      "edad": 19,
+      "dorsal": 20,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 67,
+        "defensa": 67,
+        "pase": 70,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2028
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-hernan-perrone",
+      "nombre": "Hernan Perrone",
+      "posicion": "MED",
+      "edad": 28,
+      "dorsal": 21,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 68,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-alexis-martinez",
+      "nombre": "Alexis Martinez",
+      "posicion": "ARQ",
+      "edad": 26,
+      "dorsal": 22,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 1,
+        "defensa": 69,
+        "pase": 63,
+        "fisico": 63,
+        "arquero": 67
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1740,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 174000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-jonatan-goya",
+      "nombre": "Jonatan Goya",
+      "posicion": "MED",
+      "edad": 33,
+      "dorsal": 23,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 69,
+        "pase": 70,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 3860,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 386000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-javier-martinez",
+      "nombre": "Javier Martínez",
+      "posicion": "DEL",
+      "edad": 27,
+      "dorsal": 24,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 49,
+        "pase": 61,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1270,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 127000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-carlos-gugenheim",
+      "nombre": "Carlos Gugenheim",
+      "posicion": "DEL",
+      "edad": 21,
+      "dorsal": 25,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 69,
+        "defensa": 48,
+        "pase": 58,
+        "fisico": 67,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1080,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 108000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-matias-belloso",
+      "nombre": "Matias Belloso",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 26,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 50,
+        "pase": 65,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-gaston-moreyra",
+      "nombre": "Gastón Moreyra",
+      "posicion": "MED",
+      "edad": 22,
+      "dorsal": 27,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 73,
+        "defensa": 65,
+        "pase": 67,
+        "fisico": 75,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2027
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-agustin-dattola",
+      "nombre": "Agustín Dattola",
+      "posicion": "DEF",
+      "edad": 25,
+      "dorsal": 28,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 59,
+        "defensa": 80,
+        "pase": 66,
+        "fisico": 83,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 4520,
+        "expiraTemporada": 2029
+      },
+      "valorMercado": 452000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-santiago-gauna",
+      "nombre": "Santiago Gauna",
+      "posicion": "MED",
+      "edad": 25,
+      "dorsal": 29,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 71,
+        "defensa": 64,
+        "pase": 67,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-tobias-zarate",
+      "nombre": "Tobías Zárate",
+      "posicion": "DEL",
+      "edad": 25,
+      "dorsal": 30,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 77,
+        "defensa": 52,
+        "pase": 67,
+        "fisico": 79,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2810,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 281000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-milton-zanotti",
+      "nombre": "Milton Zanotti",
+      "posicion": "DEL",
+      "edad": 30,
+      "dorsal": 31,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 72,
+        "defensa": 53,
+        "pase": 60,
+        "fisico": 71,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 1490,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 149000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
+    },
+    {
+      "id": "almirante-brown-eric-tovo",
+      "nombre": "Eric Tovo",
+      "posicion": "DEF",
+      "edad": 32,
+      "dorsal": 32,
+      "nacionalidad": "ARG",
+      "atributos": {
+        "ataque": 54,
+        "defensa": 70,
+        "pase": 62,
+        "fisico": 74,
+        "arquero": 1
+      },
+      "moral": 70,
+      "condicionFisica": 100,
+      "lesionado": {
+        "activa": false,
+        "semanasRestantes": 0
+      },
+      "contrato": {
+        "salarioSemanal": 2040,
+        "expiraTemporada": 2026
+      },
+      "valorMercado": 204000,
+      "statsTemporada": {
+        "partidos": 0,
+        "goles": 0,
+        "asistencias": 0,
+        "amarillas": 0,
+        "rojas": 0
+      },
+      "esStatGenerado": false
     }
   ]
 }
