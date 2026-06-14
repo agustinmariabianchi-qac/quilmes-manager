@@ -2,8 +2,10 @@
 // los datos viajan en el bundle y la carga es síncrona tanto en la app como
 // en los tests (vitest corre sobre vite).
 
-import type { Competicion, Equipo, Jugador } from '../domain/types';
+import type { Atributos, Competicion, Equipo, Jugador, Posicion } from '../domain/types';
 import type { CategoriaCalibracion, PerfilCategoria } from './proceduralGen';
+import { calcularMedia } from './proceduralGen';
+import { valorDesdeMedia } from '../engine/progressionEngine';
 import { validarArchivoEquipo, type ArchivoEquipo } from './validator';
 import calibracion from '../../data/sources/fc26-calibration.json';
 
@@ -16,6 +18,19 @@ const archivosCompeticiones = import.meta.glob('../../data/competitions/**/*.jso
   eager: true,
   import: 'default',
 }) as Record<string, unknown>;
+
+// Planteles reales de Primera (LPF) desde FC26 — se cargan como equipos solo para
+// consulta y mercado: NO se crea competición ni fixture, así no se simulan. El key
+// del glob es la ruta del archivo; de ahí sale el slug/id del club.
+const archivosPrimera = import.meta.glob('../../data/sources/fc26-lpf/*.json', {
+  eager: true,
+  import: 'default',
+}) as Record<string, unknown>;
+
+/** Categoría que marca a los equipos de Primera (no es una competición jugable). */
+export const CATEGORIA_PRIMERA = 'primera-division-2026';
+/** Sobreprecio de los jugadores de Primera: el presupuesto rara vez alcanza. */
+const PREMIUM_PRIMERA = 2.4;
 
 /** Perfil media/desvío/min/max por posición de fc26-calibration.json. */
 export function cargarCalibracion(categoria: CategoriaCalibracion): PerfilCategoria {
@@ -36,6 +51,80 @@ export function cargarArchivosEquipos(): ArchivoEquipo[] {
   });
 }
 
+// ── Equipos de Primera (LPF) desde FC26 ──────────────────────────────────────
+
+interface JugadorFC26 {
+  nombreFC26: string;
+  posicion: Posicion;
+  edad: number;
+  nacionalidad: string;
+  ovrFC26: number;
+  atributos: Atributos;
+}
+interface ArchivoFC26 {
+  equipoFC26: string;
+  jugadores: JugadorFC26[];
+}
+
+/** Nombre de país (FC26, inglés) → código de 3 letras del juego. Default ARG. */
+const NACIONALIDAD3: Record<string, string> = {
+  Argentina: 'ARG', Uruguay: 'URU', Paraguay: 'PAR', Colombia: 'COL', Chile: 'CHI',
+  Brazil: 'BRA', Peru: 'PER', Ecuador: 'ECU', Venezuela: 'VEN', Spain: 'ESP',
+  Italy: 'ITA', Mexico: 'MEX', 'United States': 'USA',
+};
+
+function slug(nombre: string): string {
+  return nombre
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+/** Convierte un archivo fc26-lpf en un Equipo + sus Jugadores (identidad real). */
+function convertirEquipoPrimera(rutaArchivo: string, data: ArchivoFC26): {
+  equipo: Equipo;
+  jugadores: Jugador[];
+} {
+  const id = rutaArchivo.split('/').pop()!.replace('.json', '');
+  const nombre = data.equipoFC26;
+  const jugadores: Jugador[] = data.jugadores.map((p, idx) => {
+    const media = calcularMedia(p.posicion, p.atributos);
+    return {
+      id: `${id}-${slug(p.nombreFC26)}`,
+      nombre: p.nombreFC26,
+      posicion: p.posicion,
+      edad: p.edad,
+      dorsal: idx + 1,
+      nacionalidad: NACIONALIDAD3[p.nacionalidad] ?? 'ARG',
+      atributos: p.atributos,
+      moral: 70,
+      condicionFisica: 100,
+      lesionado: { activa: false, semanasRestantes: 0 },
+      contrato: { salarioSemanal: Math.round(media * 45), expiraTemporada: 2029 },
+      // Sobreprecio de Primera: caros respecto a un club del Nacional.
+      valorMercado: Math.round((valorDesdeMedia(media) * PREMIUM_PRIMERA) / 1000) * 1000,
+      statsTemporada: { partidos: 0, goles: 0, asistencias: 0, amarillas: 0, rojas: 0 },
+      esStatGenerado: false,
+    };
+  });
+  const equipo: Equipo = {
+    id,
+    nombre,
+    nombreCorto: nombre,
+    estadio: `Estadio ${nombre}`,
+    colores: { primario: '#1d3461', secundario: '#ffffff' },
+    jugadores: jugadores.map((j) => j.id),
+    presupuesto: 8_000_000,
+    reputacion: 80,
+    hinchada: 75,
+    categoriaActual: CATEGORIA_PRIMERA,
+    esControladoPorJugador: false,
+  };
+  return { equipo, jugadores };
+}
+
 export interface MundoInicial {
   equipos: Record<string, Equipo>;
   jugadores: Record<string, Jugador>;
@@ -51,6 +140,12 @@ export function cargarMundoInicial(): MundoInicial {
     for (const jugador of archivo.jugadores) {
       jugadores[jugador.id] = jugador;
     }
+  }
+  // Equipos de Primera (identidad real FC26): solo para consulta y mercado.
+  for (const [ruta, data] of Object.entries(archivosPrimera)) {
+    const { equipo, jugadores: plantel } = convertirEquipoPrimera(ruta, data as ArchivoFC26);
+    equipos[equipo.id] = equipo;
+    for (const j of plantel) jugadores[j.id] = j;
   }
   const competiciones: Record<string, Competicion> = {};
   for (const data of Object.values(archivosCompeticiones)) {

@@ -7,16 +7,17 @@
 
 import { create } from 'zustand';
 import type {
-  Atributos,
   Jugador,
   Partido,
   SaveGame,
   SesionPartido,
+  StatsTemporada,
   TacticaJugador,
   ValorFlag,
 } from '../domain/types';
-import { cargarMundoInicial } from '../data/loader';
+import { cargarMundoInicial, cargarCalibracion } from '../data/loader';
 import { generarFixture } from '../engine/tournamentEngine';
+import { generarCantera } from '../engine/youthEngine';
 import {
   simularPartido,
   simularSegmento,
@@ -70,6 +71,38 @@ function getPlantel(save: SaveGame, equipoId: string): Jugador[] {
     .filter((j): j is Jugador => Boolean(j));
 }
 
+/** Peso de cada posición como repartidor de asistencias. */
+const PESO_ASISTENCIA: Record<string, number> = { MED: 1, DEL: 0.75, DEF: 0.35, ARQ: 0.05 };
+
+/**
+ * Elige al autor de la asistencia de un gol entre los compañeros en cancha
+ * (excluido el goleador), ponderado por posición y pase. ~35 % de los goles no
+ * llevan asistencia (jugada individual / pelota suelta). Usa un rng aparte para
+ * no alterar el determinismo del motor de partido.
+ */
+function elegirAsistente(
+  participantesIds: string[],
+  goleadorId: string,
+  jugadores: Record<string, Jugador>,
+  rng: ReturnType<typeof crearRng>,
+): string | null {
+  if (rng.next() >= 0.65) return null;
+  const candidatos = participantesIds
+    .filter((id) => id !== goleadorId && jugadores[id])
+    .map((id) => jugadores[id]);
+  if (candidatos.length === 0) return null;
+  const pesos = candidatos.map(
+    (j) => (PESO_ASISTENCIA[j.posicion] ?? 0.2) * (j.atributos.pase / 100 + 0.5),
+  );
+  const total = pesos.reduce((a, b) => a + b, 0);
+  let r = rng.next() * total;
+  for (let i = 0; i < candidatos.length; i++) {
+    r -= pesos[i];
+    if (r <= 0) return candidatos[i].id;
+  }
+  return candidatos[candidatos.length - 1].id;
+}
+
 export function crearSaveVacio(seed: string): SaveGame {
   return {
     version: '0.1.0',
@@ -86,6 +119,7 @@ export function crearSaveVacio(seed: string): SaveGame {
     flags: {},
     bandejaEntrada: [],
     palmares: [],
+    cantera: {},
   };
 }
 
@@ -94,7 +128,7 @@ export function crearSaveInicial(seed: string): SaveGame {
   const base: SaveGame = {
     ...crearSaveVacio(seed),
     equipos: mundo.equipos,
-    jugadores: mundo.jugadores,
+    jugadores: { ...mundo.jugadores },
     competiciones: mundo.competiciones,
   };
   const partidos: Record<string, Partido> = {};
@@ -103,7 +137,20 @@ export function crearSaveInicial(seed: string): SaveGame {
       partidos[p.id] = p;
     }
   }
-  return { ...base, partidos };
+
+  // Cantera inicial del club del jugador: una camada de juveniles para sumar o
+  // descartar desde la primera temporada.
+  const rngCantera = crearRng(`${seed}:cantera:${base.temporadaActual}`);
+  const camada = generarCantera({
+    equipoId: base.clubJugador,
+    temporada: base.temporadaActual,
+    perfil: cargarCalibracion('nacional'),
+    rng: rngCantera,
+  });
+  for (const juv of camada) base.jugadores[juv.id] = juv;
+  const cantera = { [base.clubJugador]: camada.map((j) => j.id) };
+
+  return { ...base, partidos, cantera };
 }
 
 function autosave(save: SaveGame): void {
@@ -120,8 +167,9 @@ function cargarDesdeLocalStorage(): SaveGame | null {
     if (!raw) return null;
     const save = JSON.parse(raw) as SaveGame;
     if (Object.keys(save.partidos).length === 0) return null;
-    // Backfill de saves viejos sin táctica (compatibilidad)
+    // Backfill de saves viejos sin táctica / cantera (compatibilidad)
     if (!save.tacticaJugador) save.tacticaJugador = { ...TACTICA_DEFAULT };
+    if (!save.cantera) save.cantera = {};
     return save;
   } catch {
     return null;
@@ -145,28 +193,58 @@ function aplicarPostJornada(
   const quilmesId = save.clubJugador;
 
   // ── 1. Stats de temporada del partido de Quilmes ──────────────────────────
+  // Alimentan el motor de progresión: partidos jugados, goles, asistencias
+  // (derivadas de cada gol con un rng aparte, sin tocar el motor de partido),
+  // amarillas, rojas y vallas invictas (si Quilmes no recibió goles).
   if (partidoQuilmes) {
     const jugadoresActualizados = { ...nuevoSave.jugadores };
+    const mut = (id: string, fn: (j: Jugador) => StatsTemporada) => {
+      const j = jugadoresActualizados[id];
+      if (j) jugadoresActualizados[id] = { ...j, statsTemporada: fn(j) };
+    };
+
+    // Partidos jugados: todos los que participaron (titulares + ingresados).
+    for (const id of titularesQuilmesEnPartido) {
+      mut(id, (j) => ({ ...j.statsTemporada, partidos: j.statsTemporada.partidos + 1 }));
+    }
+
+    const rngAsist = crearRng(`${nuevoSave.seed}:asist:${partidoQuilmes.id}`);
     for (const evento of partidoQuilmes.eventos) {
-      const j = jugadoresActualizados[evento.jugadorId];
-      if (!j) continue;
+      if (!jugadoresActualizados[evento.jugadorId]) continue;
       if (evento.tipo === 'gol') {
-        jugadoresActualizados[j.id] = {
-          ...j,
-          statsTemporada: { ...j.statsTemporada, goles: j.statsTemporada.goles + 1 },
-        };
+        mut(evento.jugadorId, (j) => ({ ...j.statsTemporada, goles: j.statsTemporada.goles + 1 }));
+        // ~65 % de los goles llevan asistencia de un compañero en cancha.
+        const asistente = elegirAsistente(
+          titularesQuilmesEnPartido, evento.jugadorId, jugadoresActualizados, rngAsist,
+        );
+        if (asistente) {
+          mut(asistente, (j) => ({
+            ...j.statsTemporada,
+            asistencias: j.statsTemporada.asistencias + 1,
+          }));
+        }
       } else if (evento.tipo === 'amarilla') {
-        jugadoresActualizados[j.id] = {
-          ...j,
-          statsTemporada: { ...j.statsTemporada, amarillas: j.statsTemporada.amarillas + 1 },
-        };
+        mut(evento.jugadorId, (j) => ({ ...j.statsTemporada, amarillas: j.statsTemporada.amarillas + 1 }));
       } else if (evento.tipo === 'roja') {
-        jugadoresActualizados[j.id] = {
-          ...j,
-          statsTemporada: { ...j.statsTemporada, rojas: j.statsTemporada.rojas + 1 },
-        };
+        mut(evento.jugadorId, (j) => ({ ...j.statsTemporada, rojas: j.statsTemporada.rojas + 1 }));
       }
     }
+
+    // Valla invicta: Quilmes no recibió goles → suma para arqueros y defensores.
+    const quilmesEsLocal = partidoQuilmes.localId === quilmesId;
+    const golesEnContra = quilmesEsLocal ? partidoQuilmes.golesVisitante : partidoQuilmes.golesLocal;
+    if (golesEnContra === 0) {
+      for (const id of titularesQuilmesEnPartido) {
+        const j = jugadoresActualizados[id];
+        if (j && (j.posicion === 'ARQ' || j.posicion === 'DEF')) {
+          mut(id, (jj) => ({
+            ...jj.statsTemporada,
+            vallasInvictas: (jj.statsTemporada.vallasInvictas ?? 0) + 1,
+          }));
+        }
+      }
+    }
+
     nuevoSave = { ...nuevoSave, jugadores: jugadoresActualizados };
   }
 
@@ -347,8 +425,6 @@ interface GameState {
   nuevaPartida: (seed: string) => void;
   cargarSave: (save: SaveGame) => void;
   cargarDesdeLocalStorage: () => void;
-  /** Edición manual desde PlayerEditor: pisa atributos y baja la bandera de generado. */
-  editarAtributosJugador: (jugadorId: string, atributos: Atributos) => void;
   /** Guarda la formación + sistema de juego del club del jugador. */
   setTactica: (tactica: TacticaJugador) => void;
   /**
@@ -390,6 +466,10 @@ interface GameState {
   elegirOpcionMensaje: (mensajeId: string, indiceOpcion: number) => void;
   /** Marca todos los mensajes de la bandeja como leídos (apaga el indicador). */
   marcarMensajesLeidos: () => void;
+  /** Sube un juvenil de la cantera al plantel del club del jugador (en cualquier momento). */
+  promoverJuvenil: (jugadorId: string) => void;
+  /** Descarta un juvenil de la cantera (se borra del mundo). */
+  descartarJuvenil: (jugadorId: string) => void;
 }
 
 export const useGameStore = create<GameState>((set, get) => ({
@@ -404,6 +484,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   cargarSave: (save) => {
     if (!save.tacticaJugador) save.tacticaJugador = { ...TACTICA_DEFAULT };
+    if (!save.cantera) save.cantera = {};
     autosave(save);
     set({ save, sesion: null });
   },
@@ -412,22 +493,6 @@ export const useGameStore = create<GameState>((set, get) => ({
     const save = cargarDesdeLocalStorage();
     if (save) set({ save });
   },
-
-  editarAtributosJugador: (jugadorId, atributos) =>
-    set((state) => {
-      if (!state.save) return state;
-      const jugador = state.save.jugadores[jugadorId];
-      if (!jugador) return state;
-      const newSave = {
-        ...state.save,
-        jugadores: {
-          ...state.save.jugadores,
-          [jugadorId]: { ...jugador, atributos, esStatGenerado: false },
-        },
-      };
-      autosave(newSave);
-      return { save: newSave };
-    }),
 
   setTactica: (tactica) =>
     set((state) => {
@@ -579,7 +644,9 @@ export const useGameStore = create<GameState>((set, get) => ({
       titularesIds,
       bancaIds,
       participaronIds: [...titularesIds],
-      cambiosRestantes: 3,
+      // Reglamento AFA / IFAB vigente: 5 sustituciones por partido (en hasta 3
+      // ventanas más el entretiempo). Las ventanas del juego son 45/60/75.
+      cambiosRestantes: 5,
       golesQuilmes: 0,
       golesRival: 0,
       eventos: [],
@@ -761,6 +828,55 @@ export const useGameStore = create<GameState>((set, get) => ({
         bandejaEntrada: state.save.bandejaEntrada.map((m) =>
           m.leido ? m : { ...m, leido: true },
         ),
+      };
+      autosave(nuevoSave);
+      return { save: nuevoSave };
+    }),
+
+  promoverJuvenil: (jugadorId) =>
+    set((state) => {
+      if (!state.save) return state;
+      const save = state.save;
+      const clubId = save.clubJugador;
+      const disponibles = save.cantera[clubId] ?? [];
+      if (!disponibles.includes(jugadorId)) return state;
+      const juvenil = save.jugadores[jugadorId];
+      const club = save.equipos[clubId];
+      if (!juvenil || !club) return state;
+
+      const dorsalBase = Math.max(
+        0, ...club.jugadores.map((id) => save.jugadores[id]?.dorsal ?? 0),
+      );
+      const nuevoSave: SaveGame = {
+        ...save,
+        jugadores: {
+          ...save.jugadores,
+          [jugadorId]: { ...juvenil, esJuvenil: false, dorsal: dorsalBase + 1 },
+        },
+        equipos: {
+          ...save.equipos,
+          [clubId]: { ...club, jugadores: [...club.jugadores, jugadorId] },
+        },
+        cantera: { ...save.cantera, [clubId]: disponibles.filter((id) => id !== jugadorId) },
+      };
+      autosave(nuevoSave);
+      return { save: nuevoSave };
+    }),
+
+  descartarJuvenil: (jugadorId) =>
+    set((state) => {
+      if (!state.save) return state;
+      const save = state.save;
+      const clubId = save.clubJugador;
+      const disponibles = save.cantera[clubId] ?? [];
+      if (!disponibles.includes(jugadorId)) return state;
+
+      const jugadores = { ...save.jugadores };
+      delete jugadores[jugadorId];
+      const nuevoSave: SaveGame = {
+        ...save,
+        jugadores,
+        cantera: { ...save.cantera, [clubId]: disponibles.filter((id) => id !== jugadorId) },
       };
       autosave(nuevoSave);
       return { save: nuevoSave };

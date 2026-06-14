@@ -36,9 +36,12 @@ export default function StandingsTable() {
   // Reducido: siguiente bloque después del ascenso directo
   const tieneReducido = comp.reglas.ascensos.some((r) => r.tipo === 'reducido');
 
-  // Descensos: últimos de la tabla general
-  const cantDescensos =
-    comp.reglas.descensos.find((r) => r.tipo === 'tabla-anual' || r.tipo === 'directo')?.cantidad ?? 0;
+  // Descensos: por zona (simétrico) o por tabla general combinada
+  const reglaDescenso = comp.reglas.descensos.find(
+    (r) => r.tipo === 'tabla-anual' || r.tipo === 'directo',
+  );
+  const cantDescensos = reglaDescenso?.cantidad ?? 0;
+  const descensoPorZona = reglaDescenso?.porZona ?? false;
 
   const quilmesId = save.clubJugador;
 
@@ -100,7 +103,11 @@ export default function StandingsTable() {
           <tbody>
             {filas.map((f) => {
               const posGeneral = generalList.find((g) => g.equipoId === f.equipoId)?.posicion ?? 0;
-              const esDescenso = posGeneral >= descensoDesde && cantDescensos > 0;
+              const esDescenso = cantDescensos > 0 && (
+                descensoPorZona
+                  ? f.posicion > filas.length - cantDescensos
+                  : posGeneral >= descensoDesde
+              );
               const esAscensoDirecto = f.posicion <= ascDirectoPorZona;
               const esReducido = enReducido(f.posicion);
               const esQuilmes = f.equipoId === quilmesId;

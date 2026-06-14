@@ -7,16 +7,16 @@ import Tactics from './ui/screens/Tactics';
 import Fixture from './ui/screens/Fixture';
 import StandingsTable from './ui/screens/StandingsTable';
 import MatchView from './ui/screens/MatchView';
-import PlayerEditor from './ui/screens/PlayerEditor';
 import Finances from './ui/screens/Finances';
 import Transfers from './ui/screens/Transfers';
+import Cantera from './ui/screens/Cantera';
+import PrimeraTabla from './ui/screens/PrimeraTabla';
 import Inbox from './ui/screens/Inbox';
 
 export default function App() {
   const save = useGameStore((s) => s.save);
   const nuevaPartida = useGameStore((s) => s.nuevaPartida);
   const pantalla = useUiStore((s) => s.pantalla);
-  const irA = useUiStore((s) => s.irA);
 
   useEffect(() => {
     if (!save) nuevaPartida('quilmes-2026');
@@ -33,8 +33,9 @@ export default function App() {
     partido: 'PARTIDO',
     finanzas: 'FINANZAS',
     mercado: 'MERCADO DE PASES',
+    cantera: 'CANTERA',
+    primera: 'PRIMERA DIVISIÓN',
     bandeja: 'BANDEJA DE ENTRADA',
-    editor: 'EDITOR DE JUGADORES',
   };
 
   return (
@@ -51,13 +52,9 @@ export default function App() {
         {pantalla === 'partido' && <MatchView />}
         {pantalla === 'finanzas' && <Finances />}
         {pantalla === 'mercado' && <Transfers />}
+        {pantalla === 'cantera' && <Cantera />}
+        {pantalla === 'primera' && <PrimeraTabla />}
         {pantalla === 'bandeja' && <Inbox />}
-        {pantalla === 'editor' && (
-          <>
-            <button onClick={() => irA('escritorio')}>&lt; VOLVER</button>
-            <PlayerEditor />
-          </>
-        )}
       </main>
     </div>
   );

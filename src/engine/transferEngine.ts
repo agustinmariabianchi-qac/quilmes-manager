@@ -4,6 +4,13 @@
 import type { Jugador, SaveGame } from '../domain/types';
 import type { Rng } from './rng';
 
+/** Prefijo de categoría de los equipos de Primera (cargados solo para consulta/mercado). */
+const PREFIJO_PRIMERA = 'primera-division';
+
+function esEquipoPrimera(categoriaActual: string | undefined): boolean {
+  return (categoriaActual ?? '').startsWith(PREFIJO_PRIMERA);
+}
+
 export interface OfertaIA {
   jugadorId: string;
   equipoOfertanteId: string;
@@ -71,8 +78,8 @@ export function procesarTransferencia(
 }
 
 /**
- * Lista jugadores de otros equipos cuyo valorMercado <= presupuesto de Quilmes,
- * ordenados de mayor a menor valor.
+ * Lista jugadores del Nacional (otros equipos, excluida Primera) cuyo valorMercado
+ * <= presupuesto de Quilmes, ordenados de mayor a menor valor.
  */
 export function buscarJugadoresDisponibles(
   save: SaveGame,
@@ -83,6 +90,7 @@ export function buscarJugadoresDisponibles(
 
   for (const [equipoId, equipo] of Object.entries(save.equipos)) {
     if (equipoId === quilmesId) continue;
+    if (esEquipoPrimera(equipo.categoriaActual)) continue;
     for (const jugadorId of equipo.jugadores) {
       const j = save.jugadores[jugadorId];
       if (!j) continue;
@@ -93,4 +101,44 @@ export function buscarJugadoresDisponibles(
   }
 
   return resultado.sort((a, b) => b.jugador.valorMercado - a.jugador.valorMercado);
+}
+
+/**
+ * Lista TODOS los jugadores de Primera (identidad real), ordenados por valor
+ * ascendente para que los pocos alcanzables queden arriba. No filtra por
+ * presupuesto: la UI deshabilita FICHAR cuando el club no puede pagarlo (la
+ * idea es que se vea que son caros y que solo se compren en casos puntuales).
+ */
+export function listarMercadoPrimera(
+  save: SaveGame,
+): { jugador: Jugador; equipoActualId: string }[] {
+  const resultado: { jugador: Jugador; equipoActualId: string }[] = [];
+  for (const [equipoId, equipo] of Object.entries(save.equipos)) {
+    if (!esEquipoPrimera(equipo.categoriaActual)) continue;
+    for (const jugadorId of equipo.jugadores) {
+      const j = save.jugadores[jugadorId];
+      if (j) resultado.push({ jugador: j, equipoActualId: equipoId });
+    }
+  }
+  return resultado.sort((a, b) => a.jugador.valorMercado - b.jugador.valorMercado);
+}
+
+/** Equipos de Primera (identidad real) ordenados por media de plantel, para consulta. */
+export function listarEquiposPrimera(
+  save: SaveGame,
+  mediaDe: (j: Jugador) => number,
+): { equipoId: string; media: number; figura: Jugador | null }[] {
+  const filas: { equipoId: string; media: number; figura: Jugador | null }[] = [];
+  for (const [equipoId, equipo] of Object.entries(save.equipos)) {
+    if (!esEquipoPrimera(equipo.categoriaActual)) continue;
+    const plantel = equipo.jugadores
+      .map((id) => save.jugadores[id])
+      .filter((j): j is Jugador => Boolean(j));
+    if (plantel.length === 0) continue;
+    const ordenados = [...plantel].sort((a, b) => mediaDe(b) - mediaDe(a));
+    const top = ordenados.slice(0, 11); // las 11 mejores medias ≈ titular
+    const media = top.reduce((s, j) => s + mediaDe(j), 0) / top.length;
+    filas.push({ equipoId, media: Math.round(media), figura: ordenados[0] ?? null });
+  }
+  return filas.sort((a, b) => b.media - a.media);
 }

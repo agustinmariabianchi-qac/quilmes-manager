@@ -46,7 +46,9 @@ export default function Squad() {
             <th className="num">Moral</th>
             <th className="num">Cond</th>
             <th>Estado</th>
+            <th className="num">PJ</th>
             <th className="num">Goles</th>
+            <th className="num">Asist</th>
           </tr>
         </thead>
         <tbody>
@@ -60,7 +62,9 @@ export default function Squad() {
               <td className="num">{j.moral}</td>
               <td className="num">{j.condicionFisica}</td>
               <td>{estadoJugador(j)}</td>
+              <td className="num">{j.statsTemporada.partidos}</td>
               <td className="num">{j.statsTemporada.goles}</td>
+              <td className="num">{j.statsTemporada.asistencias}</td>
             </tr>
           ))}
         </tbody>

@@ -53,8 +53,9 @@
     "descensos": [
       {
         "tipo": "tabla-anual",
-        "cantidad": 3,
-        "descripcion": "Los 3 últimos de la tabla general anual descienden a la Primera B / Federal A"
+        "cantidad": 2,
+        "porZona": true,
+        "descripcion": "Los 2 últimos de cada zona descienden a la Primera B / Federal A"
       }
     ],
     "criteriosDesempate": [

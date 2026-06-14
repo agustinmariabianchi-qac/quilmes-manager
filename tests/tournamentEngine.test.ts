@@ -8,7 +8,6 @@ import {
   generarFixture,
   calcularTabla,
   resolverFinTemporada,
-  type FilaTabla,
 } from '../src/engine/tournamentEngine';
 import { simularTemporada } from '../src/engine/seasonEngine';
 import { cargarMundoInicial } from '../src/data/loader';
@@ -479,8 +478,17 @@ describe('temporada completa Primera Nacional 2026', () => {
     // El Reducido jugó al menos 1 partido
     expect(resultado.asciendePorReducido!.partidos.length).toBeGreaterThan(0);
 
-    // 3 descensos por tabla anual
-    expect(resultado.desciende).toHaveLength(3);
+    // Descenso simétrico: 2 por zona = 4 en total, repartidos en ambas zonas
+    expect(resultado.desciende).toHaveLength(4);
+    const descZona0 = resultado.desciende.filter((id) => zona0.some((f) => f.equipoId === id));
+    const descZona1 = resultado.desciende.filter((id) => zona1.some((f) => f.equipoId === id));
+    expect(descZona0).toHaveLength(2);
+    expect(descZona1).toHaveLength(2);
+    // Son los dos últimos de cada zona
+    const ultimosZona0 = zona0.filter((f) => f.posicion >= 18).map((f) => f.equipoId);
+    const ultimosZona1 = zona1.filter((f) => f.posicion >= 18).map((f) => f.equipoId);
+    expect(new Set(descZona0)).toEqual(new Set(ultimosZona0));
+    expect(new Set(descZona1)).toEqual(new Set(ultimosZona1));
 
     // Nadie asciende Y desciende al mismo tiempo
     const todoAscienden = new Set([...resultado.ascendeDirecto, campeonReducido]);

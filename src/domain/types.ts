@@ -29,6 +29,8 @@ export interface StatsTemporada {
   asistencias: number;
   amarillas: number;
   rojas: number;
+  /** Vallas invictas (clean sheets) acumuladas — métrica defensiva para ARQ/DEF. */
+  vallasInvictas?: number;
 }
 
 export interface Jugador {
@@ -51,6 +53,10 @@ export interface Jugador {
   statsTemporada: StatsTemporada;
   // bandera de datos
   esStatGenerado: boolean; // true si los atributos son procedurales
+  /** Techo de desarrollo (media máxima que puede alcanzar progresando). */
+  potencial?: number;
+  /** true si es un juvenil de cantera (16-18) generado al inicio de temporada. */
+  esJuvenil?: boolean;
 }
 
 export interface Equipo {
@@ -83,6 +89,12 @@ export interface ReglaAscenso {
 export interface ReglaDescenso {
   tipo: 'tabla-anual' | 'promedios' | 'directo';
   cantidad: number;
+  /**
+   * Para formato 'zonas': si es true, `cantidad` es la cantidad de descensos
+   * POR ZONA (descenso simétrico: bajan los últimos de cada zona). Si es false
+   * o ausente, `cantidad` es el total sobre una tabla anual combinada.
+   */
+  porZona?: boolean;
   descripcion: string;
 }
 
@@ -313,6 +325,12 @@ export interface SaveGame {
   // sistema de eventos
   flags: Record<string, ValorFlag>; // ej: { maldicionBruja: true, temporadasSinAscender: 3 }
   bandejaEntrada: MensajeInbox[];
+  /**
+   * Cantera por club: ids de juveniles disponibles que el club puede sumar al
+   * plantel o descartar en cualquier momento. Los jugadores viven en `jugadores`;
+   * acá solo se listan los que aún no fueron promovidos. GDD §13 (Fase 8).
+   */
+  cantera: Record<string, string[]>;
   // historial
   palmares: { temporada: number; logro: string }[];
 }

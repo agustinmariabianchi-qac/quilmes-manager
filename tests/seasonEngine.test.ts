@@ -274,6 +274,8 @@ describe('avanzarTemporada', () => {
     const nuevoSave = avanzarTemporada(save, crearRng('at-edad'));
 
     for (const [id, j] of Object.entries(nuevoSave.jugadores)) {
+      // Los juveniles de la nueva camada son nuevos: no estaban antes.
+      if (edadesAntes[id] === undefined) continue;
       expect(j.edad, `jugador ${id} debe tener edad += 1`).toBe(edadesAntes[id] + 1);
     }
   });
@@ -410,9 +412,13 @@ describe('avanzarTemporada', () => {
       },
     };
 
+    const idsAntes = new Set(Object.keys(saveModificado.jugadores));
     const nuevoSave = avanzarTemporada(saveModificado, crearRng('at-condicion'));
 
-    for (const j of Object.values(nuevoSave.jugadores)) {
+    for (const [id, j] of Object.entries(nuevoSave.jugadores)) {
+      // Solo los jugadores preexistentes se resetean; los juveniles nuevos (camada
+      // de la temporada, propios o promovidos por la IA) arrancan frescos.
+      if (!idsAntes.has(id)) continue;
       expect(j.condicionFisica).toBe(80);
       expect(j.lesionado.activa).toBe(false);
       expect(j.lesionado.semanasRestantes).toBe(0);

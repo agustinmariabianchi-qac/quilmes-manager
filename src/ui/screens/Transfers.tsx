@@ -6,6 +6,7 @@ import { useUiStore } from '../../state/uiStore';
 import {
   generarOfertasIA,
   buscarJugadoresDisponibles,
+  listarMercadoPrimera,
   type OfertaIA,
 } from '../../engine/transferEngine';
 import { crearRng } from '../../engine/rng';
@@ -14,6 +15,7 @@ import type { Jugador, Posicion } from '../../domain/types';
 
 type Seccion = 'vender' | 'comprar' | 'ofertas';
 type FiltroPos = 'TODOS' | Posicion;
+type FuenteCompra = 'nacional' | 'primera';
 
 const FILTROS: FiltroPos[] = ['TODOS', 'ARQ', 'DEF', 'MED', 'DEL'];
 
@@ -26,6 +28,7 @@ export default function Transfers() {
   const [ofertas, setOfertas] = useState<OfertaIA[]>([]);
   const [ofertasConsultadas, setOfertasConsultadas] = useState(false);
   const [filtroPos, setFiltroPos] = useState<FiltroPos>('TODOS');
+  const [fuenteCompra, setFuenteCompra] = useState<FuenteCompra>('nacional');
   const [mensaje, setMensaje] = useState('');
 
   if (!save) return null;
@@ -78,11 +81,14 @@ export default function Transfers() {
     );
   };
 
-  const disponibles = buscarJugadoresDisponibles(save, club.presupuesto);
+  const listaCompra =
+    fuenteCompra === 'primera'
+      ? listarMercadoPrimera(save)
+      : buscarJugadoresDisponibles(save, club.presupuesto);
   const disponiblesFiltrados =
     filtroPos === 'TODOS'
-      ? disponibles
-      : disponibles.filter((d) => d.jugador.posicion === filtroPos);
+      ? listaCompra
+      : listaCompra.filter((d) => d.jugador.posicion === filtroPos);
 
   const nombreEquipo = (id: string) =>
     save.equipos[id]?.nombreCorto ?? save.equipos[id]?.nombre ?? id;
@@ -160,6 +166,27 @@ export default function Transfers() {
       {/* ── COMPRAR ────────────────────────────────────────────────────────── */}
       {seccion === 'comprar' && (
         <>
+          <div className="mercado-filtros">
+            <span className="filtro-label">MERCADO:</span>
+            <button
+              className={fuenteCompra === 'nacional' ? 'tab-activo' : ''}
+              onClick={() => setFuenteCompra('nacional')}
+            >
+              NACIONAL
+            </button>
+            <button
+              className={fuenteCompra === 'primera' ? 'tab-activo' : ''}
+              onClick={() => setFuenteCompra('primera')}
+            >
+              PRIMERA
+            </button>
+          </div>
+          {fuenteCompra === 'primera' && (
+            <div className="mercado-nota-primera">
+              Jugadores de Primera (identidad real). Son caros: tu presupuesto rara vez
+              alcanza, solo para algún caso puntual.
+            </div>
+          )}
           <div className="mercado-filtros">
             <span className="filtro-label">POSICIÓN:</span>
             {FILTROS.map((pos) => (

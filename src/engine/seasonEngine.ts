@@ -11,6 +11,9 @@ import {
   generarFixture,
   type ResultadoReducido,
 } from './tournamentEngine';
+import { progresarJugador } from './progressionEngine';
+import { generarCantera, esPromesa } from './youthEngine';
+import { cargarCalibracion } from '../data/loader';
 
 /** Resultado de simular una jornada completa. */
 export interface ResultadoJornada {
@@ -214,13 +217,15 @@ export function resolverFinTemporada(
 export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
   const nuevaTemporada = save.temporadaActual + 1;
 
-  // ── 1. Envejecer y resetear todos los jugadores ───────────────────────────
+  // ── 1. Progresar (por edad + desempeño), envejecer y resetear jugadores ────
+  // La progresión usa la edad y las stats vigentes de la temporada que cierra,
+  // así que va ANTES de envejecer y de resetear las stats.
   const nuevosJugadores = { ...save.jugadores };
   for (const id of Object.keys(nuevosJugadores)) {
-    const j = nuevosJugadores[id];
+    const progresado = progresarJugador(nuevosJugadores[id], rng);
     nuevosJugadores[id] = {
-      ...j,
-      edad: j.edad + 1,
+      ...progresado,
+      edad: progresado.edad + 1,
       condicionFisica: 80,
       lesionado: { activa: false, semanasRestantes: 0 },
       statsTemporada: { partidos: 0, goles: 0, asistencias: 0, amarillas: 0, rojas: 0 },
@@ -281,6 +286,11 @@ export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
     nuevasCompeticiones[nuevoId] = nuevaComp;
   }
 
+  // ── 4. Cantera: nueva camada de juveniles por club ────────────────────────
+  const nuevaCantera = generarCanteraTemporada(
+    save, nuevaTemporada, nuevosEquipos, nuevosJugadores, rng,
+  );
+
   return {
     ...save,
     temporadaActual: nuevaTemporada,
@@ -289,5 +299,64 @@ export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
     jugadores: nuevosJugadores,
     competiciones: nuevasCompeticiones,
     partidos: nuevosPartidos,
+    cantera: nuevaCantera,
   };
+}
+
+/**
+ * Produce la camada juvenil de cada club para la nueva temporada. Descarta los
+ * juveniles de la cantera anterior que nunca fueron promovidos (no quedan en
+ * ningún plantel), genera una nueva camada y deja que la IA (todos menos el club
+ * del jugador) promueva automáticamente a sus promesas. Muta `nuevosEquipos` y
+ * `nuevosJugadores`; devuelve el mapa de cantera disponible por club.
+ */
+function generarCanteraTemporada(
+  save: SaveGame,
+  temporada: number,
+  nuevosEquipos: Record<string, Equipo>,
+  nuevosJugadores: Record<string, Jugador>,
+  rng: Rng,
+): Record<string, string[]> {
+  // Limpiar juveniles viejos no promovidos (estaban en cantera y en ningún plantel).
+  const enAlgunPlantel = new Set<string>();
+  for (const eq of Object.values(nuevosEquipos)) {
+    for (const jId of eq.jugadores) enAlgunPlantel.add(jId);
+  }
+  for (const ids of Object.values(save.cantera ?? {})) {
+    for (const jId of ids) {
+      if (!enAlgunPlantel.has(jId)) delete nuevosJugadores[jId];
+    }
+  }
+
+  const perfil = cargarCalibracion('nacional');
+  const cantera: Record<string, string[]> = {};
+
+  for (const eqId of Object.keys(nuevosEquipos)) {
+    const camada = generarCantera({ equipoId: eqId, temporada, perfil, rng });
+    for (const juv of camada) nuevosJugadores[juv.id] = juv;
+
+    if (eqId === save.clubJugador) {
+      // El club del jugador decide a mano: la camada queda en la cantera.
+      cantera[eqId] = camada.map((j) => j.id);
+    } else {
+      // La IA suma sus promesas al plantel y descarta el resto.
+      const promovidos = camada.filter((j) => esPromesa(j));
+      const equipo = nuevosEquipos[eqId];
+      const dorsalBase = Math.max(0, ...equipo.jugadores.map((id) => nuevosJugadores[id]?.dorsal ?? 0));
+      promovidos.forEach((j, i) => {
+        nuevosJugadores[j.id] = { ...j, dorsal: dorsalBase + i + 1, esJuvenil: false };
+      });
+      nuevosEquipos[eqId] = {
+        ...equipo,
+        jugadores: [...equipo.jugadores, ...promovidos.map((j) => j.id)],
+      };
+      // Los no promovidos de la IA se descartan (se borran del mundo).
+      for (const j of camada) {
+        if (!promovidos.includes(j)) delete nuevosJugadores[j.id];
+      }
+      cantera[eqId] = [];
+    }
+  }
+
+  return cantera;
 }

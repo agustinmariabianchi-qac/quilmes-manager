@@ -66,6 +66,7 @@
             "properties": {
               "tipo": { "type": "string", "enum": ["tabla-anual", "promedios", "directo"] },
               "cantidad": { "type": "integer", "minimum": 0 },
+              "porZona": { "type": "boolean" },
               "descripcion": { "type": "string" }
             }
           }

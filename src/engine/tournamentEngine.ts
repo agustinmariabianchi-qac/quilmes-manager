@@ -428,7 +428,16 @@ export function resolverFinTemporada(
   }
 
   for (const regla of competicion.reglas.descensos) {
-    if (regla.tipo === 'tabla-anual') {
+    if (regla.porZona && competicion.zonaEquipos && competicion.zonaEquipos.length > 0) {
+      // Descenso simétrico: los últimos `cantidad` de CADA zona (por posición de zona).
+      for (let z = 0; z < competicion.zonaEquipos.length; z++) {
+        const filaZona = tabla
+          .filter((f) => f.zona === z && !excluidos.has(f.equipoId))
+          .sort((a, b) => a.posicion - b.posicion);
+        const descensos = filaZona.slice(filaZona.length - regla.cantidad).map((f) => f.equipoId);
+        desciende.push(...descensos);
+      }
+    } else if (regla.tipo === 'tabla-anual') {
       const tablaGeneral = tablaAnual(tabla);
       const candidatos = tablaGeneral.filter((f) => !excluidos.has(f.equipoId));
       const descensos = candidatos.slice(candidatos.length - regla.cantidad).map((f) => f.equipoId);

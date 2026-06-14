@@ -99,19 +99,23 @@ export default function Desktop() {
         comp.reglas.ascensos.find((r) => r.tipo === 'directo')?.cantidad ?? 0;
       const nZonas = comp.zonaEquipos?.length ?? 1;
       const ascPorZona = Math.max(1, Math.floor(ascDirectoTotal / nZonas));
-      const cantDesc =
-        comp.reglas.descensos.find((r) => r.tipo === 'tabla-anual' || r.tipo === 'directo')
-          ?.cantidad ?? 0;
-      // Posición en tabla general para verificar descenso
+      const reglaDesc = comp.reglas.descensos.find(
+        (r) => r.tipo === 'tabla-anual' || r.tipo === 'directo',
+      );
+      const cantDesc = reglaDesc?.cantidad ?? 0;
+      // Descenso por zona (simétrico) o por tabla general combinada
+      const filasZonaQ = tabla.filter((f) => f.zona === filaQ.zona);
       const generalOrdenada = [...tabla].sort(
         (a, b) => b.puntos - a.puntos || b.dg - a.dg || b.gf - a.gf,
       );
       const posGeneral = generalOrdenada.findIndex((f) => f.equipoId === quilmesId) + 1;
-      const descensoDesde = comp.equipos.length - cantDesc + 1;
+      const enDescenso = reglaDesc?.porZona
+        ? filaQ.posicion > filasZonaQ.length - cantDesc
+        : posGeneral >= comp.equipos.length - cantDesc + 1;
 
       if (filaQ.posicion <= ascPorZona) {
         zonaResultado = 'ascenso';
-      } else if (posGeneral >= descensoDesde && cantDesc > 0) {
+      } else if (enDescenso && cantDesc > 0) {
         zonaResultado = 'descenso';
       } else {
         zonaResultado = 'neutral';
@@ -251,11 +255,12 @@ export default function Desktop() {
         <button onClick={() => irA('tabla')}>TABLA</button>
         <button onClick={() => irA('finanzas')}>FINANZAS</button>
         <button onClick={() => irA('mercado')}>MERCADO</button>
+        <button onClick={() => irA('cantera')}>CANTERA</button>
+        <button onClick={() => irA('primera')}>PRIMERA</button>
         <button className="btn-bandeja" onClick={() => irA('bandeja')}>
           BANDEJA
           {noLeidos > 0 && <span className="bandeja-badge">{noLeidos}</span>}
         </button>
-        <button onClick={() => irA('editor')}>EDITOR</button>
         <button className="btn-reiniciar" onClick={handleReiniciar}>↺ NUEVA PARTIDA</button>
       </div>
 
