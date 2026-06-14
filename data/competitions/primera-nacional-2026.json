@@ -106,7 +106,7 @@
     "descensos": [
       {
         "tipo": "tabla-anual",
-        "cantidad": 4,
+        "cantidad": 2,
         "porZona": true,
         "descripcion": "Los 2 últimos de cada zona descienden a la Primera B / Federal A"
       }
