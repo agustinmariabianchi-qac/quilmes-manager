@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "circulo-dep",
+    "nombre": "Círculo Deportivo de Nicanor Otamendi",
+    "nombreCorto": "Círculo Dep.",
+    "apodo": "El Circo",
+    "fundacion": 1920,
+    "estadio": "El Circo",
+    "colores": { "primario": "#003DA6", "secundario": "#CC0000" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 42,
+    "hinchada": 25,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}

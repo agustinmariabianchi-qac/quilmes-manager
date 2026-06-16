@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "san-martin-burzaco",
+    "nombre": "San Martín de Burzaco",
+    "nombreCorto": "San Martín B.",
+    "apodo": "El Santo del Sur",
+    "fundacion": 1951,
+    "estadio": "Estadio San Martín de Burzaco",
+    "colores": { "primario": "#FFFFFF", "secundario": "#000000" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 42,
+    "hinchada": 26,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}

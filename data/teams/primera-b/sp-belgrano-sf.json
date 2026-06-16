@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "sp-belgrano-sf",
+    "nombre": "Sportivo Belgrano de San Francisco",
+    "nombreCorto": "Sp. Belgrano SF",
+    "apodo": "El Albo de San Francisco",
+    "fundacion": 1924,
+    "estadio": "Estadio de Sportivo Belgrano",
+    "colores": { "primario": "#FFFFFF", "secundario": "#00AEEF" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 46,
+    "hinchada": 32,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}

@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "jj-urquiza",
+    "nombre": "J.J. Urquiza",
+    "nombreCorto": "J.J. Urquiza",
+    "apodo": "El Verde de Villa del Parque",
+    "fundacion": 1915,
+    "estadio": "La Bola Loca",
+    "colores": { "primario": "#006400", "secundario": "#FFFFFF" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 44,
+    "hinchada": 30,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}

@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "san-jorge-tucuman",
+    "nombre": "San Jorge de Tucumán",
+    "nombreCorto": "San Jorge Tuc.",
+    "apodo": "El Santo Tucumano",
+    "fundacion": 1913,
+    "estadio": "Estadio San Jorge",
+    "colores": { "primario": "#003DA6", "secundario": "#FFFFFF" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 44,
+    "hinchada": 28,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}

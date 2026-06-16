@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "talleres-remedios",
+    "nombre": "Talleres de Remedios de Escalada",
+    "nombreCorto": "Talleres R.E.",
+    "apodo": "La Fiera del Sur",
+    "fundacion": 1940,
+    "estadio": "La Gloria",
+    "colores": { "primario": "#CC0000", "secundario": "#003DA6" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 43,
+    "hinchada": 28,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}

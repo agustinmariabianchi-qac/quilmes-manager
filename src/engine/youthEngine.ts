@@ -34,7 +34,7 @@ function elegirPosicion(rng: Rng): Posicion {
   return 'MED';
 }
 
-function nombreProcedural(rng: Rng): string {
+export function nombreProcedural(rng: Rng): string {
   const n = (nombres as string[])[Math.floor(rng.next() * (nombres as string[]).length)];
   const a = (apellidos as string[])[Math.floor(rng.next() * (apellidos as string[]).length)];
   return `${n} ${a}`;

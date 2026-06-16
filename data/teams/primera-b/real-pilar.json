@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "real-pilar",
+    "nombre": "Real Pilar",
+    "nombreCorto": "Real Pilar",
+    "apodo": "El Real del Norte",
+    "fundacion": 2009,
+    "estadio": "Polideportivo Real Pilar",
+    "colores": { "primario": "#CC0000", "secundario": "#FFFFFF" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 40,
+    "hinchada": 24,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}

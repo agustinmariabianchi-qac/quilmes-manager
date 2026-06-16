@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "uai-urquiza",
+    "nombre": "UAI Urquiza",
+    "nombreCorto": "UAI Urquiza",
+    "apodo": "El Universitario",
+    "fundacion": 1925,
+    "estadio": "Parque Chas",
+    "colores": { "primario": "#003DA6", "secundario": "#FFFFFF" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 45,
+    "hinchada": 32,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}

@@ -9,6 +9,7 @@ import {
   listarMercadoPrimera,
   type OfertaIA,
 } from '../../engine/transferEngine';
+import { estaEnVentana, etiquetaVentana } from '../../engine/aiTransferEngine';
 import { crearRng } from '../../engine/rng';
 import { calcularMedia } from '../../data/proceduralGen';
 import type { Jugador, Posicion } from '../../domain/types';
@@ -35,6 +36,8 @@ export default function Transfers() {
 
   const quilmesId = save.clubJugador;
   const club = save.equipos[quilmesId];
+  const ventanaAbierta = estaEnVentana(save.jornadaActual);
+  const etiqueta = etiquetaVentana(save.jornadaActual);
 
   const plantel = club.jugadores
     .map((id) => save.jugadores[id])
@@ -101,22 +104,41 @@ export default function Transfers() {
         <span>${club.presupuesto.toLocaleString('es-AR')}</span>
       </div>
 
+      <div
+        className="mercado-ventana"
+        style={{
+          padding: '6px 12px',
+          fontSize: 11,
+          background: ventanaAbierta ? 'rgba(0,128,0,0.15)' : 'rgba(128,0,0,0.15)',
+          borderBottom: `1px solid ${ventanaAbierta ? '#2a6a2a' : '#6a2a2a'}`,
+          color: ventanaAbierta ? '#80e080' : '#e08080',
+        }}
+      >
+        {ventanaAbierta ? '🟢' : '🔴'} {etiqueta}
+      </div>
+
       <div className="mercado-tabs">
         <button
           className={seccion === 'vender' ? 'tab-activo' : ''}
           onClick={() => setSeccion('vender')}
+          disabled={!ventanaAbierta}
+          title={!ventanaAbierta ? 'El mercado está cerrado' : undefined}
         >
           VENDER
         </button>
         <button
           className={seccion === 'comprar' ? 'tab-activo' : ''}
           onClick={() => setSeccion('comprar')}
+          disabled={!ventanaAbierta}
+          title={!ventanaAbierta ? 'El mercado está cerrado' : undefined}
         >
           COMPRAR
         </button>
         <button
           className={seccion === 'ofertas' ? 'tab-activo' : ''}
           onClick={() => setSeccion('ofertas')}
+          disabled={!ventanaAbierta}
+          title={!ventanaAbierta ? 'El mercado está cerrado' : undefined}
         >
           OFERTAS RECIBIDAS{ofertas.length > 0 ? ` (${ofertas.length})` : ''}
         </button>

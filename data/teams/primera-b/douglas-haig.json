@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "douglas-haig",
+    "nombre": "Douglas Haig de Pergamino",
+    "nombreCorto": "Douglas Haig",
+    "apodo": "El Fortín del Norte",
+    "fundacion": 1918,
+    "estadio": "El Fortín del Norte",
+    "colores": { "primario": "#CC0000", "secundario": "#FFFFFF" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 44,
+    "hinchada": 30,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}

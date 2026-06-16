@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "sp-las-parejas",
+    "nombre": "Sp. Las Parejas",
+    "nombreCorto": "Las Parejas",
+    "apodo": "El Verde Santafesino",
+    "fundacion": 1930,
+    "estadio": "Estadio Sportivo Las Parejas",
+    "colores": { "primario": "#006400", "secundario": "#FFFFFF" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 43,
+    "hinchada": 27,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}

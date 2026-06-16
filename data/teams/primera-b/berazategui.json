@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "berazategui",
+    "nombre": "Club Atlético Berazategui",
+    "nombreCorto": "Berazategui",
+    "apodo": "El Naranja",
+    "fundacion": 1924,
+    "estadio": "El Naranja",
+    "colores": { "primario": "#006400", "secundario": "#000000" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 42,
+    "hinchada": 27,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}

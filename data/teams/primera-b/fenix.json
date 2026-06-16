@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "fenix",
+    "nombre": "Club Atlético Fénix San Miguel",
+    "nombreCorto": "Fénix",
+    "apodo": "El Verde de Villa del Parque",
+    "fundacion": 1919,
+    "estadio": "René Ponce",
+    "colores": { "primario": "#006400", "secundario": "#FFFFFF" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 50,
+    "hinchada": 38,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}

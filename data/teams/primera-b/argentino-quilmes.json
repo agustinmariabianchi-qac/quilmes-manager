@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "argentino-quilmes",
+    "nombre": "Argentino de Quilmes",
+    "nombreCorto": "Arg. Quilmes",
+    "apodo": "El Tricolor",
+    "fundacion": 1899,
+    "estadio": "El Tricolor",
+    "colores": { "primario": "#003DA6", "secundario": "#FFFFFF" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 44,
+    "hinchada": 30,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}

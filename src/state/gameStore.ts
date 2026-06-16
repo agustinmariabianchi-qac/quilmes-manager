@@ -40,6 +40,7 @@ import {
   resolverElegirOpcion,
 } from '../engine/eventEngine';
 import { generarMensajeResultado } from '../engine/mensajesEngine';
+import { procesarMercadoIA, VENTANA_MITAD, estaEnVentana } from '../engine/aiTransferEngine';
 
 const LS_KEY = 'quilmes-save';
 
@@ -595,11 +596,18 @@ export const useGameStore = create<GameState>((set, get) => ({
         });
       }
 
-      const conPartidos: SaveGame = {
+      let conPartidos: SaveGame = {
         ...save,
         jornadaActual: jornada,
         partidos: { ...save.partidos, ...actualizados },
       };
+
+      // Al abrir la ventana de mitad de temporada, ejecutar mercado IA
+      if (jornada === VENTANA_MITAD.desde) {
+        const rngMercado = crearRng(`${save.seed}:mercado-ia:${save.temporadaActual}:mitad`);
+        conPartidos = procesarMercadoIA(conPartidos, rngMercado);
+      }
+
       const partidoQuilmes = Object.values(actualizados).find(
         (p) => p.localId === quilmesId || p.visitanteId === quilmesId,
       );
@@ -762,6 +770,8 @@ export const useGameStore = create<GameState>((set, get) => ({
   realizarTransferencia: (jugadorId, equipoOrigenId, equipoDestinoId, monto) =>
     set((state) => {
       if (!state.save) return state;
+      // Solo permitir transferencias durante ventanas de mercado
+      if (!estaEnVentana(state.save.jornadaActual)) return state;
       const newSave = _procesarTransferencia(
         state.save,
         jugadorId,
@@ -824,7 +834,11 @@ export const useGameStore = create<GameState>((set, get) => ({
       }
 
       const rngAvanzar = crearRng(`${save.seed}:avanzar:${save.temporadaActual}`);
-      const nuevoSave = avanzarTemporada(saveEventos, rngAvanzar);
+      const saveAvanzado = avanzarTemporada(saveEventos, rngAvanzar);
+
+      // Ventana de inicio: mercado IA corre al arrancar la nueva temporada
+      const rngMercadoInicio = crearRng(`${save.seed}:mercado-ia:${saveAvanzado.temporadaActual}:inicio`);
+      const nuevoSave = procesarMercadoIA(saveAvanzado, rngMercadoInicio);
 
       autosave(nuevoSave);
       return { save: nuevoSave, sesion: null };

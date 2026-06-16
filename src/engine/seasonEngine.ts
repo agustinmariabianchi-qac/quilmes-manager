@@ -3,7 +3,7 @@
 // temporada. Llama al matchEngine para cada partido; no tiene lógica propia
 // de reglas (eso es del tournamentEngine y la config).
 
-import type { Competicion, Equipo, Jugador, Partido, SaveGame } from '../domain/types';
+import type { Competicion, Equipo, Jugador, Partido, Posicion, SaveGame } from '../domain/types';
 import type { Rng } from './rng';
 import { simularPartido, elegirOnce, type AlineacionEquipo } from './matchEngine';
 import {
@@ -12,8 +12,10 @@ import {
   type ResultadoReducido,
 } from './tournamentEngine';
 import { progresarJugador } from './progressionEngine';
-import { generarCantera, esPromesa } from './youthEngine';
+import { generarCantera, esPromesa, nombreProcedural } from './youthEngine';
 import { cargarCalibracion } from '../data/loader';
+import { generarAtributos, calcularMedia } from '../data/proceduralGen';
+import { valorDesdeMedia } from './progressionEngine';
 
 /** Resultado de simular una jornada completa. */
 export interface ResultadoJornada {
@@ -208,6 +210,61 @@ export function resolverFinTemporada(
   };
 }
 
+// ── Plantel procedural para equipos que ascienden desde el pool B/Federal ────
+
+const PLANTILLA_B: { pos: Posicion; cantidad: number }[] = [
+  { pos: 'ARQ', cantidad: 2 },
+  { pos: 'DEF', cantidad: 6 },
+  { pos: 'MED', cantidad: 6 },
+  { pos: 'DEL', cantidad: 5 },
+];
+
+/**
+ * Genera un plantel de 19 jugadores procedurales para un equipo B/Federal que
+ * acaba de ascender al Nacional. Usa calibración 'nacional' con media objetivo
+ * 58-65 (algo por debajo de los equipos nacionales consolidados).
+ */
+function generarPlantelBNacional(
+  equipoId: string,
+  temporada: number,
+  rng: Rng,
+): Jugador[] {
+  const perfil = cargarCalibracion('nacional');
+  const jugadores: Jugador[] = [];
+  let dorsal = 1;
+
+  for (const { pos, cantidad } of PLANTILLA_B) {
+    for (let i = 0; i < cantidad; i++) {
+      const ratingObjetivo = Math.round(57 + rng.next() * 9); // 57-65
+      const atributos = generarAtributos({ posicion: pos, perfil, rng, ratingObjetivo });
+      const media = calcularMedia(pos, atributos);
+      const edad = 19 + Math.floor(rng.next() * 12); // 19-30
+
+      jugadores.push({
+        id: `${equipoId}-b${temporada}-${pos.toLowerCase()}-${i}`,
+        nombre: nombreProcedural(rng),
+        posicion: pos,
+        edad,
+        dorsal: dorsal++,
+        nacionalidad: 'ARG',
+        atributos,
+        moral: 70,
+        condicionFisica: 100,
+        lesionado: { activa: false, semanasRestantes: 0 },
+        contrato: {
+          salarioSemanal: Math.max(200, Math.round(media * 7)),
+          expiraTemporada: temporada + rng.int(1, 3),
+        },
+        valorMercado: Math.round(valorDesdeMedia(media) * 0.65),
+        statsTemporada: { partidos: 0, goles: 0, asistencias: 0, amarillas: 0, rojas: 0 },
+        esStatGenerado: true,
+      });
+    }
+  }
+
+  return jugadores;
+}
+
 /**
  * Avanza la temporada: incrementa el año, envejece jugadores, vence contratos,
  * regenera el fixture de cada competición y resetea el estado transitorio.
@@ -269,6 +326,68 @@ export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
       ascenderA: comp.ascenderA?.replace(String(nuevaTemporada), String(nuevaTemporada + 1)),
       descenderA: comp.descenderA?.replace(String(nuevaTemporada), String(nuevaTemporada + 1)),
     };
+
+    // ── Rotación de equipos entre categorías ──────────────────────────────────
+    // Los equipos cuyos categoriaActual ya no coincide con comp.id (ascendieron
+    // a PD o descendieron al pool B) se reemplazan con equipos del pool inferior.
+    if (comp.descenderA) {
+      const equiposQuedan = comp.equipos.filter(
+        (id) => nuevosEquipos[id]?.categoriaActual === comp.id,
+      );
+      const vacantes = comp.equipos.length - equiposQuedan.length;
+
+      if (vacantes > 0) {
+        // Pool de equipos B/Federal disponibles (categoriaActual === descenderA,
+        // y que no estaban ya en la competición)
+        const compSet = new Set(comp.equipos);
+        const poolDisponible = Object.keys(nuevosEquipos).filter(
+          (id) =>
+            nuevosEquipos[id]?.categoriaActual === comp.descenderA &&
+            !compSet.has(id),
+        );
+        // Shuffle y tomar los primeros `vacantes`
+        const shuffled = [...poolDisponible].sort(() => rng.next() - 0.5);
+        const entrantes = shuffled.slice(0, vacantes);
+
+        for (const id of entrantes) {
+          const eq = nuevosEquipos[id];
+          if (!eq) continue;
+
+          // Generar plantel procedural si el equipo no tiene jugadores propios
+          if (eq.jugadores.length === 0) {
+            const plantel = generarPlantelBNacional(id, nuevaTemporada, rng);
+            for (const j of plantel) nuevosJugadores[j.id] = j;
+            nuevosEquipos[id] = {
+              ...eq,
+              jugadores: plantel.map((j) => j.id),
+              categoriaActual: nuevoId,
+            };
+          } else {
+            nuevosEquipos[id] = { ...eq, categoriaActual: nuevoId };
+          }
+        }
+
+        // Rebuild zonaEquipos balanceando los entrantes en las zonas que
+        // perdieron equipos, para que el fixture quede equilibrado.
+        if (nuevaComp.zonaEquipos && nuevaComp.zonas) {
+          const zonas = nuevaComp.zonaEquipos.map((zona) =>
+            zona.filter((id) => equiposQuedan.includes(id)),
+          );
+          // Distribuir entrantes: siempre a la zona con menos equipos
+          for (const id of entrantes) {
+            const minIdx = zonas.reduce(
+              (best, z, i) => (z.length < zonas[best].length ? i : best),
+              0,
+            );
+            zonas[minIdx].push(id);
+          }
+          nuevaComp.zonaEquipos = zonas;
+          nuevaComp.equipos = zonas.flat();
+        } else {
+          nuevaComp.equipos = [...equiposQuedan, ...entrantes];
+        }
+      }
+    }
 
     const fixture = generarFixture(nuevaComp);
     for (const p of fixture) {

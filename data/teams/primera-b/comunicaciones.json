@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "comunicaciones",
+    "nombre": "Club Comunicaciones",
+    "nombreCorto": "Comunicaciones",
+    "apodo": "El Cartero",
+    "fundacion": 1939,
+    "estadio": "El Palito",
+    "colores": { "primario": "#003DA6", "secundario": "#FFFFFF" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 47,
+    "hinchada": 35,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}

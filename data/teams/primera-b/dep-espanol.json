@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "dep-espanol",
+    "nombre": "Deportivo Español",
+    "nombreCorto": "Dep. Español",
+    "apodo": "El Gallego",
+    "fundacion": 1953,
+    "estadio": "Estadio de Deportivo Español",
+    "colores": { "primario": "#CC0000", "secundario": "#FFD700" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 46,
+    "hinchada": 33,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}

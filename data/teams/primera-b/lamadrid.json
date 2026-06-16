@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "lamadrid",
+    "nombre": "General Lamadrid",
+    "nombreCorto": "Lamadrid",
+    "apodo": "El Rojo del Norte",
+    "fundacion": 1906,
+    "estadio": "El Rojo del Norte",
+    "colores": { "primario": "#CC0000", "secundario": "#FFFFFF" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 43,
+    "hinchada": 28,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}

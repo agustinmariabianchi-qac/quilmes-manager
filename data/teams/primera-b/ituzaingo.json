@@ -1,0 +1,19 @@
+{
+  "nota": "Equipo de Primera B Metropolitana / Federal A — plantel generado al ascender",
+  "equipo": {
+    "id": "ituzaingo",
+    "nombre": "Ituzaingó",
+    "nombreCorto": "Ituzaingó",
+    "apodo": "El Tricolor del Oeste",
+    "fundacion": 1916,
+    "estadio": "Municipalidad de Ituzaingó",
+    "colores": { "primario": "#003DA6", "secundario": "#CC0000" },
+    "jugadores": [],
+    "presupuesto": 350000,
+    "reputacion": 43,
+    "hinchada": 28,
+    "categoriaActual": "primera-b",
+    "esControladoPorJugador": false
+  },
+  "jugadores": []
+}
