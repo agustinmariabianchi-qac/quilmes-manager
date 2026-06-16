@@ -13,7 +13,8 @@ export type Pantalla =
   | 'finanzas'
   | 'cantera'
   | 'primera'
-  | 'bandeja';
+  | 'bandeja'
+  | 'scout';
 
 interface UiState {
   pantalla: Pantalla;

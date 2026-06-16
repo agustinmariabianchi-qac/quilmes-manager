@@ -265,6 +265,11 @@ export default function Desktop() {
       </div>
 
       <div className="desktop-actions">
+        {!temporadaTerminada && proximaJornada <= jornadasTotales && partidoProxima && (
+          <button className="btn-scout" onClick={() => irA('scout')}>
+            SCOUT RIVAL
+          </button>
+        )}
         {!temporadaTerminada && proximaJornada <= jornadasTotales && (
           <button className="btn-jugar" onClick={handleJugar}>
             {partidoProxima
