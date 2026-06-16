@@ -3,7 +3,7 @@
 import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
 import { calcularTabla } from '../../engine/tournamentEngine';
-import { elegirOnce, calcularFuerzas, staminaEnPartido } from '../../engine/matchEngine';
+import { elegirOnce, calcularFuerzas } from '../../engine/matchEngine';
 import { calcularMedia } from '../../data/proceduralGen';
 import { crearRng } from '../../engine/rng';
 import type { Jugador, Partido } from '../../domain/types';
