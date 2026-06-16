@@ -17,37 +17,39 @@ import {
 import { cargarArchivosEquipos, cargarCalibracion, cargarMundoInicial } from '../src/data/loader';
 import type { Posicion } from '../src/domain/types';
 import quilmesFile from '../data/teams/primera-nacional/quilmes.json';
-import fuenteTransfermarkt from '../data/sources/transfermarkt-quilmes-2026.json';
 
 const quilmes = quilmesFile as unknown as ArchivoEquipo;
 
 describe('golden file quilmes.json', () => {
-  it('valida contra los schemas (equipo + 26 jugadores + consistencia)', () => {
+  it('valida contra los schemas (equipo + plantel real + consistencia)', () => {
     const resultado = validarArchivoEquipo(quilmes, 'quilmes.json');
     expect(resultado.errores).toEqual([]);
     expect(resultado.valido).toBe(true);
-    expect(quilmes.jugadores).toHaveLength(26);
+    // Plantel real del LTA MOD 26 V2: 23 jugadores.
+    expect(quilmes.jugadores).toHaveLength(23);
   });
 
-  it('conserva la identidad real de la fuente transfermarkt', () => {
-    const porNombre = new Map(quilmes.jugadores.map((j) => [j.nombre, j]));
-    for (const f of fuenteTransfermarkt.jugadores) {
-      const j = porNombre.get(f.nombre);
-      expect(j, `falta ${f.nombre}`).toBeDefined();
-      expect(j!.posicion).toBe(f.posicion);
-      expect(j!.edad).toBe(f.edad);
-      expect(j!.valorMercado).toBe(f.valorMercadoEUR);
+  it('conserva la identidad real de Quilmes y su plantel del LTA MOD', () => {
+    expect(quilmes.equipo.id).toBe('quilmes');
+    expect(quilmes.equipo.nombre).toBe('Quilmes Atlético Club');
+    // Todos los jugadores provienen de datos reales, no procedurales.
+    for (const j of quilmes.jugadores) {
+      expect(j.esStatGenerado, `${j.nombre} no debería ser procedural`).toBe(false);
     }
+    // equipo.jugadores referencia exactamente a los jugadores del archivo.
+    const idsArchivo = new Set(quilmes.jugadores.map((j) => j.id));
+    expect(new Set(quilmes.equipo.jugadores)).toEqual(idsArchivo);
   });
 
-  it('la media ponderada de cada jugador queda a ±1 del ratingObjetivo', () => {
-    const porNombre = new Map(quilmes.jugadores.map((j) => [j.nombre, j]));
-    for (const f of fuenteTransfermarkt.jugadores) {
-      const j = porNombre.get(f.nombre)!;
+  it('cada jugador tiene atributos válidos y una media coherente con su posición', () => {
+    for (const j of quilmes.jugadores) {
+      for (const v of Object.values(j.atributos)) {
+        expect(v).toBeGreaterThanOrEqual(1);
+        expect(v).toBeLessThanOrEqual(99);
+      }
       const media = calcularMedia(j.posicion, j.atributos);
-      expect(Math.abs(media - f.ratingObjetivo), `${f.nombre}: media ${media}`).toBeLessThanOrEqual(
-        1,
-      );
+      expect(media, `${j.nombre}: media ${media}`).toBeGreaterThanOrEqual(50);
+      expect(media).toBeLessThanOrEqual(90);
     }
   });
 
@@ -65,7 +67,7 @@ describe('loader', () => {
   it('carga el mundo inicial con Quilmes y su plantel', () => {
     const mundo = cargarMundoInicial();
     expect(mundo.equipos.quilmes).toBeDefined();
-    expect(mundo.equipos.quilmes.jugadores).toHaveLength(26);
+    expect(mundo.equipos.quilmes.jugadores).toHaveLength(23);
     for (const id of mundo.equipos.quilmes.jugadores) {
       expect(mundo.jugadores[id]).toBeDefined();
     }

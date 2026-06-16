@@ -410,54 +410,54 @@ describe('resolverFinTemporada — liga pequeña sintética', () => {
 // ── Test de integración: temporada completa Primera Nacional 2026 ─────────────
 
 describe('temporada completa Primera Nacional 2026', () => {
-  // Este test tarda ~5-10s por la cantidad de partidos (38 equipos × 38 jornadas)
+  // Este test tarda ~5-10s por la cantidad de partidos (36 equipos × 34 jornadas)
   it('simula la temporada completa y resuelve la tabla y los ascensos/descensos', () => {
     const mundo = cargarMundoInicial();
     const comp = mundo.competiciones['primera-nacional-2026'];
 
     expect(comp, 'primera-nacional-2026 no está cargada').toBeDefined();
-    expect(comp.equipos).toHaveLength(38);
+    expect(comp.equipos).toHaveLength(36);
 
     const fixture = generarFixture(comp);
 
-    // Zona A y B: 19 equipos c/u → 19 rondas ida + 19 vuelta = 38 jornadas
-    // Partidos por zona: 19 * 18 / 2 = 171 × 2 legs = 342; total ambas zonas = 684
-    expect(fixture.length).toBe(684);
+    // Zona A y B: 18 equipos c/u → 17 rondas ida + 17 vuelta = 34 jornadas
+    // Partidos por zona: 18 * 17 / 2 = 153 × 2 legs = 306; total ambas zonas = 612
+    expect(fixture.length).toBe(612);
 
     const rng = crearRng('pnacional-2026');
     const partidos = simularTemporada(comp, fixture, mundo.equipos, mundo.jugadores, rng);
 
     // Todos los partidos del fixture deben estar jugados
-    expect(partidos.length).toBe(684);
+    expect(partidos.length).toBe(612);
     expect(partidos.every((p) => p.jugado)).toBe(true);
 
     const tabla = calcularTabla(comp, partidos, crearRng('pnacional-tabla'));
 
     // Debe haber una fila por equipo
-    expect(tabla).toHaveLength(38);
+    expect(tabla).toHaveLength(36);
 
-    // Cada equipo de Zona A jugó 36 partidos (18 rivales × 2)
+    // Cada equipo de Zona A jugó 34 partidos (17 rivales × 2)
     const filaQuilmes = tabla.find((f) => f.equipoId === 'quilmes')!;
     expect(filaQuilmes, 'Quilmes debe estar en la tabla').toBeDefined();
-    expect(filaQuilmes.pj).toBe(36);
+    expect(filaQuilmes.pj).toBe(34);
 
-    // Las filas de zona 0 y zona 1 deben tener exactamente 19 equipos c/u
+    // Las filas de zona 0 y zona 1 deben tener exactamente 18 equipos c/u
     const zona0 = tabla.filter((f) => f.zona === 0);
     const zona1 = tabla.filter((f) => f.zona === 1);
-    expect(zona0).toHaveLength(19);
-    expect(zona1).toHaveLength(19);
+    expect(zona0).toHaveLength(18);
+    expect(zona1).toHaveLength(18);
 
     // Los equipos de zona 0 están antes que los de zona 1
     const indices0 = zona0.map((f) => tabla.indexOf(f));
     const indices1 = zona1.map((f) => tabla.indexOf(f));
     expect(Math.max(...indices0)).toBeLessThan(Math.min(...indices1));
 
-    // Dentro de cada zona, posiciones 1..19 sin huecos
+    // Dentro de cada zona, posiciones 1..18 sin huecos
     expect(zona0.map((f) => f.posicion).sort((a, b) => a - b)).toEqual(
-      Array.from({ length: 19 }, (_, i) => i + 1),
+      Array.from({ length: 18 }, (_, i) => i + 1),
     );
     expect(zona1.map((f) => f.posicion).sort((a, b) => a - b)).toEqual(
-      Array.from({ length: 19 }, (_, i) => i + 1),
+      Array.from({ length: 18 }, (_, i) => i + 1),
     );
 
     // Resolver fin de temporada
@@ -484,9 +484,9 @@ describe('temporada completa Primera Nacional 2026', () => {
     const descZona1 = resultado.desciende.filter((id) => zona1.some((f) => f.equipoId === id));
     expect(descZona0).toHaveLength(2);
     expect(descZona1).toHaveLength(2);
-    // Son los dos últimos de cada zona
-    const ultimosZona0 = zona0.filter((f) => f.posicion >= 18).map((f) => f.equipoId);
-    const ultimosZona1 = zona1.filter((f) => f.posicion >= 18).map((f) => f.equipoId);
+    // Son los dos últimos de cada zona (posiciones 17 y 18 de 18)
+    const ultimosZona0 = zona0.filter((f) => f.posicion >= 17).map((f) => f.equipoId);
+    const ultimosZona1 = zona1.filter((f) => f.posicion >= 17).map((f) => f.equipoId);
     expect(new Set(descZona0)).toEqual(new Set(ultimosZona0));
     expect(new Set(descZona1)).toEqual(new Set(ultimosZona1));
 
