@@ -11,6 +11,7 @@ import { staminaEnPartido } from '../../engine/matchEngine';
 import type { EventoPartido, Jugador, Partido, SesionPartido } from '../../domain/types';
 
 const DELAY_MS = 1400; // ms entre eventos (replay)
+const DELAY_EN_VIVO_MS = 900; // ms entre eventos (partido en vivo)
 
 /** Minuto jugado al abrirse cada ventana de cambios (final del tramo recién jugado). */
 const MINUTO_VENTANA = [0, 45, 60, 75, 90];
@@ -88,13 +89,77 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
   const [entradas, setEntradas] = useState<string[]>([]);
   const listRef = useRef<HTMLDivElement>(null);
 
-  // Al cambiar de tramo, limpiar la selección de cambios y bajar el scroll.
+  // ── Animación de eventos ─────────────────────────────────────────────────────
+  const [displayCount, setDisplayCount] = useState(0);
+  const [animando, setAnimando] = useState(false);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  // Ref para evitar stale closures dentro del setInterval.
+  const displayCountRef = useRef(0);
+
+  // Reset completo cuando empieza un partido nuevo.
+  useEffect(() => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    displayCountRef.current = 0;
+    setDisplayCount(0);
+    setAnimando(false);
+  }, [sesion.partidoId]);
+
+  // Cuando llegan eventos nuevos (tramo jugado), revelarlos uno a uno.
+  useEffect(() => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+
+    const sorted = [...sesion.eventos].sort((a, b) => a.minuto - b.minuto);
+    const total = sorted.length;
+
+    // SALTAR AL FINAL fue pulsado → mostrar todo de golpe.
+    if (sesion.tramo >= 4) {
+      displayCountRef.current = total;
+      setDisplayCount(total);
+      setAnimando(false);
+      return;
+    }
+
+    if (displayCountRef.current >= total) {
+      setAnimando(false);
+      return;
+    }
+
+    setAnimando(true);
+    intervalRef.current = setInterval(() => {
+      displayCountRef.current++;
+      setDisplayCount(displayCountRef.current);
+      if (displayCountRef.current >= total) {
+        if (intervalRef.current) clearInterval(intervalRef.current);
+        intervalRef.current = null;
+        setAnimando(false);
+      }
+    }, DELAY_EN_VIVO_MS);
+
+    return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
+  }, [sesion.tramo]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Al cambiar de tramo, limpiar la selección de cambios.
   useEffect(() => {
     setSalidas([]);
     setEntradas([]);
-    if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
   }, [sesion.tramo]);
 
+  // Scroll automático al último evento visible.
+  useEffect(() => {
+    if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
+  }, [displayCount]);
+
+  // Saltar la animación del tramo actual (sin avanzar al siguiente tramo).
+  const saltarAnimacion = () => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    intervalRef.current = null;
+    const sorted = [...sesion.eventos].sort((a, b) => a.minuto - b.minuto);
+    displayCountRef.current = sorted.length;
+    setDisplayCount(sorted.length);
+    setAnimando(false);
+  };
+
+  // ── Datos del partido ────────────────────────────────────────────────────────
   const quilmesId = save.clubJugador;
   const rival = save.equipos[sesion.rivalId];
   const quilmesNombre = save.equipos[quilmesId]?.nombreCorto ?? 'Quilmes';
@@ -102,18 +167,32 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
 
   const izqNombre = sesion.quilmesEsLocal ? quilmesNombre : rivalNombre;
   const derNombre = sesion.quilmesEsLocal ? rivalNombre : quilmesNombre;
-  const izqGoles = sesion.quilmesEsLocal ? sesion.golesQuilmes : sesion.golesRival;
-  const derGoles = sesion.quilmesEsLocal ? sesion.golesRival : sesion.golesQuilmes;
 
-  const eventos = [...sesion.eventos].sort((a, b) => a.minuto - b.minuto);
+  const sortedEventos = [...sesion.eventos].sort((a, b) => a.minuto - b.minuto);
+  const eventosAMostrar = sortedEventos.slice(0, displayCount);
+
+  // Goles según los eventos visibles (no el total de la sesión, que puede estar adelantado).
+  const izqGoles = eventosAMostrar.filter(
+    (e) => e.tipo === 'gol' && e.equipoId === (sesion.quilmesEsLocal ? quilmesId : sesion.rivalId),
+  ).length;
+  const derGoles = eventosAMostrar.filter(
+    (e) => e.tipo === 'gol' && e.equipoId === (sesion.quilmesEsLocal ? sesion.rivalId : quilmesId),
+  ).length;
+
   const terminado = sesion.tramo >= 4;
+  const mostrarCambios = !animando && !terminado;
 
   const jug = (id: string): Jugador | undefined => save.jugadores[id];
   const titulares = sesion.titularesIds.map(jug).filter((j): j is Jugador => Boolean(j));
   const banca = sesion.bancaIds.map(jug).filter((j): j is Jugador => Boolean(j));
 
-  // Minuto al que se evalúa la energía en cancha (final del tramo recién jugado).
   const minutoActual = MINUTO_VENTANA[sesion.tramo] ?? 45;
+
+  // Minuto del último evento visible (para el ticker durante animación).
+  const minutoVisible =
+    eventosAMostrar.length > 0
+      ? eventosAMostrar[eventosAMostrar.length - 1].minuto
+      : MINUTO_VENTANA[Math.max(0, sesion.tramo - 1)];
 
   const toggle = (arr: string[], setArr: (v: string[]) => void, id: string) => {
     setArr(arr.includes(id) ? arr.filter((x) => x !== id) : [...arr, id]);
@@ -140,7 +219,9 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
     <div className="pantalla-inner">
       <div className="sub-header">
         <span>★ JORNADA {sesion.jornada} — EN VIVO</span>
-        <span className="detalle">{terminado ? 'FT' : TRAMO_LABEL[sesion.tramo]}</span>
+        <span className="detalle">
+          {terminado ? 'FT' : animando ? `▶ ${minutoVisible}′` : TRAMO_LABEL[sesion.tramo]}
+        </span>
       </div>
 
       <div className="marcador">
@@ -150,13 +231,20 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
       </div>
 
       <ListaEventos
-        eventos={eventos}
+        eventos={eventosAMostrar}
         clubJugador={quilmesId}
         listRef={listRef}
-        cola={terminado ? undefined : 'El partido está parado…'}
+        cola={animando ? 'Jugando…' : terminado ? undefined : 'El partido está parado…'}
       />
 
-      {!terminado && (
+      {animando && (
+        <div className="match-acciones">
+          <button onClick={saltarAnimacion}>SALTAR TRAMO ▶▶</button>
+          <button onClick={() => { saltarAnimacion(); saltarAlFinal(); }}>SALTAR AL FINAL ▶▶</button>
+        </div>
+      )}
+
+      {mostrarCambios && (
         <div className="cambios-panel">
           <div className="cambios-header">
             <span>VENTANA DE CAMBIOS</span>
