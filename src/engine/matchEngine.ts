@@ -468,7 +468,7 @@ export function simularSegmento(opts: OpcionesSegmento): ResultadoTramo {
 export function elegirOnce(plantel: Jugador[], formacion: NombreFormacion = '4-4-2'): Jugador[] {
   const FORMACION = FORMACIONES[formacion];
   const disponibles = plantel
-    .filter((j) => !j.lesionado.activa)
+    .filter((j) => !j.lesionado.activa && j.suspendidoHasta === undefined)
     .sort((a, b) => calcularMedia(b.posicion, b.atributos) - calcularMedia(a.posicion, a.atributos));
 
   const once: Jugador[] = [];

@@ -8,6 +8,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
 import { staminaEnPartido } from '../../engine/matchEngine';
+import { calcularMedia } from '../../data/proceduralGen';
 import type { EventoPartido, Jugador, Partido, SesionPartido } from '../../domain/types';
 
 const DELAY_MS = 1400; // ms entre eventos (replay)
@@ -256,6 +257,10 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
               <div className="cambios-lista">
                 {titulares.map((j) => {
                   const energia = energiaEnCancha(j, minutoActual);
+                  const media = calcularMedia(j.posicion, j.atributos);
+                  const statsLabel = j.posicion === 'ARQ'
+                    ? `${j.statsTemporada.vallasInvictas ?? 0}VA`
+                    : `${j.statsTemporada.goles}G ${j.statsTemporada.asistencias}A`;
                   return (
                     <button
                       key={j.id}
@@ -264,6 +269,7 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
                     >
                       <span className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</span>
                       {j.nombre}
+                      <span className="cambio-stats">{media} · {statsLabel}</span>
                       <span className={`cambio-cond ${claseEnergia(energia)}`}>
                         {energia}{energia < 55 ? ' 😮‍💨' : ''}
                       </span>
@@ -276,17 +282,24 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
               <div className="col-titulo">ENTRA (banco) — frescos</div>
               <div className="cambios-lista">
                 {banca.length === 0 && <p className="detalle" style={{ padding: 6 }}>Sin suplentes.</p>}
-                {banca.map((j) => (
-                  <button
-                    key={j.id}
-                    className={`cambio-item ${entradas.includes(j.id) ? 'sel-entra' : ''}`}
-                    onClick={() => toggle(entradas, setEntradas, j.id)}
-                  >
-                    <span className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</span>
-                    {j.nombre}
-                    <span className={`cambio-cond ${claseEnergia(j.condicionFisica)}`}>{j.condicionFisica}</span>
-                  </button>
-                ))}
+                {banca.map((j) => {
+                  const media = calcularMedia(j.posicion, j.atributos);
+                  const statsLabel = j.posicion === 'ARQ'
+                    ? `${j.statsTemporada.vallasInvictas ?? 0}VA`
+                    : `${j.statsTemporada.goles}G ${j.statsTemporada.asistencias}A`;
+                  return (
+                    <button
+                      key={j.id}
+                      className={`cambio-item ${entradas.includes(j.id) ? 'sel-entra' : ''}`}
+                      onClick={() => toggle(entradas, setEntradas, j.id)}
+                    >
+                      <span className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</span>
+                      {j.nombre}
+                      <span className="cambio-stats">{media} · {statsLabel}</span>
+                      <span className={`cambio-cond ${claseEnergia(j.condicionFisica)}`}>{Math.round(j.condicionFisica)}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>

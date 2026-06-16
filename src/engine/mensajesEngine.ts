@@ -40,7 +40,7 @@ const AMENAZA_COMISION = [
 
 const BRONCA_HINCHADA = [
   'La hinchada está caliente: bandera en el paredón del Centenario pidiendo huevo y actitud. "Así no, muchachos". El barrio mira de reojo.',
-  'Silbatina en la salida del estadio tras la derrota. La 12 cervecera dejó claro que banca al club, pero no la falta de actitud.',
+  'Silbatina en la salida del estadio tras la derrota. Los Indios Kilmes dejaron claro que bancan al club, pero no la falta de actitud.',
 ];
 
 const EUFORIA_HINCHADA = [

@@ -47,6 +47,8 @@ export interface Jugador {
   moral: number; // 0-100
   condicionFisica: number; // 0-100 (fatiga)
   lesionado: Lesion;
+  /** Número de jornada hasta la cual el jugador está suspendido (inclusive). */
+  suspendidoHasta?: number;
   contrato: Contrato;
   valorMercado: number;
   // stats acumulados de la temporada

@@ -164,6 +164,7 @@ button:disabled {
 
 .fila-quilmes { background: rgba(107, 184, 232, 0.15) !important; font-weight: bold; }
 .fila-lesionado { opacity: 0.55; }
+.fila-suspendido { opacity: 0.55; color: #e07070; }
 .fila-joya { background: rgba(240, 192, 96, 0.12); }
 
 /* ── Cantera (juveniles) ─────────────────────────────────────────────────── */
@@ -845,6 +846,7 @@ td.pts { font-weight: bold; color: var(--celeste); }
 .cambio-item:hover { border-color: var(--celeste); }
 .cambio-item.sel-sale { background: rgba(180, 60, 60, 0.35); border-color: #e07070; }
 .cambio-item.sel-entra { background: rgba(40, 120, 40, 0.4); border-color: #5cc05c; }
+.cambio-stats { opacity: 0.55; font-size: 11px; font-variant-numeric: tabular-nums; }
 .cambio-cond { margin-left: auto; opacity: 0.85; font-weight: bold; font-variant-numeric: tabular-nums; }
 .cambio-cond.cond-alta { color: #5cc05c; }
 .cambio-cond.cond-media { color: #e0c040; }

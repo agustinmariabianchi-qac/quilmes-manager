@@ -35,16 +35,20 @@ function FilaJugador({
   jugador,
   onClick,
   esOnce,
+  suspendido = false,
 }: {
   jugador: Jugador;
   onClick: () => void;
   esOnce: boolean;
+  suspendido?: boolean;
 }) {
+  const claseExtra = jugador.lesionado.activa ? 'fila-lesionado' : suspendido ? 'fila-suspendido' : '';
+  const titulo = jugador.lesionado.activa ? 'LESIONADO' : suspendido ? 'SUSPENDIDO' : undefined;
   return (
     <tr
-      className={`fila-tactica ${esOnce ? 'fila-once' : ''} ${jugador.lesionado.activa ? 'fila-lesionado' : ''}`}
+      className={`fila-tactica ${esOnce ? 'fila-once' : ''} ${claseExtra}`}
       onClick={onClick}
-      title={jugador.lesionado.activa ? 'LESIONADO' : undefined}
+      title={titulo}
     >
       <td className="num">{jugador.dorsal}</td>
       <td className="nombre">{jugador.nombre}</td>
@@ -90,7 +94,11 @@ export default function Tactics() {
   const lineas = contarLineas(onceSorted);
   const objetivo = FORMACIONES[formacion];
 
+  const esSuspendido = (j: Jugador) =>
+    j.suspendidoHasta !== undefined && j.suspendidoHasta > (save?.jornadaActual ?? 0);
+
   const toggleJugador = (jugador: Jugador) => {
+    if (jugador.lesionado.activa || esSuspendido(jugador)) return;
     if (onceSet.has(jugador.id)) {
       setOnceIds(onceIds.filter((id) => id !== jugador.id));
     } else {
@@ -169,7 +177,7 @@ export default function Tactics() {
             </thead>
             <tbody>
               {onceSorted.map((j) => (
-                <FilaJugador key={j.id} jugador={j} esOnce onClick={() => toggleJugador(j)} />
+                <FilaJugador key={j.id} jugador={j} esOnce suspendido={esSuspendido(j)} onClick={() => toggleJugador(j)} />
               ))}
               {onceIds.length === 0 && (
                 <tr><td colSpan={5} style={{ opacity: 0.5, textAlign: 'center' }}>vacío</td></tr>
@@ -186,7 +194,7 @@ export default function Tactics() {
             </thead>
             <tbody>
               {bancaSorted.map((j) => (
-                <FilaJugador key={j.id} jugador={j} esOnce={false} onClick={() => toggleJugador(j)} />
+                <FilaJugador key={j.id} jugador={j} esOnce={false} suspendido={esSuspendido(j)} onClick={() => toggleJugador(j)} />
               ))}
             </tbody>
           </table>

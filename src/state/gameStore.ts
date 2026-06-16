@@ -248,6 +248,11 @@ function aplicarPostJornada(
         mut(evento.jugadorId, (j) => ({ ...j.statsTemporada, amarillas: j.statsTemporada.amarillas + 1 }));
       } else if (evento.tipo === 'roja') {
         mut(evento.jugadorId, (j) => ({ ...j.statsTemporada, rojas: j.statsTemporada.rojas + 1 }));
+        // Sanción automática: el jugador se pierde la siguiente jornada.
+        const jExpulsado = jugadoresActualizados[evento.jugadorId];
+        if (jExpulsado) {
+          jugadoresActualizados[evento.jugadorId] = { ...jExpulsado, suspendidoHasta: jornada + 1 };
+        }
       }
     }
 
@@ -276,6 +281,19 @@ function aplicarPostJornada(
     ...nuevoSave,
     jugadores: procesarFatiga(nuevoSave.jugadores, titularesQuilmesEnPartido, plantelIds),
   };
+
+  // Limpiar sanciones cuya jornada de suspensión ya transcurrió.
+  const jugadoresConSancion = plantelIds.filter(
+    (id) => (nuevoSave.jugadores[id]?.suspendidoHasta ?? Infinity) <= jornada,
+  );
+  if (jugadoresConSancion.length > 0) {
+    const jLimpios = { ...nuevoSave.jugadores };
+    for (const id of jugadoresConSancion) {
+      const j = jLimpios[id];
+      if (j) jLimpios[id] = { ...j, suspendidoHasta: undefined };
+    }
+    nuevoSave = { ...nuevoSave, jugadores: jLimpios };
+  }
 
   // ── 3. Lesiones del partido de Quilmes ────────────────────────────────────
   if (partidoQuilmes) {
