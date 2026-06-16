@@ -1,15 +1,20 @@
 // Pantalla Tabla de posiciones — GDD §10 Fase 4.
 // Lee las reglas de la competición para colorear zonas de ascenso/descenso.
 
+import { useState } from 'react';
 import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
 import { calcularTabla } from '../../engine/tournamentEngine';
+import { calcularEstadisticasTorneo } from '../../engine/statsEngine';
 import { crearRng } from '../../engine/rng';
 import type { FilaTabla } from '../../engine/tournamentEngine';
+
+type SeccionTabla = 'tabla' | 'goleadores' | 'asistidores' | 'vallas';
 
 export default function StandingsTable() {
   const save = useGameStore((s) => s.save);
   const irA = useUiStore((s) => s.irA);
+  const [seccion, setSeccion] = useState<SeccionTabla>('tabla');
 
   if (!save) return null;
 
@@ -44,6 +49,7 @@ export default function StandingsTable() {
   const descensoPorZona = reglaDescenso?.porZona ?? false;
 
   const quilmesId = save.clubJugador;
+  const stats = seccion !== 'tabla' ? calcularEstadisticasTorneo(save, comp.id) : null;
 
   // Para tabla general (descensos) necesitamos todos los equipos ordenados
   const totalEquipos = comp.equipos.length;
@@ -78,6 +84,13 @@ export default function StandingsTable() {
 
   const nombre = (id: string) =>
     save.equipos[id]?.nombreCorto ?? save.equipos[id]?.nombre ?? id;
+
+  const jugadorAEquipo = (s: typeof save, jugadorId: string): string => {
+    for (const [eqId, eq] of Object.entries(s.equipos)) {
+      if (eq.jugadores.includes(jugadorId)) return eqId;
+    }
+    return '';
+  };
 
   const renderTabla = (filas: FilaTabla[], zonaIdx: number, titulo: string) => {
     // Partidos reducido: siguiente bloque después de ascenso directo
@@ -147,18 +160,120 @@ export default function StandingsTable() {
         <span className="detalle">J{save.jornadaActual}</span>
       </div>
 
-      <div className="standings-leyenda">
-        <span className="leyenda-item zona-ascenso-leyenda">Ascenso directo</span>
-        {tieneReducido && <span className="leyenda-item zona-reducido-leyenda">Reducido</span>}
-        {cantDescensos > 0 && <span className="leyenda-item zona-descenso-leyenda">Descenso</span>}
+      <div className="mercado-tabs" style={{ borderBottom: '1px solid #2a3a2a', marginBottom: 0 }}>
+        <button className={seccion === 'tabla' ? 'tab-activo' : ''} onClick={() => setSeccion('tabla')}>TABLA</button>
+        <button className={seccion === 'goleadores' ? 'tab-activo' : ''} onClick={() => setSeccion('goleadores')}>GOLEADORES</button>
+        <button className={seccion === 'asistidores' ? 'tab-activo' : ''} onClick={() => setSeccion('asistidores')}>ASISTIDORES</button>
+        <button className={seccion === 'vallas' ? 'tab-activo' : ''} onClick={() => setSeccion('vallas')}>VALLAS INVICTAS</button>
       </div>
 
-      {zonas.map((filas, i) =>
-        renderTabla(
-          filas,
-          i,
-          comp.zonaEquipos ? `ZONA ${String.fromCharCode(65 + i)}` : 'TABLA GENERAL',
-        ),
+      {seccion === 'tabla' && (
+        <>
+          <div className="standings-leyenda">
+            <span className="leyenda-item zona-ascenso-leyenda">Ascenso directo</span>
+            {tieneReducido && <span className="leyenda-item zona-reducido-leyenda">Reducido</span>}
+            {cantDescensos > 0 && <span className="leyenda-item zona-descenso-leyenda">Descenso</span>}
+          </div>
+          {zonas.map((filas, i) =>
+            renderTabla(
+              filas,
+              i,
+              comp.zonaEquipos ? `ZONA ${String.fromCharCode(65 + i)}` : 'TABLA GENERAL',
+            ),
+          )}
+        </>
+      )}
+
+      {seccion === 'goleadores' && stats && (
+        <div className="standings-bloque">
+          <div className="standings-titulo">TABLA DE GOLEADORES</div>
+          {stats.goleadores.length === 0 ? (
+            <div style={{ padding: 16, opacity: 0.5, textAlign: 'center' }}>Sin goles registrados aún.</div>
+          ) : (
+            <table className="tabla-posiciones">
+              <thead>
+                <tr>
+                  <th className="num">#</th>
+                  <th>Jugador</th>
+                  <th>Equipo</th>
+                  <th className="num">Goles</th>
+                </tr>
+              </thead>
+              <tbody>
+                {stats.goleadores.map((f, i) => (
+                  <tr key={f.jugadorId} className={jugadorAEquipo(save, f.jugadorId) === quilmesId ? 'fila-quilmes' : ''}>
+                    <td className="num">{i + 1}</td>
+                    <td className="nombre">{f.nombre}</td>
+                    <td style={{ fontSize: 11, opacity: 0.75 }}>{f.equipo}</td>
+                    <td className="num pts">{f.goles}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      )}
+
+      {seccion === 'asistidores' && stats && (
+        <div className="standings-bloque">
+          <div className="standings-titulo">TABLA DE ASISTIDORES</div>
+          {stats.asistidores.length === 0 ? (
+            <div style={{ padding: 16, opacity: 0.5, textAlign: 'center' }}>Sin asistencias registradas aún.</div>
+          ) : (
+            <table className="tabla-posiciones">
+              <thead>
+                <tr>
+                  <th className="num">#</th>
+                  <th>Jugador</th>
+                  <th>Equipo</th>
+                  <th className="num">Asist.</th>
+                </tr>
+              </thead>
+              <tbody>
+                {stats.asistidores.map((f, i) => (
+                  <tr key={f.jugadorId} className={jugadorAEquipo(save, f.jugadorId) === quilmesId ? 'fila-quilmes' : ''}>
+                    <td className="num">{i + 1}</td>
+                    <td className="nombre">{f.nombre}</td>
+                    <td style={{ fontSize: 11, opacity: 0.75 }}>{f.equipo}</td>
+                    <td className="num pts">{f.asistencias}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      )}
+
+      {seccion === 'vallas' && stats && (
+        <div className="standings-bloque">
+          <div className="standings-titulo">VALLAS INVICTAS — ARQUEROS</div>
+          {stats.vallas.length === 0 ? (
+            <div style={{ padding: 16, opacity: 0.5, textAlign: 'center' }}>Sin partidos jugados aún.</div>
+          ) : (
+            <table className="tabla-posiciones">
+              <thead>
+                <tr>
+                  <th className="num">#</th>
+                  <th>Arquero</th>
+                  <th>Equipo</th>
+                  <th className="num">PJ</th>
+                  <th className="num">Vallas</th>
+                </tr>
+              </thead>
+              <tbody>
+                {stats.vallas.map((f, i) => (
+                  <tr key={f.jugadorId} className={jugadorAEquipo(save, f.jugadorId) === quilmesId ? 'fila-quilmes' : ''}>
+                    <td className="num">{i + 1}</td>
+                    <td className="nombre">{f.nombre}</td>
+                    <td style={{ fontSize: 11, opacity: 0.75 }}>{f.equipo}</td>
+                    <td className="num">{f.pj}</td>
+                    <td className="num pts">{f.vallasInvictas}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
       )}
     </div>
   );
