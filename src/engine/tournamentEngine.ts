@@ -4,6 +4,16 @@
 
 import type { Competicion, Equipo, Jugador, Partido, ReglaAscenso, ValorFlag } from '../domain/types';
 import type { Rng } from './rng';
+
+/** Fisher-Yates shuffle — devuelve una copia, no muta el original. */
+function shuffle<T>(arr: T[], rng: Rng): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = rng.int(0, i);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 import { simularPartido, elegirOnce, type AlineacionEquipo } from './matchEngine';
 
 // ── Tipos exportados ─────────────────────────────────────────────────────────
@@ -81,17 +91,23 @@ function generarId(): string {
  * Genera el fixture completo de la competición.
  * - 'liga-unica': todos contra todos ida y vuelta.
  * - 'zonas': round-robin interno por zona (ida y vuelta).
- * Las jornadas de ambas zonas se interleavan: jornada 1 de zona A y zona B
- * ocurren en el mismo número de jornada.
+ * - 'apertura-clausura': dos torneos (Apertura + Clausura) por temporada, cada uno
+ *   con una fase de zonas (single round-robin) + 2 rondas interzonales.
+ *   Los playoffs se generan dinámicamente al cerrar cada fase de zonas (seasonEngine).
  */
-export function generarFixture(competicion: Competicion): Partido[] {
+export function generarFixture(competicion: Competicion, rng?: Rng): Partido[] {
+  if (competicion.formato === 'apertura-clausura') {
+    return generarFixtureAperturaClausura(competicion, rng);
+  }
+
   const partidos: Partido[] = [];
   const compId = competicion.id;
 
   if (competicion.formato === 'zonas' && competicion.zonaEquipos) {
     // Genera fixture por zona; las jornadas de ambas zonas se numeran juntas
     const fixturesPorZona = competicion.zonaEquipos.map((equipos) => {
-      const rondasIda = roundRobin(equipos);
+      const equiposOrdenados = rng ? shuffle(equipos, rng) : equipos;
+      const rondasIda = roundRobin(equiposOrdenados);
       const rondasVuelta = rondasIda.map((ronda) => ronda.map(([h, v]) => [v, h] as [string, string]));
       return [...rondasIda, ...rondasVuelta];
     });
@@ -116,7 +132,8 @@ export function generarFixture(competicion: Competicion): Partido[] {
     }
   } else {
     // Liga única: todos contra todos ida y vuelta
-    const rondasIda = roundRobin(competicion.equipos);
+    const equiposOrdenados = rng ? shuffle(competicion.equipos, rng) : competicion.equipos;
+    const rondasIda = roundRobin(equiposOrdenados);
     const rondasVuelta = rondasIda.map((ronda) =>
       ronda.map(([h, v]) => [v, h] as [string, string]),
     );
@@ -136,6 +153,79 @@ export function generarFixture(competicion: Competicion): Partido[] {
         });
       }
     });
+  }
+
+  return partidos;
+}
+
+/**
+ * Genera el fixture de fase de zonas para formato 'apertura-clausura' (Liga Profesional).
+ *
+ * Estructura por torneo (Apertura y Clausura):
+ *   - Single round-robin intrazona para cada zona (N-1 rondas si N par; N rondas con bye si N impar)
+ *   - 2 rondas interzonales: emparejamiento aleatorio zona A vs zona B
+ *     (local alterna: zona A en ronda 1, zona B en ronda 2)
+ *
+ * Las jornadas se numeran globalmente: Apertura primero, luego Clausura.
+ * Los playoffs NO se generan acá — se añaden al save en seasonEngine al cerrar cada fase.
+ *
+ * Cada partido lleva `subTorneo: 'apertura' | 'clausura'` para filtrar en UI y motor.
+ */
+export function generarFixtureAperturaClausura(competicion: Competicion, rng?: Rng): Partido[] {
+  const partidos: Partido[] = [];
+  const compId = competicion.id;
+
+  if (!competicion.zonaEquipos || competicion.zonaEquipos.length < 2) return partidos;
+
+  const [rawZonaA, rawZonaB] = competicion.zonaEquipos;
+  let jornadaGlobal = 1;
+
+  for (const subTorneo of ['apertura', 'clausura'] as const) {
+    // Shuffle independiente para que cada torneo tenga distinto orden de partidos
+    const zonaA = rng ? shuffle(rawZonaA, rng) : [...rawZonaA];
+    const zonaB = rng ? shuffle(rawZonaB, rng) : [...rawZonaB];
+
+    // ── Intrazona: single round-robin (sin ida-vuelta) ────────────────────────
+    const rondasA = roundRobin(zonaA);
+    const rondasB = roundRobin(zonaB);
+    const maxRondasIntra = Math.max(rondasA.length, rondasB.length);
+
+    for (let r = 0; r < maxRondasIntra; r++) {
+      const jornada = jornadaGlobal + r;
+      for (const [localId, visitanteId] of rondasA[r] ?? []) {
+        partidos.push({ id: generarId(), competicionId: compId, subTorneo, fecha: jornada, localId, visitanteId, jugado: false, golesLocal: 0, golesVisitante: 0, eventos: [] });
+      }
+      for (const [localId, visitanteId] of rondasB[r] ?? []) {
+        partidos.push({ id: generarId(), competicionId: compId, subTorneo, fecha: jornada, localId, visitanteId, jugado: false, golesLocal: 0, golesVisitante: 0, eventos: [] });
+      }
+    }
+    jornadaGlobal += maxRondasIntra;
+
+    // ── Interzonales: 2 rondas, emparejamiento aleatorio zona A vs zona B ─────
+    // Ronda 1: zona A es local. Ronda 2: zona B es local.
+    // Usamos shuffles distintos para evitar repetir los mismos cruces.
+    for (let r = 0; r < 2; r++) {
+      const bMezclado = rng ? shuffle(zonaB, rng) : [...zonaB];
+      const zonaALocal = r % 2 === 0;
+      const nPares = Math.min(zonaA.length, zonaB.length);
+      for (let i = 0; i < nPares; i++) {
+        const aId = zonaA[i];
+        const bId = bMezclado[i];
+        partidos.push({
+          id: generarId(),
+          competicionId: compId,
+          subTorneo,
+          fecha: jornadaGlobal + r,
+          localId: zonaALocal ? aId : bId,
+          visitanteId: zonaALocal ? bId : aId,
+          jugado: false,
+          golesLocal: 0,
+          golesVisitante: 0,
+          eventos: [],
+        });
+      }
+    }
+    jornadaGlobal += 2;
   }
 
   return partidos;

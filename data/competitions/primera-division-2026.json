@@ -3,9 +3,12 @@
   "nombre": "Liga Profesional",
   "temporada": 2026,
   "nivel": 1,
-  "formato": "zonas",
+  "formato": "apertura-clausura",
   "cantidadEquipos": 30,
   "zonas": 2,
+  "configAperturaClausura": {
+    "playoffPorZona": 8
+  },
   "equipos": [
     "aldosivi", "argentinos-jrs", "atletico-tucuman", "banfield", "barracas-central",
     "belgrano", "boca-juniors", "central-cordoba", "defensa", "dep-riestra",
@@ -33,11 +36,17 @@
     "descensos": [
       {
         "tipo": "directo",
-        "cantidad": 2,
-        "descripcion": "Los 2 peores de la tabla combinada descienden a la Primera Nacional"
+        "cantidad": 1,
+        "descripcion": "El último de la tabla anual combinada (Apertura + Clausura, solo fase de zonas) desciende a la Primera Nacional"
+      },
+      {
+        "tipo": "promedios",
+        "cantidad": 1,
+        "temporadasAcumular": 3,
+        "descripcion": "El último de la tabla de promedios (puntos/PJ acumulados en las últimas 3 temporadas, solo fase de zonas) desciende a la Primera Nacional"
       }
     ],
-    "criteriosDesempate": ["puntos", "dif-gol", "goles-favor"]
+    "criteriosDesempate": ["puntos", "dif-gol", "goles-favor", "sorteo"]
   },
   "descenderA": "primera-nacional-2027"
 }

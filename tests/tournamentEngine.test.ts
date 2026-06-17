@@ -193,6 +193,124 @@ describe('generarFixture — zonas', () => {
   });
 });
 
+describe('generarFixture — apertura-clausura', () => {
+  // 4 equipos por zona para mantener los tests rápidos
+  const zonaA = ['a1', 'a2', 'a3', 'a4'];
+  const zonaB = ['b1', 'b2', 'b3', 'b4'];
+
+  function crearCompLPF(zA = zonaA, zB = zonaB): Competicion {
+    return {
+      id: 'test-lpf',
+      nombre: 'Liga Test LPF',
+      temporada: 2026,
+      nivel: 1,
+      formato: 'apertura-clausura',
+      cantidadEquipos: zA.length + zB.length,
+      zonas: 2,
+      zonaEquipos: [zA, zB],
+      equipos: [...zA, ...zB],
+      configAperturaClausura: { playoffPorZona: 2 },
+      reglas: {
+        puntosVictoria: 3,
+        puntosEmpate: 1,
+        ascensos: [],
+        descensos: [
+          { tipo: 'directo', cantidad: 1, descripcion: '' },
+          { tipo: 'promedios', cantidad: 1, temporadasAcumular: 3, descripcion: '' },
+        ],
+        criteriosDesempate: ['puntos', 'dif-gol', 'sorteo'],
+      },
+    };
+  }
+
+  it('genera subTorneo "apertura" y "clausura" en los partidos', () => {
+    const comp = crearCompLPF();
+    const fixture = generarFixture(comp);
+    const subTorneos = new Set(fixture.map((p) => p.subTorneo));
+    expect(subTorneos.has('apertura')).toBe(true);
+    expect(subTorneos.has('clausura')).toBe(true);
+  });
+
+  it('cada equipo juega N-1 partidos intrazona + 2 interzonales por torneo', () => {
+    const comp = crearCompLPF();
+    const fixture = generarFixture(comp);
+    for (const subTorneo of ['apertura', 'clausura'] as const) {
+      const fase = fixture.filter((p) => p.subTorneo === subTorneo);
+      for (const id of [...zonaA, ...zonaB]) {
+        const propios = fase.filter((p) => p.localId === id || p.visitanteId === id);
+        // Intrazona: N-1 = 3 (4 equipos por zona)
+        // Interzonales: 2
+        expect(propios.length, `${id} en ${subTorneo}`).toBe(zonaA.length - 1 + 2);
+      }
+    }
+  });
+
+  it('en las rondas intrazona no hay cruces entre zonas', () => {
+    const comp = crearCompLPF();
+    const fixture = generarFixture(comp);
+    // Partidos intrazona: ambos equipos en la misma zona o en interzonales
+    const intraA = fixture.filter(
+      (p) => zonaA.includes(p.localId) && zonaA.includes(p.visitanteId),
+    );
+    const intraB = fixture.filter(
+      (p) => zonaB.includes(p.localId) && zonaB.includes(p.visitanteId),
+    );
+    const interzonales = fixture.filter(
+      (p) =>
+        (zonaA.includes(p.localId) && zonaB.includes(p.visitanteId)) ||
+        (zonaB.includes(p.localId) && zonaA.includes(p.visitanteId)),
+    );
+    // 4 equipos por zona → C(4,2) = 6 partidos intrazona por torneo × 2 torneos = 12 cada zona
+    expect(intraA.length).toBe(6 * 2);
+    expect(intraB.length).toBe(6 * 2);
+    // 2 interzonales por torneo × 4 pares × 2 torneos = 16
+    expect(interzonales.length).toBe(4 * 2 * 2);
+  });
+
+  it('no hay partidos intrazona duplicados (mismo par en mismo rol) por torneo', () => {
+    const comp = crearCompLPF();
+    const fixture = generarFixture(comp);
+    for (const subTorneo of ['apertura', 'clausura'] as const) {
+      const fase = fixture.filter(
+        (p) => p.subTorneo === subTorneo &&
+          ((zonaA.includes(p.localId) && zonaA.includes(p.visitanteId)) ||
+           (zonaB.includes(p.localId) && zonaB.includes(p.visitanteId))),
+      );
+      const vistos = new Set<string>();
+      for (const p of fase) {
+        const key = `${p.localId}|${p.visitanteId}`;
+        expect(vistos.has(key), `Duplicado: ${key} en ${subTorneo}`).toBe(false);
+        vistos.add(key);
+      }
+    }
+  });
+
+  it('con rng distinta genera orden de partidos diferente (fixtures no deterministas)', () => {
+    const comp = crearCompLPF();
+    const f1 = generarFixture(comp, crearRng('seed-A'));
+    const f2 = generarFixture(comp, crearRng('seed-B'));
+    const primerosPartidos1 = f1.filter((p) => p.fecha === 1).map((p) => `${p.localId}-${p.visitanteId}`).sort();
+    const primerosPartidos2 = f2.filter((p) => p.fecha === 1).map((p) => `${p.localId}-${p.visitanteId}`).sort();
+    expect(primerosPartidos1).not.toEqual(primerosPartidos2);
+  });
+
+  it('con misma rng genera siempre el mismo fixture (determinismo)', () => {
+    const comp = crearCompLPF();
+    const f1 = generarFixture(comp, crearRng('seed-X'));
+    const f2 = generarFixture(comp, crearRng('seed-X'));
+    const key = (p: Partido) => `${p.fecha}:${p.localId}-${p.visitanteId}:${p.subTorneo}`;
+    expect(f1.map(key)).toEqual(f2.map(key));
+  });
+
+  it('los partidos del Apertura son todos anteriores (o iguales en fecha) a los del Clausura', () => {
+    const comp = crearCompLPF();
+    const fixture = generarFixture(comp);
+    const maxApertura = Math.max(...fixture.filter((p) => p.subTorneo === 'apertura').map((p) => p.fecha));
+    const minClausura = Math.min(...fixture.filter((p) => p.subTorneo === 'clausura').map((p) => p.fecha));
+    expect(maxApertura).toBeLessThan(minClausura);
+  });
+});
+
 // ── Tests: calcularTabla ────────────────────────────────────────────────────
 
 describe('calcularTabla — básico', () => {

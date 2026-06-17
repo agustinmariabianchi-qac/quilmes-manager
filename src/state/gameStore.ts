@@ -121,6 +121,8 @@ export function crearSaveVacio(seed: string): SaveGame {
     bandejaEntrada: [],
     palmares: [],
     cantera: {},
+    campeonesHistoricos: [],
+    historialPromedios: {},
   };
 }
 
@@ -134,7 +136,8 @@ export function crearSaveInicial(seed: string): SaveGame {
   };
   const partidos: Record<string, Partido> = {};
   for (const comp of Object.values(mundo.competiciones)) {
-    for (const p of generarFixture(comp)) {
+    const rngFixture = crearRng(`${seed}:fixture:${comp.id}`);
+    for (const p of generarFixture(comp, rngFixture)) {
       partidos[p.id] = p;
     }
   }
@@ -170,6 +173,8 @@ function autosave(save: SaveGame): void {
 function migrarSave(save: SaveGame): SaveGame {
   if (!save.tacticaJugador) save.tacticaJugador = { ...TACTICA_DEFAULT };
   if (!save.cantera) save.cantera = {};
+  if (!save.campeonesHistoricos) save.campeonesHistoricos = [];
+  if (!save.historialPromedios) save.historialPromedios = {};
   for (const comp of Object.values(save.competiciones)) {
     if (!comp.zonaEquipos || comp.zonaEquipos.length < 2) continue;
     // Descenso simétrico por zona: convertir la vieja regla de tabla combinada

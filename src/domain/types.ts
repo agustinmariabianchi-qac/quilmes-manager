@@ -97,6 +97,8 @@ export interface ReglaDescenso {
    * o ausente, `cantidad` es el total sobre una tabla anual combinada.
    */
   porZona?: boolean;
+  /** Para tipo='promedios': cuántas temporadas se acumulan (default 3). */
+  temporadasAcumular?: number;
   descripcion: string;
 }
 
@@ -106,6 +108,38 @@ export type CriterioDesempate =
   | 'goles-favor'
   | 'enfrentamiento-directo'
   | 'sorteo';
+
+/** Configuración extra para formato='apertura-clausura' (Liga Profesional). */
+export interface ConfigAperturaClausura {
+  /** Equipos de cada zona que avanzan al playoff (default 8). */
+  playoffPorZona: number;
+}
+
+/**
+ * Registro de un campeón histórico: se añade al save cada vez que se corona
+ * un campeón (Apertura, Clausura, Campeón de Liga, Reducido, etc.).
+ */
+export interface CampeonHistorico {
+  temporada: number;
+  competicionId: string;
+  competicionNombre: string;
+  equipoId: string;
+  /** 'apertura' | 'clausura' | 'liga' | 'reducido' | 'campeonato' */
+  tipo: string;
+}
+
+/** Puntos y PJ de una sola temporada en fase de zonas, para calcular promedios. */
+export interface TemporadaPromedios {
+  temporada: number;
+  /** Puntos obtenidos únicamente en la fase de zonas (los playoffs no cuentan). */
+  puntosZonas: number;
+  pjZonas: number;
+}
+
+/** Historial de promedios de un equipo: se guardan las últimas N temporadas. */
+export interface HistorialPromedios {
+  temporadas: TemporadaPromedios[];
+}
 
 export interface ReglasCompeticion {
   puntosVictoria: number; // 3
@@ -122,8 +156,8 @@ export interface Competicion {
   nivel: number; // 1 = Primera, 2 = Nacional, 3 = B Metro/Federal A, ...
   formato: 'zonas' | 'liga-unica' | 'apertura-clausura';
   cantidadEquipos: number;
-  zonas?: number; // si formato === 'zonas'
-  /** Para formato='zonas': lista de listas de ids por zona (índice = nº de zona). */
+  zonas?: number; // si formato === 'zonas' o 'apertura-clausura'
+  /** Para formato='zonas' o 'apertura-clausura': listas de ids por zona (índice = nº de zona). */
   zonaEquipos?: string[][];
   equipos: string[]; // ids de equipos
   // REGLAS — todo editable, incluso a mitad de torneo (evento AFA)
@@ -133,6 +167,8 @@ export interface Competicion {
   descenderA?: string; // id de la categoría inferior
   /** Flags de modificadores en caliente (ej: golVisitanteDobleReducido). Seteados por eventos AFA. */
   flags?: Record<string, ValorFlag>;
+  /** Configuración extra solo para formato='apertura-clausura'. */
+  configAperturaClausura?: ConfigAperturaClausura;
 }
 
 export type TipoEventoPartido = 'gol' | 'amarilla' | 'roja' | 'lesion' | 'cambio' | 'ocasion';
@@ -148,13 +184,19 @@ export interface EventoPartido {
 export interface Partido {
   id: string;
   competicionId: string;
-  fecha: number; // nº de jornada
+  fecha: number; // nº de jornada global de la temporada
   localId: string;
   visitanteId: string;
   jugado: boolean;
   golesLocal: number;
   golesVisitante: number;
   eventos: EventoPartido[];
+  /**
+   * Sub-torneo al que pertenece el partido.
+   * En formato 'apertura-clausura': 'apertura' | 'clausura' | 'playoff-apertura' | 'playoff-clausura'.
+   * Ausente en 'zonas' y 'liga-unica'.
+   */
+  subTorneo?: string;
 }
 
 // ── Táctica del club del jugador — GDD §8 ─────────────────────────────────────
@@ -343,4 +385,12 @@ export interface SaveGame {
   cantera: Record<string, string[]>;
   // historial
   palmares: { temporada: number; logro: string }[];
+  /** Registro de todos los campeones por torneo y temporada. */
+  campeonesHistoricos: CampeonHistorico[];
+  /**
+   * Historial de puntos/PJ en fase de zonas por equipo y temporada.
+   * Se usa para calcular la tabla de promedios (descenso en Primera).
+   * Clave: equipoId. Se guardan las últimas 3 temporadas.
+   */
+  historialPromedios: Record<string, HistorialPromedios>;
 }

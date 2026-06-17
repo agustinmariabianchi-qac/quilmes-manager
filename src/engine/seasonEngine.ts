@@ -4,7 +4,7 @@
 // de reglas (eso es del tournamentEngine y la config).
 
 import type { Competicion, Equipo, Jugador, Partido, Posicion, SaveGame } from '../domain/types';
-import type { Rng } from './rng';
+import { crearRng, type Rng } from './rng';
 import { simularPartido, elegirOnce, type AlineacionEquipo } from './matchEngine';
 import {
   resolverFinTemporada as resolverFinTemporadaTorneo,
@@ -444,7 +444,8 @@ export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
       }
     }
 
-    const fixture = generarFixture(nuevaComp);
+    const rngFixture = crearRng(`${save.seed}:fixture:${nuevoId}`);
+    const fixture = generarFixture(nuevaComp, rngFixture);
     for (const p of fixture) {
       nuevosPartidos[p.id] = p;
     }
