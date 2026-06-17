@@ -4,12 +4,13 @@
 import { useState } from 'react';
 import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
-import { calcularTabla } from '../../engine/tournamentEngine';
+import { calcularTabla, calcularTablaAnualLPF, calcularTablaPromedios } from '../../engine/tournamentEngine';
 import { calcularEstadisticasTorneo } from '../../engine/statsEngine';
 import { crearRng } from '../../engine/rng';
 import type { FilaTabla } from '../../engine/tournamentEngine';
 
 type SeccionTabla = 'tabla' | 'goleadores' | 'asistidores' | 'vallas';
+type TabLPF = 'apertura' | 'clausura' | 'anual' | 'promedios';
 
 export default function StandingsTable() {
   const save = useGameStore((s) => s.save);
@@ -31,6 +32,27 @@ export default function StandingsTable() {
   );
   const rng = crearRng('tabla-sort');
   const tabla = calcularTabla(comp, partidos, rng);
+
+  const esLPF = comp.formato === 'apertura-clausura';
+  const defaultTabLPF: TabLPF = save.jornadaActual <= 17 ? 'apertura' : 'clausura';
+  const [tabLPF, setTabLPF] = useState<TabLPF>(defaultTabLPF);
+
+  // LPF-specific computations
+  const N = comp.configAperturaClausura?.playoffPorZona ?? 8;
+  const partidosAp = esLPF ? partidos.filter((p) => p.subTorneo === 'apertura') : [];
+  const partidosCl = esLPF ? partidos.filter((p) => p.subTorneo === 'clausura') : [];
+  const tabAp = esLPF ? calcularTabla(comp, partidosAp, rng) : [];
+  const tabCl = esLPF ? calcularTabla(comp, partidosCl, rng) : [];
+  const zonasAp = esLPF && comp.zonaEquipos
+    ? comp.zonaEquipos.map((_, i) => tabAp.filter((f) => f.zona === i))
+    : [tabAp];
+  const zonasCl = esLPF && comp.zonaEquipos
+    ? comp.zonaEquipos.map((_, i) => tabCl.filter((f) => f.zona === i))
+    : [tabCl];
+  const tablaAnualLPF = esLPF ? calcularTablaAnualLPF(comp, partidos, rng) : [];
+  const tablaPromediosLPF = esLPF
+    ? calcularTablaPromedios(comp, partidos, save.historialPromedios, rng)
+    : [];
 
   // Cuántos ascienden directo por zona
   const ascDirectoTotal =
@@ -160,14 +182,24 @@ export default function StandingsTable() {
         <span className="detalle">J{save.jornadaActual}</span>
       </div>
 
+      {/* Tabs principales — para LPF se muestran las 4 tabs de torneo más las de stats */}
       <div className="mercado-tabs" style={{ borderBottom: '1px solid #2a3a2a', marginBottom: 0 }}>
-        <button className={seccion === 'tabla' ? 'tab-activo' : ''} onClick={() => setSeccion('tabla')}>TABLA</button>
+        {esLPF ? (
+          <>
+            <button className={tabLPF === 'apertura' ? 'tab-activo' : ''} onClick={() => { setTabLPF('apertura'); setSeccion('tabla'); }}>APERTURA</button>
+            <button className={tabLPF === 'clausura' ? 'tab-activo' : ''} onClick={() => { setTabLPF('clausura'); setSeccion('tabla'); }}>CLAUSURA</button>
+            <button className={tabLPF === 'anual' ? 'tab-activo' : ''} onClick={() => { setTabLPF('anual'); setSeccion('tabla'); }}>ANUAL</button>
+            <button className={tabLPF === 'promedios' ? 'tab-activo' : ''} onClick={() => { setTabLPF('promedios'); setSeccion('tabla'); }}>PROMEDIOS</button>
+          </>
+        ) : (
+          <button className={seccion === 'tabla' ? 'tab-activo' : ''} onClick={() => setSeccion('tabla')}>TABLA</button>
+        )}
         <button className={seccion === 'goleadores' ? 'tab-activo' : ''} onClick={() => setSeccion('goleadores')}>GOLEADORES</button>
         <button className={seccion === 'asistidores' ? 'tab-activo' : ''} onClick={() => setSeccion('asistidores')}>ASISTIDORES</button>
         <button className={seccion === 'vallas' ? 'tab-activo' : ''} onClick={() => setSeccion('vallas')}>VALLAS INVICTAS</button>
       </div>
 
-      {seccion === 'tabla' && (
+      {seccion === 'tabla' && !esLPF && (
         <>
           <div className="standings-leyenda">
             <span className="leyenda-item zona-ascenso-leyenda">Ascenso directo</span>
@@ -181,6 +213,121 @@ export default function StandingsTable() {
               comp.zonaEquipos ? `ZONA ${String.fromCharCode(65 + i)}` : 'TABLA GENERAL',
             ),
           )}
+        </>
+      )}
+
+      {/* LPF — APERTURA y CLAUSURA: tablas por zona con zona playoff verde */}
+      {seccion === 'tabla' && esLPF && (tabLPF === 'apertura' || tabLPF === 'clausura') && (() => {
+        const zonas = tabLPF === 'apertura' ? zonasAp : zonasCl;
+        return (
+          <>
+            <div className="standings-leyenda">
+              <span className="leyenda-item zona-ascenso-leyenda">Zona playoff (Top {N})</span>
+            </div>
+            {zonas.map((filas, zi) => (
+              <div key={zi} className="standings-bloque">
+                <div className="standings-titulo">ZONA {String.fromCharCode(65 + zi)}</div>
+                <table className="tabla-posiciones">
+                  <thead>
+                    <tr>
+                      <th className="num">#</th><th>Equipo</th>
+                      <th className="num">PJ</th><th className="num">PG</th><th className="num">PE</th><th className="num">PP</th>
+                      <th className="num">GF</th><th className="num">GC</th><th className="num">DG</th><th className="num">PTS</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filas.map((f) => {
+                      const esPlayoff = f.posicion <= N;
+                      const esQ = f.equipoId === quilmesId;
+                      const cls = `${esPlayoff ? 'zona-ascenso' : ''} ${esQ ? 'fila-quilmes' : ''}`.trim();
+                      return (
+                        <tr key={f.equipoId} className={cls}>
+                          <td className="num">{f.posicion}</td>
+                          <td className="nombre">{nombre(f.equipoId)}</td>
+                          <td className="num">{f.pj}</td><td className="num">{f.pg}</td><td className="num">{f.pe}</td><td className="num">{f.pp}</td>
+                          <td className="num">{f.gf}</td><td className="num">{f.gc}</td>
+                          <td className="num">{f.dg > 0 ? '+' : ''}{f.dg}</td>
+                          <td className="num pts">{f.puntos}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+          </>
+        );
+      })()}
+
+      {/* LPF — ANUAL: tabla combinada, último 1 = descenso directo */}
+      {seccion === 'tabla' && esLPF && tabLPF === 'anual' && (
+        <>
+          <div className="standings-leyenda">
+            <span className="leyenda-item zona-descenso-leyenda">Descenso directo</span>
+          </div>
+          <div className="standings-bloque">
+            <div className="standings-titulo">TABLA ANUAL COMBINADA</div>
+            <table className="tabla-posiciones">
+              <thead>
+                <tr>
+                  <th className="num">#</th><th>Equipo</th>
+                  <th className="num">PJ</th><th className="num">PG</th><th className="num">PE</th><th className="num">PP</th>
+                  <th className="num">GF</th><th className="num">GC</th><th className="num">DG</th><th className="num">PTS</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tablaAnualLPF.map((f) => {
+                  const esUltimo = f.posicion === tablaAnualLPF.length;
+                  const esQ = f.equipoId === quilmesId;
+                  const cls = `${esUltimo ? 'zona-descenso' : ''} ${esQ ? 'fila-quilmes' : ''}`.trim();
+                  return (
+                    <tr key={f.equipoId} className={cls}>
+                      <td className="num">{f.posicion}</td>
+                      <td className="nombre">{nombre(f.equipoId)}</td>
+                      <td className="num">{f.pj}</td><td className="num">{f.pg}</td><td className="num">{f.pe}</td><td className="num">{f.pp}</td>
+                      <td className="num">{f.gf}</td><td className="num">{f.gc}</td>
+                      <td className="num">{f.dg > 0 ? '+' : ''}{f.dg}</td>
+                      <td className="num pts">{f.puntos}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+
+      {/* LPF — PROMEDIOS: último 1 = descenso por promedios */}
+      {seccion === 'tabla' && esLPF && tabLPF === 'promedios' && (
+        <>
+          <div className="standings-leyenda">
+            <span className="leyenda-item zona-descenso-leyenda">Descenso por promedios</span>
+          </div>
+          <div className="standings-bloque">
+            <div className="standings-titulo">TABLA DE PROMEDIOS</div>
+            <table className="tabla-posiciones">
+              <thead>
+                <tr>
+                  <th className="num">#</th><th>Equipo</th>
+                  <th className="num">PTS</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tablaPromediosLPF.map((f) => {
+                  const esUltimo = f.posicion === tablaPromediosLPF.length;
+                  const esQ = f.equipoId === quilmesId;
+                  const cls = `${esUltimo ? 'zona-descenso' : ''} ${esQ ? 'fila-quilmes' : ''}`.trim();
+                  return (
+                    <tr key={f.equipoId} className={cls}>
+                      <td className="num">{f.posicion}</td>
+                      <td className="nombre">{nombre(f.equipoId)}</td>
+                      <td className="num pts">{(f.puntos / 100).toFixed(2)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </>
       )}
 

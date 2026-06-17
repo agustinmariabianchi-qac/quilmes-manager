@@ -130,3 +130,126 @@ export function generarMensajeResultado(
 
   return null;
 }
+
+// ── Mensajes de etapas playoff / fin de temporada LPF ────────────────────────
+
+/** Etapa alcanzada en el playoff LPF o evento de temporada notable. */
+export type EtapaPlayoff =
+  | 'clasificado'
+  | 'octavos'
+  | 'cuartos'
+  | 'semifinal'
+  | 'campeon'
+  | 'permanencia'
+  | 'descenso'
+  | 'campeon-liga';
+
+function nuevoMensajeEtapa(
+  save: SaveGame,
+  remitente: string,
+  titulo: string,
+  cuerpo: string,
+  idSufijo: string,
+): MensajeInbox {
+  return {
+    id: `playoff-${save.temporadaActual}-${idSufijo}`,
+    temporada: save.temporadaActual,
+    jornada: save.jornadaActual,
+    remitente,
+    titulo,
+    cuerpo,
+    leido: false,
+    resuelto: true,
+    opciones: [],
+  };
+}
+
+/**
+ * Genera un mensaje de bandeja para una etapa del playoff LPF.
+ * Devuelve null si esQuilmes es false (equipos rivales no generan mensaje).
+ */
+export function mensajePlayoffEtapa(
+  save: SaveGame,
+  etapa: EtapaPlayoff,
+  esQuilmes: boolean,
+  torneo?: 'apertura' | 'clausura',
+): MensajeInbox | null {
+  if (!esQuilmes) return null;
+
+  const suf = torneo ? `${etapa}-${torneo}` : etapa;
+
+  switch (etapa) {
+    case 'clasificado':
+      return nuevoMensajeEtapa(
+        save, 'Prensa',
+        `¡Al posteo — Torneo ${torneo === 'clausura' ? 'Clausura' : 'Apertura'}!`,
+        '¡Quilmes en el posteo! La ciudad no lo puede creer.',
+        suf,
+      );
+    case 'octavos':
+      return nuevoMensajeEtapa(
+        save, 'Prensa',
+        'Pasamos a cuartos',
+        'Pasamos a cuartos. Esto ya es historia para el Cervecero.',
+        suf,
+      );
+    case 'cuartos':
+      return nuevoMensajeEtapa(
+        save, 'La Hinchada',
+        '¡Semifinalistas!',
+        '¡Semifinalistas! La marea celeste y blanca no para.',
+        suf,
+      );
+    case 'semifinal':
+      return nuevoMensajeEtapa(
+        save, 'La Hinchada',
+        '¡LA FINAL!',
+        '¡LA FINAL! Un Quilmes humilde en la final de la Liga.',
+        suf,
+      );
+    case 'campeon':
+      if (torneo === 'apertura') {
+        return nuevoMensajeEtapa(
+          save, 'Historia',
+          '¡CAMPEONES DEL APERTURA!',
+          '¡CAMPEONES! Quilmes se consagró campeón del Torneo Apertura. El barrio explotó de alegría. ' +
+          'La cerveza corre por las calles del centro. El Cervecero escribió una página de oro que el pueblo no olvidará.',
+          'campeon-apertura',
+        );
+      }
+      return nuevoMensajeEtapa(
+        save, 'Historia',
+        '¡CAMPEONES DEL CLAUSURA!',
+        '¡CAMPEONES! Quilmes levantó el trofeo del Torneo Clausura. Lágrimas en el Centenario. ' +
+        'Una hinchada que esperó décadas por este momento. Noche que queda grabada para siempre en la historia del club. HISTÓRICO.',
+        'campeon-clausura',
+      );
+    case 'permanencia':
+      return nuevoMensajeEtapa(
+        save, 'Directivos',
+        'Permanencia asegurada',
+        'Respiramos todos. Quilmes aseguró la permanencia en Primera División. No es poco — ' +
+        'para un club como el nuestro, seguir acá es un logro en sí mismo. Lo conseguimos, DT. Gracias.',
+        'permanencia',
+      );
+    case 'descenso':
+      return nuevoMensajeEtapa(
+        save, 'Directivos',
+        'El peor día',
+        'El peor día... Quilmes vuelve al Nacional. La hinchada está destrozada y la ciudad, en silencio. ' +
+        'Ahora toca levantar cabeza y armar el plantel para volver.',
+        'descenso',
+      );
+    case 'campeon-liga':
+      return nuevoMensajeEtapa(
+        save, 'Historia',
+        '¡¡¡CAMPEONES DE LIGA!!!',
+        '¡¡¡CAMPEONES DE LIGA!!! Esto no tiene palabras. Quilmes, el humilde Cervecero de la ciudad, ' +
+        'se consagró campeón anual de la Primera División Argentina. Un hito que nadie en este barrio olvidará jamás. ' +
+        'Gracias a este equipo, este cuerpo técnico, esta hinchada. LEYENDA.',
+        'campeon-liga',
+      );
+    default:
+      return null;
+  }
+}

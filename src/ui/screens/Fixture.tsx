@@ -34,6 +34,77 @@ export default function Fixture() {
   const nombre = (id: string) =>
     save.equipos[id]?.nombreCorto ?? save.equipos[id]?.nombre ?? id;
 
+  const renderPartido = (p: Partido) => {
+    const esQuilmes = p.localId === quilmesId || p.visitanteId === quilmesId;
+    return (
+      <div
+        key={p.id}
+        className={`fixture-partido ${esQuilmes ? 'partido-quilmes' : ''} ${p.jugado ? 'partido-jugado' : ''}`}
+        onClick={p.jugado ? () => verPartido(p.id) : undefined}
+        title={p.jugado ? 'Ver relato' : undefined}
+        style={{ cursor: p.jugado ? 'pointer' : 'default' }}
+      >
+        <span className="eq-local">{nombre(p.localId)}</span>
+        <span className="resultado-fixture">
+          {p.jugado ? `${p.golesLocal} — ${p.golesVisitante}` : 'vs'}
+        </span>
+        <span className="eq-visit">{nombre(p.visitanteId)}</span>
+      </div>
+    );
+  };
+
+  const renderJornadas = (ps: Partido[]) => {
+    const pj: Record<number, Partido[]> = {};
+    for (const p of ps) (pj[p.fecha] ??= []).push(p);
+    const jornadas = Object.keys(pj).map(Number).sort((a, b) => a - b);
+    return jornadas.map((jornada) => {
+      const lista = pj[jornada];
+      const esActual = jornada === save.jornadaActual + 1;
+      const esJugada = lista.every((p) => p.jugado);
+      return (
+        <div key={jornada} className={`fixture-jornada ${esActual ? 'jornada-actual' : ''}`}>
+          <div className="jornada-titulo">
+            Jornada {jornada}
+            {esActual && <span className="badge-proxima"> PRÓXIMA</span>}
+            {esJugada && !esActual && <span className="badge-jugada"> ✓</span>}
+          </div>
+          {lista.map(renderPartido)}
+        </div>
+      );
+    });
+  };
+
+  // Para el formato apertura-clausura: seccionar por subTorneo
+  if (comp.formato === 'apertura-clausura') {
+    const SECCIONES: { key: string; label: string }[] = [
+      { key: 'apertura', label: 'APERTURA — Fase de Zonas' },
+      { key: 'playoff-apertura', label: 'APERTURA — Playoff' },
+      { key: 'clausura', label: 'CLAUSURA — Fase de Zonas' },
+      { key: 'playoff-clausura', label: 'CLAUSURA — Playoff' },
+    ];
+    return (
+      <div className="pantalla-inner">
+        <div className="sub-header">
+          <button onClick={() => irA('escritorio')}>&lt; VOLVER</button>
+          <span>FIXTURE — {comp.nombre} {comp.temporada}</span>
+          <span className="detalle">J{save.jornadaActual}</span>
+        </div>
+        <div className="fixture-lista">
+          {SECCIONES.map(({ key, label }) => {
+            const ps = partidos.filter((p) => p.subTorneo === key);
+            if (ps.length === 0) return null;
+            return (
+              <div key={key}>
+                <div className="fixture-seccion-header">{label}</div>
+                {renderJornadas(ps)}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="pantalla-inner">
       <div className="sub-header">
@@ -57,26 +128,7 @@ export default function Fixture() {
                 {esActual && <span className="badge-proxima"> PRÓXIMA</span>}
                 {esJugada && !esActual && <span className="badge-jugada"> ✓</span>}
               </div>
-              {ps.map((p) => {
-                const esQuilmes = p.localId === quilmesId || p.visitanteId === quilmesId;
-                return (
-                  <div
-                    key={p.id}
-                    className={`fixture-partido ${esQuilmes ? 'partido-quilmes' : ''} ${p.jugado ? 'partido-jugado' : ''}`}
-                    onClick={p.jugado ? () => verPartido(p.id) : undefined}
-                    title={p.jugado ? 'Ver relato' : undefined}
-                    style={{ cursor: p.jugado ? 'pointer' : 'default' }}
-                  >
-                    <span className="eq-local">{nombre(p.localId)}</span>
-                    <span className="resultado-fixture">
-                      {p.jugado
-                        ? `${p.golesLocal} — ${p.golesVisitante}`
-                        : 'vs'}
-                    </span>
-                    <span className="eq-visit">{nombre(p.visitanteId)}</span>
-                  </div>
-                );
-              })}
+              {ps.map(renderPartido)}
             </div>
           );
         })}

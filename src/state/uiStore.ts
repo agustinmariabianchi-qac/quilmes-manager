@@ -14,7 +14,8 @@ export type Pantalla =
   | 'cantera'
   | 'primera'
   | 'bandeja'
-  | 'scout';
+  | 'scout'
+  | 'campeones-historicos';
 
 interface UiState {
   pantalla: Pantalla;

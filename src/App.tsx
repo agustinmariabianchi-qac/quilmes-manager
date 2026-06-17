@@ -13,6 +13,7 @@ import Cantera from './ui/screens/Cantera';
 import PrimeraTabla from './ui/screens/PrimeraTabla';
 import Inbox from './ui/screens/Inbox';
 import RivalScout from './ui/screens/RivalScout';
+import CampeonesHistoricos from './ui/screens/CampeonesHistoricos';
 
 export default function App() {
   const save = useGameStore((s) => s.save);
@@ -38,6 +39,7 @@ export default function App() {
     primera: 'PRIMERA DIVISIÓN',
     bandeja: 'BANDEJA DE ENTRADA',
     scout: 'SCOUT DE RIVAL',
+    'campeones-historicos': 'HISTORIA — CAMPEONES',
   };
 
   return (
@@ -58,6 +60,7 @@ export default function App() {
         {pantalla === 'primera' && <PrimeraTabla />}
         {pantalla === 'bandeja' && <Inbox />}
         {pantalla === 'scout' && <RivalScout />}
+        {pantalla === 'campeones-historicos' && <CampeonesHistoricos />}
       </main>
     </div>
   );

@@ -440,6 +440,17 @@ td.pts { font-weight: bold; color: var(--celeste); }
   gap: 8px;
 }
 
+.fixture-seccion-header {
+  padding: 6px 8px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--celeste);
+  background: rgba(107,184,232,0.08);
+  border-left: 2px solid var(--celeste);
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
 .fixture-jornada {
   border: 1px solid rgba(255,255,255,0.1);
   font-size: 12px;

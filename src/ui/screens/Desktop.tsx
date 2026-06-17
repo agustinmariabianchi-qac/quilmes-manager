@@ -274,6 +274,7 @@ export default function Desktop() {
           BANDEJA
           {noLeidos > 0 && <span className="bandeja-badge">{noLeidos}</span>}
         </button>
+        <button onClick={() => irA('campeones-historicos')}>HISTORIA</button>
         <button className="btn-reiniciar" onClick={handleReiniciar}>↺ NUEVA PARTIDA</button>
       </div>
 

@@ -3,7 +3,9 @@
 // temporada. Llama al matchEngine para cada partido; no tiene lógica propia
 // de reglas (eso es del tournamentEngine y la config).
 
-import type { CampeonHistorico, Competicion, Equipo, Jugador, Partido, Posicion, ResultadoPlayoff, SaveGame, TemporadaPromedios } from '../domain/types';
+import type { CampeonHistorico, Competicion, Equipo, Jugador, MensajeInbox, Partido, Posicion, ResultadoPlayoff, SaveGame, TemporadaPromedios } from '../domain/types';
+import { mensajePlayoffEtapa, type EtapaPlayoff } from './mensajesEngine';
+import { calcularPremioPlayoff, calcularPremioLiga } from './financeEngine';
 import { crearRng, type Rng } from './rng';
 import { simularPartido, elegirOnce, type AlineacionEquipo } from './matchEngine';
 import {
@@ -133,6 +135,36 @@ export interface ResultadoFinTemporadaLPF {
   playoffApertura: ResultadoPlayoff;
   playoffClausura: ResultadoPlayoff;
   save: SaveGame;
+}
+
+/**
+ * Determina qué etapas del playoff LPF alcanzó un equipo (ganando rondas).
+ * Devuelve ['clasificado', 'octavos', 'cuartos', ...] según hasta dónde llegó.
+ */
+function etapasAlcanzadasPlayoff(
+  playoff: ResultadoPlayoff,
+  equipoId: string,
+): EtapaPlayoff[] {
+  const etapas: EtapaPlayoff[] = [];
+  const enPlayoff = playoff.partidos.some(
+    (p) => p.localId === equipoId || p.visitanteId === equipoId,
+  );
+  if (!enPlayoff) return etapas;
+
+  etapas.push('clasificado');
+
+  const nRondas = playoff.rondas.length;
+  const MAPA: EtapaPlayoff[] = ['octavos', 'cuartos', 'semifinal', 'campeon'];
+  const mapRonda = MAPA.slice(MAPA.length - nRondas);
+
+  for (let i = 0; i < playoff.rondas.length; i++) {
+    if (playoff.rondas[i].ganadores.includes(equipoId)) {
+      const etapa = mapRonda[i];
+      if (etapa) etapas.push(etapa);
+    } else break;
+  }
+
+  return etapas;
 }
 
 /**
@@ -274,6 +306,83 @@ export function resolverFinTemporadaLPF(
     nuevoPalmares.push({ temporada: save.temporadaActual, logro: `Campeón Torneo Clausura (${save.temporadaActual})` });
   }
 
+  // k. Efectos económicos, reputación, moral y mensajes — solo si Quilmes está en esta comp
+  const quilmesEnComp = comp.equipos.includes(quilmesId);
+  let nuevosJugadores = save.jugadores;
+  let nuevaBandeja: MensajeInbox[] = save.bandejaEntrada;
+
+  if (quilmesEnComp) {
+    // Etapas alcanzadas
+    const etapasA = etapasAlcanzadasPlayoff(playoffApertura, quilmesId);
+    const etapasC = etapasAlcanzadasPlayoff(playoffClausura, quilmesId);
+
+    // Premios económicos
+    const premioAp = calcularPremioPlayoff(etapasA);
+    const premioCl = calcularPremioPlayoff(etapasC);
+    const posAnual = tablaAnual.find((f) => f.equipoId === quilmesId)?.posicion ?? tablaAnual.length;
+    const premioLiga = calcularPremioLiga(posAnual);
+
+    // Deltas de reputación y moral
+    let repDelta = 0;
+    let moralDelta = 0;
+    if (etapasA.includes('clasificado')) { repDelta += 2; moralDelta += 5; }
+    if (etapasC.includes('clasificado')) { repDelta += 2; moralDelta += 5; }
+    const rondasA = etapasA.filter((e) => e !== 'clasificado' && e !== 'campeon').length;
+    const rondasC = etapasC.filter((e) => e !== 'clasificado' && e !== 'campeon').length;
+    moralDelta += (rondasA + rondasC) * 3;
+    if (etapasA.includes('campeon')) { repDelta += 8; moralDelta += 15; }
+    if (etapasC.includes('campeon')) { repDelta += 8; moralDelta += 15; }
+    const quilmesDescendio = descienden.includes(quilmesId);
+    if (quilmesDescendio) { repDelta -= 10; moralDelta -= 20; }
+
+    // Aplicar a Quilmes
+    const clubQ = nuevosEquipos[quilmesId];
+    if (clubQ) {
+      nuevosEquipos[quilmesId] = {
+        ...clubQ,
+        presupuesto: clubQ.presupuesto + premioAp + premioCl + premioLiga,
+        reputacion: Math.min(100, Math.max(0, clubQ.reputacion + repDelta)),
+      };
+    }
+
+    // Moral del plantel
+    if (moralDelta !== 0) {
+      nuevosJugadores = { ...save.jugadores };
+      for (const jId of (nuevosEquipos[quilmesId]?.jugadores ?? [])) {
+        const j = nuevosJugadores[jId];
+        if (j) {
+          nuevosJugadores[jId] = {
+            ...j,
+            moral: Math.min(100, Math.max(0, j.moral + moralDelta)),
+          };
+        }
+      }
+    }
+
+    // Mensajes para la bandeja
+    const msgs: MensajeInbox[] = [];
+    for (const etapa of etapasA) {
+      const m = mensajePlayoffEtapa(save, etapa, true, 'apertura');
+      if (m) msgs.push(m);
+    }
+    for (const etapa of etapasC) {
+      const m = mensajePlayoffEtapa(save, etapa, true, 'clausura');
+      if (m) msgs.push(m);
+    }
+    if (quilmesDescendio) {
+      const m = mensajePlayoffEtapa(save, 'descenso', true);
+      if (m) msgs.push(m);
+    } else {
+      const m = mensajePlayoffEtapa(save, 'permanencia', true);
+      if (m) msgs.push(m);
+    }
+    if (campeonLiga === quilmesId) {
+      const m = mensajePlayoffEtapa(save, 'campeon-liga', true);
+      if (m) msgs.push(m);
+    }
+    nuevaBandeja = [...save.bandejaEntrada, ...msgs];
+  }
+
   return {
     ascienden,
     descienden,
@@ -285,10 +394,12 @@ export function resolverFinTemporadaLPF(
     save: {
       ...save,
       equipos: nuevosEquipos,
+      jugadores: nuevosJugadores,
       partidos: nuevosPartidos,
       campeonesHistoricos: nuevosCampeones,
       historialPromedios: nuevoHistorial,
       palmares: nuevoPalmares,
+      bandejaEntrada: nuevaBandeja,
     },
   };
 }

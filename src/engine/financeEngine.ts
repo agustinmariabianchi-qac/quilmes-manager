@@ -57,6 +57,36 @@ export function calcularIngresosSocios(equipo: Equipo): number {
  * - Suma la taquilla si Quilmes jugó de local esa jornada.
  * Devuelve un nuevo save con el presupuesto actualizado.
  */
+// ── Premios de playoff y liga (LPF) ──────────────────────────────────────────
+
+import type { EtapaPlayoff } from './mensajesEngine';
+
+const PREMIOS_PLAYOFF: Partial<Record<EtapaPlayoff, number>> = {
+  clasificado: 400_000,
+  octavos: 600_000,
+  cuartos: 900_000,
+  semifinal: 1_400_000,
+  campeon: 3_000_000,
+};
+
+/**
+ * Suma los premios de todas las etapas de playoff alcanzadas (acumulativos).
+ * Clasificar + ganar cada ronda suman sus montos independientemente.
+ */
+export function calcularPremioPlayoff(etapasAlcanzadas: EtapaPlayoff[]): number {
+  return etapasAlcanzadas.reduce((total, e) => total + (PREMIOS_PLAYOFF[e] ?? 0), 0);
+}
+
+/**
+ * Premio por posición en la tabla anual combinada (liga).
+ */
+export function calcularPremioLiga(posicionAnual: number): number {
+  if (posicionAnual === 1) return 2_000_000;
+  if (posicionAnual <= 4) return 800_000;
+  if (posicionAnual <= 8) return 400_000;
+  return 0;
+}
+
 export function aplicarBalanceJornada(save: SaveGame, jornada: number): SaveGame {
   const quilmesId = save.clubJugador;
   const club = save.equipos[quilmesId];
