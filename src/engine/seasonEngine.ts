@@ -657,13 +657,23 @@ export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
     // ── Rotación de equipos entre categorías ──────────────────────────────────
     // Los equipos cuyos categoriaActual ya no coincide con comp.id (ascendieron
     // a PD o descendieron al pool B) se reemplazan con equipos del pool inferior.
+    //
+    // NOTA: el mecanismo de "pool" solo aplica cuando descenderA es un id estático
+    // (sin año), como 'primera-b'. Para competiciones con id año-indexado
+    // (ej. 'primera-nacional-2027'), los ascensos al nivel superior los maneja
+    // exclusivamente el bloque recienAscendidos de abajo; usar el pool aquí
+    // causaría que equipos del Nacional se agreguen incorrectamente a Primera.
     if (comp.descenderA) {
       const equiposQuedan = comp.equipos.filter(
         (id) => nuevosEquipos[id]?.categoriaActual === comp.id,
       );
       const vacantes = comp.equipos.length - equiposQuedan.length;
 
-      if (vacantes > 0) {
+      // Solo usar el pool si descenderA es una categoría "estática" (sin año).
+      // Las vacantes de competiciones año-indexadas las cubre recienAscendidos.
+      const descenderEsPool = !/\d{4}/.test(comp.descenderA);
+
+      if (vacantes > 0 && descenderEsPool) {
         // Pool de equipos B/Federal disponibles (categoriaActual === descenderA,
         // y que no estaban ya en la competición)
         const compSet = new Set(comp.equipos);

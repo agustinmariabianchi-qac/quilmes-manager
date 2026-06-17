@@ -9,6 +9,7 @@ import { create } from 'zustand';
 import type {
   Jugador,
   Partido,
+  ReducidoInteractivoState,
   SaveGame,
   SesionPartido,
   StatsTemporada,
@@ -16,7 +17,13 @@ import type {
   ValorFlag,
 } from '../domain/types';
 import { cargarMundoInicial, cargarCalibracion } from '../data/loader';
-import { generarFixture } from '../engine/tournamentEngine';
+import {
+  generarFixture,
+  calcularTabla,
+  obtenerParticipantesReducido,
+  generarPartidosRondaReducido,
+  simularPenales,
+} from '../engine/tournamentEngine';
 import { generarCantera } from '../engine/youthEngine';
 import {
   simularPartido,
@@ -25,7 +32,7 @@ import {
   type AlineacionEquipo,
 } from '../engine/matchEngine';
 import { crearRng } from '../engine/rng';
-import { aplicarBalanceJornada } from '../engine/financeEngine';
+import { aplicarBalanceJornada, calcularSalarioRenovacion } from '../engine/financeEngine';
 import { procesarTransferencia as _procesarTransferencia } from '../engine/transferEngine';
 import { avanzarSemana } from '../engine/trainingEngine';
 import { procesarFatiga, procesarLesiones, recuperarJugadores } from '../engine/injuryEngine';
@@ -175,6 +182,51 @@ function migrarSave(save: SaveGame): SaveGame {
   if (!save.cantera) save.cantera = {};
   if (!save.campeonesHistoricos) save.campeonesHistoricos = [];
   if (!save.historialPromedios) save.historialPromedios = {};
+
+  // Corregir contratos que vencen en la temporada actual o anterior
+  // (bug de datos: el converter usó 2025 como año base; la mayoría vencían en 2026).
+  for (const jId of Object.keys(save.jugadores)) {
+    const j = save.jugadores[jId];
+    if (j && j.contrato.expiraTemporada <= save.temporadaActual) {
+      save.jugadores[jId] = {
+        ...j,
+        contrato: { ...j.contrato, expiraTemporada: save.temporadaActual + 2 },
+      };
+    }
+  }
+
+  // Alerta de contratos a vencer si no se envió ya este año
+  const alertaId = `contratos-vencen-${save.temporadaActual}`;
+  const yaEnviada = save.bandejaEntrada.some((m) => m.id === alertaId);
+  if (!yaEnviada) {
+    const club = save.equipos[save.clubJugador];
+    if (club) {
+      const porVencer = club.jugadores.filter((id) => {
+        const j = save.jugadores[id];
+        return j && j.contrato.expiraTemporada <= save.temporadaActual + 1;
+      });
+      if (porVencer.length > 0) {
+        const nombres = porVencer
+          .map((id) => save.jugadores[id]?.nombre)
+          .filter(Boolean)
+          .join(', ');
+        save.bandejaEntrada = [
+          ...save.bandejaEntrada,
+          {
+            id: alertaId,
+            temporada: save.temporadaActual,
+            jornada: save.jornadaActual,
+            remitente: 'Secretaría Técnica',
+            titulo: `${porVencer.length} contrato${porVencer.length > 1 ? 's' : ''} vencen pronto`,
+            cuerpo: `Los siguientes jugadores tienen contratos que finalizan en ${save.temporadaActual} o ${save.temporadaActual + 1}: ${nombres}. Podés renovarlos desde la pantalla PLANTEL antes de que el plazo venza.`,
+            leido: false,
+            resuelto: true,
+            opciones: [],
+          },
+        ];
+      }
+    }
+  }
   for (const comp of Object.values(save.competiciones)) {
     if (!comp.zonaEquipos || comp.zonaEquipos.length < 2) continue;
     // Descenso simétrico por zona: convertir la vieja regla de tabla combinada
@@ -422,6 +474,198 @@ function partidoDesdeSesion(sesion: SesionPartido, quilmesId: string): Partido {
   };
 }
 
+// ── Reducido interactivo ──────────────────────────────────────────────────────
+
+/**
+ * Simula automáticamente una ronda completa del Reducido (IA vs IA).
+ * Añade los partidos a save.partidos con subTorneo='reducido'.
+ * Devuelve la lista de ganadores en orden de semilla para la siguiente ronda.
+ */
+function autoSimularRondaReducido(
+  participantes: string[],
+  competicionId: string,
+  rondaNum: number,
+  save: SaveGame,
+  rng: ReturnType<typeof crearRng>,
+): { save: SaveGame; ganadores: string[] } {
+  const { partidos: nuevosPartidosBase } = generarPartidosRondaReducido(
+    participantes, competicionId, rondaNum,
+  );
+  const n = participantes.length;
+  const ganadores: string[] = new Array(n / 2);
+
+  // Procesar byes primero
+  for (let i = 0; i < n / 2; i++) {
+    const alta = participantes[i];
+    const baja = participantes[n - 1 - i];
+    if (alta === '__bye__') ganadores[i] = baja;
+    else if (baja === '__bye__') ganadores[i] = alta;
+  }
+
+  // Simular partidos reales
+  const simulados: Partido[] = [];
+  for (const p of nuevosPartidosBase) {
+    const titularesLocal = elegirOnce(getPlantel(save, p.localId));
+    const titularesVisitante = elegirOnce(getPlantel(save, p.visitanteId));
+
+    let simulado: Partido;
+    if (titularesLocal.length < 11 || titularesVisitante.length < 11) {
+      simulado = {
+        ...p, jugado: true,
+        golesLocal: titularesLocal.length < 11 ? 0 : 3,
+        golesVisitante: titularesVisitante.length < 11 ? 0 : 3,
+        eventos: [],
+      };
+    } else {
+      const res = simularPartido({
+        id: p.id, competicionId, fecha: rondaNum,
+        local: { equipo: save.equipos[p.localId], titulares: titularesLocal },
+        visitante: { equipo: save.equipos[p.visitanteId], titulares: titularesVisitante },
+        rng,
+      });
+      simulado = { ...res, subTorneo: 'reducido' };
+    }
+    // Resolver empate con penales
+    if (simulado.golesLocal === simulado.golesVisitante) {
+      const [penL, penV] = simularPenales(rng);
+      simulado = { ...simulado, penalesLocal: penL, penalesVisitante: penV };
+    }
+    simulados.push(simulado);
+  }
+
+  // Determinar ganadores en orden de semilla
+  for (let i = 0; i < n / 2; i++) {
+    const alta = participantes[i];
+    const baja = participantes[n - 1 - i];
+    if (alta === '__bye__' || baja === '__bye__') continue;
+    const match = simulados.find((p) => p.localId === alta && p.visitanteId === baja);
+    if (!match) { ganadores[i] = alta; continue; }
+    if (match.penalesLocal !== undefined && match.penalesVisitante !== undefined) {
+      ganadores[i] = match.penalesLocal > match.penalesVisitante ? match.localId : match.visitanteId;
+    } else {
+      ganadores[i] = match.golesLocal >= match.golesVisitante ? match.localId : match.visitanteId;
+    }
+  }
+
+  const partidos = { ...save.partidos };
+  for (const p of simulados) partidos[p.id] = p;
+  return { save: { ...save, partidos }, ganadores };
+}
+
+/**
+ * Después de que Quilmes termina un partido de Reducido:
+ * - Si fue empate: asigna penales al partido y determina el ganador.
+ * - Determina ganadores de todos los partidos de la ronda.
+ * - Si Quilmes ganó y hay más rondas: genera la siguiente.
+ * - Si Quilmes ganó el final / fue eliminado: limpia reducidoInteractivo
+ *   (los resultados quedan en save.partidos; cerrarTemporada los usará).
+ */
+function procesarFinRondaReducido(
+  save: SaveGame,
+  sesion: SesionPartido,
+  rng: ReturnType<typeof crearRng>,
+): SaveGame {
+  const ri: ReducidoInteractivoState | undefined = save.reducidoInteractivo;
+  if (!ri || sesion.jornada < 1001) return save;
+
+  const { participantes, rondaNum, competicionId } = ri;
+  const n = participantes.length;
+  let saveActual = save;
+
+  // ── Aplicar penales al partido de Quilmes si fue empate ──────────────────
+  const partidoQuilmes = saveActual.partidos[sesion.partidoId];
+  if (partidoQuilmes && partidoQuilmes.golesLocal === partidoQuilmes.golesVisitante) {
+    const [penL, penV] = simularPenales(rng);
+    saveActual = {
+      ...saveActual,
+      partidos: {
+        ...saveActual.partidos,
+        [sesion.partidoId]: { ...partidoQuilmes, penalesLocal: penL, penalesVisitante: penV },
+      },
+    };
+  }
+
+  // ── Determinar ganadores de toda la ronda (orden de semilla) ─────────────
+  const matchesRonda = Object.values(saveActual.partidos).filter(
+    (p) => p.competicionId === competicionId && p.fecha === rondaNum,
+  );
+  const ganadores: string[] = [];
+
+  for (let i = 0; i < n / 2; i++) {
+    const alta = participantes[i];
+    const baja = participantes[n - 1 - i];
+    if (baja === '__bye__') { ganadores.push(alta); continue; }
+    if (alta === '__bye__') { ganadores.push(baja); continue; }
+
+    const match = matchesRonda.find(
+      (p) => (p.localId === alta && p.visitanteId === baja) ||
+              (p.localId === baja && p.visitanteId === alta),
+    );
+    if (!match || !match.jugado) { ganadores.push(alta); continue; }
+
+    let ganador: string;
+    if (match.penalesLocal !== undefined && match.penalesVisitante !== undefined) {
+      ganador = match.penalesLocal > match.penalesVisitante ? match.localId : match.visitanteId;
+    } else if (match.golesLocal > match.golesVisitante) {
+      ganador = match.localId;
+    } else if (match.golesVisitante > match.golesLocal) {
+      ganador = match.visitanteId;
+    } else {
+      // Empate en partido IA vs IA sin penales → resolver con penales
+      const [penL, penV] = simularPenales(rng);
+      saveActual = {
+        ...saveActual,
+        partidos: {
+          ...saveActual.partidos,
+          [match.id]: { ...match, penalesLocal: penL, penalesVisitante: penV },
+        },
+      };
+      ganador = penL > penV ? match.localId : match.visitanteId;
+    }
+    ganadores.push(ganador);
+  }
+
+  const quilmesId = save.clubJugador;
+  const quilmesGano = ganadores.includes(quilmesId);
+
+  // ── Quilmes eliminado: auto-simular rondas restantes ────────────────────
+  if (!quilmesGano) {
+    let actuales = ganadores;
+    let ronda = rondaNum + 1;
+    let sActual = saveActual;
+    while (actuales.length > 1) {
+      const res = autoSimularRondaReducido(actuales, competicionId, ronda, sActual, rng);
+      sActual = res.save;
+      actuales = res.ganadores;
+      ronda++;
+    }
+    return { ...sActual, reducidoInteractivo: undefined };
+  }
+
+  // ── Quilmes ganó el final (solo queda 1 equipo) ────────────────────────
+  if (ganadores.length === 1) {
+    return { ...saveActual, reducidoInteractivo: undefined };
+  }
+
+  // ── Más rondas por jugar: generar la siguiente ─────────────────────────
+  const siguienteRonda = rondaNum + 1;
+  const { partidos: nextPartidos } = generarPartidosRondaReducido(
+    ganadores, competicionId, siguienteRonda,
+  );
+  return {
+    ...saveActual,
+    partidos: {
+      ...saveActual.partidos,
+      ...Object.fromEntries(nextPartidos.map((p) => [p.id, p])),
+    },
+    reducidoInteractivo: {
+      competicionId,
+      participantes: ganadores,
+      rondaNum: siguienteRonda,
+    },
+  };
+}
+
 /**
  * Cierra el partido interactivo: arma el Partido de Quilmes desde la sesión,
  * simula el resto de la jornada (IA) y aplica el pipeline post-jornada.
@@ -451,7 +695,7 @@ function finalizarSesionPartido(save: SaveGame, sesion: SesionPartido): SaveGame
       };
       continue;
     }
-    actualizados[partido.id] = simularPartido({
+    const simResult = simularPartido({
       id: partido.id,
       competicionId: partido.competicionId,
       fecha: partido.fecha,
@@ -460,6 +704,13 @@ function finalizarSesionPartido(save: SaveGame, sesion: SesionPartido): SaveGame
       rng,
       flags: save.flags,
     });
+    actualizados[partido.id] = partido.subTorneo ? { ...simResult, subTorneo: partido.subTorneo } : simResult;
+  }
+
+  // Preservar subTorneo del partido original si existe (ej: 'reducido')
+  const originalPartido = save.partidos[partidoQuilmes.id];
+  if (originalPartido?.subTorneo) {
+    actualizados[partidoQuilmes.id] = { ...actualizados[partidoQuilmes.id], subTorneo: originalPartido.subTorneo };
   }
 
   const conPartidos: SaveGame = {
@@ -522,6 +773,11 @@ interface GameState {
   promoverJuvenil: (jugadorId: string) => void;
   /** Descarta un juvenil de la cantera (se borra del mundo). */
   descartarJuvenil: (jugadorId: string) => void;
+  /**
+   * Renueva el contrato de un jugador del plantel del club del jugador.
+   * El nuevo salario es el actual + 12 %; la duración es 1, 2 o 3 años.
+   */
+  renovarContrato: (jugadorId: string, años: number) => void;
 }
 
 export const useGameStore = create<GameState>((set, get) => ({
@@ -769,7 +1025,9 @@ export const useGameStore = create<GameState>((set, get) => ({
         tramo: sesion.tramo + 1,
       };
       if (avanzada.tramo >= TRAMOS.length) {
-        const nuevoSave = finalizarSesionPartido(save, avanzada);
+        const rng = crearRng(`${save.seed}:${save.temporadaActual}:reducido:${avanzada.jornada}`);
+        const saveFin = finalizarSesionPartido(save, avanzada);
+        const nuevoSave = procesarFinRondaReducido(saveFin, avanzada, rng);
         autosave(nuevoSave);
         return { save: nuevoSave, sesion: avanzada };
       }
@@ -791,7 +1049,9 @@ export const useGameStore = create<GameState>((set, get) => ({
           tramo: actual.tramo + 1,
         };
       }
-      const nuevoSave = finalizarSesionPartido(save, actual);
+      const rng = crearRng(`${save.seed}:${save.temporadaActual}:reducido:${actual.jornada}`);
+      const saveFin = finalizarSesionPartido(save, actual);
+      const nuevoSave = procesarFinRondaReducido(saveFin, actual, rng);
       autosave(nuevoSave);
       return { save: nuevoSave, sesion: actual };
     }),
@@ -819,6 +1079,49 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (!state.save) return state;
       const save = state.save;
       if (Object.keys(save.competiciones).length === 0) return state;
+
+      // ── Pre-check: ¿debe arrancar el Reducido interactivo? ───────────────────
+      // Solo aplica si no estamos ya dentro del reducido (reducidoInteractivo sería
+      // undefined porque procesarFinRondaReducido lo limpia al terminar).
+      // El save no debe tener ya partidos de reducido jugados (fecha >= 1001).
+      const quilmesIdCheck = save.clubJugador;
+      const quilmesCompIdCheck = save.equipos[quilmesIdCheck]?.categoriaActual ?? '';
+      const compCheck = quilmesCompIdCheck ? save.competiciones[quilmesCompIdCheck] : null;
+      const yaHayReducidoJugado = Object.values(save.partidos).some(
+        (p) => p.subTorneo === 'reducido' && p.fecha >= 1001 && p.jugado,
+      );
+      if (compCheck && !yaHayReducidoJugado) {
+        const reglaReducido = compCheck.reglas.ascensos.find((r) => r.tipo === 'reducido');
+        if (reglaReducido) {
+          const rngCheck = crearRng(`${save.seed}:check-reducido:${save.temporadaActual}`);
+          const partidosComp = Object.values(save.partidos).filter(
+            (p) => p.competicionId === compCheck.id && p.fecha < 1001,
+          );
+          const tablaCheck = calcularTabla(compCheck, partidosComp, rngCheck);
+          // Excluir primeros de cada zona (candidatos a la Gran Final)
+          const excluidos = new Set<string>();
+          for (let z = 0; z < (compCheck.zonaEquipos?.length ?? 0); z++) {
+            const primerZona = tablaCheck.filter((f) => f.zona === z).sort((a, b) => a.posicion - b.posicion)[0];
+            if (primerZona) excluidos.add(primerZona.equipoId);
+          }
+          const participantes = obtenerParticipantesReducido(compCheck, tablaCheck, reglaReducido, excluidos);
+          if (participantes.includes(quilmesIdCheck)) {
+            // Quilmes entra al Reducido interactivo
+            const { partidos: rondaPartidos } = generarPartidosRondaReducido(participantes, compCheck.id, 1001);
+            const saveReducido: SaveGame = {
+              ...save,
+              jornadaActual: 1000,
+              partidos: {
+                ...save.partidos,
+                ...Object.fromEntries(rondaPartidos.map((p) => [p.id, p])),
+              },
+              reducidoInteractivo: { competicionId: compCheck.id, participantes, rondaNum: 1001 },
+            };
+            autosave(saveReducido);
+            return { save: saveReducido };
+          }
+        }
+      }
 
       const rngCerrar = crearRng(`${save.seed}:cerrar:${save.temporadaActual}`);
       const { save: saveResuelto, resultados } = resolverCierreTemporada(save, rngCerrar);
@@ -991,6 +1294,34 @@ export const useGameStore = create<GameState>((set, get) => ({
         ...save,
         jugadores,
         cantera: { ...save.cantera, [clubId]: disponibles.filter((id) => id !== jugadorId) },
+      };
+      autosave(nuevoSave);
+      return { save: nuevoSave };
+    }),
+
+  renovarContrato: (jugadorId, años) =>
+    set((state) => {
+      if (!state.save) return state;
+      const save = state.save;
+      const clubId = save.clubJugador;
+      const club = save.equipos[clubId];
+      const j = save.jugadores[jugadorId];
+      if (!j || !club || !club.jugadores.includes(jugadorId)) return state;
+      if (años < 1 || años > 3) return state;
+
+      const nuevoSalario = calcularSalarioRenovacion(j.contrato.salarioSemanal);
+      const nuevoVencimiento = save.temporadaActual + años;
+
+      const nuevoSave: SaveGame = {
+        ...save,
+        jugadores: {
+          ...save.jugadores,
+          [jugadorId]: {
+            ...j,
+            contrato: { salarioSemanal: nuevoSalario, expiraTemporada: nuevoVencimiento },
+            moral: Math.min(100, j.moral + 8),
+          },
+        },
       };
       autosave(nuevoSave);
       return { save: nuevoSave };

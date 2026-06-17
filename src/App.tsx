@@ -11,6 +11,7 @@ import Finances from './ui/screens/Finances';
 import Transfers from './ui/screens/Transfers';
 import Cantera from './ui/screens/Cantera';
 import PrimeraTabla from './ui/screens/PrimeraTabla';
+import OtrasLigas from './ui/screens/OtrasLigas';
 import Inbox from './ui/screens/Inbox';
 import RivalScout from './ui/screens/RivalScout';
 import CampeonesHistoricos from './ui/screens/CampeonesHistoricos';
@@ -37,6 +38,7 @@ export default function App() {
     mercado: 'MERCADO DE PASES',
     cantera: 'CANTERA',
     primera: 'PRIMERA DIVISIÓN',
+    'otras-ligas': 'OTRAS LIGAS',
     bandeja: 'BANDEJA DE ENTRADA',
     scout: 'SCOUT DE RIVAL',
     'campeones-historicos': 'HISTORIA — CAMPEONES',
@@ -58,6 +60,7 @@ export default function App() {
         {pantalla === 'mercado' && <Transfers />}
         {pantalla === 'cantera' && <Cantera />}
         {pantalla === 'primera' && <PrimeraTabla />}
+        {pantalla === 'otras-ligas' && <OtrasLigas />}
         {pantalla === 'bandeja' && <Inbox />}
         {pantalla === 'scout' && <RivalScout />}
         {pantalla === 'campeones-historicos' && <CampeonesHistoricos />}

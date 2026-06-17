@@ -313,14 +313,30 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
         </div>
       )}
 
-      {terminado && (
-        <div className="match-acciones">
-          <div className="match-resultado-final">
-            RESULTADO FINAL: {izqNombre} {izqGoles} — {derGoles} {derNombre}
+      {terminado && (() => {
+        const p = save.partidos[sesion.partidoId];
+        const penalesLocal = p?.penalesLocal;
+        const penalesVisitante = p?.penalesVisitante;
+        const hasPenales = penalesLocal !== undefined && penalesVisitante !== undefined;
+        const ganadorPenales = hasPenales
+          ? (sesion.quilmesEsLocal
+            ? (penalesLocal > penalesVisitante ? izqNombre : derNombre)
+            : (penalesVisitante > penalesLocal ? derNombre : izqNombre))
+          : null;
+        return (
+          <div className="match-acciones">
+            <div className="match-resultado-final">
+              RESULTADO FINAL: {izqNombre} {izqGoles} — {derGoles} {derNombre}
+              {hasPenales && (
+                <span style={{ display: 'block', fontSize: '0.9em', color: 'var(--celeste)', marginTop: 4 }}>
+                  PENALES: {sesion.quilmesEsLocal ? penalesLocal : penalesVisitante} — {sesion.quilmesEsLocal ? penalesVisitante : penalesLocal} · Avanza {ganadorPenales}
+                </span>
+              )}
+            </div>
+            <button className="btn-jugar" onClick={volver}>VOLVER AL ESCRITORIO</button>
           </div>
-          <button className="btn-jugar" onClick={volver}>VOLVER AL ESCRITORIO</button>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 }
@@ -420,6 +436,12 @@ function PartidoReplay({ partido }: { partido: Partido }) {
       {terminado && (
         <div className="match-resultado-final">
           RESULTADO FINAL: {localNombre} {partido.golesLocal} — {partido.golesVisitante} {visitanteNombre}
+          {partido.penalesLocal !== undefined && partido.penalesVisitante !== undefined && (
+            <span style={{ display: 'block', fontSize: '0.9em', color: 'var(--celeste)', marginTop: 4 }}>
+              PENALES: {partido.penalesLocal} — {partido.penalesVisitante} · Avanza{' '}
+              {partido.penalesLocal > partido.penalesVisitante ? localNombre : visitanteNombre}
+            </span>
+          )}
         </div>
       )}
     </div>

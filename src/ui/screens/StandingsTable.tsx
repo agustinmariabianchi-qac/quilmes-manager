@@ -19,7 +19,11 @@ export default function StandingsTable() {
 
   if (!save) return null;
 
-  const comp = Object.values(save.competiciones)[0];
+  const _club = save.equipos[save.clubJugador];
+  const comp =
+    (_club ? save.competiciones[_club.categoriaActual] : null) ??
+    Object.values(save.competiciones).find((c) => c.equipos.includes(save.clubJugador)) ??
+    Object.values(save.competiciones)[0];
   if (!comp) return (
     <div className="pantalla-inner">
       <button onClick={() => irA('escritorio')}>&lt; VOLVER</button>

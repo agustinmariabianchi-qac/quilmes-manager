@@ -2,7 +2,7 @@
 
 import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
-import { calcularSueldosSemana, calcularIngresosSocios } from '../../engine/financeEngine';
+import { calcularSueldosSemana, calcularIngresosSocios, calcularIngresosJornada } from '../../engine/financeEngine';
 import { calcularMedia } from '../../data/proceduralGen';
 import type { Jugador } from '../../domain/types';
 
@@ -19,6 +19,9 @@ export default function Finances() {
 
   const sueldosSemana = calcularSueldosSemana(save.jugadores, club.jugadores);
   const ingresosSocios = calcularIngresosSocios(club);
+  // Taquilla estimada: se recauda en ~50 % de las jornadas (cuando Quilmes es local).
+  const taquillaEstimada = Math.round(calcularIngresosJornada(club, true) * 0.5);
+  const ingresosTotalesEstimados = ingresosSocios + taquillaEstimada;
 
   const top5 = [...plantel]
     .sort((a, b) => b.contrato.salarioSemanal - a.contrato.salarioSemanal)
@@ -42,7 +45,7 @@ export default function Finances() {
         <div className="finanzas-card">
           <span className="fin-label">SUELDOS SEMANALES</span>
           <span className="fin-valor negativo">
-            ${sueldosSemana.toLocaleString('es-AR')}
+            -${sueldosSemana.toLocaleString('es-AR')}
           </span>
         </div>
         <div className="finanzas-card">
@@ -52,10 +55,16 @@ export default function Finances() {
           </span>
         </div>
         <div className="finanzas-card">
-          <span className="fin-label">BALANCE NETO SEM.</span>
-          <span className="fin-valor" style={{ color: ingresosSocios - sueldosSemana >= 0 ? '#6fcf6f' : '#f08080' }}>
-            {ingresosSocios - sueldosSemana >= 0 ? '+' : ''}
-            ${(ingresosSocios - sueldosSemana).toLocaleString('es-AR')}
+          <span className="fin-label">TAQUILLA (est. 50% local)</span>
+          <span className="fin-valor positivo">
+            +${taquillaEstimada.toLocaleString('es-AR')}/jorn.
+          </span>
+        </div>
+        <div className="finanzas-card">
+          <span className="fin-label">BALANCE ESTIMADO/SEM.</span>
+          <span className="fin-valor" style={{ color: ingresosTotalesEstimados - sueldosSemana >= 0 ? '#6fcf6f' : '#f08080' }}>
+            {ingresosTotalesEstimados - sueldosSemana >= 0 ? '+' : ''}
+            ${(ingresosTotalesEstimados - sueldosSemana).toLocaleString('es-AR')}
           </span>
         </div>
       </div>

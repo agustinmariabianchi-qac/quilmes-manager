@@ -27,7 +27,7 @@ export function calcularSueldosSemana(
  * del break-even sobre la temporada: ~19 partidos de local ≈ ~19 semanas de
  * sueldo. Clubes con mucha hinchada ganan plata; los de poca, pierden.
  */
-const RECAUDACION_LOCAL_BASE = 50_000;
+const RECAUDACION_LOCAL_BASE = 65_000;
 
 export function calcularIngresosJornada(
   equipo: Equipo,
@@ -44,7 +44,7 @@ export function calcularIngresosJornada(
  * Se acreditan una vez por "semana" (jornadas impares). Escala con la hinchada
  * del club (más hinchas → más socios y mejor contrato de sponsor).
  */
-const SOCIOS_BASE = 15_000;
+const SOCIOS_BASE = 35_000;
 
 export function calcularIngresosSocios(equipo: Equipo): number {
   const factor = 0.3 + equipo.hinchada / 100; // 0.30 – 1.30
@@ -85,6 +85,15 @@ export function calcularPremioLiga(posicionAnual: number): number {
   if (posicionAnual <= 4) return 800_000;
   if (posicionAnual <= 8) return 400_000;
   return 0;
+}
+
+/**
+ * Salario propuesto para renovar el contrato de un jugador.
+ * El jugador exige un aumento del 12 % sobre su sueldo actual.
+ * Se usa tanto en la UI como en gameStore para mantener consistencia.
+ */
+export function calcularSalarioRenovacion(salarioActual: number): number {
+  return Math.round(salarioActual * 1.12);
 }
 
 export function aplicarBalanceJornada(save: SaveGame, jornada: number): SaveGame {

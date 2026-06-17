@@ -420,7 +420,7 @@ function simularReducido(
         continue;
       }
       const partido = simularPartidoReducido(
-        semillaAlta, semillaBaja, compId, rondaNum, equipos, jugadores, rng,
+        semillaAlta, semillaBaja, compId, rondaNum, equipos, jugadores, rng, 'reducido',
       );
       todosPartidos.push(partido);
       const golesVisEf = partido.golesVisitante * (flags?.golVisitanteDobleReducido ? 2 : 1);
@@ -449,6 +449,7 @@ function simularPartidoReducido(
   equipos: Record<string, Equipo>,
   jugadores: Record<string, Jugador>,
   rng: Rng,
+  subTorneo?: string,
 ): Partido {
   const plantelLocal = (equipos[localId]?.jugadores ?? []).map((id) => jugadores[id]).filter(Boolean);
   const plantelVisitante = (equipos[visitanteId]?.jugadores ?? []).map((id) => jugadores[id]).filter(Boolean);
@@ -468,13 +469,14 @@ function simularPartidoReducido(
       golesLocal: titularesLocal.length < 11 ? 0 : 3,
       golesVisitante: titularesVisitante.length < 11 ? 0 : 3,
       eventos: [],
+      ...(subTorneo ? { subTorneo } : {}),
     };
   }
 
   const alineLocal: AlineacionEquipo = { equipo: equipos[localId], titulares: titularesLocal };
   const alineVisitante: AlineacionEquipo = { equipo: equipos[visitanteId], titulares: titularesVisitante };
 
-  return simularPartido({
+  const resultado = simularPartido({
     id: generarId(),
     competicionId: compId,
     fecha,
@@ -482,6 +484,7 @@ function simularPartidoReducido(
     visitante: alineVisitante,
     rng,
   });
+  return subTorneo ? { ...resultado, subTorneo } : resultado;
 }
 
 // ── Fin de temporada ─────────────────────────────────────────────────────────
@@ -635,7 +638,7 @@ function tablaAnual(tabla: FilaTabla[]): FilaTabla[] {
   return lista;
 }
 
-function resolverAscensoDirecto(
+export function resolverAscensoDirecto(
   competicion: Competicion,
   tabla: FilaTabla[],
   regla: ReglaAscenso,
@@ -861,12 +864,33 @@ function resolverReducido(
   tabla: FilaTabla[],
   regla: ReglaAscenso,
   excluidos: Set<string>,
-  _partidos: Partido[],
+  partidos: Partido[],
   equipos: Record<string, Equipo>,
   jugadores: Record<string, Jugador>,
   rng: Rng,
   flags?: Record<string, ValorFlag>,
 ): ResultadoReducido | null {
+  // Si ya existen partidos del Reducido interactivo (fecha >= 1001, subTorneo='reducido'),
+  // determinar el campeón a partir de ellos en lugar de re-simular.
+  const reducidoJugados = partidos.filter(
+    (p) => p.subTorneo === 'reducido' && p.fecha >= 1001 && p.jugado,
+  );
+  if (reducidoJugados.length > 0) {
+    const sorted = [...reducidoJugados].sort((a, b) => b.fecha - a.fecha);
+    const final = sorted[0];
+    let campeon: string;
+    if (final.penalesLocal !== undefined && final.penalesVisitante !== undefined) {
+      campeon = final.penalesLocal > final.penalesVisitante ? final.localId : final.visitanteId;
+    } else if (final.golesLocal > final.golesVisitante) {
+      campeon = final.localId;
+    } else if (final.golesVisitante > final.golesLocal) {
+      campeon = final.visitanteId;
+    } else {
+      campeon = rng.next() < 0.5 ? final.localId : final.visitanteId;
+    }
+    return { campeon, partidos: reducidoJugados };
+  }
+
   const totalParticipantes = regla.participantes ?? 16;
   const participantes: string[] = [];
 
@@ -899,4 +923,98 @@ function resolverReducido(
   if (participantes.length < 2) return null;
 
   return simularReducido(participantes, competicion.id, equipos, jugadores, rng, flags);
+}
+
+// ── Reducido interactivo ──────────────────────────────────────────────────────
+
+/**
+ * Obtiene los participantes del Reducido en orden de semilla, rellenado a
+ * potencia de 2 con '__bye__'. No simula nada; solo calcula el ranking.
+ */
+export function obtenerParticipantesReducido(
+  competicion: Competicion,
+  tabla: FilaTabla[],
+  regla: ReglaAscenso,
+  excluidos: Set<string>,
+): string[] {
+  const totalParticipantes = regla.participantes ?? 16;
+  const participantes: string[] = [];
+
+  if (competicion.zonaEquipos && competicion.zonaEquipos.length > 0) {
+    const porZona: string[][] = [];
+    for (let z = 0; z < competicion.zonaEquipos.length; z++) {
+      const elegibles = tabla
+        .filter((f) => f.zona === z && !excluidos.has(f.equipoId))
+        .sort((a, b) => a.posicion - b.posicion)
+        .map((f) => f.equipoId);
+      porZona.push(elegibles);
+    }
+    const maxPorZona = Math.ceil(totalParticipantes / porZona.length);
+    for (let k = 0; k < maxPorZona; k++) {
+      for (const zona of porZona) {
+        if (zona[k] && participantes.length < totalParticipantes) {
+          participantes.push(zona[k]);
+        }
+      }
+    }
+  } else {
+    const tg = tablaAnual(tabla);
+    tg.filter((f) => !excluidos.has(f.equipoId))
+      .slice(0, totalParticipantes)
+      .forEach((f) => participantes.push(f.equipoId));
+  }
+
+  // Rellenar a potencia de 2 con byes
+  const pot2 = Math.pow(2, Math.ceil(Math.log2(Math.max(participantes.length, 2))));
+  while (participantes.length < pot2) participantes.push('__bye__');
+  return participantes;
+}
+
+/**
+ * Genera los Partido (no jugados) para una ronda del Reducido.
+ * Los byes se resuelven sin generar partido; se devuelven en `avancesDirectos`.
+ * Los partidos generados tienen subTorneo='reducido'.
+ */
+export function generarPartidosRondaReducido(
+  participantes: string[],
+  compId: string,
+  rondaNum: number,
+): { partidos: Partido[]; avancesDirectos: string[] } {
+  const n = participantes.length;
+  const partidos: Partido[] = [];
+  const avancesDirectos: string[] = [];
+
+  for (let i = 0; i < n / 2; i++) {
+    const semillaAlta = participantes[i];
+    const semillaBaja = participantes[n - 1 - i];
+    if (semillaBaja === '__bye__') {
+      avancesDirectos.push(semillaAlta);
+    } else if (semillaAlta === '__bye__') {
+      avancesDirectos.push(semillaBaja);
+    } else {
+      partidos.push({
+        id: generarId(),
+        competicionId: compId,
+        fecha: rondaNum,
+        localId: semillaAlta,
+        visitanteId: semillaBaja,
+        jugado: false,
+        golesLocal: 0,
+        golesVisitante: 0,
+        eventos: [],
+        subTorneo: 'reducido',
+      });
+    }
+  }
+  return { partidos, avancesDirectos };
+}
+
+/** Simula una tanda de penales: 3-5 goles por lado, nunca iguales. */
+export function simularPenales(rng: Rng): [number, number] {
+  let a: number, b: number;
+  do {
+    a = 3 + Math.floor(rng.next() * 3);
+    b = 3 + Math.floor(rng.next() * 3);
+  } while (a === b);
+  return [a, b];
 }

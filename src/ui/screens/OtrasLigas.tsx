@@ -1,0 +1,149 @@
+// Pantalla "Otras Ligas" — muestra las competiciones en las que Quilmes NO participa.
+// Cuando Quilmes está en Primera Nacional se ve la Primera División y viceversa.
+
+import { useGameStore } from '../../state/gameStore';
+import { useUiStore } from '../../state/uiStore';
+import { calcularTabla } from '../../engine/tournamentEngine';
+import { crearRng } from '../../engine/rng';
+import type { Competicion } from '../../domain/types';
+import type { FilaTabla } from '../../engine/tournamentEngine';
+
+export default function OtrasLigas() {
+  const save = useGameStore((s) => s.save);
+  const irA = useUiStore((s) => s.irA);
+
+  if (!save) return null;
+
+  const quilmesId = save.clubJugador;
+  const _club = save.equipos[quilmesId];
+  const compQuilmes =
+    (_club ? save.competiciones[_club.categoriaActual] : null) ??
+    Object.values(save.competiciones).find((c) => c.equipos.includes(quilmesId));
+
+  // Competiciones donde Quilmes NO está
+  const otrasComps = Object.values(save.competiciones).filter(
+    (c) => c.id !== compQuilmes?.id,
+  );
+
+  const nombre = (id: string) =>
+    save.equipos[id]?.nombreCorto ?? save.equipos[id]?.nombre ?? id;
+
+  const renderTablaComp = (comp: Competicion) => {
+    const rng = crearRng('otras-ligas-tabla');
+    const partidos = Object.values(save.partidos).filter(
+      (p) => p.competicionId === comp.id,
+    );
+    const tabla = calcularTabla(comp, partidos, rng);
+
+    // Tabla general (merge zonas si las hay)
+    const generalMap = new Map<string, FilaTabla>();
+    for (const f of tabla) {
+      const prev = generalMap.get(f.equipoId);
+      if (!prev) {
+        generalMap.set(f.equipoId, { ...f, zona: -1, posicion: 0 });
+      } else {
+        prev.puntos += f.puntos;
+        prev.pj += f.pj;
+        prev.pg += f.pg;
+        prev.pe += f.pe;
+        prev.pp += f.pp;
+        prev.gf += f.gf;
+        prev.gc += f.gc;
+        prev.dg += f.dg;
+      }
+    }
+    const general = Array.from(generalMap.values()).sort(
+      (a, b) => b.puntos - a.puntos || b.dg - a.dg || b.gf - a.gf,
+    );
+    general.forEach((f, i) => (f.posicion = i + 1));
+
+    // Para zonas, mostramos por zona
+    const usarZonas = comp.formato === 'zonas' && comp.zonaEquipos && comp.zonaEquipos.length > 1;
+    const zonas = usarZonas
+      ? comp.zonaEquipos!.map((_, i) => tabla.filter((f) => f.zona === i))
+      : null;
+
+    return (
+      <div key={comp.id} style={{ marginBottom: 24 }}>
+        <div className="sub-header" style={{ marginTop: 8 }}>
+          <span style={{ fontWeight: 'bold' }}>{comp.nombre} {comp.temporada}</span>
+          <span style={{ fontSize: '0.8em', opacity: 0.6 }}>{comp.equipos.length} equipos</span>
+        </div>
+
+        {usarZonas && zonas ? (
+          zonas.map((filas, zi) => (
+            <div key={zi} className="standings-bloque">
+              <div className="standings-titulo">ZONA {String.fromCharCode(65 + zi)}</div>
+              <RenderFilas filas={filas} nombre={nombre} />
+            </div>
+          ))
+        ) : (
+          <div className="standings-bloque">
+            <RenderFilas filas={general} nombre={nombre} />
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <div className="pantalla-inner">
+      <div className="sub-header">
+        <button onClick={() => irA('escritorio')}>&lt; VOLVER</button>
+        <span>OTRAS LIGAS</span>
+        <span style={{ fontSize: '0.8em', opacity: 0.6 }}>
+          {compQuilmes ? `Vos jugás en ${compQuilmes.nombre}` : ''}
+        </span>
+      </div>
+
+      {otrasComps.length === 0 ? (
+        <p style={{ padding: 16, opacity: 0.5 }}>No hay otras competiciones cargadas.</p>
+      ) : (
+        otrasComps.map(renderTablaComp)
+      )}
+    </div>
+  );
+}
+
+function RenderFilas({
+  filas,
+  nombre,
+}: {
+  filas: FilaTabla[];
+  nombre: (id: string) => string;
+}) {
+  return (
+    <table className="tabla-posiciones">
+      <thead>
+        <tr>
+          <th className="num">#</th>
+          <th>Equipo</th>
+          <th className="num">PJ</th>
+          <th className="num">PG</th>
+          <th className="num">PE</th>
+          <th className="num">PP</th>
+          <th className="num">GF</th>
+          <th className="num">GC</th>
+          <th className="num">DG</th>
+          <th className="num">PTS</th>
+        </tr>
+      </thead>
+      <tbody>
+        {filas.map((f) => (
+          <tr key={f.equipoId}>
+            <td className="num">{f.posicion}</td>
+            <td className="nombre">{nombre(f.equipoId)}</td>
+            <td className="num">{f.pj}</td>
+            <td className="num">{f.pg}</td>
+            <td className="num">{f.pe}</td>
+            <td className="num">{f.pp}</td>
+            <td className="num">{f.gf}</td>
+            <td className="num">{f.gc}</td>
+            <td className="num">{f.dg > 0 ? '+' : ''}{f.dg}</td>
+            <td className="num pts">{f.puntos}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}

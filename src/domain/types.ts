@@ -194,9 +194,13 @@ export interface Partido {
   /**
    * Sub-torneo al que pertenece el partido.
    * En formato 'apertura-clausura': 'apertura' | 'clausura' | 'playoff-apertura' | 'playoff-clausura'.
-   * Ausente en 'zonas' y 'liga-unica'.
+   * En formato 'zonas': 'reducido' para partidos del Reducido interactivo.
+   * Ausente en partidos de liga regular.
    */
   subTorneo?: string;
+  /** Resultado de la tanda de penales (solo en empates de partidos de eliminación directa). */
+  penalesLocal?: number;
+  penalesVisitante?: number;
 }
 
 // ── Táctica del club del jugador — GDD §8 ─────────────────────────────────────
@@ -372,6 +376,14 @@ export interface ResultadoPlayoff {
   rondas: PlayoffRonda[];
 }
 
+export interface ReducidoInteractivoState {
+  competicionId: string;
+  /** Participantes en orden de semilla (mejor [0]). Relleno a potencia de 2 con '__bye__'. */
+  participantes: string[];
+  /** Número de jornada de la ronda actual (1001, 1002, …). */
+  rondaNum: number;
+}
+
 export interface SaveGame {
   version: string;
   seed: string; // para RNG determinista
@@ -406,4 +418,9 @@ export interface SaveGame {
    * Clave: equipoId. Se guardan las últimas 3 temporadas.
    */
   historialPromedios: Record<string, HistorialPromedios>;
+  /**
+   * Estado del Reducido interactivo. Presente cuando Quilmes está jugando el
+   * Reducido ronda a ronda. Se limpia al terminar (victoria o eliminación).
+   */
+  reducidoInteractivo?: ReducidoInteractivoState;
 }

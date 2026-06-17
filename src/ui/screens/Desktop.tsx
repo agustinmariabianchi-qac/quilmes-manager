@@ -56,6 +56,8 @@ export default function Desktop() {
 
   const noLeidos = save.bandejaEntrada.filter((m) => !m.leido).length;
 
+  const ri = save.reducidoInteractivo;
+
   const jornadasTotales = comp
     ? Math.max(
         ...Object.values(save.partidos)
@@ -65,6 +67,8 @@ export default function Desktop() {
       )
     : 0;
 
+  // Durante el reducido interactivo, la temporada no se considera "terminada"
+  // hasta que se hayan jugado todas las rondas (jornadaActual >= jornadasTotales).
   const temporadaTerminada = jornadasTotales > 0 && save.jornadaActual >= jornadasTotales;
   const proximaJornada = save.jornadaActual + 1;
 
@@ -89,12 +93,16 @@ export default function Desktop() {
   const nombre = (id: string) => save.equipos[id]?.nombreCorto ?? save.equipos[id]?.nombre ?? id;
 
   // ── Resultado de fin de temporada ──────────────────────────────────────────
+  const reducidoJugado = Object.values(save.partidos).some(
+    (p) => p.subTorneo === 'reducido' && p.fecha >= 1001 && p.jugado,
+  );
+
   let posicionQuilmes: number | null = null;
   let zonaResultado: 'gran-final' | 'ascenso' | 'descenso' | 'neutral' | null = null;
 
-  if (temporadaTerminada && comp) {
+  if (temporadaTerminada && comp && !reducidoJugado) {
     const partidosComp = Object.values(save.partidos).filter(
-      (p) => p.competicionId === comp.id,
+      (p) => p.competicionId === comp.id && p.fecha < 1001,
     );
     const tabla = calcularTabla(comp, partidosComp, crearRng('tabla-final'));
     const filaQ = tabla.find((f) => f.equipoId === quilmesId);
@@ -174,7 +182,9 @@ export default function Desktop() {
       </div>
 
       <div className="desktop-stats">
-        <span>JORNADA {save.jornadaActual} / {jornadasTotales}</span>
+        {ri
+          ? <span>REDUCIDO — RONDA {ri.rondaNum - 1000}</span>
+          : <span>JORNADA {save.jornadaActual} / {jornadasTotales}</span>}
         <span>PRESUPUESTO ${club?.presupuesto?.toLocaleString('es-AR') ?? '—'}</span>
         <span>REP {club?.reputacion ?? '—'}/100</span>
       </div>
@@ -194,9 +204,11 @@ export default function Desktop() {
       {!temporadaTerminada && proximoQuilmes && (
         <div className="desktop-proximo">
           <span className="label">
-            {partidoProxima
-              ? `PRÓXIMO PARTIDO — JORNADA ${proximoQuilmes.fecha}`
-              : `PRÓXIMO PARTIDO — JORNADA ${proximoQuilmes.fecha} (después del bye en J${proximaJornada})`}
+            {ri
+              ? `REDUCIDO — RONDA ${ri.rondaNum - 1000} de ${Math.ceil(Math.log2(ri.participantes.filter(p => p !== '__bye__').length))}`
+              : partidoProxima
+                ? `PRÓXIMO PARTIDO — JORNADA ${proximoQuilmes.fecha}`
+                : `PRÓXIMO PARTIDO — JORNADA ${proximoQuilmes.fecha} (después del bye en J${proximaJornada})`}
           </span>
           <span className="matchup">
             {proximoQuilmes.localId === quilmesId ? (
@@ -233,27 +245,32 @@ export default function Desktop() {
 
       {temporadaTerminada && (
         <div className="desktop-proximo">
-          {zonaResultado === 'gran-final' && (
+          {reducidoJugado && (
+            <span className="label" style={{ color: 'var(--celeste)' }}>
+              ★ REDUCIDO JUGADO — cerrá la temporada para resolver el ascenso ★
+            </span>
+          )}
+          {!reducidoJugado && zonaResultado === 'gran-final' && (
             <span className="label" style={{ color: 'var(--celeste)' }}>
               ★ ¡GRAN FINAL! Quilmes terminó 1° en su zona — al cerrar la temporada se juega la final de ascenso ★
             </span>
           )}
-          {zonaResultado === 'ascenso' && (
+          {!reducidoJugado && zonaResultado === 'ascenso' && (
             <span className="label" style={{ color: 'var(--celeste)' }}>
               ★ ¡ASCENSO DIRECTO! Quilmes terminó {posicionQuilmes}° en su zona ★
             </span>
           )}
-          {zonaResultado === 'descenso' && (
+          {!reducidoJugado && zonaResultado === 'descenso' && (
             <span className="label" style={{ color: '#e05555' }}>
               ▼ DESCENSO — Quilmes termina en zona de descenso ({posicionQuilmes}° en su zona)
             </span>
           )}
-          {zonaResultado === 'neutral' && (
+          {!reducidoJugado && zonaResultado === 'neutral' && (
             <span className="label" style={{ color: 'var(--blanco)' }}>
               ★ TEMPORADA {save.temporadaActual} FINALIZADA — Quilmes {posicionQuilmes}° en su zona
             </span>
           )}
-          {!zonaResultado && (
+          {!reducidoJugado && !zonaResultado && (
             <span className="label" style={{ color: 'var(--celeste)' }}>
               ★ TEMPORADA {save.temporadaActual} FINALIZADA ★
             </span>
@@ -269,7 +286,7 @@ export default function Desktop() {
         <button onClick={() => irA('finanzas')}>FINANZAS</button>
         <button onClick={() => irA('mercado')}>MERCADO</button>
         <button onClick={() => irA('cantera')}>CANTERA</button>
-        <button onClick={() => irA('primera')}>PRIMERA</button>
+        <button onClick={() => irA('otras-ligas')}>OTRAS LIGAS</button>
         <button className="btn-bandeja" onClick={() => irA('bandeja')}>
           BANDEJA
           {noLeidos > 0 && <span className="bandeja-badge">{noLeidos}</span>}
@@ -297,11 +314,13 @@ export default function Desktop() {
         )}
         {!temporadaTerminada && proximaJornada <= jornadasTotales && (
           <button className="btn-jugar" onClick={handleJugar}>
-            {save.jornadaActual === 0
-              ? `▶ COMENZAR TEMPORADA (JORNADA 1)`
-              : partidoProxima
-                ? `▶ JUGAR JORNADA ${proximaJornada}`
-                : `▶ SIMULAR JORNADA ${proximaJornada} (día libre)`}
+            {ri
+              ? `▶ JUGAR REDUCIDO — RONDA ${ri.rondaNum - 1000}`
+              : save.jornadaActual === 0
+                ? `▶ COMENZAR TEMPORADA (JORNADA 1)`
+                : partidoProxima
+                  ? `▶ JUGAR JORNADA ${proximaJornada}`
+                  : `▶ SIMULAR JORNADA ${proximaJornada} (día libre)`}
           </button>
         )}
         {temporadaTerminada && (

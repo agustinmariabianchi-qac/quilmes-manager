@@ -13,6 +13,7 @@ export type Pantalla =
   | 'finanzas'
   | 'cantera'
   | 'primera'
+  | 'otras-ligas'
   | 'bandeja'
   | 'scout'
   | 'campeones-historicos';
