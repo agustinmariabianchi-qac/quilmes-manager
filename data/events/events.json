@@ -78,6 +78,35 @@
             }
           }
         ]
+      },
+      {
+        "cuerpoMensaje": "COMUNICADO OFICIAL N° 4825: En pos de fomentar la competencia en igualdad de condiciones, se resuelve que esta temporada los DOS PRIMEROS de CADA ZONA ascenderán de manera DIRECTA. El Torneo Reducido queda suspendido. Firmado: Comité Ejecutivo.",
+        "efectos": [
+          { "tipo": "modConfigCompeticion", "cambioConfig": { "ascensoDirectoPorZona": 2 } }
+        ]
+      },
+      {
+        "cuerpoMensaje": "COMUNICADO OFICIAL N° 4826: Por unanimidad del Comité de Competencias, se modifica el sistema de descensos: TRES equipos descenderán según la tabla general combinada, independientemente de la zona. La resolución es irrecurrible. Firmado: Comité Ejecutivo.",
+        "efectos": [
+          {
+            "tipo": "modConfigCompeticion",
+            "cambioConfig": {
+              "nuevoSistemaDescenso": [
+                {
+                  "tipo": "tabla-anual",
+                  "cantidad": 3,
+                  "descripcion": "Los 3 últimos de la tabla combinada descienden (resolución AFA)"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "cuerpoMensaje": "COMUNICADO OFICIAL N° 4827: Con el objetivo de estimular el fútbol ofensivo, se dispone que en el Torneo Reducido los GOLES CONVERTIDOS DE VISITANTE VALDRÁN DOBLE. La medida rige a partir de la presente temporada y es irrecurrible. Firmado: Comité Ejecutivo.",
+        "efectos": [
+          { "tipo": "modConfigCompeticion", "cambioConfig": { "golVisitanteDobleReducido": true } }
+        ]
       }
     ]
   }

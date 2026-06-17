@@ -2,7 +2,7 @@
 // Funciones puras: fixture, tabla y resolución de fin de temporada.
 // Lee SIEMPRE las reglas del objeto Competicion (nunca hardcode de categoría).
 
-import type { Competicion, Equipo, Jugador, Partido, ReglaAscenso } from '../domain/types';
+import type { Competicion, Equipo, Jugador, Partido, ReglaAscenso, ValorFlag } from '../domain/types';
 import type { Rng } from './rng';
 import { simularPartido, elegirOnce, type AlineacionEquipo } from './matchEngine';
 
@@ -294,6 +294,8 @@ function enfrentamientoDirecto(
  * `participantes` son los equipoIds ordenados por ranking (mejor en [0]).
  * Se usa seeding estilo copa: seed 1 vs N, seed 2 vs N-1, etc.
  * El equipo de mayor seed es local en cada partido.
+ * Si `flags.golVisitanteDobleReducido` es true, los goles de visitante valen doble
+ * al determinar el ganador de cada cruce.
  */
 function simularReducido(
   participantes: string[],
@@ -301,6 +303,7 @@ function simularReducido(
   equipos: Record<string, Equipo>,
   jugadores: Record<string, Jugador>,
   rng: Rng,
+  flags?: Record<string, ValorFlag>,
 ): ResultadoReducido {
   const todosPartidos: Partido[] = [];
   let rondaActual = [...participantes];
@@ -330,10 +333,11 @@ function simularReducido(
         semillaAlta, semillaBaja, compId, rondaNum, equipos, jugadores, rng,
       );
       todosPartidos.push(partido);
+      const golesVisEf = partido.golesVisitante * (flags?.golVisitanteDobleReducido ? 2 : 1);
       const ganador =
-        partido.golesLocal > partido.golesVisitante
+        partido.golesLocal > golesVisEf
           ? partido.localId
-          : partido.golesVisitante > partido.golesLocal
+          : golesVisEf > partido.golesLocal
           ? partido.visitanteId
           : rng.next() < 0.5
           ? partido.localId
@@ -476,6 +480,7 @@ export function resolverFinTemporada(
     } else if (regla.tipo === 'reducido') {
       const resultado = resolverReducido(
         competicion, tabla, regla, excluidos, partidos, equipos, jugadores, rng,
+        competicion.flags,
       );
       if (resultado) {
         excluidos.add(resultado.campeon);
@@ -575,6 +580,7 @@ function resolverReducido(
   equipos: Record<string, Equipo>,
   jugadores: Record<string, Jugador>,
   rng: Rng,
+  flags?: Record<string, ValorFlag>,
 ): ResultadoReducido | null {
   const totalParticipantes = regla.participantes ?? 16;
   const participantes: string[] = [];
@@ -607,5 +613,5 @@ function resolverReducido(
 
   if (participantes.length < 2) return null;
 
-  return simularReducido(participantes, competicion.id, equipos, jugadores, rng);
+  return simularReducido(participantes, competicion.id, equipos, jugadores, rng, flags);
 }

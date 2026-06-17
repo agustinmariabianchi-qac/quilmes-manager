@@ -149,7 +149,7 @@ export function resolverFinTemporada(
   rng: Rng,
 ): ResultadoFinTemporada {
   const comp = save.competiciones[competicionId];
-  if (!comp) return { ascienden: [], descienden: [], save };
+  if (!comp) return { ascienden: [], descienden: [], finalZonas: null, save };
 
   const partidosComp = Object.values(save.partidos).filter(
     (p) => p.competicionId === competicionId,
@@ -215,6 +215,35 @@ export function resolverFinTemporada(
     finalZonas: resultado.finalZonas,
     save: { ...save, equipos: nuevosEquipos, palmares: nuevoPalmares, partidos, flags },
   };
+}
+
+// ── Cierre multi-competición ───────────────────────────────────────────────────
+
+export interface ResultadoCierre {
+  save: SaveGame;
+  /** Resultado por competición (clave = comp.id al momento del cierre). */
+  resultados: Record<string, ResultadoFinTemporada>;
+}
+
+/**
+ * Resuelve TODAS las competiciones al cierre de temporada, de menor a mayor
+ * nivel (bottom-up), de modo que los ascensos de la B se reflejen antes de
+ * resolver la A.  Función pura.
+ */
+export function resolverCierreTemporada(save: SaveGame, rng: Rng): ResultadoCierre {
+  const resultados: Record<string, ResultadoFinTemporada> = {};
+
+  // Mayor nivel numérico = categoría inferior → procesar primero
+  const comps = Object.values(save.competiciones).sort((a, b) => b.nivel - a.nivel);
+
+  let saveActual = save;
+  for (const comp of comps) {
+    const resultado = resolverFinTemporada(saveActual, comp.id, rng);
+    resultados[comp.id] = resultado;
+    saveActual = resultado.save;
+  }
+
+  return { save: saveActual, resultados };
 }
 
 // ── Plantel procedural para equipos que ascienden desde el pool B/Federal ────

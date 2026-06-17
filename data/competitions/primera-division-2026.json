@@ -30,7 +30,14 @@
     "puntosVictoria": 3,
     "puntosEmpate": 1,
     "ascensos": [],
-    "descensos": [],
+    "descensos": [
+      {
+        "tipo": "directo",
+        "cantidad": 2,
+        "descripcion": "Los 2 peores de la tabla combinada descienden a la Primera Nacional"
+      }
+    ],
     "criteriosDesempate": ["puntos", "dif-gol", "goles-favor"]
-  }
+  },
+  "descenderA": "primera-nacional-2027"
 }

@@ -205,6 +205,78 @@ describe('aplicarEfecto', () => {
     expect(nuevo.competiciones['test-comp-2026'].cantidadEquipos).toBe(6);
   });
 
+  it('modConfigCompeticion nuevoCriterioDesempate reemplaza los criterios', () => {
+    const save = crearSaveBase();
+    const nuevo = aplicarEfecto(save, {
+      tipo: 'modConfigCompeticion',
+      cambioConfig: { nuevoCriterioDesempate: ['puntos', 'goles-favor', 'sorteo'] },
+    });
+    expect(nuevo.competiciones['test-comp-2026'].reglas.criteriosDesempate).toEqual([
+      'puntos', 'goles-favor', 'sorteo',
+    ]);
+  });
+
+  it('modConfigCompeticion ascensoDirectoPorZona reescribe reglas.ascensos con un solo directo', () => {
+    const save = crearSaveBase();
+    // liga-unica: nZonas = 1 → cantidad total = 2 × 1 = 2
+    const nuevo = aplicarEfecto(save, {
+      tipo: 'modConfigCompeticion',
+      cambioConfig: { ascensoDirectoPorZona: 2 },
+    });
+    const ascensos = nuevo.competiciones['test-comp-2026'].reglas.ascensos;
+    expect(ascensos).toHaveLength(1);
+    expect(ascensos[0].tipo).toBe('directo');
+    expect(ascensos[0].cantidad).toBe(2);
+    // El original no se mutó
+    expect(save.competiciones['test-comp-2026'].reglas.ascensos).toHaveLength(2);
+  });
+
+  it('modConfigCompeticion ascensoDirectoPorZona multiplica por zonas cuando hay zonaEquipos', () => {
+    const comp = crearCompeticion();
+    const compZonas: Competicion = {
+      ...comp,
+      formato: 'zonas',
+      zonaEquipos: [['quilmes', 'r1'], ['r2', 'r3']],
+    };
+    const save: SaveGame = {
+      ...crearSaveBase(),
+      competiciones: { [compZonas.id]: compZonas },
+    };
+    const nuevo = aplicarEfecto(save, {
+      tipo: 'modConfigCompeticion',
+      cambioConfig: { ascensoDirectoPorZona: 2 },
+    });
+    // 2 zonas × 2 = 4 ascensos directos
+    expect(nuevo.competiciones['test-comp-2026'].reglas.ascensos[0].cantidad).toBe(4);
+  });
+
+  it('modConfigCompeticion nuevoSistemaDescenso reemplaza reglas.descensos', () => {
+    const save = crearSaveBase();
+    const nuevoDescenso = [
+      { tipo: 'tabla-anual' as const, cantidad: 3, descripcion: 'Tres bajan (AFA)' },
+    ];
+    const nuevo = aplicarEfecto(save, {
+      tipo: 'modConfigCompeticion',
+      cambioConfig: { nuevoSistemaDescenso: nuevoDescenso },
+    });
+    const descensos = nuevo.competiciones['test-comp-2026'].reglas.descensos;
+    expect(descensos).toHaveLength(1);
+    expect(descensos[0].cantidad).toBe(3);
+    // El original no se mutó
+    expect(save.competiciones['test-comp-2026'].reglas.descensos).toHaveLength(1);
+  });
+
+  it('modConfigCompeticion golVisitanteDobleReducido setea comp.flags', () => {
+    const save = crearSaveBase();
+    const nuevo = aplicarEfecto(save, {
+      tipo: 'modConfigCompeticion',
+      cambioConfig: { golVisitanteDobleReducido: true },
+    });
+    expect(nuevo.competiciones['test-comp-2026'].flags?.golVisitanteDobleReducido).toBe(true);
+    // El save original no tiene ese flag
+    expect(save.competiciones['test-comp-2026'].flags).toBeUndefined();
+  });
+
   it('mostrarMensaje agrega un mensaje resuelto a la bandeja', () => {
     const save = crearSaveBase();
     const nuevo = aplicarEfecto(save, {

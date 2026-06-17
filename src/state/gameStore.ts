@@ -30,7 +30,7 @@ import { procesarTransferencia as _procesarTransferencia } from '../engine/trans
 import { avanzarSemana } from '../engine/trainingEngine';
 import { procesarFatiga, procesarLesiones, recuperarJugadores } from '../engine/injuryEngine';
 import {
-  resolverFinTemporada as resolverFinTemporadaSeason,
+  resolverCierreTemporada,
   avanzarTemporada,
 } from '../engine/seasonEngine';
 import {
@@ -813,15 +813,16 @@ export const useGameStore = create<GameState>((set, get) => ({
     set((state) => {
       if (!state.save) return state;
       const save = state.save;
-      const comp = Object.values(save.competiciones)[0];
-      if (!comp) return state;
+      if (Object.keys(save.competiciones).length === 0) return state;
 
       const rngCerrar = crearRng(`${save.seed}:cerrar:${save.temporadaActual}`);
-      const { save: saveResuelto, ascienden, finalZonas } = resolverFinTemporadaSeason(
-        save,
-        comp.id,
-        rngCerrar,
-      );
+      const { save: saveResuelto, resultados } = resolverCierreTemporada(save, rngCerrar);
+
+      // Extraer resultado de la competición del jugador (para flags y mensajes)
+      const quilmesCompId = save.equipos[save.clubJugador]?.categoriaActual ?? '';
+      const resultadoQuilmes = resultados[quilmesCompId];
+      const ascienden = resultadoQuilmes?.ascienden ?? [];
+      const finalZonas = resultadoQuilmes?.finalZonas ?? null;
 
       // ── Flags de eventos al cierre de temporada (GDD §9.2) ─────────────────
       const quilmesId = save.clubJugador;

@@ -158,6 +158,7 @@ export function aplicarEfecto(save: SaveGame, efecto: EfectoEvento): SaveGame {
 
       let reglas: ReglasCompeticion = { ...comp.reglas };
       let cantidadEquipos = comp.cantidadEquipos;
+      let compFlags = { ...(comp.flags ?? {}) };
 
       if (cambio.suspenderDescensos) {
         reglas = { ...reglas, descensos: [] };
@@ -176,12 +177,31 @@ export function aplicarEfecto(save: SaveGame, efecto: EfectoEvento): SaveGame {
       if (cambio.ampliarCategoria) {
         cantidadEquipos += cambio.ampliarCategoria;
       }
+      if (cambio.ascensoDirectoPorZona !== undefined) {
+        const nZonas = comp.zonaEquipos?.length ?? 1;
+        reglas = {
+          ...reglas,
+          ascensos: [
+            {
+              tipo: 'directo',
+              cantidad: cambio.ascensoDirectoPorZona * nZonas,
+              descripcion: `${cambio.ascensoDirectoPorZona} ascenso(s) directo(s) por zona (AFA)`,
+            },
+          ],
+        };
+      }
+      if (cambio.nuevoSistemaDescenso) {
+        reglas = { ...reglas, descensos: cambio.nuevoSistemaDescenso };
+      }
+      if (cambio.golVisitanteDobleReducido) {
+        compFlags = { ...compFlags, golVisitanteDobleReducido: true };
+      }
 
       return {
         ...save,
         competiciones: {
           ...save.competiciones,
-          [compId]: { ...comp, reglas, cantidadEquipos },
+          [compId]: { ...comp, reglas, cantidadEquipos, flags: compFlags },
         },
       };
     }

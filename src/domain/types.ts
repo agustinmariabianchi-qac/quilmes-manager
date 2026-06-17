@@ -131,6 +131,8 @@ export interface Competicion {
   // ascenso/descenso entre categorías
   ascenderA?: string; // id de la categoría superior
   descenderA?: string; // id de la categoría inferior
+  /** Flags de modificadores en caliente (ej: golVisitanteDobleReducido). Seteados por eventos AFA. */
+  flags?: Record<string, ValorFlag>;
 }
 
 export type TipoEventoPartido = 'gol' | 'amarilla' | 'roja' | 'lesion' | 'cambio' | 'ocasion';
@@ -254,6 +256,12 @@ export interface CambioConfigCompeticion {
   ampliarCategoria?: number;
   /** Reemplaza los criterios de desempate. */
   nuevoCriterioDesempate?: CriterioDesempate[];
+  /** Los N primeros de cada zona ascienden directo; reemplaza todas las reglas de ascenso. */
+  ascensoDirectoPorZona?: number;
+  /** Reemplaza completamente las reglas de descenso. */
+  nuevoSistemaDescenso?: ReglaDescenso[];
+  /** En el Reducido, los goles de visitante valen doble (se guarda en Competicion.flags). */
+  golVisitanteDobleReducido?: boolean;
 }
 
 export interface EfectoEvento {

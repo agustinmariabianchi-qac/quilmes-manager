@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { crearRng } from '../src/engine/rng';
 import {
   resolverFinTemporada,
+  resolverCierreTemporada,
   avanzarTemporada,
   quilmesPerdioFinalReducido,
 } from '../src/engine/seasonEngine';
@@ -474,5 +475,188 @@ describe('quilmesPerdioFinalReducido', () => {
     const save = crearSaveConTemporadaJugada();
     const { save: nuevoSave } = resolverFinTemporada(save, 'test-comp-2026', crearRng('fp-test'));
     expect(nuevoSave.flags.finalesPerdidas).toBeUndefined();
+  });
+});
+
+// ── Tests: resolverCierreTemporada — rollover entre categorías ─────────────────
+
+/**
+ * Save sintético con DOS competiciones:
+ *   - 'nac-2026'  (nivel 2, Liga B): 4 equipos — quilmes gana, b4 pierde
+ *   - 'pd-2026'   (nivel 1, Liga A): 4 equipos — a1 gana, a4 pierde
+ *
+ * nac-2026.ascenderA = 'pd-2027'   → quilmes.categoriaActual = 'pd-2027' al ascender
+ * pd-2026.descenderA = 'nac-2027'  → a4.categoriaActual = 'nac-2027' al descender
+ *
+ * Los partidos están fijados manualmente para garantizar posiciones.
+ */
+function crearSaveDosCompeticiones(): SaveGame {
+  function equipoSintetico(id: string, categoria: string): Equipo {
+    return {
+      id,
+      nombre: id,
+      nombreCorto: id,
+      estadio: 'Test',
+      colores: { primario: '#000', secundario: '#fff' },
+      jugadores: FORMACION.map((_, i) => `${id}-j${i}`),
+      presupuesto: 500_000,
+      reputacion: 50,
+      hinchada: 50,
+      categoriaActual: categoria,
+      esControladoPorJugador: id === 'quilmes',
+    };
+  }
+
+  const nacIds = ['quilmes', 'nb', 'nc', 'nd'];
+  const pdIds = ['a1', 'a2', 'a3', 'a4'];
+
+  const equipos: Record<string, Equipo> = {};
+  const jugadores: Record<string, Jugador> = {};
+
+  for (const id of nacIds) {
+    equipos[id] = equipoSintetico(id, 'nac-2026');
+    for (let i = 0; i < FORMACION.length; i++) {
+      const j = jugadorSintetico(`${id}-j${i}`, FORMACION[i], 65, i + 1);
+      jugadores[j.id] = j;
+    }
+  }
+  for (const id of pdIds) {
+    equipos[id] = equipoSintetico(id, 'pd-2026');
+    for (let i = 0; i < FORMACION.length; i++) {
+      const j = jugadorSintetico(`${id}-j${i}`, FORMACION[i], 70, i + 1);
+      jugadores[j.id] = j;
+    }
+  }
+
+  const nacComp: Competicion = {
+    id: 'nac-2026',
+    nombre: 'Liga B',
+    temporada: 2026,
+    nivel: 2,
+    formato: 'liga-unica',
+    cantidadEquipos: 4,
+    equipos: nacIds,
+    ascenderA: 'pd-2027',
+    descenderA: 'c-2027',
+    reglas: {
+      puntosVictoria: 3,
+      puntosEmpate: 1,
+      ascensos: [{ tipo: 'directo', cantidad: 1, descripcion: 'Campeón asciende' }],
+      descensos: [{ tipo: 'directo', cantidad: 1, descripcion: 'Último desciende' }],
+      criteriosDesempate: ['puntos', 'dif-gol'],
+    },
+  };
+
+  const pdComp: Competicion = {
+    id: 'pd-2026',
+    nombre: 'Liga A',
+    temporada: 2026,
+    nivel: 1,
+    formato: 'liga-unica',
+    cantidadEquipos: 4,
+    equipos: pdIds,
+    descenderA: 'nac-2027',
+    reglas: {
+      puntosVictoria: 3,
+      puntosEmpate: 1,
+      ascensos: [],
+      descensos: [{ tipo: 'directo', cantidad: 1, descripcion: 'Último desciende' }],
+      criteriosDesempate: ['puntos', 'dif-gol'],
+    },
+  };
+
+  // Partidos Liga B: quilmes gana todo (18pts), nd pierde todo (0pts)
+  const nacPartidos: Record<string, Partido> = {};
+  const nacP = [
+    partidoJugado('n01', 'quilmes', 'nb', 3, 0, 1),
+    partidoJugado('n02', 'nc', 'nd', 1, 0, 1),
+    partidoJugado('n03', 'quilmes', 'nc', 3, 0, 2),
+    partidoJugado('n04', 'nb', 'nd', 2, 0, 2),
+    partidoJugado('n05', 'quilmes', 'nd', 3, 0, 3),
+    partidoJugado('n06', 'nb', 'nc', 1, 1, 3),
+    partidoJugado('n07', 'nb', 'quilmes', 0, 3, 4),
+    partidoJugado('n08', 'nd', 'nc', 0, 2, 4),
+    partidoJugado('n09', 'nc', 'quilmes', 0, 3, 5),
+    partidoJugado('n10', 'nd', 'nb', 0, 2, 5),
+    partidoJugado('n11', 'nd', 'quilmes', 0, 3, 6),
+    partidoJugado('n12', 'nc', 'nb', 0, 1, 6),
+  ];
+  for (const p of nacP) nacPartidos[p.id] = { ...p, competicionId: 'nac-2026' };
+
+  // Partidos Liga A: a1 gana todo (18pts), a4 pierde todo (0pts)
+  const pdPartidos: Record<string, Partido> = {};
+  const pdP = [
+    partidoJugado('d01', 'a1', 'a2', 3, 0, 1),
+    partidoJugado('d02', 'a3', 'a4', 1, 0, 1),
+    partidoJugado('d03', 'a1', 'a3', 3, 0, 2),
+    partidoJugado('d04', 'a2', 'a4', 2, 0, 2),
+    partidoJugado('d05', 'a1', 'a4', 3, 0, 3),
+    partidoJugado('d06', 'a2', 'a3', 1, 1, 3),
+    partidoJugado('d07', 'a2', 'a1', 0, 3, 4),
+    partidoJugado('d08', 'a4', 'a3', 0, 2, 4),
+    partidoJugado('d09', 'a3', 'a1', 0, 3, 5),
+    partidoJugado('d10', 'a4', 'a2', 0, 2, 5),
+    partidoJugado('d11', 'a4', 'a1', 0, 3, 6),
+    partidoJugado('d12', 'a3', 'a2', 0, 1, 6),
+  ];
+  for (const p of pdP) pdPartidos[p.id] = { ...p, competicionId: 'pd-2026' };
+
+  return {
+    version: '0.1.0',
+    seed: 'rollover-seed',
+    fechaCreacion: '2026-01-01T00:00:00.000Z',
+    temporadaActual: 2026,
+    jornadaActual: 6,
+    equipos,
+    jugadores,
+    competiciones: { [nacComp.id]: nacComp, [pdComp.id]: pdComp },
+    partidos: { ...nacPartidos, ...pdPartidos },
+    clubJugador: 'quilmes',
+    flags: {},
+    bandejaEntrada: [],
+    palmares: [],
+  };
+}
+
+describe('resolverCierreTemporada — rollover Primera↔Nacional', () => {
+  it('el ascendido de la Liga B pasa a categoriaActual de la Liga A (ascenderA)', () => {
+    const save = crearSaveDosCompeticiones();
+    const { save: nuevo } = resolverCierreTemporada(save, crearRng('rollover-1'));
+    // quilmes ganó nac-2026 → categoriaActual = nacComp.ascenderA = 'pd-2027'
+    expect(nuevo.equipos['quilmes'].categoriaActual).toBe('pd-2027');
+  });
+
+  it('el descendido de la Liga A pasa a categoriaActual de la Liga B (descenderA)', () => {
+    const save = crearSaveDosCompeticiones();
+    const { save: nuevo } = resolverCierreTemporada(save, crearRng('rollover-2'));
+    // a4 perdió pd-2026 → categoriaActual = pdComp.descenderA = 'nac-2027'
+    expect(nuevo.equipos['a4'].categoriaActual).toBe('nac-2027');
+  });
+
+  it('los resultados de ambas competiciones están presentes en resultados', () => {
+    const save = crearSaveDosCompeticiones();
+    const { resultados } = resolverCierreTemporada(save, crearRng('rollover-3'));
+    expect(resultados['nac-2026']).toBeDefined();
+    expect(resultados['pd-2026']).toBeDefined();
+    expect(resultados['nac-2026'].ascienden).toContain('quilmes');
+    expect(resultados['pd-2026'].descienden).toContain('a4');
+  });
+
+  it('avanzarTemporada incluye al ascendido en el fixture de la Liga A', () => {
+    const save = crearSaveDosCompeticiones();
+    const { save: cerrado } = resolverCierreTemporada(save, crearRng('rollover-4'));
+    const avanzado = avanzarTemporada(cerrado, crearRng('rollover-4-av'));
+    // Liga A nueva = 'pd-2027'
+    const pdNueva = avanzado.competiciones['pd-2027'];
+    expect(pdNueva).toBeDefined();
+    expect(pdNueva!.equipos).toContain('quilmes');
+  });
+
+  it('determinismo: misma seed → mismo rollover', () => {
+    const save = crearSaveDosCompeticiones();
+    const { save: n1 } = resolverCierreTemporada(save, crearRng('rollover-det'));
+    const { save: n2 } = resolverCierreTemporada(save, crearRng('rollover-det'));
+    expect(n1.equipos['quilmes'].categoriaActual).toBe(n2.equipos['quilmes'].categoriaActual);
+    expect(n1.equipos['a4'].categoriaActual).toBe(n2.equipos['a4'].categoriaActual);
   });
 });
