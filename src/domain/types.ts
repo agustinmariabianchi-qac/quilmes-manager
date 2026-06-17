@@ -359,6 +359,19 @@ export interface DispararEvento {
   efectosInmediatos: EfectoEvento[];
 }
 
+export interface PlayoffRonda {
+  nombre: string;
+  partidos: Partido[];
+  ganadores: string[];
+}
+
+export interface ResultadoPlayoff {
+  campeon: string;
+  subcampeon: string;
+  partidos: Partido[];
+  rondas: PlayoffRonda[];
+}
+
 export interface SaveGame {
   version: string;
   seed: string; // para RNG determinista

@@ -2,7 +2,7 @@
 // Funciones puras: fixture, tabla y resolución de fin de temporada.
 // Lee SIEMPRE las reglas del objeto Competicion (nunca hardcode de categoría).
 
-import type { Competicion, Equipo, Jugador, Partido, ReglaAscenso, ValorFlag } from '../domain/types';
+import type { Competicion, Equipo, HistorialPromedios, Jugador, Partido, PlayoffRonda, ReglaAscenso, ResultadoPlayoff, ValorFlag } from '../domain/types';
 import type { Rng } from './rng';
 
 /** Fisher-Yates shuffle — devuelve una copia, no muta el original. */
@@ -659,6 +659,201 @@ function resolverAscensoDirecto(
   }
 
   return directos;
+}
+
+// ── Playoff LPF ──────────────────────────────────────────────────────────────
+
+function nombreRondaPlayoff(totalEquipos: number): string {
+  if (totalEquipos <= 2) return 'Final';
+  if (totalEquipos <= 4) return 'Semifinales';
+  if (totalEquipos <= 8) return 'Cuartos de final';
+  return 'Octavos de final';
+}
+
+function simularPartidoPlayoff(
+  localId: string,
+  visitanteId: string,
+  compId: string,
+  fecha: number,
+  equipos: Record<string, Equipo>,
+  jugadores: Record<string, Jugador>,
+  rng: Rng,
+  subTorneo: string,
+): Partido {
+  const p = simularPartidoReducido(localId, visitanteId, compId, fecha, equipos, jugadores, rng);
+  return { ...p, subTorneo };
+}
+
+/**
+ * Simula el playoff de un torneo Apertura o Clausura (LPF).
+ *
+ * Toma los mejores `playoffPorZona` equipos de cada zona (según la tabla del
+ * sub-torneo recibido), los empareja en cross-bracket (1°A vs N°B, 1°B vs N°A,
+ * 2°A vs (N-1)°B, etc.) y corre la eliminatoria en partido único.
+ * El mejor clasificado es local en todas las rondas excepto la final (campo neutro).
+ *
+ * Las jornadas empiezan en el offset 1001 (Apertura) o 2001 (Clausura), según
+ * el caller, avanzando 1 por cada ronda.
+ */
+export function resolverPlayoffLPF(
+  competicion: Competicion,
+  partidos: Partido[],
+  equipos: Record<string, Equipo>,
+  jugadores: Record<string, Jugador>,
+  rng: Rng,
+  subTorneo: 'playoff-apertura' | 'playoff-clausura',
+): ResultadoPlayoff {
+  const N = competicion.configAperturaClausura?.playoffPorZona ?? 8;
+  const tabla = calcularTabla(competicion, partidos, rng);
+
+  const zonaA = tabla
+    .filter((f) => f.zona === 0)
+    .sort((a, b) => a.posicion - b.posicion)
+    .slice(0, N)
+    .map((f) => f.equipoId);
+
+  const zonaB = tabla
+    .filter((f) => f.zona === 1)
+    .sort((a, b) => a.posicion - b.posicion)
+    .slice(0, N)
+    .map((f) => f.equipoId);
+
+  // Cross-bracket: [A[k] vs B[N-1-k], B[k] vs A[N-1-k]] para k = 0..N/2-1
+  const primerRonda: [string, string][] = [];
+  for (let k = 0; k < Math.floor(N / 2); k++) {
+    if (zonaA[k] && zonaB[N - 1 - k]) primerRonda.push([zonaA[k], zonaB[N - 1 - k]]);
+    if (zonaB[k] && zonaA[N - 1 - k]) primerRonda.push([zonaB[k], zonaA[N - 1 - k]]);
+  }
+  // Caso N impar o N=2 sin cubrir el último par
+  if (N % 2 !== 0) {
+    const mid = Math.floor(N / 2);
+    if (zonaA[mid] && zonaB[mid]) primerRonda.push([zonaA[mid], zonaB[mid]]);
+  }
+
+  const todosPartidos: Partido[] = [];
+  const todasRondas: PlayoffRonda[] = [];
+  let rondaActual = primerRonda;
+  let jornadaOffset = subTorneo === 'playoff-apertura' ? 1001 : 2001;
+
+  while (rondaActual.length >= 1) {
+    const esLaFinal = rondaActual.length === 1;
+    const nombre = nombreRondaPlayoff(rondaActual.length * 2);
+    const partidosRonda: Partido[] = [];
+    const ganadores: string[] = [];
+
+    for (const [localId, visitanteId] of rondaActual) {
+      const partido = simularPartidoPlayoff(
+        localId, visitanteId, competicion.id, jornadaOffset,
+        equipos, jugadores, rng, subTorneo,
+      );
+      partidosRonda.push(partido);
+      todosPartidos.push(partido);
+
+      const ganador =
+        partido.golesLocal > partido.golesVisitante ? localId :
+        partido.golesVisitante > partido.golesLocal ? visitanteId :
+        rng.next() < 0.5 ? localId : visitanteId;
+      ganadores.push(ganador);
+    }
+
+    todasRondas.push({ nombre, partidos: partidosRonda, ganadores });
+    if (esLaFinal) break;
+
+    // Siguiente ronda: pares consecutivos de ganadores
+    const sigRonda: [string, string][] = [];
+    for (let i = 0; i + 1 < ganadores.length; i += 2) {
+      sigRonda.push([ganadores[i], ganadores[i + 1]]);
+    }
+    rondaActual = sigRonda;
+    jornadaOffset++;
+  }
+
+  const finalRonda = todasRondas[todasRondas.length - 1];
+  const campeon = finalRonda.ganadores[0];
+  const finalPartido = finalRonda.partidos[0];
+  const subcampeon = finalPartido.localId === campeon
+    ? finalPartido.visitanteId
+    : finalPartido.localId;
+
+  return { campeon, subcampeon, partidos: todosPartidos, rondas: todasRondas };
+}
+
+/**
+ * Tabla anual combinada del formato apertura-clausura.
+ * Solo cuenta partidos con subTorneo 'apertura' o 'clausura' (sin playoffs).
+ * Combina ambas zonas en un ranking único.
+ */
+export function calcularTablaAnualLPF(
+  competicion: Competicion,
+  partidos: Partido[],
+  rng?: Rng,
+): FilaTabla[] {
+  const partidosZona = partidos.filter(
+    (p) => p.subTorneo === 'apertura' || p.subTorneo === 'clausura',
+  );
+  const tabla = calcularTabla(competicion, partidosZona, rng);
+  return tablaAnual(tabla);
+}
+
+/**
+ * Tabla de promedios (LPF): promedio de puntos por partido acumulado en las
+ * últimas N temporadas (por defecto 3), incluyendo la actual.
+ *
+ * Solo cuenta partidos de fase de zonas ('apertura' | 'clausura').
+ * El campo `puntos` de cada FilaTabla devuelve el promedio × 100 (entero)
+ * para poder ordenar sin floats. El último de esta tabla es candidato al descenso.
+ */
+export function calcularTablaPromedios(
+  competicion: Competicion,
+  partidosActuales: Partido[],
+  historialPromedios: Record<string, HistorialPromedios>,
+  rng?: Rng,
+): FilaTabla[] {
+  const regla = competicion.reglas.descensos.find((d) => d.tipo === 'promedios');
+  const N = regla?.temporadasAcumular ?? 3;
+
+  const partidosZona = partidosActuales.filter(
+    (p) => p.subTorneo === 'apertura' || p.subTorneo === 'clausura',
+  );
+  const tablaActual = calcularTabla(competicion, partidosZona, rng);
+
+  // Mapa equipoId → stats de la temporada actual
+  const statsActuales = new Map<string, { pts: number; pj: number }>();
+  for (const fila of tablaActual) {
+    const prev = statsActuales.get(fila.equipoId);
+    if (!prev) {
+      statsActuales.set(fila.equipoId, { pts: fila.puntos, pj: fila.pj });
+    } else {
+      prev.pts += fila.puntos;
+      prev.pj += fila.pj;
+    }
+  }
+
+  const resultado: FilaTabla[] = [];
+  for (const equipoId of competicion.equipos) {
+    const historico = historialPromedios[equipoId];
+    // Últimas N-1 temporadas del historial
+    const temporadasHist = (historico?.temporadas ?? []).slice(-(N - 1));
+    const ptsHist = temporadasHist.reduce((s, t) => s + t.puntosZonas, 0);
+    const pjHist = temporadasHist.reduce((s, t) => s + t.pjZonas, 0);
+
+    const actual = statsActuales.get(equipoId) ?? { pts: 0, pj: 0 };
+    const ptsTotal = ptsHist + actual.pts;
+    const pjTotal = pjHist + actual.pj;
+    const promedio100 = pjTotal > 0 ? Math.round((ptsTotal / pjTotal) * 100) : 0;
+
+    // Tomar la fila de la tabla actual como base y reemplazar puntos por el promedio
+    const filaBase = tablaActual.find((f) => f.equipoId === equipoId) ?? {
+      equipoId,
+      zona: competicion.zonaEquipos?.findIndex((z) => z.includes(equipoId)) ?? -1,
+      puntos: 0, pj: actual.pj, pg: 0, pe: 0, pp: 0, gf: 0, gc: 0, dg: 0, posicion: 0,
+    };
+    resultado.push({ ...filaBase, puntos: promedio100 });
+  }
+
+  resultado.sort((a, b) => b.puntos - a.puntos || b.dg - a.dg || b.gf - a.gf);
+  resultado.forEach((f, i) => { f.posicion = i + 1; });
+  return resultado;
 }
 
 function resolverReducido(

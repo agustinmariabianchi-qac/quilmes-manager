@@ -3,12 +3,15 @@
 // temporada. Llama al matchEngine para cada partido; no tiene lógica propia
 // de reglas (eso es del tournamentEngine y la config).
 
-import type { Competicion, Equipo, Jugador, Partido, Posicion, SaveGame } from '../domain/types';
+import type { CampeonHistorico, Competicion, Equipo, Jugador, Partido, Posicion, ResultadoPlayoff, SaveGame, TemporadaPromedios } from '../domain/types';
 import { crearRng, type Rng } from './rng';
 import { simularPartido, elegirOnce, type AlineacionEquipo } from './matchEngine';
 import {
   resolverFinTemporada as resolverFinTemporadaTorneo,
   generarFixture,
+  resolverPlayoffLPF,
+  calcularTablaAnualLPF,
+  calcularTablaPromedios,
   type ResultadoReducido,
   type ResultadoFinalZonas,
 } from './tournamentEngine';
@@ -119,6 +122,177 @@ export interface ResultadoFinTemporada {
   save: SaveGame;
 }
 
+// ── Formato apertura-clausura (LPF) ──────────────────────────────────────────
+
+export interface ResultadoFinTemporadaLPF {
+  ascienden: string[];
+  descienden: string[];
+  campeonApertura: string;
+  campeonClausura: string;
+  campeonLiga: string;
+  playoffApertura: ResultadoPlayoff;
+  playoffClausura: ResultadoPlayoff;
+  save: SaveGame;
+}
+
+/**
+ * Resuelve el cierre de temporada para el formato 'apertura-clausura' (LPF).
+ *
+ * Pasos:
+ *  a. Playoff Apertura → campeonApertura
+ *  b. Playoff Clausura → campeonClausura
+ *  c. Tabla anual combinada (zonas, sin playoffs) → campeonLiga (1°) y descenso directo
+ *  d. Tabla de promedios → descenso por promedios
+ *  e. Registra campeonesHistoricos (apertura, clausura, liga)
+ *  f. Actualiza historialPromedios con la temporada actual
+ *  g. Añade partidos de playoff al save
+ *  h. Actualiza categoriaActual de los que descienden/ascienden
+ *
+ * Función pura: no muta el save recibido.
+ */
+export function resolverFinTemporadaLPF(
+  save: SaveGame,
+  competicionId: string,
+  rng: Rng,
+): ResultadoFinTemporadaLPF {
+  const comp = save.competiciones[competicionId];
+  if (!comp) {
+    return {
+      ascienden: [], descienden: [],
+      campeonApertura: '', campeonClausura: '', campeonLiga: '',
+      playoffApertura: { campeon: '', subcampeon: '', partidos: [], rondas: [] },
+      playoffClausura: { campeon: '', subcampeon: '', partidos: [], rondas: [] },
+      save,
+    };
+  }
+
+  const todos = Object.values(save.partidos).filter((p) => p.competicionId === competicionId);
+
+  // a. Playoff Apertura
+  const partidosApertura = todos.filter((p) => p.subTorneo === 'apertura');
+  const playoffApertura = resolverPlayoffLPF(
+    comp, partidosApertura, save.equipos, save.jugadores, rng, 'playoff-apertura',
+  );
+  const campeonApertura = playoffApertura.campeon;
+
+  // b. Playoff Clausura
+  const partidosClausura = todos.filter((p) => p.subTorneo === 'clausura');
+  const playoffClausura = resolverPlayoffLPF(
+    comp, partidosClausura, save.equipos, save.jugadores, rng, 'playoff-clausura',
+  );
+  const campeonClausura = playoffClausura.campeon;
+
+  // c. Tabla anual combinada
+  const tablaAnual = calcularTablaAnualLPF(comp, todos, rng);
+  const campeonLiga = tablaAnual[0]?.equipoId ?? '';
+
+  // d. Tabla de promedios
+  const tablaPromedios = calcularTablaPromedios(comp, todos, save.historialPromedios, rng);
+
+  // e-f. Ascensos y descensos
+  const ascienden: string[] = [];
+  const descienden: string[] = [];
+
+  for (const regla of comp.reglas.ascensos) {
+    if (regla.tipo === 'directo') {
+      const candidatos = tablaAnual.filter((f) => !ascienden.includes(f.equipoId));
+      ascienden.push(...candidatos.slice(0, regla.cantidad).map((f) => f.equipoId));
+    }
+  }
+
+  const yaDescienden = new Set<string>();
+  for (const regla of comp.reglas.descensos) {
+    if (regla.tipo === 'directo' || regla.tipo === 'tabla-anual') {
+      const candidatos = tablaAnual.filter((f) => !yaDescienden.has(f.equipoId));
+      candidatos.slice(-regla.cantidad).forEach((f) => {
+        yaDescienden.add(f.equipoId);
+        descienden.push(f.equipoId);
+      });
+    } else if (regla.tipo === 'promedios') {
+      const candidatos = tablaPromedios.filter((f) => !yaDescienden.has(f.equipoId));
+      candidatos.slice(-regla.cantidad).forEach((f) => {
+        yaDescienden.add(f.equipoId);
+        descienden.push(f.equipoId);
+      });
+    }
+  }
+
+  // g. Registrar campeonesHistoricos
+  const reglaPromedios = comp.reglas.descensos.find((d) => d.tipo === 'promedios');
+  const nTemporadas = reglaPromedios?.temporadasAcumular ?? 3;
+
+  const nuevosCampeones: CampeonHistorico[] = [
+    ...(save.campeonesHistoricos ?? []),
+    { temporada: save.temporadaActual, competicionId: comp.id, competicionNombre: comp.nombre, equipoId: campeonApertura, tipo: 'apertura' },
+    { temporada: save.temporadaActual, competicionId: comp.id, competicionNombre: comp.nombre, equipoId: campeonClausura, tipo: 'clausura' },
+    { temporada: save.temporadaActual, competicionId: comp.id, competicionNombre: comp.nombre, equipoId: campeonLiga, tipo: 'liga' },
+  ];
+
+  // h. Actualizar historialPromedios (usa tabla anual para pts/pj de zonas)
+  const nuevoHistorial = { ...(save.historialPromedios ?? {}) };
+  for (const fila of tablaAnual) {
+    const temporadaNueva: TemporadaPromedios = {
+      temporada: save.temporadaActual,
+      puntosZonas: fila.puntos,
+      pjZonas: fila.pj,
+    };
+    const histExistente = nuevoHistorial[fila.equipoId]?.temporadas ?? [];
+    nuevoHistorial[fila.equipoId] = {
+      temporadas: [...histExistente, temporadaNueva].slice(-nTemporadas),
+    };
+  }
+
+  // i. Añadir partidos de playoff al save
+  const nuevosPartidos = { ...save.partidos };
+  for (const p of [...playoffApertura.partidos, ...playoffClausura.partidos]) {
+    nuevosPartidos[p.id] = p;
+  }
+
+  // j. Actualizar categoriaActual
+  const nuevosEquipos = { ...save.equipos };
+  for (const id of ascienden) {
+    if (nuevosEquipos[id]) {
+      nuevosEquipos[id] = { ...nuevosEquipos[id], categoriaActual: comp.ascenderA ?? comp.id };
+    }
+  }
+  for (const id of descienden) {
+    if (nuevosEquipos[id]) {
+      nuevosEquipos[id] = { ...nuevosEquipos[id], categoriaActual: comp.descenderA ?? comp.id };
+    }
+  }
+
+  // Palmares del club del jugador
+  const quilmesId = save.clubJugador;
+  const nuevoPalmares = [...save.palmares];
+  if (campeonLiga === quilmesId) {
+    nuevoPalmares.push({ temporada: save.temporadaActual, logro: `Campeón de Liga (${save.temporadaActual})` });
+  }
+  if (campeonApertura === quilmesId) {
+    nuevoPalmares.push({ temporada: save.temporadaActual, logro: `Campeón Torneo Apertura (${save.temporadaActual})` });
+  }
+  if (campeonClausura === quilmesId) {
+    nuevoPalmares.push({ temporada: save.temporadaActual, logro: `Campeón Torneo Clausura (${save.temporadaActual})` });
+  }
+
+  return {
+    ascienden,
+    descienden,
+    campeonApertura,
+    campeonClausura,
+    campeonLiga,
+    playoffApertura,
+    playoffClausura,
+    save: {
+      ...save,
+      equipos: nuevosEquipos,
+      partidos: nuevosPartidos,
+      campeonesHistoricos: nuevosCampeones,
+      historialPromedios: nuevoHistorial,
+      palmares: nuevoPalmares,
+    },
+  };
+}
+
 /**
  * True si el club del jugador disputó la final del Reducido y la perdió. La
  * final es el último partido del bracket (eliminación directa, GDD §6). Se usa
@@ -150,6 +324,12 @@ export function resolverFinTemporada(
 ): ResultadoFinTemporada {
   const comp = save.competiciones[competicionId];
   if (!comp) return { ascienden: [], descienden: [], finalZonas: null, save };
+
+  // Formato apertura-clausura (LPF): flujo propio con playoffs por torneo
+  if (comp.formato === 'apertura-clausura') {
+    const res = resolverFinTemporadaLPF(save, competicionId, rng);
+    return { ascienden: res.ascienden, descienden: res.descienden, finalZonas: null, save: res.save };
+  }
 
   const partidosComp = Object.values(save.partidos).filter(
     (p) => p.competicionId === competicionId,
