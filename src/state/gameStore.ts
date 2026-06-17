@@ -170,15 +170,23 @@ function autosave(save: SaveGame): void {
 function migrarSave(save: SaveGame): SaveGame {
   if (!save.tacticaJugador) save.tacticaJugador = { ...TACTICA_DEFAULT };
   if (!save.cantera) save.cantera = {};
-  // Descenso simétrico por zona: convertir la vieja regla de tabla combinada
-  // (sin porZona) en una competición de zonas a "2 últimos de cada zona".
   for (const comp of Object.values(save.competiciones)) {
     if (!comp.zonaEquipos || comp.zonaEquipos.length < 2) continue;
+    // Descenso simétrico por zona: convertir la vieja regla de tabla combinada
+    // (sin porZona) en una competición de zonas a "2 últimos de cada zona".
     for (const regla of comp.reglas.descensos) {
       if ((regla.tipo === 'tabla-anual' || regla.tipo === 'directo') && !regla.porZona) {
         regla.cantidad = 2;
         regla.porZona = true;
         regla.descripcion = 'Los 2 últimos de cada zona descienden a la Primera B / Federal A';
+      }
+    }
+    // Gran Final: convertir la vieja regla "directo × 2" de zonas a "final-zonas × 1".
+    for (const regla of comp.reglas.ascensos) {
+      if (regla.tipo === 'directo' && regla.cantidad === 2) {
+        (regla as { tipo: string }).tipo = 'final-zonas';
+        regla.cantidad = 1;
+        regla.descripcion = 'Los primeros de Zona A y Zona B juegan una Gran Final; el ganador asciende directo';
       }
     }
   }
@@ -809,7 +817,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (!comp) return state;
 
       const rngCerrar = crearRng(`${save.seed}:cerrar:${save.temporadaActual}`);
-      const { save: saveResuelto, ascienden } = resolverFinTemporadaSeason(
+      const { save: saveResuelto, ascienden, finalZonas } = resolverFinTemporadaSeason(
         save,
         comp.id,
         rngCerrar,
@@ -821,7 +829,56 @@ export const useGameStore = create<GameState>((set, get) => ({
       let saveEventos = saveResuelto;
       let flags: Record<string, ValorFlag> = { ...saveEventos.flags };
 
+      // ── Mensaje de Gran Final entre primeros de zona ────────────────────────
+      if (finalZonas) {
+        const eq = (id: string) =>
+          saveEventos.equipos[id]?.nombreCorto ?? saveEventos.equipos[id]?.nombre ?? id;
+        const p = finalZonas.partido;
+        const localNombre = eq(p.localId);
+        const visitanteNombre = eq(p.visitanteId);
+        const marcador = `${p.golesLocal} - ${p.golesVisitante}`;
+        if (finalZonas.ganador === quilmesId) {
+          saveEventos = aplicarEfecto(saveEventos, {
+            tipo: 'mostrarMensaje',
+            remitente: 'AFA',
+            titulo: '¡QUILMES GANÓ LA GRAN FINAL!',
+            cuerpo: `${localNombre} ${marcador} ${visitanteNombre}. El Cervecero superó al campeón de la otra zona y asciende DIRECTAMENTE a la Primera División. ¡Histórico!`,
+          });
+        } else if (finalZonas.perdedor === quilmesId) {
+          saveEventos = aplicarEfecto(saveEventos, {
+            tipo: 'mostrarMensaje',
+            remitente: 'AFA',
+            titulo: 'QUILMES PERDIÓ LA GRAN FINAL — VA AL REDUCIDO',
+            cuerpo: `${localNombre} ${marcador} ${visitanteNombre}. Quilmes cayó en la Gran Final y deberá ganar el Reducido para ascender a Primera.`,
+          });
+        }
+      }
+
       if (ascendio) {
+        // Premio económico significativo por ascenso: cubre al menos una primera
+        // ventana de fichajes en la nueva categoría.
+        const PREMIO_ASCENSO = 2_000_000;
+        const clubQ = saveEventos.equipos[quilmesId];
+        if (clubQ) {
+          saveEventos = {
+            ...saveEventos,
+            equipos: {
+              ...saveEventos.equipos,
+              [quilmesId]: {
+                ...clubQ,
+                presupuesto: clubQ.presupuesto + PREMIO_ASCENSO,
+              },
+            },
+          };
+        }
+        saveEventos = aplicarEfecto(saveEventos, {
+          tipo: 'mostrarMensaje',
+          remitente: 'Presidencia',
+          titulo: '¡BONO DE ASCENSO — $2.000.000!',
+          cuerpo:
+            'El ascenso trajo financiamiento. La presidencia desembolsa $2.000.000 para reforzar el plantel y afrontar la nueva categoría. ¡A trabajar en el mercado!',
+        });
+
         flags.temporadasSinAscender = 0;
         if (flags.maldicionBruja) {
           // Romper el maleficio: ascendió pese al conjuro.

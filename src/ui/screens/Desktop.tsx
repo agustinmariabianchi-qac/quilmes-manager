@@ -46,8 +46,13 @@ export default function Desktop() {
   if (!save) return null;
 
   const club = save.equipos[save.clubJugador];
-  const comp = Object.values(save.competiciones)[0];
   const quilmesId = save.clubJugador;
+  // Buscar la competición donde Quilmes está participando (puede haber cambiado
+  // de categoría por ascenso/descenso).
+  const comp =
+    (club ? save.competiciones[club.categoriaActual] : null) ??
+    Object.values(save.competiciones).find((c) => c.equipos.includes(quilmesId)) ??
+    Object.values(save.competiciones)[0];
 
   const noLeidos = save.bandejaEntrada.filter((m) => !m.leido).length;
 
@@ -85,7 +90,7 @@ export default function Desktop() {
 
   // ── Resultado de fin de temporada ──────────────────────────────────────────
   let posicionQuilmes: number | null = null;
-  let zonaResultado: 'ascenso' | 'descenso' | 'neutral' | null = null;
+  let zonaResultado: 'gran-final' | 'ascenso' | 'descenso' | 'neutral' | null = null;
 
   if (temporadaTerminada && comp) {
     const partidosComp = Object.values(save.partidos).filter(
@@ -95,6 +100,7 @@ export default function Desktop() {
     const filaQ = tabla.find((f) => f.equipoId === quilmesId);
     if (filaQ) {
       posicionQuilmes = filaQ.posicion;
+      const tieneFinalZonas = comp.reglas.ascensos.some((r) => r.tipo === 'final-zonas');
       const ascDirectoTotal =
         comp.reglas.ascensos.find((r) => r.tipo === 'directo')?.cantidad ?? 0;
       const nZonas = comp.zonaEquipos?.length ?? 1;
@@ -113,7 +119,9 @@ export default function Desktop() {
         ? filaQ.posicion > filasZonaQ.length - cantDesc
         : posGeneral >= comp.equipos.length - cantDesc + 1;
 
-      if (filaQ.posicion <= ascPorZona) {
+      if (tieneFinalZonas && filaQ.posicion === 1) {
+        zonaResultado = 'gran-final';
+      } else if (filaQ.posicion <= ascPorZona) {
         zonaResultado = 'ascenso';
       } else if (enDescenso && cantDesc > 0) {
         zonaResultado = 'descenso';
@@ -225,6 +233,11 @@ export default function Desktop() {
 
       {temporadaTerminada && (
         <div className="desktop-proximo">
+          {zonaResultado === 'gran-final' && (
+            <span className="label" style={{ color: 'var(--celeste)' }}>
+              ★ ¡GRAN FINAL! Quilmes terminó 1° en su zona — al cerrar la temporada se juega la final de ascenso ★
+            </span>
+          )}
           {zonaResultado === 'ascenso' && (
             <span className="label" style={{ color: 'var(--celeste)' }}>
               ★ ¡ASCENSO DIRECTO! Quilmes terminó {posicionQuilmes}° en su zona ★
@@ -265,16 +278,29 @@ export default function Desktop() {
       </div>
 
       <div className="desktop-actions">
-        {!temporadaTerminada && proximaJornada <= jornadasTotales && partidoProxima && (
+        {/* Pre-temporada: semana de mercado antes de la primera jornada */}
+        {!temporadaTerminada && save.jornadaActual === 0 && jornadasTotales > 0 && (
+          <div className="desktop-pretemporada">
+            <span className="label" style={{ color: 'var(--celeste)', display: 'block', marginBottom: '6px' }}>
+              PRE-TEMPORADA — Mercado abierto hasta Jornada 5
+            </span>
+            <span style={{ fontSize: '0.8em', color: 'var(--gris-texto)', display: 'block', marginBottom: '8px' }}>
+              Reforzá el plantel antes de arrancar. El mercado sigue abierto hasta J5.
+            </span>
+          </div>
+        )}
+        {!temporadaTerminada && proximaJornada <= jornadasTotales && partidoProxima && save.jornadaActual > 0 && (
           <button className="btn-scout" onClick={() => irA('scout')}>
             SCOUT RIVAL
           </button>
         )}
         {!temporadaTerminada && proximaJornada <= jornadasTotales && (
           <button className="btn-jugar" onClick={handleJugar}>
-            {partidoProxima
-              ? `▶ JUGAR JORNADA ${proximaJornada}`
-              : `▶ SIMULAR JORNADA ${proximaJornada} (día libre)`}
+            {save.jornadaActual === 0
+              ? `▶ COMENZAR TEMPORADA (JORNADA 1)`
+              : partidoProxima
+                ? `▶ JUGAR JORNADA ${proximaJornada}`
+                : `▶ SIMULAR JORNADA ${proximaJornada} (día libre)`}
           </button>
         )}
         {temporadaTerminada && (

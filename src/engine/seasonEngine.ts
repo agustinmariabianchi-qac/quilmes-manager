@@ -10,6 +10,7 @@ import {
   resolverFinTemporada as resolverFinTemporadaTorneo,
   generarFixture,
   type ResultadoReducido,
+  type ResultadoFinalZonas,
 } from './tournamentEngine';
 import { progresarJugador } from './progressionEngine';
 import { generarCantera, esPromesa, nombreProcedural } from './youthEngine';
@@ -113,6 +114,8 @@ export interface ResultadoFinTemporada {
   ascienden: string[];
   /** Ids de equipos que descienden. */
   descienden: string[];
+  /** Resultado de la Gran Final entre los primeros de zona, si la hubo. */
+  finalZonas: ResultadoFinalZonas | null;
   save: SaveGame;
 }
 
@@ -191,10 +194,13 @@ export function resolverFinTemporada(
     });
   }
 
-  // Incluir partidos del Reducido en el save para historial
+  // Incluir partidos del Reducido y de la Gran Final en el save para historial
   const partidos = { ...save.partidos };
   for (const p of resultado.asciendePorReducido?.partidos ?? []) {
     partidos[p.id] = p;
+  }
+  if (resultado.finalZonas) {
+    partidos[resultado.finalZonas.partido.id] = resultado.finalZonas.partido;
   }
 
   // Final del Reducido perdida por Quilmes → suma a finalesPerdidas (GDD §9.2)
@@ -206,6 +212,7 @@ export function resolverFinTemporada(
   return {
     ascienden,
     descienden,
+    finalZonas: resultado.finalZonas,
     save: { ...save, equipos: nuevosEquipos, palmares: nuevoPalmares, partidos, flags },
   };
 }
@@ -386,6 +393,25 @@ export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
         } else {
           nuevaComp.equipos = [...equiposQuedan, ...entrantes];
         }
+      }
+    }
+
+    // Incorporar equipos que ascendieron desde la categoría de abajo: su
+    // categoriaActual ya fue seteada a nuevoId por resolverFinTemporada.
+    const compSetFinal = new Set(nuevaComp.equipos);
+    const recienAscendidos = Object.keys(nuevosEquipos).filter(
+      (id) => nuevosEquipos[id]?.categoriaActual === nuevoId && !compSetFinal.has(id),
+    );
+    for (const id of recienAscendidos) {
+      if (nuevaComp.zonaEquipos) {
+        const minIdx = nuevaComp.zonaEquipos.reduce(
+          (best, z, i) => (z.length < nuevaComp.zonaEquipos![best].length ? i : best),
+          0,
+        );
+        nuevaComp.zonaEquipos[minIdx] = [...nuevaComp.zonaEquipos[minIdx], id];
+        nuevaComp.equipos = nuevaComp.zonaEquipos.flat();
+      } else {
+        nuevaComp.equipos = [...nuevaComp.equipos, id];
       }
     }
 

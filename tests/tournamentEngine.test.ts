@@ -465,15 +465,23 @@ describe('temporada completa Primera Nacional 2026', () => {
       comp, partidos, mundo.equipos, mundo.jugadores, crearRng('pnacional-fin'),
     );
 
-    // 2 ascensos directos (campeones de zona)
-    expect(resultado.ascendeDirecto).toHaveLength(2);
+    // Gran Final entre primeros de zona: 1 ascenso directo (el ganador)
+    expect(resultado.ascendeDirecto).toHaveLength(1);
+    expect(resultado.finalZonas).not.toBeNull();
+    const { ganador, perdedor } = resultado.finalZonas!;
+    expect(comp.equipos).toContain(ganador);
+    expect(comp.equipos).toContain(perdedor);
+    expect(ganador).not.toBe(perdedor);
+    expect(resultado.ascendeDirecto).toContain(ganador);
+    // El perdedor de la Gran Final entra al Reducido como top seed
+    expect(resultado.ascendeDirecto).not.toContain(perdedor);
 
     // Reducido: 1 campeón
     expect(resultado.asciendePorReducido).not.toBeNull();
     const campeonReducido = resultado.asciendePorReducido!.campeon;
     expect(typeof campeonReducido).toBe('string');
     expect(comp.equipos).toContain(campeonReducido);
-    // El campeón del Reducido no es ninguno de los directos
+    // El campeón del Reducido no es el ganador de la Gran Final
     expect(resultado.ascendeDirecto).not.toContain(campeonReducido);
     // El Reducido jugó al menos 1 partido
     expect(resultado.asciendePorReducido!.partidos.length).toBeGreaterThan(0);
@@ -496,11 +504,15 @@ describe('temporada completa Primera Nacional 2026', () => {
       expect(todoAscienden.has(id), `${id} no puede ascender y descender`).toBe(false);
     }
 
-    // Los directos son líderes de su zona respectiva
+    // La Gran Final enfrenta a los líderes de cada zona
     const liderZonaA = zona0.find((f) => f.posicion === 1)!.equipoId;
     const liderZonaB = zona1.find((f) => f.posicion === 1)!.equipoId;
-    expect(resultado.ascendeDirecto).toContain(liderZonaA);
-    expect(resultado.ascendeDirecto).toContain(liderZonaB);
+    const finalIds = [resultado.finalZonas!.ganador, resultado.finalZonas!.perdedor];
+    expect(finalIds).toContain(liderZonaA);
+    expect(finalIds).toContain(liderZonaB);
+    // Solo el ganador de la Gran Final asciende directo
+    expect(resultado.ascendeDirecto).toContain(resultado.finalZonas!.ganador);
+    expect(resultado.ascendeDirecto).not.toContain(resultado.finalZonas!.perdedor);
 
     // Log amigable para inspección manual
     console.log('\n── Primera Nacional 2026 ──────────────────────');

@@ -29,9 +29,16 @@ export interface ResultadoReducido {
   partidos: Partido[];
 }
 
+export interface ResultadoFinalZonas {
+  ganador: string;
+  perdedor: string;
+  partido: Partido;
+}
+
 export interface ResultadoTemporada {
   ascendeDirecto: string[];
   asciendePorReducido: ResultadoReducido | null;
+  finalZonas: ResultadoFinalZonas | null;
   desciende: string[];
 }
 
@@ -386,9 +393,51 @@ function simularPartidoReducido(
 // ── Fin de temporada ─────────────────────────────────────────────────────────
 
 /**
+ * Simula la Gran Final entre los primeros de cada zona.
+ * El ganador asciende directo; el perdedor queda disponible para el Reducido.
+ */
+function resolverFinalZonas(
+  competicion: Competicion,
+  tabla: FilaTabla[],
+  equipos: Record<string, Equipo>,
+  jugadores: Record<string, Jugador>,
+  rng: Rng,
+): ResultadoFinalZonas | null {
+  if (!competicion.zonaEquipos || competicion.zonaEquipos.length < 2) return null;
+
+  const primerosPorZona: string[] = [];
+  for (let z = 0; z < competicion.zonaEquipos.length; z++) {
+    const filaZona = tabla
+      .filter((f) => f.zona === z)
+      .sort((a, b) => a.posicion - b.posicion);
+    if (filaZona.length > 0) primerosPorZona.push(filaZona[0].equipoId);
+  }
+
+  if (primerosPorZona.length < 2) return null;
+
+  // Zona A es local por convención
+  const [localId, visitanteId] = primerosPorZona;
+  const partido = simularPartidoReducido(localId, visitanteId, competicion.id, 999, equipos, jugadores, rng);
+
+  let ganador: string;
+  if (partido.golesLocal > partido.golesVisitante) {
+    ganador = localId;
+  } else if (partido.golesVisitante > partido.golesLocal) {
+    ganador = visitanteId;
+  } else {
+    ganador = rng.next() < 0.5 ? localId : visitanteId;
+  }
+  const perdedor = ganador === localId ? visitanteId : localId;
+
+  return { ganador, perdedor, partido };
+}
+
+/**
  * Resuelve los ascensos y descensos al finalizar la temporada.
  * Lee SIEMPRE reglas.ascensos y reglas.descensos del objeto Competicion.
  *
+ * Para 'final-zonas': los primeros de cada zona juegan entre sí; el ganador
+ *   asciende directo y el perdedor entra al Reducido como primer cabeza de serie.
  * Para ascensos directos en formato 'zonas':
  *   - cantidad = total de ascensos directos → cantidad / nZonas por zona
  * Para el Reducido:
@@ -407,11 +456,20 @@ export function resolverFinTemporada(
   const tabla = calcularTabla(competicion, partidos, rng);
   const ascendeDirecto: string[] = [];
   let asciendePorReducido: ResultadoReducido | null = null;
+  let finalZonas: ResultadoFinalZonas | null = null;
   const desciende: string[] = [];
   const excluidos = new Set<string>(); // ya promovidos; no pueden descender ni entrar al Reducido
 
   for (const regla of competicion.reglas.ascensos) {
-    if (regla.tipo === 'directo') {
+    if (regla.tipo === 'final-zonas') {
+      const resultado = resolverFinalZonas(competicion, tabla, equipos, jugadores, rng);
+      if (resultado) {
+        finalZonas = resultado;
+        excluidos.add(resultado.ganador);
+        ascendeDirecto.push(resultado.ganador);
+        // El perdedor NO va a excluidos: entra al Reducido como mejor clasificado de su zona
+      }
+    } else if (regla.tipo === 'directo') {
       const directos = resolverAscensoDirecto(competicion, tabla, regla, excluidos);
       directos.forEach((id) => excluidos.add(id));
       ascendeDirecto.push(...directos);
@@ -454,7 +512,7 @@ export function resolverFinTemporada(
     // 'promedios' no implementado en Fase 3 (requiere historial multi-temporada)
   }
 
-  return { ascendeDirecto, asciendePorReducido, desciende };
+  return { ascendeDirecto, asciendePorReducido, finalZonas, desciende };
 }
 
 /** Tabla general combinando todas las zonas, ordenada por puntos totales. */

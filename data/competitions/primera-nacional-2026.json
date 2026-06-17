@@ -92,9 +92,9 @@
     "puntosEmpate": 1,
     "ascensos": [
       {
-        "tipo": "directo",
-        "cantidad": 2,
-        "descripcion": "Campeones de Zona A y Zona B ascienden directamente"
+        "tipo": "final-zonas",
+        "cantidad": 1,
+        "descripcion": "Los primeros de Zona A y Zona B juegan una Gran Final; el ganador asciende directo"
       },
       {
         "tipo": "reducido",

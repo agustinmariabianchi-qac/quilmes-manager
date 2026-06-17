@@ -81,7 +81,7 @@ export interface Equipo {
 }
 
 export interface ReglaAscenso {
-  tipo: 'directo' | 'reducido' | 'promocion';
+  tipo: 'directo' | 'reducido' | 'promocion' | 'final-zonas';
   cantidad: number; // cuántos ascienden por esta vía
   /** Para tipo='reducido': total de equipos en el mini-torneo. Default: 16. */
   participantes?: number;
