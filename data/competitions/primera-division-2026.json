@@ -1,0 +1,36 @@
+{
+  "id": "primera-division-2026",
+  "nombre": "Liga Profesional",
+  "temporada": 2026,
+  "nivel": 1,
+  "formato": "zonas",
+  "cantidadEquipos": 30,
+  "zonas": 2,
+  "equipos": [
+    "aldosivi", "argentinos-jrs", "atletico-tucuman", "banfield", "barracas-central",
+    "belgrano", "boca-juniors", "central-cordoba", "defensa", "dep-riestra",
+    "estudiantes", "gimnasia", "godoy-cruz", "huracan", "ind-rivadavia",
+    "independiente", "instituto", "lanus", "newell-s", "platense",
+    "racing-club", "river-plate", "rosario-central", "san-lorenzo", "san-martin",
+    "sarmiento", "talleres", "tigre", "union", "velez-sarsfield"
+  ],
+  "zonaEquipos": [
+    [
+      "aldosivi", "argentinos-jrs", "atletico-tucuman", "banfield", "barracas-central",
+      "belgrano", "boca-juniors", "central-cordoba", "defensa", "dep-riestra",
+      "estudiantes", "gimnasia", "godoy-cruz", "huracan", "ind-rivadavia"
+    ],
+    [
+      "independiente", "instituto", "lanus", "newell-s", "platense",
+      "racing-club", "river-plate", "rosario-central", "san-lorenzo", "san-martin",
+      "sarmiento", "talleres", "tigre", "union", "velez-sarsfield"
+    ]
+  ],
+  "reglas": {
+    "puntosVictoria": 3,
+    "puntosEmpate": 1,
+    "ascensos": [],
+    "descensos": [],
+    "criteriosDesempate": ["puntos", "dif-gol", "goles-favor"]
+  }
+}

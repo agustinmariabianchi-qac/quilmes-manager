@@ -2,7 +2,7 @@
 
 import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
-import { calcularSueldosSemana } from '../../engine/financeEngine';
+import { calcularSueldosSemana, calcularIngresosSocios } from '../../engine/financeEngine';
 import { calcularMedia } from '../../data/proceduralGen';
 import type { Jugador } from '../../domain/types';
 
@@ -18,6 +18,7 @@ export default function Finances() {
     .filter((j): j is Jugador => Boolean(j));
 
   const sueldosSemana = calcularSueldosSemana(save.jugadores, club.jugadores);
+  const ingresosSocios = calcularIngresosSocios(club);
 
   const top5 = [...plantel]
     .sort((a, b) => b.contrato.salarioSemanal - a.contrato.salarioSemanal)
@@ -45,11 +46,16 @@ export default function Finances() {
           </span>
         </div>
         <div className="finanzas-card">
-          <span className="fin-label">SEMANAS DE SUELDO</span>
-          <span className="fin-valor">
-            {sueldosSemana > 0
-              ? Math.floor(club.presupuesto / sueldosSemana)
-              : '∞'}
+          <span className="fin-label">SOCIOS / SPONSORS / TV</span>
+          <span className="fin-valor positivo">
+            +${ingresosSocios.toLocaleString('es-AR')}/sem
+          </span>
+        </div>
+        <div className="finanzas-card">
+          <span className="fin-label">BALANCE NETO SEM.</span>
+          <span className="fin-valor" style={{ color: ingresosSocios - sueldosSemana >= 0 ? '#6fcf6f' : '#f08080' }}>
+            {ingresosSocios - sueldosSemana >= 0 ? '+' : ''}
+            ${(ingresosSocios - sueldosSemana).toLocaleString('es-AR')}
           </span>
         </div>
       </div>

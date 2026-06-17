@@ -40,6 +40,18 @@ export function calcularIngresosJornada(
 }
 
 /**
+ * Ingresos semanales fijos: socios, patrocinadores y derechos de TV regionales.
+ * Se acreditan una vez por "semana" (jornadas impares). Escala con la hinchada
+ * del club (más hinchas → más socios y mejor contrato de sponsor).
+ */
+const SOCIOS_BASE = 15_000;
+
+export function calcularIngresosSocios(equipo: Equipo): number {
+  const factor = 0.3 + equipo.hinchada / 100; // 0.30 – 1.30
+  return Math.round(SOCIOS_BASE * factor);
+}
+
+/**
  * Aplica el balance de una jornada al save:
  * - Descuenta sueldos semanales en jornadas impares (cada "semana" = 2 jornadas).
  * - Suma la taquilla si Quilmes jugó de local esa jornada.
@@ -50,10 +62,14 @@ export function aplicarBalanceJornada(save: SaveGame, jornada: number): SaveGame
   const club = save.equipos[quilmesId];
   if (!club) return save;
 
-  const sueldos =
-    jornada % 2 === 1
-      ? calcularSueldosSemana(save.jugadores, club.jugadores)
-      : 0;
+  const esSemana = jornada % 2 === 1;
+
+  const sueldos = esSemana
+    ? calcularSueldosSemana(save.jugadores, club.jugadores)
+    : 0;
+
+  // Ingresos fijos semanales (socios + patrocinadores + TV regional)
+  const ingresosSocios = esSemana ? calcularIngresosSocios(club) : 0;
 
   const partido = Object.values(save.partidos).find(
     (p) =>
@@ -68,7 +84,10 @@ export function aplicarBalanceJornada(save: SaveGame, jornada: number): SaveGame
     ...save,
     equipos: {
       ...save.equipos,
-      [quilmesId]: { ...club, presupuesto: club.presupuesto - sueldos + ingresos },
+      [quilmesId]: {
+        ...club,
+        presupuesto: club.presupuesto - sueldos + ingresos + ingresosSocios,
+      },
     },
   };
 }

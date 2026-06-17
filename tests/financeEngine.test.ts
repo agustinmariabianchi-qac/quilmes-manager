@@ -148,20 +148,22 @@ describe('aplicarBalanceJornada', () => {
     expect(nuevo.equipos.quilmes.presupuesto).toBe(500000 + 38500);
   });
 
-  it('jornada impar: descuenta sueldos de la semana', () => {
+  it('jornada impar: descuenta sueldos y suma socios/sponsors', () => {
     const save = crearSave([partidoJugado('p1', 'rival', 'quilmes', 1)]); // Quilmes visitante
     const nuevo = aplicarBalanceJornada(save, 1);
-    // -37.250 (25 × 1.490), sin ingresos (visitante)
-    expect(nuevo.equipos.quilmes.presupuesto).toBe(500000 - 37250);
+    // -37.250 (25 × 1.490) + 15.000 socios (hinchada 70: factor 1.0)
+    expect(nuevo.equipos.quilmes.presupuesto).toBe(500000 - 37250 + 15000);
   });
 
-  it('jornada impar de local: descuenta sueldos y suma recaudación (cerca del break-even)', () => {
+  it('jornada impar de local: descuenta sueldos, suma recaudación y socios', () => {
     const save = crearSave([partidoJugado('p1', 'quilmes', 'rival', 1)]);
     const nuevo = aplicarBalanceJornada(save, 1);
-    // -37.250 + 38.500 = +1.250 → casi neutro, como debe ser para Quilmes
-    expect(nuevo.equipos.quilmes.presupuesto).toBe(500000 - 37250 + 38500);
+    // -37.250 + 38.500 + 15.000 socios = +16.250
+    expect(nuevo.equipos.quilmes.presupuesto).toBe(500000 - 37250 + 38500 + 15000);
     const delta = nuevo.equipos.quilmes.presupuesto - 500000;
-    expect(Math.abs(delta)).toBeLessThan(10_000);
+    // Con socios el balance neto semanal es positivo (leve superávit)
+    expect(delta).toBeGreaterThan(0);
+    expect(delta).toBeLessThan(30_000);
   });
 
   it('jornada de bye (sin partido) en jornada par: presupuesto sin cambios', () => {
