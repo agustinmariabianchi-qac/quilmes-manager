@@ -958,6 +958,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       titularesIds,
       bancaIds,
       participaronIds: [...titularesIds],
+      sustituidos: [],
       // Reglamento AFA / IFAB vigente: 5 sustituciones por partido (en hasta 3
       // ventanas más el entretiempo). Las ventanas del juego son 45/60/75.
       cambiosRestantes: 5,
@@ -988,8 +989,12 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (n === 0 || n !== entradaIds.length || n > sesion.cambiosRestantes) return state;
       const titularesSet = new Set(sesion.titularesIds);
       const bancaSet = new Set(sesion.bancaIds);
+      const sustituidos = sesion.sustituidos ?? [];
+      const sustituIdosSet = new Set(sustituidos);
       if (!salidaIds.every((id) => titularesSet.has(id))) return state;
       if (!entradaIds.every((id) => bancaSet.has(id))) return state;
+      // Un jugador que ya fue sustituido no puede volver a entrar.
+      if (entradaIds.some((id) => sustituIdosSet.has(id))) return state;
 
       const salidaSet = new Set(salidaIds);
       const entradaSet = new Set(entradaIds);
@@ -1006,6 +1011,7 @@ export const useGameStore = create<GameState>((set, get) => ({
           ...sesion,
           titularesIds,
           bancaIds,
+          sustituidos: [...sustituidos, ...salidaIds],
           participaronIds: [...new Set([...sesion.participaronIds, ...entradaIds])],
           cambiosRestantes: sesion.cambiosRestantes - n,
         },

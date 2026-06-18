@@ -233,6 +233,8 @@ export interface SesionPartido {
   bancaIds: string[];
   /** Todos los jugadores que disputaron algún tramo (titulares + los que entraron). */
   participaronIds: string[];
+  /** IDs de jugadores que ya fueron sustituidos y no pueden volver a entrar. */
+  sustituidos: string[];
   cambiosRestantes: number;
   golesQuilmes: number;
   golesRival: number;

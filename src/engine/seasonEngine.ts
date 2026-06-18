@@ -682,9 +682,16 @@ export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
             nuevosEquipos[id]?.categoriaActual === comp.descenderA &&
             !compSet.has(id),
         );
-        // Shuffle y tomar los primeros `vacantes`
+        // Pre-contar los equipos que vendrán desde la categoría superior
+        // (ej: PD descenders con categoriaActual === nuevoId) para no
+        // sobrepasar el total de la competición al combinar pool + recienAscendidos.
+        const futurosDesdeArriba = Object.keys(nuevosEquipos).filter(
+          (id) => nuevosEquipos[id]?.categoriaActual === nuevoId && !compSet.has(id),
+        ).length;
+        const vacantesPool = Math.max(0, vacantes - futurosDesdeArriba);
+        // Shuffle y tomar los primeros `vacantesPool`
         const shuffled = [...poolDisponible].sort(() => rng.next() - 0.5);
-        const entrantes = shuffled.slice(0, vacantes);
+        const entrantes = shuffled.slice(0, vacantesPool);
 
         for (const id of entrantes) {
           const eq = nuevosEquipos[id];
@@ -722,6 +729,18 @@ export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
           nuevaComp.equipos = zonas.flat();
         } else {
           nuevaComp.equipos = [...equiposQuedan, ...entrantes];
+        }
+      } else if (vacantes > 0) {
+        // Sin pool inferior: quitar los que se fueron para que recienAscendidos
+        // ocupe sus lugares sin superar el total de la competición.
+        if (nuevaComp.zonaEquipos) {
+          const quedanSet = new Set(equiposQuedan);
+          nuevaComp.zonaEquipos = nuevaComp.zonaEquipos.map((zona) =>
+            zona.filter((id) => quedanSet.has(id)),
+          );
+          nuevaComp.equipos = nuevaComp.zonaEquipos.flat();
+        } else {
+          nuevaComp.equipos = [...equiposQuedan];
         }
       }
     }

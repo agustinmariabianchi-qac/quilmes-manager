@@ -58,6 +58,10 @@ export default function Transfers() {
   };
 
   const handleAceptar = (oferta: OfertaIA) => {
+    if (!ventanaAbierta) {
+      setMensaje('El mercado está cerrado, no se puede aceptar la oferta.');
+      return;
+    }
     const j = save.jugadores[oferta.jugadorId];
     realizarTransferencia(oferta.jugadorId, quilmesId, oferta.equipoOfertanteId, oferta.monto);
     setOfertas((prev) => prev.filter((o) => o.jugadorId !== oferta.jugadorId));
@@ -150,7 +154,13 @@ export default function Transfers() {
       {seccion === 'vender' && (
         <>
           <div className="mercado-accion-bar">
-            <button onClick={handleEscucharOfertas}>ESCUCHAR OFERTAS DE LA IA</button>
+            <button
+              onClick={handleEscucharOfertas}
+              disabled={!ventanaAbierta}
+              title={!ventanaAbierta ? 'El mercado está cerrado' : undefined}
+            >
+              ESCUCHAR OFERTAS DE LA IA
+            </button>
           </div>
           <table className="tabla-plantel">
             <thead>

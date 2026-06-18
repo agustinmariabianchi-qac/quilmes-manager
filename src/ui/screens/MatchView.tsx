@@ -185,7 +185,16 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
 
   const jug = (id: string): Jugador | undefined => save.jugadores[id];
   const titulares = sesion.titularesIds.map(jug).filter((j): j is Jugador => Boolean(j));
-  const banca = sesion.bancaIds.map(jug).filter((j): j is Jugador => Boolean(j));
+  const sustituidos = new Set(sesion.sustituidos ?? []);
+  // El banco se divide: frescos (pueden entrar) y ya sustituidos (no pueden volver).
+  const bancaDisponible = sesion.bancaIds
+    .filter((id) => !sustituidos.has(id))
+    .map(jug)
+    .filter((j): j is Jugador => Boolean(j));
+  const bancaSustituida = sesion.bancaIds
+    .filter((id) => sustituidos.has(id))
+    .map(jug)
+    .filter((j): j is Jugador => Boolean(j));
 
   const minutoActual = MINUTO_VENTANA[sesion.tramo] ?? 45;
 
@@ -281,8 +290,10 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
             <div className="cambios-col">
               <div className="col-titulo">ENTRA (banco) — frescos</div>
               <div className="cambios-lista">
-                {banca.length === 0 && <p className="detalle" style={{ padding: 6 }}>Sin suplentes.</p>}
-                {banca.map((j) => {
+                {bancaDisponible.length === 0 && bancaSustituida.length === 0 && (
+                  <p className="detalle" style={{ padding: 6 }}>Sin suplentes.</p>
+                )}
+                {bancaDisponible.map((j) => {
                   const media = calcularMedia(j.posicion, j.atributos);
                   const statsLabel = j.posicion === 'ARQ'
                     ? `${j.statsTemporada.vallasInvictas ?? 0}VA`
@@ -300,6 +311,18 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
                     </button>
                   );
                 })}
+                {bancaSustituida.map((j) => (
+                  <div
+                    key={j.id}
+                    className="cambio-item"
+                    style={{ opacity: 0.4, cursor: 'default' }}
+                    title="Ya fue sustituido, no puede volver"
+                  >
+                    <span className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</span>
+                    {j.nombre}
+                    <span className="cambio-stats" style={{ marginLeft: 'auto' }}>↩ fuera</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
