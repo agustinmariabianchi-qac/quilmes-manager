@@ -610,7 +610,7 @@ export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
     nuevosJugadores[id] = {
       ...progresado,
       edad: progresado.edad + 1,
-      condicionFisica: 80,
+      condicionFisica: 100,
       lesionado: { activa: false, semanasRestantes: 0 },
       statsTemporada: { partidos: 0, goles: 0, asistencias: 0, amarillas: 0, rojas: 0 },
     };
@@ -682,14 +682,13 @@ export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
             nuevosEquipos[id]?.categoriaActual === comp.descenderA &&
             !compSet.has(id),
         );
-        // Pre-contar los equipos que vendrán desde la categoría superior
-        // (ej: PD descenders con categoriaActual === nuevoId) para no
-        // sobrepasar el total de la competición al combinar pool + recienAscendidos.
-        const futurosDesdeArriba = Object.keys(nuevosEquipos).filter(
+        // Equipos que descenderán desde la categoría superior (ej: PD → Nacional).
+        // Se reservan sus vacantes ANTES de llenar con el pool para garantizar
+        // que pool + desdeArriba === vacantes y el total nunca supere comp.equipos.length.
+        const desdeArriba = Object.keys(nuevosEquipos).filter(
           (id) => nuevosEquipos[id]?.categoriaActual === nuevoId && !compSet.has(id),
-        ).length;
-        const vacantesPool = Math.max(0, vacantes - futurosDesdeArriba);
-        // Shuffle y tomar los primeros `vacantesPool`
+        );
+        const vacantesPool = Math.max(0, vacantes - desdeArriba.length);
         const shuffled = [...poolDisponible].sort(() => rng.next() - 0.5);
         const entrantes = shuffled.slice(0, vacantesPool);
 
@@ -711,14 +710,14 @@ export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
           }
         }
 
-        // Rebuild zonaEquipos balanceando los entrantes en las zonas que
-        // perdieron equipos, para que el fixture quede equilibrado.
+        // Rebuild zonaEquipos distribuyendo pool Y desdeArriba juntos al min-zone.
+        // Al incluir desdeArriba en nuevaComp.equipos aquí, compSetFinal (calculado
+        // debajo) los excluye de recienAscendidos y evita que se agreguen dos veces.
         if (nuevaComp.zonaEquipos && nuevaComp.zonas) {
           const zonas = nuevaComp.zonaEquipos.map((zona) =>
             zona.filter((id) => equiposQuedan.includes(id)),
           );
-          // Distribuir entrantes: siempre a la zona con menos equipos
-          for (const id of entrantes) {
+          for (const id of [...entrantes, ...desdeArriba]) {
             const minIdx = zonas.reduce(
               (best, z, i) => (z.length < zonas[best].length ? i : best),
               0,
@@ -728,7 +727,7 @@ export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
           nuevaComp.zonaEquipos = zonas;
           nuevaComp.equipos = zonas.flat();
         } else {
-          nuevaComp.equipos = [...equiposQuedan, ...entrantes];
+          nuevaComp.equipos = [...equiposQuedan, ...entrantes, ...desdeArriba];
         }
       } else if (vacantes > 0) {
         // Sin pool inferior: quitar los que se fueron para que recienAscendidos
