@@ -252,10 +252,11 @@ td.pts { font-weight: bold; color: var(--celeste); }
 
 .btn-reiniciar {
   margin-left: auto;
-  border-color: rgba(224, 112, 112, 0.6);
-  color: #e0a0a0;
+  background: rgba(100, 20, 20, 0.75);
+  border-color: rgba(224, 112, 112, 0.7);
+  color: #ffc0c0;
 }
-.btn-reiniciar:hover { border-color: #e07070; color: #ffd0d0; }
+.btn-reiniciar:hover { background: rgba(140, 30, 30, 0.9); border-color: #e07070; color: #ffd0d0; }
 
 .btn-scout {
   background: rgba(20, 60, 100, 0.6);

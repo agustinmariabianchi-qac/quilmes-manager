@@ -491,7 +491,8 @@ function simularPartidoReducido(
 
 /**
  * Simula la Gran Final entre los primeros de cada zona.
- * El ganador asciende directo; el perdedor queda disponible para el Reducido.
+ * Si se pasa `partidos` y hay un partido de Gran Final ya jugado (subTorneo='gran-final'),
+ * usa ese resultado en lugar de simular. El ganador asciende directo.
  */
 function resolverFinalZonas(
   competicion: Competicion,
@@ -499,6 +500,7 @@ function resolverFinalZonas(
   equipos: Record<string, Equipo>,
   jugadores: Record<string, Jugador>,
   rng: Rng,
+  partidos?: Partido[],
 ): ResultadoFinalZonas | null {
   if (!competicion.zonaEquipos || competicion.zonaEquipos.length < 2) return null;
 
@@ -511,6 +513,23 @@ function resolverFinalZonas(
   }
 
   if (primerosPorZona.length < 2) return null;
+
+  // Si ya se jugó la Gran Final de forma interactiva, usar ese resultado.
+  if (partidos) {
+    const gfJugada = partidos.find((p) => p.subTorneo === 'gran-final' && p.jugado);
+    if (gfJugada) {
+      let ganador: string;
+      if (gfJugada.golesLocal > gfJugada.golesVisitante) {
+        ganador = gfJugada.localId;
+      } else if (gfJugada.golesVisitante > gfJugada.golesLocal) {
+        ganador = gfJugada.visitanteId;
+      } else {
+        ganador = rng.next() < 0.5 ? gfJugada.localId : gfJugada.visitanteId;
+      }
+      const perdedor = ganador === gfJugada.localId ? gfJugada.visitanteId : gfJugada.localId;
+      return { ganador, perdedor, partido: gfJugada };
+    }
+  }
 
   // Zona A es local por convención
   const [localId, visitanteId] = primerosPorZona;
@@ -559,7 +578,7 @@ export function resolverFinTemporada(
 
   for (const regla of competicion.reglas.ascensos) {
     if (regla.tipo === 'final-zonas') {
-      const resultado = resolverFinalZonas(competicion, tabla, equipos, jugadores, rng);
+      const resultado = resolverFinalZonas(competicion, tabla, equipos, jugadores, rng, partidos);
       if (resultado) {
         finalZonas = resultado;
         excluidos.add(resultado.ganador);

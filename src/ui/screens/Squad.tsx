@@ -83,7 +83,7 @@ export default function Squad() {
                   <td className="num">{j.edad}</td>
                   <td className="num media">{calcularMedia(j.posicion, j.atributos)}</td>
                   <td className="num">{j.moral}</td>
-                  <td className="num">{j.condicionFisica}</td>
+                  <td className="num">{Math.round(j.condicionFisica)}</td>
                   <td>{estadoJugador(j)}</td>
                   <td className="num">{j.statsTemporada.partidos}</td>
                   <td className="num">{j.statsTemporada.goles}</td>

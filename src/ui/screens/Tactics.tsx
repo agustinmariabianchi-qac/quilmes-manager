@@ -54,7 +54,7 @@ function FilaJugador({
       <td className="nombre">{jugador.nombre}</td>
       <td className={`pos pos-${jugador.posicion.toLowerCase()}`}>{jugador.posicion}</td>
       <td className="num">{calcularMedia(jugador.posicion, jugador.atributos)}</td>
-      <td className="num">{jugador.condicionFisica}</td>
+      <td className="num">{Math.round(jugador.condicionFisica)}</td>
     </tr>
   );
 }
@@ -202,10 +202,10 @@ export default function Tactics() {
       </div>
 
       <p className="detalle" style={{ padding: '4px 0' }}>
-        Click para mover entre once inicial y banca. La columna Cond es la frescura semanal (0-100):
-        casi no cambia de fecha a fecha. El verdadero desgaste pasa durante el partido —los jóvenes y
-        físicos aguantan los 90′, los veteranos se quedan sin piernas al final—, mirá la energía en
-        vivo en la ventana de cambios. Necesitás exactamente 11 para guardar.
+        Click para mover entre once inicial y banca. La columna Cond es la frescura semanal (0-100).
+        El verdadero desgaste pasa durante el partido —los jóvenes y físicos aguantan los 90′, los
+        veteranos se quedan sin piernas al final—, mirá la energía en vivo en la ventana de cambios.
+        Necesitás exactamente 11 para guardar.
       </p>
     </div>
   );

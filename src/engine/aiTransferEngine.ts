@@ -71,11 +71,11 @@ export function procesarMercadoIA(save: SaveGame, rng: Rng): SaveGame {
   let s = save;
   const quilmesId = s.clubJugador;
 
-  // Equipos AI del Nacional (ni Quilmes, ni PD, ni pool B)
+  // Equipos AI del Nacional y Primera B (excluye Quilmes y Primera División)
   const equiposIA = Object.keys(s.equipos).filter((id) => {
     if (id === quilmesId) return false;
     const cat = s.equipos[id]?.categoriaActual ?? '';
-    return !cat.startsWith('primera-division') && !cat.startsWith('primera-b');
+    return !cat.startsWith('primera-division');
   });
 
   // ── Fase 1: Armar lista de jugadores "en venta" por equipo ──────────────────
@@ -107,12 +107,14 @@ export function procesarMercadoIA(save: SaveGame, rng: Rng): SaveGame {
   const equiposShuffled = [...equiposIA].sort(() => rng.next() - 0.5);
 
   for (const eqId of equiposShuffled) {
-    if (!rng.chance(0.55)) continue; // 55 % de los equipos intenta comprar
+    const esCatB = (s.equipos[eqId]?.categoriaActual ?? '').startsWith('primera-b');
+    // Primera B: menos actividad (30 % de chance, umbral menor)
+    if (!rng.chance(esCatB ? 0.30 : 0.55)) continue;
 
     const equipo = s.equipos[eqId];
     if (!equipo) continue;
     const presupuesto = equipo.presupuesto;
-    if (presupuesto < 80_000) continue;
+    if (presupuesto < (esCatB ? 30_000 : 80_000)) continue;
 
     const plantel = equipo.jugadores.map((id) => s.jugadores[id]);
     const conteo = contarPorPosicion(plantel);

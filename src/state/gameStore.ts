@@ -8,6 +8,7 @@
 import { create } from 'zustand';
 import type {
   Jugador,
+  MensajeInbox,
   Partido,
   ReducidoInteractivoState,
   SaveGame,
@@ -1086,17 +1087,137 @@ export const useGameStore = create<GameState>((set, get) => ({
       const save = state.save;
       if (Object.keys(save.competiciones).length === 0) return state;
 
-      // ── Pre-check: ¿debe arrancar el Reducido interactivo? ───────────────────
-      // Solo aplica si no estamos ya dentro del reducido (reducidoInteractivo sería
-      // undefined porque procesarFinRondaReducido lo limpia al terminar).
-      // El save no debe tener ya partidos de reducido jugados (fecha >= 1001).
+      // ── Pre-checks: Gran Final interactiva y Reducido ────────────────────────
       const quilmesIdCheck = save.clubJugador;
       const quilmesCompIdCheck = save.equipos[quilmesIdCheck]?.categoriaActual ?? '';
       const compCheck = quilmesCompIdCheck ? save.competiciones[quilmesCompIdCheck] : null;
       const yaHayReducidoJugado = Object.values(save.partidos).some(
         (p) => p.subTorneo === 'reducido' && p.fecha >= 1001 && p.jugado,
       );
+      const granFinalJugada = Object.values(save.partidos).find(
+        (p) => p.subTorneo === 'gran-final' && p.jugado,
+      );
+
       if (compCheck && !yaHayReducidoJugado) {
+        const reglaFinalZonas = compCheck.reglas.ascensos.find((r) => r.tipo === 'final-zonas');
+
+        // ── 0a: Gran Final NO jugada todavía ─────────────────────────────────
+        if (reglaFinalZonas && !granFinalJugada) {
+          const rngGFTabla = crearRng(`${save.seed}:tabla-gran-final:${save.temporadaActual}`);
+          const partidosParaTabla = Object.values(save.partidos).filter(
+            (p) => p.competicionId === compCheck.id && p.fecha < 999,
+          );
+          const tablaGF = calcularTabla(compCheck, partidosParaTabla, rngGFTabla);
+          const primerosPorZona: string[] = [];
+          for (let z = 0; z < (compCheck.zonaEquipos?.length ?? 0); z++) {
+            const primer = tablaGF.filter((f) => f.zona === z).sort((a, b) => a.posicion - b.posicion)[0];
+            if (primer) primerosPorZona.push(primer.equipoId);
+          }
+          if (primerosPorZona.includes(quilmesIdCheck) && primerosPorZona.length >= 2) {
+            // Quilmes clasificó a la Gran Final → generar partido interactivo
+            const [localId, visitanteId] = primerosPorZona;
+            const granFinalPartido: Partido = {
+              id: `gran-final-${save.temporadaActual}`,
+              competicionId: compCheck.id,
+              fecha: 999,
+              localId,
+              visitanteId,
+              jugado: false,
+              golesLocal: 0,
+              golesVisitante: 0,
+              eventos: [],
+              subTorneo: 'gran-final',
+            };
+            const saveGF: SaveGame = {
+              ...save,
+              jornadaActual: 998,
+              partidos: { ...save.partidos, [granFinalPartido.id]: granFinalPartido },
+            };
+            autosave(saveGF);
+            return { save: saveGF };
+          }
+        }
+
+        // ── 0b: Gran Final YA jugada — ¿Quilmes perdió? → Reducido desde semi ─
+        if (reglaFinalZonas && granFinalJugada) {
+          const gf = granFinalJugada;
+          const quilmesEnGF = gf.localId === quilmesIdCheck || gf.visitanteId === quilmesIdCheck;
+          if (quilmesEnGF) {
+            let ganadorGF: string;
+            if (gf.golesLocal > gf.golesVisitante) ganadorGF = gf.localId;
+            else if (gf.golesVisitante > gf.golesLocal) ganadorGF = gf.visitanteId;
+            else {
+              const rngGFTie = crearRng(`${save.seed}:gf-tiebreak:${save.temporadaActual}`);
+              ganadorGF = rngGFTie.next() < 0.5 ? gf.localId : gf.visitanteId;
+            }
+
+            if (ganadorGF !== quilmesIdCheck) {
+              // Quilmes perdió la Gran Final → entra al Reducido desde la semi-final
+              const reglaReducidoSemi = compCheck.reglas.ascensos.find((r) => r.tipo === 'reducido');
+              if (reglaReducidoSemi) {
+                const rngSemi = crearRng(`${save.seed}:reducido-semi:${save.temporadaActual}`);
+                const partidosParaTablaRS = Object.values(save.partidos).filter(
+                  (p) => p.competicionId === compCheck.id && p.fecha < 999,
+                );
+                const tablaRS = calcularTabla(compCheck, partidosParaTablaRS, rngSemi);
+                // Excluir AMBOS finalistas (ya jugaron la Gran Final)
+                const excluidosRS = new Set<string>([gf.localId, gf.visitanteId]);
+                const participantesBase = obtenerParticipantesReducido(
+                  compCheck, tablaRS, reglaReducidoSemi, excluidosRS,
+                );
+
+                // Auto-simular 2 rondas del Reducido sin Quilmes
+                let sobrevivientes = [...participantesBase];
+                let rondaNum = 1001;
+                let sReducido: SaveGame = { ...save, jornadaActual: 1000 };
+                for (let r = 0; r < 2; r++) {
+                  const res = autoSimularRondaReducido(sobrevivientes, compCheck.id, rondaNum, sReducido, rngSemi);
+                  sReducido = res.save;
+                  sobrevivientes = res.ganadores;
+                  rondaNum++;
+                }
+
+                // Quilmes entra como semilla 1 en las semi-finales
+                const semiParts: string[] = [
+                  quilmesIdCheck,
+                  ...sobrevivientes.filter((p) => p !== '__bye__'),
+                ];
+                const pot2 = Math.pow(2, Math.ceil(Math.log2(Math.max(semiParts.length, 2))));
+                while (semiParts.length < pot2) semiParts.push('__bye__');
+
+                const { partidos: semiPartidos } = generarPartidosRondaReducido(semiParts, compCheck.id, rondaNum);
+
+                const msgDerrota: MensajeInbox = {
+                  id: `gran-final-perdida-${save.temporadaActual}`,
+                  temporada: save.temporadaActual,
+                  jornada: 999,
+                  remitente: 'AFA',
+                  titulo: 'QUILMES AL REDUCIDO — DESDE LAS SEMI-FINALES',
+                  cuerpo: `Quilmes cayó en la Gran Final pero sigue con chances de ascender. Ingresa directamente a las semi-finales del Reducido. Necesitás ganar 2 partidos para subir a Primera División.`,
+                  leido: false,
+                  resuelto: true,
+                  opciones: [],
+                };
+
+                const saveSemi: SaveGame = {
+                  ...sReducido,
+                  jornadaActual: rondaNum - 1,
+                  partidos: {
+                    ...sReducido.partidos,
+                    ...Object.fromEntries(semiPartidos.map((p) => [p.id, p])),
+                  },
+                  reducidoInteractivo: { competicionId: compCheck.id, participantes: semiParts, rondaNum },
+                  bandejaEntrada: [...save.bandejaEntrada, msgDerrota],
+                };
+                autosave(saveSemi);
+                return { save: saveSemi };
+              }
+            }
+            // Si Quilmes GANÓ la Gran Final → cae al flujo normal (resolverCierreTemporada)
+          }
+        }
+
+        // ── 1: Reducido interactivo normal (Quilmes NO estuvo en Gran Final) ──
         const reglaReducido = compCheck.reglas.ascensos.find((r) => r.tipo === 'reducido');
         if (reglaReducido) {
           const rngCheck = crearRng(`${save.seed}:check-reducido:${save.temporadaActual}`);
@@ -1104,7 +1225,6 @@ export const useGameStore = create<GameState>((set, get) => ({
             (p) => p.competicionId === compCheck.id && p.fecha < 1001,
           );
           const tablaCheck = calcularTabla(compCheck, partidosComp, rngCheck);
-          // Excluir primeros de cada zona (candidatos a la Gran Final)
           const excluidos = new Set<string>();
           for (let z = 0; z < (compCheck.zonaEquipos?.length ?? 0); z++) {
             const primerZona = tablaCheck.filter((f) => f.zona === z).sort((a, b) => a.posicion - b.posicion)[0];
@@ -1112,7 +1232,6 @@ export const useGameStore = create<GameState>((set, get) => ({
           }
           const participantes = obtenerParticipantesReducido(compCheck, tablaCheck, reglaReducido, excluidos);
           if (participantes.includes(quilmesIdCheck)) {
-            // Quilmes entra al Reducido interactivo
             const { partidos: rondaPartidos } = generarPartidosRondaReducido(participantes, compCheck.id, 1001);
             const saveReducido: SaveGame = {
               ...save,
@@ -1230,8 +1349,77 @@ export const useGameStore = create<GameState>((set, get) => ({
       const rngMercadoInicio = crearRng(`${save.seed}:mercado-ia:${saveAvanzado.temporadaActual}:inicio`);
       const nuevoSave = procesarMercadoIA(saveAvanzado, rngMercadoInicio);
 
-      autosave(nuevoSave);
-      return { save: nuevoSave, sesion: null };
+      // ── Limpiar inbox y agregar mensajes de comisión (fin + inicio de temporada) ─
+      const temporadaVieja = save.temporadaActual;
+      const temporadaNueva = saveAvanzado.temporadaActual;
+      const clubNuevoQ = nuevoSave.equipos[quilmesId];
+      const presupTexto = clubNuevoQ?.presupuesto?.toLocaleString('es-AR') ?? '—';
+      const catNueva = clubNuevoQ?.categoriaActual ?? '';
+      const catLabel = catNueva.includes('primera-division')
+        ? 'Primera División'
+        : catNueva.includes('primera-nacional')
+        ? 'Primera Nacional'
+        : catNueva.includes('primera-b')
+        ? 'Primera B Metropolitana'
+        : 'la categoría';
+
+      let tituloFin: string;
+      let cuerpoFin: string;
+      if (ascendio) {
+        tituloFin = `ANÁLISIS TEMPORADA ${temporadaVieja} — ¡ASCENSO CONFIRMADO!`;
+        cuerpoFin = `DT, la temporada ${temporadaVieja} fue histórica para Quilmes. El Cervecero regresa a donde merece estar. La comisión valora enormemente tu trabajo: supiste armar un equipo competitivo y mantenerlo unido. El barrio entero salió a la calle. Ahora a prepararse para el desafío más grande.`;
+      } else if (zonaResultado === 'descenso') {
+        tituloFin = `ANÁLISIS TEMPORADA ${temporadaVieja} — DEBEMOS MEJORAR`;
+        cuerpoFin = `DT, cerramos la temporada ${temporadaVieja} en zona comprometida. Los resultados no acompañaron y hay que hacer autocrítica. La comisión sigue confiando en el proyecto pero el margen se achica. Para ${temporadaNueva} necesitamos una respuesta contundente desde la primera jornada.`;
+      } else if (zonaResultado === 'gran-final') {
+        tituloFin = `ANÁLISIS TEMPORADA ${temporadaVieja} — GRAN FINAL DISPUTADA`;
+        cuerpoFin = `DT, llegamos a la Gran Final en la temporada ${temporadaVieja}. Es un logro enorme para el club. Quilmes estuvo cerca del ascenso directo y eso habla muy bien del trabajo del plantel. La vara está alta para ${temporadaNueva}.`;
+      } else {
+        const posTexto = posicionQuilmes ? `${posicionQuilmes}° en su zona` : 'en tabla';
+        tituloFin = `ANÁLISIS TEMPORADA ${temporadaVieja}`;
+        cuerpoFin = `DT, cerramos la temporada ${temporadaVieja} en el puesto ${posTexto}. El equipo mostró destellos pero nos faltó consistencia en los momentos clave. La comisión pide que en ${temporadaNueva} el objetivo sea pelear el ascenso desde el primer partido. Sin excusas.`;
+      }
+
+      let tituloInicio: string;
+      let cuerpoInicio: string;
+      if (ascendio) {
+        tituloInicio = `BIENVENIDOS A LA TEMPORADA ${temporadaNueva} — ¡PRIMERA DIVISIÓN!`;
+        cuerpoInicio = `Arrancamos una nueva era. Quilmes compite en Primera División con un presupuesto de $${presupTexto}. Los rivales son de otro nivel, la preparación tiene que ser exigente. La comisión espera que compitamos de igual a igual y que el Cervecero se instale en la elite. ¡Vamos Quilmes!`;
+      } else {
+        tituloInicio = `BIENVENIDOS A LA TEMPORADA ${temporadaNueva}`;
+        cuerpoInicio = `Empieza la temporada ${temporadaNueva} en ${catLabel}. Presupuesto disponible: $${presupTexto}. La comisión tiene un objetivo claro: ascender. Queremos ver intensidad desde la jornada 1, un plantel comprometido y un técnico que tome decisiones valientes. ¡Vamos Quilmes!`;
+      }
+
+      const msgFinTemporada: MensajeInbox = {
+        id: `comision-fin-${temporadaVieja}`,
+        temporada: temporadaVieja,
+        jornada: 9999,
+        remitente: 'Comisión Directiva',
+        titulo: tituloFin,
+        cuerpo: cuerpoFin,
+        leido: false,
+        resuelto: true,
+        opciones: [],
+      };
+      const msgInicioTemporada: MensajeInbox = {
+        id: `comision-inicio-${temporadaNueva}`,
+        temporada: temporadaNueva,
+        jornada: 0,
+        remitente: 'Comisión Directiva',
+        titulo: tituloInicio,
+        cuerpo: cuerpoInicio,
+        leido: false,
+        resuelto: true,
+        opciones: [],
+      };
+
+      const nuevoSaveConMensajes: SaveGame = {
+        ...nuevoSave,
+        bandejaEntrada: [msgFinTemporada, msgInicioTemporada],
+      };
+
+      autosave(nuevoSaveConMensajes);
+      return { save: nuevoSaveConMensajes, sesion: null };
     }),
 
   elegirOpcionMensaje: (mensajeId, indiceOpcion) =>

@@ -159,7 +159,7 @@ export default function Transfers() {
               disabled={!ventanaAbierta}
               title={!ventanaAbierta ? 'El mercado está cerrado' : undefined}
             >
-              ESCUCHAR OFERTAS DE LA IA
+              ESCUCHAR OFERTAS
             </button>
           </div>
           <table className="tabla-plantel">
@@ -295,7 +295,7 @@ export default function Transfers() {
           {!ofertasConsultadas ? (
             <div className="mercado-aviso">
               Hacé clic en{' '}
-              <button onClick={handleEscucharOfertas}>ESCUCHAR OFERTAS DE LA IA</button>
+              <button onClick={handleEscucharOfertas}>ESCUCHAR OFERTAS</button>
               {' '}para ver las ofertas de esta jornada.
             </div>
           ) : ofertas.length === 0 ? (

@@ -624,18 +624,26 @@ export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
       const j = nuevosJugadores[jId];
       return j && j.contrato.expiraTemporada >= nuevaTemporada;
     });
-    // Extender contratos de los jugadores que se quedan (1-3 años)
+    // Extender contratos de los que se quedan (1-3 años).
+    // Jugadores > 35 no se renuevan: terminan su contrato vigente y se retiran.
+    const jugadoresParaSiguienteTemporada: string[] = [];
     for (const jId of jugadoresActivos) {
       const j = nuevosJugadores[jId];
-      nuevosJugadores[jId] = {
-        ...j,
-        contrato: {
-          ...j.contrato,
-          expiraTemporada: nuevaTemporada + rng.int(1, 3),
-        },
-      };
+      if (j.edad > 35) {
+        // Solo queda si su contrato aún no venció (no lo renovamos)
+        if (j.contrato.expiraTemporada > nuevaTemporada) {
+          jugadoresParaSiguienteTemporada.push(jId);
+        }
+        // Si expira justo este año (>= check lo incluyó pero no se renueva) → sale
+      } else {
+        nuevosJugadores[jId] = {
+          ...j,
+          contrato: { ...j.contrato, expiraTemporada: nuevaTemporada + rng.int(1, 3) },
+        };
+        jugadoresParaSiguienteTemporada.push(jId);
+      }
     }
-    nuevosEquipos[eqId] = { ...equipo, jugadores: jugadoresActivos };
+    nuevosEquipos[eqId] = { ...equipo, jugadores: jugadoresParaSiguienteTemporada };
   }
 
   // ── 3. Regenerar fixture por competición ──────────────────────────────────

@@ -96,11 +96,26 @@ export default function Desktop() {
   const reducidoJugado = Object.values(save.partidos).some(
     (p) => p.subTorneo === 'reducido' && p.fecha >= 1001 && p.jugado,
   );
+  const granFinalPendiente = Object.values(save.partidos).some(
+    (p) => p.subTorneo === 'gran-final' && !p.jugado,
+  );
+  const granFinalJugadaPartido = Object.values(save.partidos).find(
+    (p) => p.subTorneo === 'gran-final' && p.jugado,
+  );
+  let granFinalResult: 'ganada' | 'perdida' | null = null;
+  if (granFinalJugadaPartido && temporadaTerminada && !reducidoJugado) {
+    const gf = granFinalJugadaPartido;
+    let ganadorGF: string;
+    if (gf.golesLocal > gf.golesVisitante) ganadorGF = gf.localId;
+    else if (gf.golesVisitante > gf.golesLocal) ganadorGF = gf.visitanteId;
+    else ganadorGF = gf.localId;
+    granFinalResult = ganadorGF === quilmesId ? 'ganada' : 'perdida';
+  }
 
   let posicionQuilmes: number | null = null;
   let zonaResultado: 'gran-final' | 'ascenso' | 'descenso' | 'neutral' | null = null;
 
-  if (temporadaTerminada && comp && !reducidoJugado) {
+  if (temporadaTerminada && comp && !reducidoJugado && !granFinalResult) {
     const partidosComp = Object.values(save.partidos).filter(
       (p) => p.competicionId === comp.id && p.fecha < 1001,
     );
@@ -184,7 +199,9 @@ export default function Desktop() {
       <div className="desktop-stats">
         {ri
           ? <span>REDUCIDO — RONDA {ri.rondaNum - 1000}</span>
-          : <span>JORNADA {save.jornadaActual} / {jornadasTotales}</span>}
+          : granFinalPendiente
+            ? <span>GRAN FINAL — {save.temporadaActual}</span>
+            : <span>JORNADA {save.jornadaActual} / {jornadasTotales}</span>}
         <span>PRESUPUESTO ${club?.presupuesto?.toLocaleString('es-AR') ?? '—'}</span>
         <span>REP {club?.reputacion ?? '—'}/100</span>
       </div>
@@ -206,9 +223,11 @@ export default function Desktop() {
           <span className="label">
             {ri
               ? `REDUCIDO — RONDA ${ri.rondaNum - 1000} de ${Math.ceil(Math.log2(ri.participantes.filter(p => p !== '__bye__').length))}`
-              : partidoProxima
-                ? `PRÓXIMO PARTIDO — JORNADA ${proximoQuilmes.fecha}`
-                : `PRÓXIMO PARTIDO — JORNADA ${proximoQuilmes.fecha} (después del bye en J${proximaJornada})`}
+              : proximoQuilmes.subTorneo === 'gran-final'
+                ? '★ GRAN FINAL — ASCENSO DIRECTO A PRIMERA DIVISIÓN'
+                : partidoProxima
+                  ? `PRÓXIMO PARTIDO — JORNADA ${proximoQuilmes.fecha}`
+                  : `PRÓXIMO PARTIDO — JORNADA ${proximoQuilmes.fecha} (después del bye en J${proximaJornada})`}
           </span>
           <span className="matchup">
             {proximoQuilmes.localId === quilmesId ? (
@@ -250,9 +269,19 @@ export default function Desktop() {
               ★ REDUCIDO JUGADO — cerrá la temporada para resolver el ascenso ★
             </span>
           )}
-          {!reducidoJugado && zonaResultado === 'gran-final' && (
+          {!reducidoJugado && granFinalResult === 'ganada' && (
             <span className="label" style={{ color: 'var(--celeste)' }}>
-              ★ ¡GRAN FINAL! Quilmes terminó 1° en su zona — al cerrar la temporada se juega la final de ascenso ★
+              ★ ¡QUILMES GANÓ LA GRAN FINAL! — Cerrá la temporada para confirmar el ASCENSO a Primera División ★
+            </span>
+          )}
+          {!reducidoJugado && granFinalResult === 'perdida' && (
+            <span className="label" style={{ color: '#e8c44a' }}>
+              ▲ Quilmes perdió la Gran Final — Cerrá la temporada para entrar al Reducido desde las semi-finales
+            </span>
+          )}
+          {!reducidoJugado && !granFinalResult && zonaResultado === 'gran-final' && (
+            <span className="label" style={{ color: 'var(--celeste)' }}>
+              ★ ¡GRAN FINAL! Quilmes terminó 1° en su zona — cerrá la temporada para jugar la final de ascenso ★
             </span>
           )}
           {!reducidoJugado && zonaResultado === 'ascenso' && (
@@ -316,11 +345,13 @@ export default function Desktop() {
           <button className="btn-jugar" onClick={handleJugar}>
             {ri
               ? `▶ JUGAR REDUCIDO — RONDA ${ri.rondaNum - 1000}`
-              : save.jornadaActual === 0
-                ? `▶ COMENZAR TEMPORADA (JORNADA 1)`
-                : partidoProxima
-                  ? `▶ JUGAR JORNADA ${proximaJornada}`
-                  : `▶ SIMULAR JORNADA ${proximaJornada} (día libre)`}
+              : granFinalPendiente
+                ? '▶ JUGAR GRAN FINAL'
+                : save.jornadaActual === 0
+                  ? `▶ COMENZAR TEMPORADA (JORNADA 1)`
+                  : partidoProxima
+                    ? `▶ JUGAR JORNADA ${proximaJornada}`
+                    : `▶ SIMULAR JORNADA ${proximaJornada} (día libre)`}
           </button>
         )}
         {temporadaTerminada && (
