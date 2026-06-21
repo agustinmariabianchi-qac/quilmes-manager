@@ -1260,6 +1260,12 @@ export const useGameStore = create<GameState>((set, get) => ({
       // ── Flags de eventos al cierre de temporada (GDD §9.2) ─────────────────
       const quilmesId = save.clubJugador;
       const ascendio = ascienden.includes(quilmesId);
+      const desciendio = (resultadoQuilmes?.descienden ?? []).includes(quilmesId);
+      const enGranFinal =
+        finalZonas != null &&
+        (finalZonas.ganador === quilmesId || finalZonas.perdedor === quilmesId);
+      const zonaResultado = desciendio ? 'descenso' : enGranFinal ? 'gran-final' : null;
+      const posicionQuilmes: number | null = null;
       let saveEventos = saveResuelto;
       let flags: Record<string, ValorFlag> = { ...saveEventos.flags };
 
