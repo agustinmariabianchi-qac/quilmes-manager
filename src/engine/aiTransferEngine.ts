@@ -6,6 +6,7 @@ import type { Jugador, Posicion, SaveGame } from '../domain/types';
 import type { Rng } from './rng';
 import { calcularMedia } from '../data/proceduralGen';
 import { procesarTransferencia, buscarJugadoresDisponibles } from './transferEngine';
+import { esEquipoExterior } from '../domain/categorias';
 
 // ── Ventanas de mercado ───────────────────────────────────────────────────────
 // Jornada 0-5: ventana de inicio de temporada.
@@ -71,10 +72,13 @@ export function procesarMercadoIA(save: SaveGame, rng: Rng): SaveGame {
   let s = save;
   const quilmesId = s.clubJugador;
 
-  // Equipos AI del Nacional y Primera B (excluye Quilmes y Primera División)
+  // Equipos AI del Nacional y Primera B (excluye Quilmes, Primera División y el
+  // exterior: sin la guarda, un club T1 "compraría" con lógica de club chico —
+  // PLAN-EXTERIOR §3, R1).
   const equiposIA = Object.keys(s.equipos).filter((id) => {
     if (id === quilmesId) return false;
     const cat = s.equipos[id]?.categoriaActual ?? '';
+    if (esEquipoExterior(cat)) return false;
     return !cat.startsWith('primera-division');
   });
 

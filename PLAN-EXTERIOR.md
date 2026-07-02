@@ -129,7 +129,24 @@ Reglas fijas para TODAS las sesiones:
   mismos 171 pass / 5 fail preexistentes de `main` (financeEngine/seasonEngine, no
   relacionados, verificado con `git stash`); `npm run build` en verde. Sin cambios en
   `src/`.
-- [ ] Sesión 2 — Carga blindada al mundo + tests de regresión
+- [x] Sesión 2 — Carga blindada al mundo + tests de regresión. `loader.ts` carga los
+  **216 equipos exterior** con `categoriaActual` `exterior-<liga>`, id global `<liga>-<club>`,
+  premium/presupuesto/reputación por tier (T1 ×6/200M/95 … T4 ×1.8/12M/68) y
+  `contrato.expiraTemporada` = 2027 + hash(id)%3 (escalonado en 2027/2028/2029). Nuevos
+  campos opcionales en `Equipo`: `tierExterior`, `region`, `liga`. Helper único
+  `esEquipoExterior()` en **`src/domain/categorias.ts`** (único lugar con el literal
+  `exterior-`). Blindajes: R1 `procesarMercadoIA`, R2 `buscarJugadoresDisponibles`,
+  R3 `generarOfertasIA`, y además se excluyó al exterior de la generación de cantera en
+  `avanzarTemporada` (evita juveniles argentinos en clubes reales; regeneración regional →
+  Sesión 6). Tests nuevos `tests/exteriorGuard.test.ts` (7, todos en verde): carga de 216,
+  aislamiento de competiciones, rollover ×5 temporadas manteniendo 30 Primera / 36 Nacional
+  exactos sin cruces, `procesarMercadoIA` no toca el exterior, y tamaño del save.
+  **Tamaño real del save inicial: 3.358 MB (3439,1 KB) < 4 MB.** `npx tsc --noEmit` y
+  `npm run build` en verde; `npm test` = **178 pass / 5 fail** (los mismos 5 fails
+  preexistentes de `main` en financeEngine/seasonEngine, verificado con `git stash`; +7
+  tests nuevos sobre los 171 previos). Preview: partida nueva con Fixture (36 Nacional),
+  Tabla (zonas argentinas) y Mercado (NACIONAL 1144 / PRIMERA 869) idénticos a antes, sin
+  equipos del exterior a la vista y sin errores de consola.
 - [ ] Sesión 3 — Brasil curado
 - [ ] Sesión 4 — Mercado exterior: comprar
 - [ ] Sesión 5 — Ofertas del exterior: vender (+ reemplazo de generarOfertasIA)

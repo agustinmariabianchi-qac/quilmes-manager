@@ -3,6 +3,7 @@
 
 import type { Jugador, SaveGame } from '../domain/types';
 import type { Rng } from './rng';
+import { esEquipoExterior } from '../domain/categorias';
 
 /** Prefijo de categoría de los equipos de Primera (cargados solo para consulta/mercado). */
 const PREFIJO_PRIMERA = 'primera-division';
@@ -27,7 +28,12 @@ export function generarOfertasIA(save: SaveGame, rng: Rng): OfertaIA[] {
   const club = save.equipos[quilmesId];
   if (!club) return [];
 
-  const equiposRivales = Object.keys(save.equipos).filter((id) => id !== quilmesId);
+  // Excluir el exterior del sorteo de ofertante: la venta al exterior realista
+  // (por tier) llega en Sesión 5. Sin esto, el Real Madrid ofertaría al azar
+  // por un suplente (PLAN-EXTERIOR §3, R3).
+  const equiposRivales = Object.keys(save.equipos).filter(
+    (id) => id !== quilmesId && !esEquipoExterior(save.equipos[id]?.categoriaActual),
+  );
   if (equiposRivales.length === 0) return [];
 
   const ofertas: OfertaIA[] = [];
@@ -91,6 +97,9 @@ export function buscarJugadoresDisponibles(
   for (const [equipoId, equipo] of Object.entries(save.equipos)) {
     if (equipoId === quilmesId) continue;
     if (esEquipoPrimera(equipo.categoriaActual)) continue;
+    // El exterior tiene su propio mercado (Sesiones 4-5): no se mezcla con el
+    // mercado del Nacional (PLAN-EXTERIOR §3, R2).
+    if (esEquipoExterior(equipo.categoriaActual)) continue;
     for (const jugadorId of equipo.jugadores) {
       const j = save.jugadores[jugadorId];
       if (!j) continue;

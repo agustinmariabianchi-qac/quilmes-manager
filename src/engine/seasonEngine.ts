@@ -20,6 +20,7 @@ import {
 import { progresarJugador } from './progressionEngine';
 import { generarCantera, esPromesa, nombreProcedural } from './youthEngine';
 import { cargarCalibracion } from '../data/loader';
+import { esEquipoExterior } from '../domain/categorias';
 import { generarAtributos, calcularMedia } from '../data/proceduralGen';
 import { valorDesdeMedia } from './progressionEngine';
 
@@ -834,6 +835,10 @@ function generarCanteraTemporada(
   const cantera: Record<string, string[]> = {};
 
   for (const eqId of Object.keys(nuevosEquipos)) {
+    // El exterior no genera cantera: su pool de nombres/calibración es argentino
+    // y ensuciaría planteles reales (ej. juveniles argentinos en el Real Madrid).
+    // La regeneración procedural regional del exterior llega en Sesión 6 (R4).
+    if (esEquipoExterior(nuevosEquipos[eqId]?.categoriaActual)) continue;
     const camada = generarCantera({ equipoId: eqId, temporada, perfil, rng });
     for (const juv of camada) nuevosJugadores[juv.id] = juv;
 

@@ -76,8 +76,19 @@ export interface Equipo {
   reputacion: number; // 1-100, afecta fichajes y eventos
   hinchada: number; // afecta localía y finanzas
   // estado en competición
-  categoriaActual: string; // id de competición
+  categoriaActual: string; // id de competición (o "exterior-<liga>" para el exterior)
   esControladoPorJugador: boolean; // true solo para Quilmes
+  // ── Metadata del exterior (PLAN-EXTERIOR.md) ────────────────────────────────
+  // Solo presente en equipos con categoriaActual "exterior-…" (ligas
+  // internacionales cargadas para consulta/mercado; sin competición). Se guardan
+  // como tres campos opcionales sueltos (no un objeto anidado) porque replican
+  // 1:1 la metadata del JSON de origen y así los filtros/UI acceden sin unwrap.
+  /** Tier de reputación del exterior: 1 = élite europea … 4 = Sudamericana. */
+  tierExterior?: 1 | 2 | 3 | 4;
+  /** Región del exterior: "sudamerica" | "europa" | "asia". */
+  region?: string;
+  /** Slug de la liga del exterior (ej: "premier-league"). */
+  liga?: string;
 }
 
 export interface ReglaAscenso {
