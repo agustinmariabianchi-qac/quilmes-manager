@@ -1,0 +1,266 @@
+{
+  "nota": "Plantel curado 2025/26 (FC26 no licencia el Brasileirão): nombres reales, stats derivadas por calibración (build_brasil.py).",
+  "equipoFC26": "Vasco da Gama",
+  "liga": "libertadores-brasil",
+  "region": "sudamerica",
+  "pais": "Brazil",
+  "tierExterior": 3,
+  "cantidad": 17,
+  "jugadores": [
+    {
+      "nombreFC26": "Philippe Coutinho",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 34,
+      "nacionalidad": "BRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 70,
+        "pase": 81,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rayan",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 20,
+      "nacionalidad": "BRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 57,
+        "pase": 76,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Léo Jardim",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 31,
+      "nacionalidad": "BRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 77
+      }
+    },
+    {
+      "nombreFC26": "Pablo Vegetti",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 37,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 52,
+        "pase": 71,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Paulo Henrique",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "BRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 81,
+        "pase": 65,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Piton",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 77,
+        "pase": 71,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nuno Moreira",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 26,
+      "nacionalidad": "POR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 52,
+        "pase": 69,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andrés Gómez",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 23,
+      "nacionalidad": "COL",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 57,
+        "pase": 71,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 30,
+      "nacionalidad": "BRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 57,
+        "pase": 66,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jair",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 31,
+      "nacionalidad": "BRA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 67,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robert Renan",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "BRA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 74,
+        "pase": 66,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Cuesta",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "COL",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 79,
+        "pase": 65,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "João Victor",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "BRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 78,
+        "pase": 63,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tchê Tchê",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "BRA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 66,
+        "pase": 77,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Puma Rodríguez",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "URU",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 75,
+        "pase": 68,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hugo Moura",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "BRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 62,
+        "pase": 76,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daniel Fuzato",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "BRA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 66,
+        "fisico": 67,
+        "arquero": 73
+      }
+    }
+  ]
+}

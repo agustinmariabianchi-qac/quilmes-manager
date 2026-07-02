@@ -220,11 +220,17 @@ def map_atributos(row: dict) -> dict:
 
 
 def build_exterior():
-    """Genera data/sources/fc26-exterior/<liga-slug>/<club-slug>.json (idempotente)."""
+    """Genera data/sources/fc26-exterior/<liga-slug>/<club-slug>.json (idempotente).
+
+    Regenera SOLO las ligas que salen del CSV: libertadores-brasil/ es curada a mano
+    (scripts/build_brasil.py, FC26 no licencia el Brasileirao) y no debe borrarse.
+    """
     import shutil
 
-    if os.path.isdir(EXTERIOR_DIR):
-        shutil.rmtree(EXTERIOR_DIR)
+    for liga_slug in EXTERIOR_LEAGUE_SLUG.values():
+        liga_dir = os.path.join(EXTERIOR_DIR, liga_slug)
+        if os.path.isdir(liga_dir):
+            shutil.rmtree(liga_dir)
 
     # teams_by_liga[liga_slug][team] = [player, ...]
     teams_by_liga = defaultdict(lambda: defaultdict(list))

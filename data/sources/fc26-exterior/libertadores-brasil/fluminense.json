@@ -1,0 +1,281 @@
+{
+  "nota": "Plantel curado 2025/26 (FC26 no licencia el Brasileirão): nombres reales, stats derivadas por calibración (build_brasil.py).",
+  "equipoFC26": "Fluminense",
+  "liga": "libertadores-brasil",
+  "region": "sudamerica",
+  "pais": "Brazil",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Thiago Silva",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 41,
+      "nacionalidad": "BRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 83,
+        "pase": 72,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fábio",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 45,
+      "nacionalidad": "BRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 71,
+        "fisico": 76,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Martinelli",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "BRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 74,
+        "pase": 77,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Paulo Henrique Ganso",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 36,
+      "nacionalidad": "BRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 70,
+        "pase": 80,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hércules",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 67,
+        "pase": 83,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Germán Cano",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 38,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 60,
+        "pase": 70,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kevin Serna",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 28,
+      "nacionalidad": "COL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 56,
+        "pase": 68,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Guga",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "BRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 78,
+        "pase": 63,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ignácio",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "BRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 80,
+        "pase": 64,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Samuel Xavier",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 35,
+      "nacionalidad": "BRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 76,
+        "pase": 71,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Agustín Canobbio",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 27,
+      "nacionalidad": "URU",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 58,
+        "pase": 71,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yeferson Soteldo",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 29,
+      "nacionalidad": "VEN",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 56,
+        "pase": 62,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Freytes",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "ARG",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 80,
+        "pase": 66,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Everaldo",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "BRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 57,
+        "pase": 65,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Facundo Bernal",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "URU",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 69,
+        "pase": 73,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Renê",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 33,
+      "nacionalidad": "BRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 76,
+        "pase": 68,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gabriel Fuentes",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 29,
+      "nacionalidad": "COL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 77,
+        "pase": 64,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vitor Eudes",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "BRA",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 70,
+        "pase": 72,
+        "fisico": 66,
+        "arquero": 70
+      }
+    }
+  ]
+}

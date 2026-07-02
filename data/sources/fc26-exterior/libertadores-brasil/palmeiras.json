@@ -1,0 +1,281 @@
+{
+  "nota": "Plantel curado 2025/26 (FC26 no licencia el Brasileirão): nombres reales, stats derivadas por calibración (build_brasil.py).",
+  "equipoFC26": "Palmeiras",
+  "liga": "libertadores-brasil",
+  "region": "sudamerica",
+  "pais": "Brazil",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Raphael Veiga",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 30,
+      "nacionalidad": "BRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 75,
+        "pase": 84,
+        "fisico": 87,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gustavo Gómez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "PAR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 85,
+        "pase": 75,
+        "fisico": 87,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "José Manuel López",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "ARG",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 60,
+        "pase": 76,
+        "fisico": 87,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andreas Pereira",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 30,
+      "nacionalidad": "BRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 75,
+        "pase": 81,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Weverton",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 38,
+      "nacionalidad": "BRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 78,
+        "fisico": 78,
+        "arquero": 81
+      }
+    },
+    {
+      "nombreFC26": "Vitor Roque",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 21,
+      "nacionalidad": "BRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 64,
+        "pase": 73,
+        "fisico": 88,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maurício",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 24,
+      "nacionalidad": "BRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 75,
+        "pase": 80,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Felipe Anderson",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 33,
+      "nacionalidad": "BRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 77,
+        "pase": 81,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Murilo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "BRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 84,
+        "pase": 71,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joaquín Piquerez",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "URU",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 86,
+        "pase": 69,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aníbal Moreno",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "ARG",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 71,
+        "pase": 82,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Evangelista",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "BRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 72,
+        "pase": 79,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emiliano Martínez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "URU",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 74,
+        "pase": 79,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Agustín Giay",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 22,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 81,
+        "pase": 67,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Miguel",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "BRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 78,
+        "pase": 71,
+        "fisico": 78,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Bruno Fuchs",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "BRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 79,
+        "pase": 66,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Khellven",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 78,
+        "pase": 68,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ramón Sosa",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 26,
+      "nacionalidad": "PAR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 57,
+        "pase": 65,
+        "fisico": 75,
+        "arquero": 1
+      }
+    }
+  ]
+}

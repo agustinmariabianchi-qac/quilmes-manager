@@ -1,0 +1,281 @@
+{
+  "nota": "Plantel curado 2025/26 (FC26 no licencia el Brasileirão): nombres reales, stats derivadas por calibración (build_brasil.py).",
+  "equipoFC26": "Flamengo",
+  "liga": "libertadores-brasil",
+  "region": "sudamerica",
+  "pais": "Brazil",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Giorgian de Arrascaeta",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 32,
+      "nacionalidad": "URU",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 81,
+        "pase": 84,
+        "fisico": 89,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pedro",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "BRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 65,
+        "pase": 77,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolás de la Cruz",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 29,
+      "nacionalidad": "URU",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 75,
+        "pase": 83,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Léo Pereira",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "BRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 84,
+        "pase": 73,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Agustín Rossi",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "ARG",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 83,
+        "pase": 78,
+        "fisico": 72,
+        "arquero": 82
+      }
+    },
+    {
+      "nombreFC26": "Léo Ortiz",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "BRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 84,
+        "pase": 73,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jorginho",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 34,
+      "nacionalidad": "ITA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 75,
+        "pase": 81,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Erick Pulgar",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "CHI",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 72,
+        "pase": 81,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Samuel Lino",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 26,
+      "nacionalidad": "BRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 62,
+        "pase": 72,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luiz Araújo",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 30,
+      "nacionalidad": "BRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 58,
+        "pase": 73,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Danilo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "BRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 83,
+        "pase": 71,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ayrton Lucas",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "BRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 82,
+        "pase": 70,
+        "fisico": 87,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Saúl Ñíguez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "ESP",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 76,
+        "pase": 77,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bruno Henrique",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 35,
+      "nacionalidad": "BRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 61,
+        "pase": 73,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gonzalo Plata",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 25,
+      "nacionalidad": "ECU",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 61,
+        "pase": 71,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emerson Royal",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "BRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 82,
+        "pase": 70,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alex Sandro",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 35,
+      "nacionalidad": "BRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 81,
+        "pase": 66,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Guillermo Varela",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 33,
+      "nacionalidad": "URU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 78,
+        "pase": 71,
+        "fisico": 79,
+        "arquero": 1
+      }
+    }
+  ]
+}

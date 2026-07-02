@@ -147,7 +147,27 @@ Reglas fijas para TODAS las sesiones:
   tests nuevos sobre los 171 previos). Preview: partida nueva con Fixture (36 Nacional),
   Tabla (zonas argentinas) y Mercado (NACIONAL 1144 / PRIMERA 869) idénticos a antes, sin
   equipos del exterior a la vista y sin errores de consola.
-- [ ] Sesión 3 — Brasil curado
+- [x] Sesión 3 — Brasil curado. `scripts/build_brasil.py` (tabla embebida editable,
+  re-ejecutable) genera `data/sources/fc26-exterior/libertadores-brasil/` con **12 clubes /
+  215 jugadores**, todos con identidad REAL 2025/26 (18 por club, Vasco 17): Flamengo 18,
+  Palmeiras 18, Botafogo 18, São Paulo 18, Atlético Mineiro 18, Corinthians 18,
+  Fluminense 18, Grêmio 18, Internacional 18, Cruzeiro 18, Vasco da Gama 17, Bahia 18.
+  Ningún jugador inventado; confianza alta en titulares, media en 5-6 suplentes/arqueros
+  backup (Gabriel Delfim, Vitor Eudes, Ronaldo, Daniel Fuzato, Robert Renan, Lucas Villalba).
+  Atributos derivados con el MISMO procedimiento de la B Nacional (perfil "primera" de
+  fc26-calibration.json escalado al OVR objetivo + ajuste exacto de media), tier 3 /
+  region sudamerica / liga libertadores-brasil. **Desvío documentado**: el prompt asumía
+  River/Boca ~77-78, pero la media titular in-game real (calcularMedia, top-11) es River
+  80.2 / Boca 78.4; se mantuvo la RELACIÓN pedida → Flamengo 80.5 (figuras 84-85) y
+  Palmeiras 80.6 (figuras 82) por encima de River; Botafogo 76.7 / São Paulo 76.9 /
+  Atlético-MG 76.7; resto 75.4-76.7 (Cruzeiro 76.7, justificado por su 2025). Además se
+  ajustó `build_exterior()` de convert_fc26.py para que su rmtree regenere solo sus 12
+  ligas del CSV y no borre libertadores-brasil/. El loader de Sesión 2 los levanta solo
+  (glob); test de carga actualizado 216 → **228 equipos exterior**; exteriorGuard 7/7 en
+  verde; **save inicial 3563,1 KB (3,480 MB) < 4 MB** (+124 KB). `npx tsc --noEmit` y
+  `npm run build` en verde; `npm test` = 178 pass / 5 fail (los mismos 5 preexistentes de
+  main). Preview: home, Mercado VENDER/COMPRAR idénticos (solo tabs NACIONAL/PRIMERA, sin
+  jugadores del exterior a la vista) y consola sin errores.
 - [ ] Sesión 4 — Mercado exterior: comprar
 - [ ] Sesión 5 — Ofertas del exterior: vender (+ reemplazo de generarOfertasIA)
 - [ ] Sesión 6 — Pantalla Otras Ligas, campeones del exterior y regeneración
