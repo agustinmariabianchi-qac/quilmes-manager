@@ -1,0 +1,235 @@
+{
+  "equipoFC26": "Estrela Amadora",
+  "liga": "liga-portugal",
+  "region": "europa",
+  "pais": "Portugal",
+  "tierExterior": 2,
+  "cantidad": 15,
+  "jugadores": [
+    {
+      "nombreFC26": "Kikas",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "POR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 50,
+        "pase": 64,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rodrigo Pinho",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 34,
+      "nacionalidad": "BRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 48,
+        "pase": 68,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jovane Cabral",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 27,
+      "nacionalidad": "CPV",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 57,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ianis Stoica",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "ROU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 51,
+        "pase": 69,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nilton Varela",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "POR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 74,
+        "pase": 66,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bernardo Schappo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "BRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 77,
+        "pase": 54,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diogo Pinto",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 21,
+      "nacionalidad": "POR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 77,
+        "pase": 74,
+        "fisico": 67,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Renan Ribeiro",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 36,
+      "nacionalidad": "BRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 72
+      }
+    },
+    {
+      "nombreFC26": "Issiar Dramé",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "MLI",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 76,
+        "pase": 51,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jefferson Encada",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "GNB",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 69,
+        "pase": 69,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abraham Marcus",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "NGA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 53,
+        "pase": 67,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luan Patrick",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "BRA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 49,
+        "defensa": 70,
+        "pase": 53,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alan Godoy",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 22,
+      "nacionalidad": "ESP",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 51,
+        "pase": 58,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Oumar Ngom",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "MTN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 72,
+        "pase": 67,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jorge Meireles",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 21,
+      "nacionalidad": "POR",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 50,
+        "pase": 65,
+        "fisico": 70,
+        "arquero": 1
+      }
+    }
+  ]
+}

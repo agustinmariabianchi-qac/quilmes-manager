@@ -1,0 +1,220 @@
+{
+  "equipoFC26": "Al Hazem",
+  "liga": "saudi-league",
+  "region": "asia",
+  "pais": "Saudi Arabia",
+  "tierExterior": 2,
+  "cantidad": 14,
+  "jugadores": [
+    {
+      "nombreFC26": "Bruno Varela",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 31,
+      "nacionalidad": "CPV",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Ibrahim Zaid",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 36,
+      "nacionalidad": "KSA",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 70,
+        "pase": 69,
+        "fisico": 84,
+        "arquero": 69
+      }
+    },
+    {
+      "nombreFC26": "Abdulrahman Al Khaibary",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 38,
+      "nacionalidad": "KSA",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 69,
+        "pase": 64,
+        "fisico": 63,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdulaziz Takroni",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 34,
+      "nacionalidad": "KSA",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 69,
+        "pase": 65,
+        "fisico": 80,
+        "arquero": 67
+      }
+    },
+    {
+      "nombreFC26": "Abdulhadi Al Harajin",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 31,
+      "nacionalidad": "KSA",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 44,
+        "pase": 64,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nawaf Al Habashi",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 27,
+      "nacionalidad": "KSA",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 55,
+        "pase": 60,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yousef Al Mozairib",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "KSA",
+      "ovrFC26": 59,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 58,
+        "pase": 59,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdulrahman Al Dakheel",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "KSA",
+      "ovrFC26": 59,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 69,
+        "pase": 54,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Basil Al Sayali",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "KSA",
+      "ovrFC26": 59,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 64,
+        "pase": 66,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Farhan Al Azmi",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 31,
+      "nacionalidad": "KSA",
+      "ovrFC26": 57,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 63,
+        "pase": 60,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdullah Al Shanqeeti",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "KSA",
+      "ovrFC26": 56,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 66,
+        "pase": 51,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mohammed Al Yami",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "KSA",
+      "ovrFC26": 56,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 68,
+        "pase": 55,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ahmed Kassarah",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "KSA",
+      "ovrFC26": 56,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 62,
+        "pase": 57,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Turki Al Mutairi",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "KSA",
+      "ovrFC26": 55,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 49,
+        "pase": 51,
+        "fisico": 76,
+        "arquero": 1
+      }
+    }
+  ]
+}

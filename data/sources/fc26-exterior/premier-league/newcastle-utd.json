@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Newcastle Utd",
+  "liga": "premier-league",
+  "region": "europa",
+  "pais": "England",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Sandro Tonali",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "ITA",
+      "ovrFC26": 86,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 86,
+        "pase": 86,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bruno Guimarães",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "BRA",
+      "ovrFC26": 86,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 84,
+        "pase": 88,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Anthony Gordon",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 25,
+      "nacionalidad": "ENG",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 64,
+        "pase": 83,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fabian Schär",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "SUI",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 87,
+        "pase": 81,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joelinton",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "BRA",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 88,
+        "pase": 82,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yoane Wissa",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "COD",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 54,
+        "pase": 76,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sven Botman",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "NED",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 87,
+        "pase": 69,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nick Pope",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "ENG",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 74,
+        "fisico": 80,
+        "arquero": 83
+      }
+    },
+    {
+      "nombreFC26": "Jacob Murphy",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 31,
+      "nacionalidad": "ENG",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 71,
+        "pase": 83,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Anthony Elanga",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 23,
+      "nacionalidad": "SWE",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 58,
+        "pase": 81,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kieran Trippier",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 35,
+      "nacionalidad": "ENG",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 82,
+        "pase": 87,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Harvey Barnes",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 28,
+      "nacionalidad": "ENG",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 60,
+        "pase": 80,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tino Livramento",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 23,
+      "nacionalidad": "ENG",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 80,
+        "pase": 78,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lewis Hall",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 21,
+      "nacionalidad": "ENG",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 79,
+        "pase": 83,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dan Burn",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "ENG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 85,
+        "pase": 74,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nick Woltemade",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "GER",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 60,
+        "pase": 72,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jacob Ramsey",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "ENG",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 75,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Malick Thiaw",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "GER",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 84,
+        "pase": 75,
+        "fisico": 81,
+        "arquero": 1
+      }
+    }
+  ]
+}

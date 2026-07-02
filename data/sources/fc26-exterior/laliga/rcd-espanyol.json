@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "RCD Espanyol",
+  "liga": "laliga",
+  "region": "europa",
+  "pais": "Spain",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Marko Dmitrović",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 34,
+      "nacionalidad": "SRB",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 83,
+        "fisico": 84,
+        "arquero": 84
+      }
+    },
+    {
+      "nombreFC26": "Puado",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "ESP",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 64,
+        "pase": 78,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Terrats",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 78,
+        "pase": 79,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Omar El Hilali",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 22,
+      "nacionalidad": "MAR",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 80,
+        "pase": 74,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kike García",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 36,
+      "nacionalidad": "ESP",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 61,
+        "pase": 72,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leandro Cabrera",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "URU",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 82,
+        "pase": 66,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Edu Expósito",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 76,
+        "pase": 80,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pol Lozano",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 78,
+        "pase": 78,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Romero",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 76,
+        "pase": 77,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jofre",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 57,
+        "pase": 77,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Roberto",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 61,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Calero",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "ESP",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 77,
+        "pase": 72,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Antoniu Roca",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "ESP",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 57,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Salinas",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Urko González",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 76,
+        "pase": 71,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luca Koleosho",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 21,
+      "nacionalidad": "ITA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 48,
+        "pase": 70,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pere Milla",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "ESP",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 64,
+        "pase": 76,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Charles Pickel",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "COD",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 77,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "SSC Napoli",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Kevin De Bruyne",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 34,
+      "nacionalidad": "BEL",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 74,
+        "pase": 94,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Scott McTominay",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "SCO",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 86,
+        "pase": 82,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Romelu Lukaku",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "BEL",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 63,
+        "pase": 80,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Stanislav Lobotka",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "SVK",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 79,
+        "pase": 84,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Giovanni Di Lorenzo",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 32,
+      "nacionalidad": "ITA",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 84,
+        "pase": 79,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Amir Rrahmani",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "KVX",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 86,
+        "pase": 68,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alex Meret",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "ITA",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 87,
+        "pase": 79,
+        "fisico": 72,
+        "arquero": 85
+      }
+    },
+    {
+      "nombreFC26": "André-Franck Zambo Anguissa",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "CMR",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 85,
+        "pase": 80,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alessandro Buongiorno",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "ITA",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 86,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matteo Politano",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 32,
+      "nacionalidad": "ITA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 66,
+        "pase": 84,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David Neres",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 29,
+      "nacionalidad": "BRA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 60,
+        "pase": 80,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Miguel Gutiérrez",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 80,
+        "pase": 84,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Noa Lang",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 26,
+      "nacionalidad": "NED",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 64,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vanja Milinković-Savić",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "SRB",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 88,
+        "fisico": 79,
+        "arquero": 84
+      }
+    },
+    {
+      "nombreFC26": "Leonardo Spinazzola",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 33,
+      "nacionalidad": "ITA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mathías Olivera",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "URU",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 81,
+        "pase": 75,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sam Beukema",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "NED",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 84,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Eljif Elmas",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 26,
+      "nacionalidad": "MKD",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 73,
+        "pase": 79,
+        "fisico": 76,
+        "arquero": 1
+      }
+    }
+  ]
+}

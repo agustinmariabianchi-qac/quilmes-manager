@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Caracas FC",
+  "liga": "sudamericana",
+  "region": "sudamerica",
+  "pais": "Venezuela",
+  "tierExterior": 4,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Luis Mago",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "VEN",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 74,
+        "pase": 65,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Michael Covea",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 32,
+      "nacionalidad": "VEN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 68,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daniel Aguilar",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "MEX",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 68,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Francisco La Mantía",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "VEN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 74,
+        "pase": 67,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vicente Rodríguez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "VEN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 70,
+        "pase": 72,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jesús Yendis",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "VEN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 69,
+        "pase": 68,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Edgardo Rito",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "VEN",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 66,
+        "pase": 60,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jeriel De Santis",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "VEN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 54,
+        "pase": 55,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daniel Rivillo",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "VEN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 67,
+        "pase": 63,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "José Manuel Hernández",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 29,
+      "nacionalidad": "VEN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Frankarlos Benítez",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 21,
+      "nacionalidad": "VEN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 71,
+        "pase": 69,
+        "fisico": 63,
+        "arquero": 71
+      }
+    },
+    {
+      "nombreFC26": "Miguel Vegas",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 19,
+      "nacionalidad": "VEN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 64,
+        "pase": 68,
+        "fisico": 65,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leslie Heráldez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 33,
+      "nacionalidad": "PAN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 66,
+        "pase": 73,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brayan Rodríguez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "VEN",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 72,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Wilfred Correa",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 20,
+      "nacionalidad": "VEN",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 55,
+        "pase": 63,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Blessing Edet",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 21,
+      "nacionalidad": "NGA",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 68,
+        "pase": 64,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nestor Jiménez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 22,
+      "nacionalidad": "VEN",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 44,
+        "pase": 58,
+        "fisico": 65,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucciano Reinoso",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 19,
+      "nacionalidad": "VEN",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 45,
+        "pase": 55,
+        "fisico": 69,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Casa Pia AC",
+  "liga": "liga-portugal",
+  "region": "europa",
+  "pais": "Portugal",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "José Fonte",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 42,
+      "nacionalidad": "POR",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 79,
+        "pase": 68,
+        "fisico": 62,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cassiano",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 36,
+      "nacionalidad": "BRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 52,
+        "pase": 63,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ricardo Batista",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 39,
+      "nacionalidad": "ANG",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 76,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 76
+      }
+    },
+    {
+      "nombreFC26": "Sebastián Pérez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 33,
+      "nacionalidad": "COL",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 74,
+        "pase": 70,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Duplexe Tchamba",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "CMR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 78,
+        "pase": 58,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Larrazabal",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 28,
+      "nacionalidad": "ESP",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 75,
+        "pase": 72,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Patrick Gilmar Sequeira",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "CRC",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 77,
+        "pase": 75,
+        "fisico": 68,
+        "arquero": 77
+      }
+    },
+    {
+      "nombreFC26": "Jérémy Livolant",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 28,
+      "nacionalidad": "FRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 68,
+        "pase": 71,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "João Goulart",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "POR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 48,
+        "defensa": 79,
+        "pase": 55,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dailon Livramento",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "CPV",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 54,
+        "pase": 64,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "André Geraldes",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 34,
+      "nacionalidad": "POR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 74,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kaique Rocha",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 76,
+        "pase": 62,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tiago Morais",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 22,
+      "nacionalidad": "POR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 45,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yassin Oukili",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "MAR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 73,
+        "pase": 71,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Miguel Sousa",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "POR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 54,
+        "pase": 74,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kélian Nsona",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 47,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Svensson",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 59,
+        "pase": 67,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David Sousa",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "BRA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 73,
+        "pase": 57,
+        "fisico": 71,
+        "arquero": 1
+      }
+    }
+  ]
+}

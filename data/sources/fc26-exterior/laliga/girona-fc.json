@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Girona FC",
+  "liga": "laliga",
+  "region": "europa",
+  "pais": "Spain",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Dominik Livaković",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 31,
+      "nacionalidad": "CRO",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 85,
+        "pase": 77,
+        "fisico": 80,
+        "arquero": 83
+      }
+    },
+    {
+      "nombreFC26": "Paulo Gazzaniga",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 34,
+      "nacionalidad": "ARG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 83,
+        "pase": 85,
+        "fisico": 64,
+        "arquero": 84
+      }
+    },
+    {
+      "nombreFC26": "Viktor Tsygankov",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 28,
+      "nacionalidad": "UKR",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 58,
+        "pase": 84,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arnau Martínez",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 22,
+      "nacionalidad": "ESP",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 79,
+        "pase": 80,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bryan Gil",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 47,
+        "pase": 80,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Axel Witsel",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 37,
+      "nacionalidad": "BEL",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 80,
+        "pase": 81,
+        "fisico": 58,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cristhian Stuani",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 39,
+      "nacionalidad": "URU",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 64,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daley Blind",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 36,
+      "nacionalidad": "NED",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 81,
+        "pase": 89,
+        "fisico": 61,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David López",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 36,
+      "nacionalidad": "ESP",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 81,
+        "pase": 77,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Thomas Lemar",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "FRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 72,
+        "pase": 84,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Álex Moreno",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "ESP",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 78,
+        "pase": 78,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Iván Martín",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "ESP",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 74,
+        "pase": 83,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Portu",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 33,
+      "nacionalidad": "ESP",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 69,
+        "pase": 78,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Donny van de Beek",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 28,
+      "nacionalidad": "NED",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 74,
+        "pase": 79,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Azzedine Ounahi",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "MAR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 71,
+        "pase": 79,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vladyslav Vanat",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "UKR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 50,
+        "pase": 68,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Francés",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 81,
+        "pase": 74,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yáser Asprilla",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 22,
+      "nacionalidad": "COL",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 63,
+        "pase": 79,
+        "fisico": 77,
+        "arquero": 1
+      }
+    }
+  ]
+}

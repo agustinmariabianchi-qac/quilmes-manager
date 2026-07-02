@@ -1,0 +1,220 @@
+{
+  "equipoFC26": "CD Tondela",
+  "liga": "liga-portugal",
+  "region": "europa",
+  "pais": "Portugal",
+  "tierExterior": 2,
+  "cantidad": 14,
+  "jugadores": [
+    {
+      "nombreFC26": "Rony Lopes",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 30,
+      "nacionalidad": "POR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 50,
+        "pase": 79,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jordan Siebatcheu",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "USA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 60,
+        "pase": 69,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "João Talocha",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 36,
+      "nacionalidad": "POR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 75,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bebeto",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 36,
+      "nacionalidad": "BRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 73,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "João Afonso",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "POR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 76,
+        "pase": 61,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rémy Vita",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "COM",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 68,
+        "pase": 70,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brayan Medina",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "COL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 76,
+        "pase": 60,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ivan Cavaleiro",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 32,
+      "nacionalidad": "POR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 54,
+        "pase": 71,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Christian Marques",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "POR",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 73,
+        "pase": 62,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emmanuel Maviram",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "NGA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 71,
+        "pase": 59,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hélder Tavares",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 36,
+      "nacionalidad": "CPV",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 71,
+        "pase": 66,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sphephelo Sithole",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "RSA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 74,
+        "pase": 67,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joe Hodge",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "IRL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 72,
+        "pase": 68,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Afonso Rodrigues",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "POR",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 50,
+        "pase": 66,
+        "fisico": 70,
+        "arquero": 1
+      }
+    }
+  ]
+}

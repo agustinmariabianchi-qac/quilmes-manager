@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "RC Lens",
+  "liga": "ligue-1",
+  "region": "europa",
+  "pais": "France",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Adrien Thomasson",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 32,
+      "nacionalidad": "FRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 74,
+        "pase": 81,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonathan Gradit",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "FRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 83,
+        "pase": 70,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Florian Thauvin",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 60,
+        "pase": 84,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Deiver Machado",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "COL",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 78,
+        "pase": 77,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ruben Aguilar",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 32,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 79,
+        "pase": 76,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Florian Sotoca",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 35,
+      "nacionalidad": "FRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 67,
+        "pase": 80,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Saud Abdulhamid",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "KSA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 75,
+        "pase": 73,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Wesley Saïd",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "FRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 50,
+        "pase": 74,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matthieu Udol",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "FRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 79,
+        "pase": 72,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdallah Sima",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "SEN",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 60,
+        "pase": 73,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Malang Sarr",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 78,
+        "pase": 72,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Morgan Guilavogui",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "GUI",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 59,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Odsonne Edouard",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "FRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 61,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mamadou Sangaré",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "MLI",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jhoanner Chávez",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 23,
+      "nacionalidad": "ECU",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 73,
+        "pase": 73,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robin Risser",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 21,
+      "nacionalidad": "FRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 76,
+        "pase": 71,
+        "fisico": 77,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Samson Baidoo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "AUT",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 76,
+        "pase": 60,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hamzat Ojediran",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 22,
+      "nacionalidad": "NGA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 75,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Stade Rennais FC",
+  "liga": "ligue-1",
+  "region": "europa",
+  "pais": "France",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Brice Samba",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 31,
+      "nacionalidad": "FRA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 84,
+        "fisico": 83,
+        "arquero": 84
+      }
+    },
+    {
+      "nombreFC26": "Valentin Rongier",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 31,
+      "nacionalidad": "FRA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 80,
+        "pase": 80,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mahdi Camara",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 82,
+        "pase": 79,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Seko Fofana",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "CIV",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Breel Embolo",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "SUI",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 68,
+        "pase": 76,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ludovic Blas",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 28,
+      "nacionalidad": "FRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 68,
+        "pase": 81,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hans Hateboer",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "NED",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 80,
+        "pase": 77,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lilian Brassier",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 81,
+        "pase": 70,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Anthony Rouault",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 81,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Quentin Merlin",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 76,
+        "pase": 80,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Przemysław Frankowski",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "POL",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 76,
+        "pase": 79,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Musa Al Tamari",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 28,
+      "nacionalidad": "JOR",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 56,
+        "pase": 74,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jérémy Jacquet",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 20,
+      "nacionalidad": "FRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 80,
+        "pase": 65,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Glen Kamara",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "FIN",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 77,
+        "pase": 74,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alidu Seidu",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "GHA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 79,
+        "pase": 69,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Estéban Lepaul",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "FRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 56,
+        "pase": 68,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gauthier Gallon",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 32,
+      "nacionalidad": "FRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 78,
+        "fisico": 71,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Djaoui Cissé",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "FRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 72,
+        "arquero": 1
+      }
+    }
+  ]
+}

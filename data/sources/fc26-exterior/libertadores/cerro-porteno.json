@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Cerro Porteño",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Paraguay",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Cecilio Domínguez",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 31,
+      "nacionalidad": "PAR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 61,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gustavo Velázquez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "PAR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 79,
+        "pase": 57,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Federico Carrizo",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 34,
+      "nacionalidad": "ARG",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 60,
+        "pase": 76,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonatan Torres",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "ARG",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 49,
+        "pase": 63,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ignacio Aliseda",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 26,
+      "nacionalidad": "ARG",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 55,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Iturbe",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 32,
+      "nacionalidad": "PAR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 49,
+        "pase": 73,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexis Martín Arias",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "ARG",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 76,
+        "pase": 76,
+        "fisico": 72,
+        "arquero": 76
+      }
+    },
+    {
+      "nombreFC26": "Roberto Fernández",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 38,
+      "nacionalidad": "PAR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 76,
+        "pase": 71,
+        "fisico": 71,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Gastón Giménez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 34,
+      "nacionalidad": "PAR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 76,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abel Luciatti",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 78,
+        "pase": 55,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bruno Valdez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "PAR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 76,
+        "pase": 65,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robert Piris da Motta",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 31,
+      "nacionalidad": "PAR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 77,
+        "pase": 66,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Amarilla",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "PAR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 55,
+        "pase": 66,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fabricio Domínguez",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "URU",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 68,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jorge Morel",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "PAR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 77,
+        "pase": 69,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sergio Araujo",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 34,
+      "nacionalidad": "ARG",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 62,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Blás Riveros",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "PAR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 71,
+        "pase": 67,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Pérez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "ARG",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 76,
+        "pase": 54,
+        "fisico": 71,
+        "arquero": 1
+      }
+    }
+  ]
+}

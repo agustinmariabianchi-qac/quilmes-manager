@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Crystal Palace",
+  "liga": "premier-league",
+  "region": "europa",
+  "pais": "England",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Jean-Philippe Mateta",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "FRA",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 62,
+        "pase": 76,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marc Guéhi",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "ENG",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 86,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dean Henderson",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "ENG",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 85,
+        "pase": 82,
+        "fisico": 71,
+        "arquero": 84
+      }
+    },
+    {
+      "nombreFC26": "Daniel Muñoz",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "COL",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 84,
+        "pase": 78,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yeremy Pino",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "ESP",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 53,
+        "pase": 83,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Walter Benítez",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "ARG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 78,
+        "fisico": 84,
+        "arquero": 82
+      }
+    },
+    {
+      "nombreFC26": "Ismaïla Sarr",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 28,
+      "nacionalidad": "SEN",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 51,
+        "pase": 81,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maxence Lacroix",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "FRA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 85,
+        "pase": 65,
+        "fisico": 89,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adam Wharton",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 22,
+      "nacionalidad": "ENG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 79,
+        "pase": 85,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tyrick Mitchell",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "ENG",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 79,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Will Hughes",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "ENG",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 77,
+        "pase": 81,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jefferson Lerma",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 31,
+      "nacionalidad": "COL",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 82,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daichi Kamada",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "JPN",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 72,
+        "pase": 82,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cheick Doucouré",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "MLI",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 79,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Chris Richards",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "USA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 83,
+        "pase": 66,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Chrisantus Uche",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 22,
+      "nacionalidad": "NGA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 78,
+        "pase": 75,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Eddie Nketiah",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "ENG",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 49,
+        "pase": 66,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Borna Sosa",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "CRO",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 82,
+        "fisico": 76,
+        "arquero": 1
+      }
+    }
+  ]
+}

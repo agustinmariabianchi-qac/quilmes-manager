@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Santa Clara",
+  "liga": "liga-portugal",
+  "region": "europa",
+  "pais": "Portugal",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Gabriel Silva",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 24,
+      "nacionalidad": "BRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 50,
+        "pase": 74,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gabriel Batista",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "BRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 83,
+        "fisico": 71,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Vinícius Lopes",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 26,
+      "nacionalidad": "BRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 50,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matheus Araújo",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 77,
+        "pase": 75,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Frederico Venâncio",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "POR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 77,
+        "pase": 60,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sidney Lima",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "BRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 78,
+        "pase": 56,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matheus Pereira",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adriano Firmino",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "BRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 76,
+        "pase": 71,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Anthony Carter",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 31,
+      "nacionalidad": "AUS",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 52,
+        "pase": 57,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luís Rocha",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 39,
+      "nacionalidad": "POR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 46,
+        "defensa": 77,
+        "pase": 48,
+        "fisico": 63,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diogo Calila",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "MOZ",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 73,
+        "pase": 67,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Soares",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "BRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 69,
+        "pase": 68,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pedro Ferreira",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "POR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 76,
+        "pase": 67,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Serginho",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "POR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 69,
+        "pase": 73,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pedro Pacheco",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "POR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 74,
+        "pase": 55,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "João Costa",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "POR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 47,
+        "pase": 55,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Paulo Victor",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "BRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 68,
+        "pase": 71,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Elias Manoel",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "BRA",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 48,
+        "pase": 56,
+        "fisico": 84,
+        "arquero": 1
+      }
+    }
+  ]
+}

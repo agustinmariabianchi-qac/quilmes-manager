@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Go Ahead Eagles",
+  "liga": "eredivisie",
+  "region": "europa",
+  "pais": "Netherlands",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Jakob Breum",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "DEN",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 56,
+        "pase": 78,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joris Kramer",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "NED",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 79,
+        "pase": 56,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Melle Meulensteen",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "NED",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 78,
+        "pase": 73,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jari De Busser",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 26,
+      "nacionalidad": "BEL",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 72,
+        "fisico": 53,
+        "arquero": 77
+      }
+    },
+    {
+      "nombreFC26": "Victor Edvardsen",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "SWE",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 54,
+        "pase": 73,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mats Deijl",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "NED",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 78,
+        "pase": 69,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gerrit Nauber",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "GER",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 78,
+        "pase": 55,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dean James",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "IDN",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 71,
+        "pase": 72,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Evert Linthorst",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "NED",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 74,
+        "pase": 69,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kenzo Goudmijn",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 68,
+        "pase": 74,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mathis Suray",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "BEL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 60,
+        "pase": 72,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luca Plogmann",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 26,
+      "nacionalidad": "GER",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 70,
+        "fisico": 71,
+        "arquero": 73
+      }
+    },
+    {
+      "nombreFC26": "Richonell Margaret",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 25,
+      "nacionalidad": "SUR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 50,
+        "pase": 67,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Oscar Pettersson",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "SWE",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 64,
+        "pase": 69,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Milan Smit",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 50,
+        "pase": 63,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Calvin Twigt",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 69,
+        "pase": 74,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Finn Stokkers",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "NED",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 52,
+        "pase": 55,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Søren Tengstedt",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "DEN",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 47,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Al Taawoun",
+  "liga": "saudi-league",
+  "region": "asia",
+  "pais": "Saudi Arabia",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Aschraf El Mahdioui",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "NED",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Musa Barrow",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "GAM",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 53,
+        "pase": 76,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fayçal Fajr",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 37,
+      "nacionalidad": "MAR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 75,
+        "pase": 84,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andrei Girotto",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "BRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 82,
+        "pase": 74,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Angelo Fulgini",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 29,
+      "nacionalidad": "FRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 74,
+        "pase": 80,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mailson",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "BRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 84,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Roger Martínez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 31,
+      "nacionalidad": "COL",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 61,
+        "pase": 73,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Flavio",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "BRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 77,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sultan Mandash",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 31,
+      "nacionalidad": "KSA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 48,
+        "pase": 67,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mohammed Al Kuwaykibi",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 31,
+      "nacionalidad": "KSA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 46,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Awon Al Bishi",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "KSA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 74,
+        "pase": 55,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdulfatah Adam",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 31,
+      "nacionalidad": "KSA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 49,
+        "pase": 60,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdulquddus Attiah",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "KSA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 66,
+        "fisico": 69,
+        "arquero": 71
+      }
+    },
+    {
+      "nombreFC26": "Waleed Al Ahmed",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "KSA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 46,
+        "defensa": 73,
+        "pase": 55,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fahad Al Jumayah",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "KSA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 64,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Muteb Al Mufarrij",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "KSA",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 48,
+        "defensa": 69,
+        "pase": 55,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ahmed Bahusayn",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "KSA",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 63,
+        "pase": 67,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdulelah Hawsawi",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "KSA",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 64,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

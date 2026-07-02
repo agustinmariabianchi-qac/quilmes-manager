@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Elche CF",
+  "liga": "laliga",
+  "region": "europa",
+  "pais": "Spain",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "André Silva",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "POR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 63,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Iñaki Peña",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "ESP",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 81,
+        "pase": 82,
+        "fisico": 63,
+        "arquero": 81
+      }
+    },
+    {
+      "nombreFC26": "Matías Dituro",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 38,
+      "nacionalidad": "ARG",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 80,
+        "pase": 82,
+        "fisico": 78,
+        "arquero": 80
+      }
+    },
+    {
+      "nombreFC26": "Adrià Pedrosa",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 75,
+        "pase": 75,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David Affengruber",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "AUT",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 82,
+        "pase": 64,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bigas",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 81,
+        "pase": 71,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Josan",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 36,
+      "nacionalidad": "ESP",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 69,
+        "pase": 73,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rafa Mir",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "ESP",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 63,
+        "pase": 72,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aleix Febas",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "ESP",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 73,
+        "pase": 78,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Federico Redondo",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "ARG",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 77,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Álvaro Núñez",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 75,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Valera",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 45,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Víctor Chust",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 77,
+        "pase": 61,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marc Aguado",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 73,
+        "pase": 74,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Léo Pétrot",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "FRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 79,
+        "pase": 63,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Martim Neto",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "POR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 70,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "John Donald",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 75,
+        "pase": 66,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bambo Diaby",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "SEN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 74,
+        "pase": 63,
+        "fisico": 78,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Hellas Verona",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Ali Al Musrati",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "LBY",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 82,
+        "pase": 77,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lorenzo Montipò",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "ITA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 82,
+        "pase": 75,
+        "fisico": 64,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Suat Serdar",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "GER",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 79,
+        "pase": 78,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Unai Núñez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 81,
+        "pase": 60,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Victor Nelsson",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "DEN",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 81,
+        "pase": 68,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gift Orban",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "NGA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 44,
+        "pase": 69,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolás Valentini",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "ARG",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 79,
+        "pase": 67,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Antoine Bernede",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "FRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 75,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Grigoris Kastanos",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 28,
+      "nacionalidad": "CYP",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 64,
+        "pase": 77,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdou Harroui",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "MAR",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 74,
+        "pase": 75,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Armel Bella-Kotchap",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "GER",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 79,
+        "pase": 60,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tomáš Suslov",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "SVK",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 65,
+        "pase": 77,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cheikh Niasse",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "SEN",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 76,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Domagoj Bradarić",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "CRO",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 73,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Amin Sarr",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "SWE",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 53,
+        "pase": 68,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daniel Mosquera",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "COL",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 53,
+        "pase": 63,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Martin Frese",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "DEN",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 71,
+        "pase": 73,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Enzo Ebosse",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "CMR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 76,
+        "pase": 63,
+        "fisico": 71,
+        "arquero": 1
+      }
+    }
+  ]
+}

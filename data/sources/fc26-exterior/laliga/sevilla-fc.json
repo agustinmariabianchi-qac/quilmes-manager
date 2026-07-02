@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Sevilla FC",
+  "liga": "laliga",
+  "region": "europa",
+  "pais": "Spain",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Chidera Ejuke",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 28,
+      "nacionalidad": "NGA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 55,
+        "pase": 77,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nemanja Gudelj",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "SRB",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 83,
+        "pase": 83,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexis Sánchez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 37,
+      "nacionalidad": "CHI",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 60,
+        "pase": 83,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ørjan Nyland",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "NOR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 80,
+        "pase": 82,
+        "fisico": 76,
+        "arquero": 80
+      }
+    },
+    {
+      "nombreFC26": "Joan Jordán",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "ESP",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 76,
+        "pase": 82,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Djibril Sow",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "SUI",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 80,
+        "pase": 79,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alfon",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 53,
+        "pase": 77,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Batista Mendy",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 82,
+        "pase": 74,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carmona",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 77,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcão",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "BRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 80,
+        "pase": 67,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ruben Vargas",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 27,
+      "nacionalidad": "SUI",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 65,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucien Agoumé",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 79,
+        "pase": 76,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juanlu Sánchez",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 22,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 75,
+        "pase": 77,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kike Salas",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 81,
+        "pase": 68,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adnan Januzaj",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 31,
+      "nacionalidad": "BEL",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 49,
+        "pase": 81,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gabriel Suazo",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "CHI",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 78,
+        "pase": 75,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Álvaro",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 80,
+        "pase": 74,
+        "fisico": 67,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Isaac",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 49,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    }
+  ]
+}

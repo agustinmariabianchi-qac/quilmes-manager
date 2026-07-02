@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Ajax",
+  "liga": "eredivisie",
+  "region": "europa",
+  "pais": "Netherlands",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Steven Berghuis",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 34,
+      "nacionalidad": "NED",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 58,
+        "pase": 86,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Wout Weghorst",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "NED",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 73,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kenneth Taylor",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 75,
+        "pase": 83,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Josip Šutalo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "CRO",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 84,
+        "pase": 69,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Davy Klaassen",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "NED",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kasper Dolberg",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "DEN",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 53,
+        "pase": 73,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ko Itakura",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "JPN",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 82,
+        "pase": 69,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Raúl Moro",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 23,
+      "nacionalidad": "ESP",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 46,
+        "pase": 77,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Oscar Gloukh",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "ISR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 51,
+        "pase": 77,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Remko Pasveer",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 42,
+      "nacionalidad": "NED",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 84,
+        "fisico": 76,
+        "arquero": 80
+      }
+    },
+    {
+      "nombreFC26": "Youri Baas",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 79,
+        "pase": 75,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mika Godts",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 20,
+      "nacionalidad": "BEL",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 56,
+        "pase": 74,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Branco van den Boomen",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "NED",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 72,
+        "pase": 85,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Oliver Edvardsen",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 27,
+      "nacionalidad": "NOR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 69,
+        "pase": 71,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kian Fitz-Jim",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "NED",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 72,
+        "pase": 76,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Youri Regeer",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "NED",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 75,
+        "pase": 78,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Owen Wijndal",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "NED",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Anton Gaaei",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 23,
+      "nacionalidad": "DEN",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 74,
+        "pase": 70,
+        "fisico": 83,
+        "arquero": 1
+      }
+    }
+  ]
+}

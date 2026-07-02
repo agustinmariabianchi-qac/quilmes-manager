@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "FC Twente",
+  "liga": "eredivisie",
+  "region": "europa",
+  "pais": "Netherlands",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Lars Unnerstall",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "GER",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 72,
+        "fisico": 86,
+        "arquero": 81
+      }
+    },
+    {
+      "nombreFC26": "Daan Rots",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 55,
+        "pase": 77,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bart van Rooij",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 75,
+        "pase": 74,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ricky van Wolfswinkel",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 37,
+      "nacionalidad": "NED",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 66,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robin Pröpper",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "NED",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 80,
+        "pase": 68,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sam Lammers",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "NED",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 56,
+        "pase": 72,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ramiz Zerrouki",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "ALG",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 78,
+        "pase": 75,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mees Hilgers",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "IDN",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 79,
+        "pase": 63,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mathias Kjølø",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "NOR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 73,
+        "pase": 74,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bas Kuipers",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 31,
+      "nacionalidad": "NED",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 75,
+        "pase": 71,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arno Verschueren",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 28,
+      "nacionalidad": "BEL",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 75,
+        "pase": 71,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Thomas van den Belt",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 73,
+        "pase": 74,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Taylor Booth",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 63,
+        "pase": 73,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Max Bruns",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 76,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Naci Ünüvar",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 22,
+      "nacionalidad": "TUR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 50,
+        "pase": 75,
+        "fisico": 63,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kristian Hlynsson",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "ISL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 55,
+        "pase": 71,
+        "fisico": 63,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Stav Lemkin",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "ISR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 74,
+        "pase": 60,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mats Rots",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 20,
+      "nacionalidad": "NED",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 69,
+        "pase": 63,
+        "fisico": 78,
+        "arquero": 1
+      }
+    }
+  ]
+}

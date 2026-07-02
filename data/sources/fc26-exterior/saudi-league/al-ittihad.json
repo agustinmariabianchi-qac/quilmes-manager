@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Al Ittihad",
+  "liga": "saudi-league",
+  "region": "asia",
+  "pais": "Saudi Arabia",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Karim Benzema",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 38,
+      "nacionalidad": "FRA",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 88,
+        "defensa": 60,
+        "pase": 85,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "N'Golo Kanté",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 35,
+      "nacionalidad": "FRA",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 87,
+        "pase": 79,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Moussa Diaby",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "FRA",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 57,
+        "pase": 82,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fabinho",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "BRA",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 85,
+        "pase": 83,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Danilo Pereira",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "POR",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 87,
+        "pase": 74,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Steven Bergwijn",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 28,
+      "nacionalidad": "NED",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 60,
+        "pase": 81,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Predrag Rajković",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "SRB",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 81,
+        "fisico": 73,
+        "arquero": 84
+      }
+    },
+    {
+      "nombreFC26": "Houssem Aouar",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "ALG",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 72,
+        "pase": 80,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Roger Fernandes",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 20,
+      "nacionalidad": "POR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 64,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hassan Kadish",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 33,
+      "nacionalidad": "KSA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 77,
+        "pase": 69,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ahmed Sharahili",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "KSA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 77,
+        "pase": 68,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdulrahman Al Obud",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 30,
+      "nacionalidad": "KSA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 59,
+        "pase": 67,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Muhannad Al Shanqeeti",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "KSA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 73,
+        "pase": 69,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Saleh Al Shehri",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "KSA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 52,
+        "pase": 60,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mario Mitaj",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 22,
+      "nacionalidad": "ALB",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 70,
+        "pase": 72,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mahamadou Doumbia",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 21,
+      "nacionalidad": "MLI",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 70,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Faisal Al Ghamdi",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "KSA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 74,
+        "pase": 70,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fawaz Al Sagour",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "KSA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 66,
+        "pase": 67,
+        "fisico": 83,
+        "arquero": 1
+      }
+    }
+  ]
+}

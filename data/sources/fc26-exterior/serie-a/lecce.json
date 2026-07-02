@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Lecce",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Wladimiro Falcone",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "ITA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 85,
+        "pase": 80,
+        "fisico": 69,
+        "arquero": 84
+      }
+    },
+    {
+      "nombreFC26": "Antonino Gallo",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "ITA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 75,
+        "pase": 76,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Riccardo Sottil",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 26,
+      "nacionalidad": "ITA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 50,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lassana Coulibaly",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "MLI",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 78,
+        "pase": 75,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kialonda Gaspar",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "ANG",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 82,
+        "pase": 54,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tete Morente",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 60,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Àlex Sala",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 78,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nikola Štulić",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "SRB",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 50,
+        "pase": 65,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Youssef Maleh",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "MAR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 72,
+        "pase": 79,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lameck Banda",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 25,
+      "nacionalidad": "ZAM",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 46,
+        "pase": 68,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Christian Früchtl",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 26,
+      "nacionalidad": "GER",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 76,
+        "pase": 74,
+        "fisico": 70,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Ylber Ramadani",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "ALB",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 75,
+        "pase": 68,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Santiago Pierotti",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 69,
+        "pase": 72,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jamil Siebert",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "GER",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 78,
+        "pase": 60,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Þórir Jóhann Helgason",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "ISL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 64,
+        "pase": 74,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Danilo Veiga",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 23,
+      "nacionalidad": "POR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 68,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Owen Kouassi",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "FRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 77,
+        "pase": 60,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Filip Marchwiński",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 24,
+      "nacionalidad": "POL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 56,
+        "pase": 72,
+        "fisico": 70,
+        "arquero": 1
+      }
+    }
+  ]
+}

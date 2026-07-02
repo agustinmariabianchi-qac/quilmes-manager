@@ -1,0 +1,160 @@
+{
+  "equipoFC26": "Dep. Táchira",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Venezuela",
+  "tierExterior": 3,
+  "cantidad": 10,
+  "jugadores": [
+    {
+      "nombreFC26": "Roberto Rosales",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 37,
+      "nacionalidad": "VEN",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 74,
+        "pase": 76,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maurice Cova",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "VEN",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 60,
+        "pase": 79,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nelson Hernández",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 33,
+      "nacionalidad": "VEN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 68,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Requena",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "ARG",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 70,
+        "pase": 71,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alejandro Araque",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "VEN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 72,
+        "pase": 69,
+        "fisico": 56,
+        "arquero": 71
+      }
+    },
+    {
+      "nombreFC26": "Daniel Saggiomo",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "VEN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 56,
+        "pase": 73,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Acevedo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "ARG",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 49,
+        "defensa": 74,
+        "pase": 50,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pablo Camacho",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "VEN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 72,
+        "pase": 65,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diomar Díaz",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 36,
+      "nacionalidad": "VEN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 60,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Calzadilla",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "VEN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 66,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

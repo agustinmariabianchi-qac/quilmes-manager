@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Celta",
+  "liga": "laliga",
+  "region": "europa",
+  "pais": "Spain",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Iago Aspas",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 38,
+      "nacionalidad": "ESP",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 88,
+        "defensa": 54,
+        "pase": 84,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Borja Iglesias",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "ESP",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 60,
+        "pase": 77,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mingueza",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 81,
+        "pase": 82,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcos Alonso",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "ESP",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 84,
+        "pase": 84,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carl Starfelt",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "SWE",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 83,
+        "pase": 64,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fran Beltrán",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "ESP",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 79,
+        "pase": 81,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ilaix Moriba",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "GUI",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 79,
+        "pase": 77,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bryan Zaragoza",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 46,
+        "pase": 78,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hugo Álvarez",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 22,
+      "nacionalidad": "ESP",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 69,
+        "pase": 79,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Javi Rodríguez",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 22,
+      "nacionalidad": "ESP",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 79,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joseph Aidoo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "GHA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 48,
+        "defensa": 81,
+        "pase": 56,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carreira",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 78,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jutglà",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 54,
+        "pase": 72,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Franco Cervi",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 31,
+      "nacionalidad": "ARG",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 63,
+        "pase": 77,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ionuț Andrei Radu",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "ROU",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 75,
+        "fisico": 66,
+        "arquero": 78
+      }
+    },
+    {
+      "nombreFC26": "Carlos Domínguez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 79,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Williot Swedberg",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 22,
+      "nacionalidad": "SWE",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 69,
+        "pase": 77,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pablo Durán",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 56,
+        "pase": 71,
+        "fisico": 76,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "1. FSV Mainz 05",
+  "liga": "bundesliga",
+  "region": "europa",
+  "pais": "Germany",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Nadiem Amiri",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "GER",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 72,
+        "pase": 86,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kaishū Sano",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "JPN",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 82,
+        "pase": 74,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robin Zentner",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 31,
+      "nacionalidad": "GER",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 67,
+        "fisico": 87,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Anthony Caci",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "FRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 80,
+        "pase": 78,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Paul Nebel",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "GER",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 60,
+        "pase": 78,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dominik Kohr",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "GER",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 83,
+        "pase": 68,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lee Jae Sung",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 33,
+      "nacionalidad": "KOR",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 71,
+        "pase": 78,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Benedict Hollerbach",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "GER",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 54,
+        "pase": 73,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Phillipp Mwene",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "AUT",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 76,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Danny da Costa",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "GER",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 81,
+        "pase": 71,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andreas Hanche-Olsen",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "NOR",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 81,
+        "pase": 65,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Stefan Bell",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "GER",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 81,
+        "pase": 61,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arnaud Nordin",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 53,
+        "pase": 76,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Silvan Widmer",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 33,
+      "nacionalidad": "SUI",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 77,
+        "pase": 76,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maxim Leitsch",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "GER",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 76,
+        "pase": 65,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lennard Maloney",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "USA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 83,
+        "pase": 64,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "William Bøving",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "DEN",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 52,
+        "pase": 73,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Armindo Sieb",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "GER",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 50,
+        "pase": 65,
+        "fisico": 79,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Nacional",
+  "liga": "liga-portugal",
+  "region": "europa",
+  "pais": "Portugal",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Lucas França",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "BRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 80,
+        "pase": 72,
+        "fisico": 69,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Zé Vitor",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 79,
+        "pase": 57,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Liziero",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "BRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 72,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joel Silva",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "POR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 71,
+        "pase": 71,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas João",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "ANG",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 50,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jesús Ramírez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "VEN",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 55,
+        "pase": 66,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ulisses Wilson",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "BRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 77,
+        "pase": 54,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Witi",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 29,
+      "nacionalidad": "MOZ",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 62,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "José Gomes",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 29,
+      "nacionalidad": "POR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 72,
+        "pase": 64,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matheus Dias",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "BRA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 74,
+        "pase": 68,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lenny Vallier",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "FRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 71,
+        "pase": 72,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Filipe Soares",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "POR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 67,
+        "pase": 73,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Miguel Baeza",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 57,
+        "pase": 76,
+        "fisico": 65,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "João Aurélio",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 37,
+      "nacionalidad": "POR",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 72,
+        "pase": 73,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ivanildo Fernandes",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "CPV",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 48,
+        "defensa": 75,
+        "pase": 56,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "André Sousa",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 35,
+      "nacionalidad": "POR",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 69,
+        "pase": 74,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jota",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "POR",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 67,
+        "pase": 72,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Chiheb Labidi",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "TUN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 70,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Nott'm Forest",
+  "liga": "premier-league",
+  "region": "europa",
+  "pais": "England",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Matz Sels",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 34,
+      "nacionalidad": "BEL",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 87,
+        "pase": 84,
+        "fisico": 74,
+        "arquero": 85
+      }
+    },
+    {
+      "nombreFC26": "Nikola Milenković",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "SRB",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 89,
+        "pase": 70,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Murillo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "BRA",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 87,
+        "pase": 74,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Chris Wood",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 34,
+      "nacionalidad": "NZL",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 61,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Morgan Gibbs-White",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 26,
+      "nacionalidad": "ENG",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 71,
+        "pase": 86,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ola Aina",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "NGA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 82,
+        "pase": 77,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Douglas Luiz",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "BRA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 79,
+        "pase": 86,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Elliot Anderson",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "ENG",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 82,
+        "pase": 84,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolás Domínguez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "ARG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 81,
+        "pase": 78,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dan Ndoye",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 25,
+      "nacionalidad": "SUI",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 71,
+        "pase": 76,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Callum Hudson-Odoi",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 25,
+      "nacionalidad": "ENG",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 63,
+        "pase": 80,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Neco Williams",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "WAL",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 80,
+        "pase": 77,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dilane Bakwa",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 52,
+        "pase": 79,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arnaud Kalimuendo",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 53,
+        "pase": 70,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Oleksandr Zinchenko",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 29,
+      "nacionalidad": "UKR",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 78,
+        "pase": 84,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ibrahim Sangaré",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "CIV",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 83,
+        "pase": 78,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ryan Yates",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "ENG",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 83,
+        "pase": 74,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Igor Jesus",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 58,
+        "pase": 70,
+        "fisico": 79,
+        "arquero": 1
+      }
+    }
+  ]
+}

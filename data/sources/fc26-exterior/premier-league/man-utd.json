@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Man Utd",
+  "liga": "premier-league",
+  "region": "europa",
+  "pais": "England",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Bruno Fernandes",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 31,
+      "nacionalidad": "POR",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 74,
+        "pase": 92,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bryan Mbeumo",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 26,
+      "nacionalidad": "CMR",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 88,
+        "defensa": 65,
+        "pase": 84,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matheus Cunha",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 26,
+      "nacionalidad": "BRA",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 89,
+        "defensa": 62,
+        "pase": 84,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matthijs de Ligt",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "NED",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 86,
+        "pase": 69,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lisandro Martínez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "ARG",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 85,
+        "pase": 80,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Casemiro",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 34,
+      "nacionalidad": "BRA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 84,
+        "pase": 81,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Harry Maguire",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "ENG",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 85,
+        "pase": 76,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "André Onana",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "CMR",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 89,
+        "fisico": 83,
+        "arquero": 84
+      }
+    },
+    {
+      "nombreFC26": "Noussair Mazraoui",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "MAR",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 81,
+        "pase": 81,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Benjamin Šeško",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 22,
+      "nacionalidad": "SVN",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 64,
+        "pase": 72,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luke Shaw",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "ENG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 82,
+        "pase": 83,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diogo Dalot",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "POR",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 82,
+        "pase": 79,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Manuel Ugarte",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "URU",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 81,
+        "pase": 78,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Amad",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "CIV",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 62,
+        "pase": 80,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Senne Lammens",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 23,
+      "nacionalidad": "BEL",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 83,
+        "pase": 77,
+        "fisico": 84,
+        "arquero": 82
+      }
+    },
+    {
+      "nombreFC26": "Leny Yoro",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 20,
+      "nacionalidad": "FRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 82,
+        "pase": 68,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mason Mount",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "ENG",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 69,
+        "pase": 84,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joshua Zirkzee",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 61,
+        "pase": 78,
+        "fisico": 79,
+        "arquero": 1
+      }
+    }
+  ]
+}

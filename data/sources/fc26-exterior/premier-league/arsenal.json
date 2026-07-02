@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Arsenal",
+  "liga": "premier-league",
+  "region": "europa",
+  "pais": "England",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Gabriel",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "BRA",
+      "ovrFC26": 88,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 90,
+        "pase": 71,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bukayo Saka",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 24,
+      "nacionalidad": "ENG",
+      "ovrFC26": 88,
+      "atributos": {
+        "ataque": 88,
+        "defensa": 71,
+        "pase": 89,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David Raya",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "ESP",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 89,
+        "pase": 90,
+        "fisico": 50,
+        "arquero": 89
+      }
+    },
+    {
+      "nombreFC26": "Martin Ødegaard",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "NOR",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 73,
+        "pase": 91,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Declan Rice",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "ENG",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 87,
+        "pase": 88,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Viktor Gyökeres",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "SWE",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 88,
+        "defensa": 61,
+        "pase": 79,
+        "fisico": 93,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "William Saliba",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "FRA",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 89,
+        "pase": 74,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leandro Trossard",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 31,
+      "nacionalidad": "BEL",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 50,
+        "pase": 84,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mikel Merino",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 85,
+        "pase": 84,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Benjamin White",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "ENG",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 86,
+        "pase": 80,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Eberechi Eze",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "ENG",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 64,
+        "pase": 85,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zubimendi",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "ESP",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 83,
+        "pase": 84,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Piero Hincapié",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "ECU",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 87,
+        "pase": 72,
+        "fisico": 87,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kai Havertz",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "GER",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 64,
+        "pase": 83,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jurriën Timber",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 85,
+        "pase": 78,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gabriel Martinelli",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 24,
+      "nacionalidad": "BRA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 63,
+        "pase": 80,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Christian Nørgaard",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "DEN",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 84,
+        "pase": 79,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gabriel Jesus",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "BRA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 59,
+        "pase": 79,
+        "fisico": 81,
+        "arquero": 1
+      }
+    }
+  ]
+}

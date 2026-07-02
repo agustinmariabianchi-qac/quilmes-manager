@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Real Madrid",
+  "liga": "laliga",
+  "region": "europa",
+  "pais": "Spain",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Kylian Mbappé",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 91,
+      "atributos": {
+        "ataque": 94,
+        "defensa": 59,
+        "pase": 85,
+        "fisico": 89,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jude Bellingham",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "ENG",
+      "ovrFC26": 90,
+      "atributos": {
+        "ataque": 91,
+        "defensa": 84,
+        "pase": 87,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Thibaut Courtois",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "BEL",
+      "ovrFC26": 89,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 91,
+        "pase": 81,
+        "fisico": 76,
+        "arquero": 89
+      }
+    },
+    {
+      "nombreFC26": "Vini Jr.",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 89,
+      "atributos": {
+        "ataque": 90,
+        "defensa": 52,
+        "pase": 85,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Federico Valverde",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "URU",
+      "ovrFC26": 89,
+      "atributos": {
+        "ataque": 88,
+        "defensa": 88,
+        "pase": 88,
+        "fisico": 89,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Antonio Rüdiger",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "GER",
+      "ovrFC26": 86,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 89,
+        "pase": 78,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Trent Alexander-Arnold",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "ENG",
+      "ovrFC26": 86,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 83,
+        "pase": 92,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carvajal",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 34,
+      "nacionalidad": "ESP",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 84,
+        "pase": 84,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rodrygo",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 52,
+        "pase": 84,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Éder Militão",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "BRA",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 88,
+        "pase": 75,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aurélien Tchouaméni",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "FRA",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 85,
+        "pase": 84,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Eduardo Camavinga",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 84,
+        "pase": 85,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David Alaba",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "AUT",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 84,
+        "pase": 86,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brahim",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "MAR",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 50,
+        "pase": 84,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dean Huijsen",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 20,
+      "nacionalidad": "ESP",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 84,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dani Ceballos",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 76,
+        "pase": 84,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ferland Mendy",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 30,
+      "nacionalidad": "FRA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 84,
+        "pase": 79,
+        "fisico": 88,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andriy Lunin",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "UKR",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 85,
+        "pase": 84,
+        "fisico": 69,
+        "arquero": 84
+      }
+    }
+  ]
+}

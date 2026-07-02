@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Frankfurt",
+  "liga": "bundesliga",
+  "region": "europa",
+  "pais": "Germany",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Mario Götze",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "GER",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 67,
+        "pase": 89,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ritsu Doan",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "JPN",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 58,
+        "pase": 83,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robin Koch",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "GER",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 86,
+        "pase": 70,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonathan Burkardt",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "GER",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 63,
+        "pase": 74,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ellyes Skhiri",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "TUN",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 83,
+        "pase": 79,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arthur Theate",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "BEL",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 85,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rasmus Kristensen",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "DEN",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 84,
+        "pase": 76,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hugo Larsson",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 21,
+      "nacionalidad": "SWE",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 79,
+        "pase": 77,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Michy Batshuayi",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "BEL",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 57,
+        "pase": 71,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ansgar Knauff",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "GER",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 66,
+        "pase": 75,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nathaniel Brown",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 22,
+      "nacionalidad": "GER",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 72,
+        "pase": 77,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Michael Zetterer",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "GER",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 80,
+        "pase": 85,
+        "fisico": 76,
+        "arquero": 81
+      }
+    },
+    {
+      "nombreFC26": "Elye Wahi",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 53,
+        "pase": 74,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jean-Mattéo Bahoya",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 20,
+      "nacionalidad": "FRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 60,
+        "pase": 74,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nnamdi Collins",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "GER",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 79,
+        "pase": 71,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Farès Chaïbi",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "ALG",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 74,
+        "pase": 80,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Can Uzun",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 20,
+      "nacionalidad": "TUR",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 48,
+        "pase": 73,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mahmoud Dahoud",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "GER",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 71,
+        "pase": 78,
+        "fisico": 71,
+        "arquero": 1
+      }
+    }
+  ]
+}

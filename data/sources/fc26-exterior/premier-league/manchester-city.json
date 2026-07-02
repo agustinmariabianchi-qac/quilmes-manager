@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Manchester City",
+  "liga": "premier-league",
+  "region": "europa",
+  "pais": "England",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Rodri",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 90,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 89,
+        "pase": 89,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Erling Haaland",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "NOR",
+      "ovrFC26": 90,
+      "atributos": {
+        "ataque": 90,
+        "defensa": 66,
+        "pase": 76,
+        "fisico": 90,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gianluigi Donnarumma",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "ITA",
+      "ovrFC26": 89,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 92,
+        "pase": 76,
+        "fisico": 80,
+        "arquero": 88
+      }
+    },
+    {
+      "nombreFC26": "Rúben Dias",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "POR",
+      "ovrFC26": 86,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 89,
+        "pase": 75,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tijjani Reijnders",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "NED",
+      "ovrFC26": 86,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 82,
+        "pase": 86,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Phil Foden",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 25,
+      "nacionalidad": "ENG",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 88,
+        "defensa": 65,
+        "pase": 86,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bernardo Silva",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "POR",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 75,
+        "pase": 87,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joško Gvardiol",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "CRO",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 87,
+        "pase": 80,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Omar Marmoush",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "EGY",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 89,
+        "defensa": 55,
+        "pase": 81,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mateo Kovačić",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "CRO",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 79,
+        "pase": 85,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nathan Aké",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "NED",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 85,
+        "pase": 78,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "John Stones",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "ENG",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 84,
+        "pase": 79,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Savinho",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 21,
+      "nacionalidad": "BRA",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 49,
+        "pase": 83,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rayan Aït-Nouri",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "ALG",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 80,
+        "pase": 81,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rayan Cherki",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 22,
+      "nacionalidad": "FRA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 46,
+        "pase": 84,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jérémy Doku",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 23,
+      "nacionalidad": "BEL",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 54,
+        "pase": 78,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Stefan Ortega",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "GER",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 89,
+        "fisico": 79,
+        "arquero": 84
+      }
+    },
+    {
+      "nombreFC26": "Matheus Nunes",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "POR",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 79,
+        "pase": 81,
+        "fisico": 84,
+        "arquero": 1
+      }
+    }
+  ]
+}

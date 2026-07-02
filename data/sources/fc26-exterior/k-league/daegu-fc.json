@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Daegu FC",
+  "liga": "k-league",
+  "region": "asia",
+  "pais": "Korea Republic",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Cesinha",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 36,
+      "nacionalidad": "BRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 55,
+        "pase": 77,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Caio Marcelo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "BRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 49,
+        "defensa": 79,
+        "pase": 53,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hwang Jae Won",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 23,
+      "nacionalidad": "KOR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 76,
+        "pase": 69,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bruno Lamas",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "BRA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 64,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Edgar",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 39,
+      "nacionalidad": "BRA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kim Jin Hyuk",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "KOR",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 74,
+        "pase": 63,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Oh Seung Hoon",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 37,
+      "nacionalidad": "KOR",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 72,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 71
+      }
+    },
+    {
+      "nombreFC26": "Jeong Chi In",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 28,
+      "nacionalidad": "KOR",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 52,
+        "pase": 62,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hong Jung Un",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "KOR",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 74,
+        "pase": 63,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Jatobá",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "BRA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 72,
+        "pase": 64,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Woo Joo Seong",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "KOR",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 72,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jeong Hyun Cheol",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "KOR",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 70,
+        "pase": 64,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jo Jin Woo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "KOR",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 72,
+        "pase": 55,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Geovani",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "BRA",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 46,
+        "pase": 69,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jang Seong Won",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "KOR",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 68,
+        "pase": 61,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lee Jin Yong",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "KOR",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 70,
+        "pase": 67,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jeong Woo Jae",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 33,
+      "nacionalidad": "KOR",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 68,
+        "pase": 66,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kim Ju Kong",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "KOR",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 63,
+        "pase": 68,
+        "fisico": 77,
+        "arquero": 1
+      }
+    }
+  ]
+}

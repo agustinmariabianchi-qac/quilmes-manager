@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "FC St. Pauli",
+  "liga": "bundesliga",
+  "region": "europa",
+  "pais": "Germany",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Nikola Vasilj",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "BIH",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 83,
+        "pase": 72,
+        "fisico": 78,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Jackson Irvine",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "AUS",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 79,
+        "pase": 77,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Eric Smith",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "SWE",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 80,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mathias Pereira Lage",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 29,
+      "nacionalidad": "POR",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 71,
+        "pase": 79,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hauke Wahl",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "GER",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 81,
+        "pase": 64,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Manolis Saliakas",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "GRE",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dapo Afolayan",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 28,
+      "nacionalidad": "ENG",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 61,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "James Sands",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "USA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 76,
+        "pase": 69,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David Nemeth",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "AUT",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 79,
+        "pase": 57,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Martijn Kaars",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "NED",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 56,
+        "pase": 72,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Karol Mets",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "EST",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 78,
+        "pase": 65,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lars Ritzka",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "GER",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 72,
+        "pase": 69,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Connor Metcalfe",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "AUS",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 73,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Danel Sinani",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 28,
+      "nacionalidad": "LUX",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 58,
+        "pase": 75,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joel Chima Fujita",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "JPN",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 72,
+        "pase": 73,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andréas Hountondji",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "BEN",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 46,
+        "pase": 66,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adam Dźwigała",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "POL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 74,
+        "pase": 63,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arkadiusz Pyrka",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 23,
+      "nacionalidad": "POL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 69,
+        "pase": 67,
+        "fisico": 78,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Real Betis",
+  "liga": "laliga",
+  "region": "europa",
+  "pais": "Spain",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Isco",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 33,
+      "nacionalidad": "ESP",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 67,
+        "pase": 89,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Giovani Lo Celso",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 29,
+      "nacionalidad": "ARG",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 75,
+        "pase": 86,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Antony",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 26,
+      "nacionalidad": "BRA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 60,
+        "pase": 83,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diego Llorente",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "ESP",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 84,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marc Bartra",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "ESP",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 83,
+        "pase": 76,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pau López",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 31,
+      "nacionalidad": "ESP",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 83,
+        "pase": 83,
+        "fisico": 61,
+        "arquero": 83
+      }
+    },
+    {
+      "nombreFC26": "Pablo Fornals",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "ESP",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 78,
+        "pase": 84,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Álvaro Valles",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "ESP",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 83,
+        "fisico": 72,
+        "arquero": 84
+      }
+    },
+    {
+      "nombreFC26": "Sofyan Amrabat",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "MAR",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 82,
+        "pase": 79,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marc Roca",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 80,
+        "pase": 80,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cucho",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "COL",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 62,
+        "pase": 80,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Natan",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 83,
+        "pase": 64,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cédric Bakambu",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 34,
+      "nacionalidad": "COD",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 58,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aitor Ruibal",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "ESP",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 77,
+        "pase": 79,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Riquelme",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 62,
+        "pase": 79,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdessamad Ezzalzouli",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "MAR",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 50,
+        "pase": 76,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Altimira",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 79,
+        "pase": 76,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Valentín Gómez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "ARG",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 81,
+        "pase": 71,
+        "fisico": 83,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "SL Benfica",
+  "liga": "liga-portugal",
+  "region": "europa",
+  "pais": "Portugal",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Nicolás Otamendi",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 38,
+      "nacionalidad": "ARG",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 88,
+        "pase": 71,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vangelis Pavlidis",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "GRE",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 66,
+        "pase": 77,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dodi Lukébakio",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 28,
+      "nacionalidad": "BEL",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 52,
+        "pase": 81,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fredrik Aursnes",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "NOR",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 83,
+        "pase": 83,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Anatoliy Trubin",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "UKR",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 85,
+        "pase": 82,
+        "fisico": 75,
+        "arquero": 84
+      }
+    },
+    {
+      "nombreFC26": "Georgiy Sudakov",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "UKR",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 71,
+        "pase": 83,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Richard Ríos",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "COL",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 80,
+        "pase": 82,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bruma",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 31,
+      "nacionalidad": "POR",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 52,
+        "pase": 77,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexander Bah",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "DEN",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 80,
+        "pase": 78,
+        "fisico": 89,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tomás Araújo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "POR",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 83,
+        "pase": 75,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "António Silva",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "POR",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 84,
+        "pase": 71,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leandro Barreiro",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "LUX",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 77,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Enzo Barrenechea",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "ARG",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 78,
+        "pase": 78,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Franjo Ivanović",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 22,
+      "nacionalidad": "CRO",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 53,
+        "pase": 73,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andreas Schjelderup",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 21,
+      "nacionalidad": "NOR",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 53,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Amar Dedić",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 23,
+      "nacionalidad": "BIH",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Samuel Dahl",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 23,
+      "nacionalidad": "SWE",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 73,
+        "pase": 74,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Manu Silva",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "POR",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 79,
+        "pase": 73,
+        "fisico": 76,
+        "arquero": 1
+      }
+    }
+  ]
+}

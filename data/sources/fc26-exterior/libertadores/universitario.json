@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Universitario",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Peru",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Edison Flores",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 31,
+      "nacionalidad": "PER",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 55,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andy Polo",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 31,
+      "nacionalidad": "PER",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 68,
+        "pase": 74,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Williams Riveros",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "PAR",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 79,
+        "pase": 60,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alex Valera",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "PER",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 53,
+        "pase": 61,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jairo Concha",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "PER",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 69,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aldo Corzo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 36,
+      "nacionalidad": "PER",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 77,
+        "pase": 71,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Martín Pérez Guedes",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 34,
+      "nacionalidad": "ARG",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 72,
+        "pase": 77,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rodrigo Ureña",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 33,
+      "nacionalidad": "CHI",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 76,
+        "pase": 69,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sebastián Britos",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 38,
+      "nacionalidad": "URU",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 70,
+        "fisico": 73,
+        "arquero": 76
+      }
+    },
+    {
+      "nombreFC26": "Anderson Santamaría",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "PER",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 79,
+        "pase": 71,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Di Benedetto",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 49,
+        "defensa": 78,
+        "pase": 59,
+        "fisico": 65,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jairo Vélez",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 30,
+      "nacionalidad": "ECU",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 53,
+        "pase": 75,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Horacio Calcaterra",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 37,
+      "nacionalidad": "PER",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 68,
+        "pase": 79,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "José Carabalí",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "ECU",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 69,
+        "pase": 69,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "José Rivera",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "PER",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 62,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diego Churín",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 36,
+      "nacionalidad": "ARG",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 52,
+        "pase": 60,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Paolo Reyna",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "PER",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 70,
+        "pase": 70,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jesús Castillo",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "PER",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 72,
+        "pase": 70,
+        "fisico": 71,
+        "arquero": 1
+      }
+    }
+  ]
+}

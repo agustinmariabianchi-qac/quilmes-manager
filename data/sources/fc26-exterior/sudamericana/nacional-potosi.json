@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Nacional Potosí",
+  "liga": "sudamericana",
+  "region": "sudamerica",
+  "pais": "Bolivia",
+  "tierExterior": 4,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Edisson Restrepo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "COL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 74,
+        "pase": 63,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Saidt Mustafá",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 36,
+      "nacionalidad": "BOL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 72,
+        "pase": 69,
+        "fisico": 61,
+        "arquero": 72
+      }
+    },
+    {
+      "nombreFC26": "Luis Pavia",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "BOL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 50,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diego Hoyos",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "BOL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 69,
+        "pase": 71,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andrés Torrico",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 21,
+      "nacionalidad": "BOL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 60,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pedro Azogue",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "BOL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 70,
+        "pase": 68,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Saúl Torres",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 36,
+      "nacionalidad": "BOL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 71,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daniel Mancilla",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 35,
+      "nacionalidad": "BOL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 70,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dubán Palacio",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 29,
+      "nacionalidad": "COL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Demiquel",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "BOL",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 70,
+        "pase": 65,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pedro Galindo",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "BOL",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 70,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 70
+      }
+    },
+    {
+      "nombreFC26": "Hugo Rojas",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 32,
+      "nacionalidad": "BOL",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 57,
+        "pase": 67,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Óscar Baldomar",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "BOL",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 67,
+        "pase": 62,
+        "fisico": 65,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Saulo Guerra",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 33,
+      "nacionalidad": "BOL",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 67,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "William Álvarez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "BOL",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 57,
+        "pase": 60,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Javier Guerra",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 21,
+      "nacionalidad": "BOL",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 49,
+        "defensa": 64,
+        "pase": 55,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alfredo García",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "BOL",
+      "ovrFC26": 59,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 43,
+        "pase": 61,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leonardo Montenegro",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 21,
+      "nacionalidad": "BOL",
+      "ovrFC26": 59,
+      "atributos": {
+        "ataque": 44,
+        "defensa": 69,
+        "pase": 52,
+        "fisico": 69,
+        "arquero": 1
+      }
+    }
+  ]
+}

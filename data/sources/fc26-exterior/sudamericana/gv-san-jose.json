@@ -1,0 +1,205 @@
+{
+  "equipoFC26": "GV San José",
+  "liga": "sudamericana",
+  "region": "sudamerica",
+  "pais": "Bolivia",
+  "tierExterior": 4,
+  "cantidad": 13,
+  "jugadores": [
+    {
+      "nombreFC26": "Samuel Galindo",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "BOL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 62,
+        "pase": 75,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bruno Vides",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "ARG",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 58,
+        "pase": 65,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bruno Poveda",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 22,
+      "nacionalidad": "BOL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 72,
+        "pase": 68,
+        "fisico": 74,
+        "arquero": 71
+      }
+    },
+    {
+      "nombreFC26": "Fernando Arismendi",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 35,
+      "nacionalidad": "URU",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 62,
+        "pase": 70,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ferddy Roca",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "BOL",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 44,
+        "pase": 59,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ronald Bustos",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 22,
+      "nacionalidad": "BOL",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 68,
+        "pase": 63,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexis Ribera",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 30,
+      "nacionalidad": "BOL",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 63,
+        "pase": 68,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Roberto Rivas",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 40,
+      "nacionalidad": "BOL",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 68,
+        "pase": 69,
+        "fisico": 64,
+        "arquero": 69
+      }
+    },
+    {
+      "nombreFC26": "Jaime Villamil",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 33,
+      "nacionalidad": "BOL",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 65,
+        "pase": 61,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sergio Villamil",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "BOL",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 68,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Moisés Calero",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "BOL",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 58,
+        "pase": 59,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Serrano",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "BOL",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 67,
+        "pase": 65,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abraham Cabrera",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "BOL",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 69,
+        "pase": 56,
+        "fisico": 66,
+        "arquero": 1
+      }
+    }
+  ]
+}

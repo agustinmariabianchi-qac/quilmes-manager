@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "IDV",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Ecuador",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Junior Sornoza",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 32,
+      "nacionalidad": "ECU",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 54,
+        "pase": 79,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Richard Schunke",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "ARG",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 79,
+        "pase": 62,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Renato Ibarra",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 35,
+      "nacionalidad": "ECU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 67,
+        "pase": 72,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Guido Villar",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 75,
+        "pase": 73,
+        "fisico": 51,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Claudio Spinelli",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 50,
+        "pase": 65,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mateo Carabajal",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 76,
+        "pase": 69,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jhegson Méndez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "ECU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 73,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arón Rodríguez",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 26,
+      "nacionalidad": "ECU",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 57,
+        "pase": 68,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cristian Zabala",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "ARG",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 71,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Fernández",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "CHI",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 69,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jordy Alcívar",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "ECU",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 72,
+        "pase": 73,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Layan Loor",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "ECU",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 69,
+        "pase": 71,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Zárate",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "PAR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 75,
+        "pase": 52,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Patrik Mercado",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "ECU",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 69,
+        "pase": 67,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Thiago Santamaría",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 22,
+      "nacionalidad": "ARG",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 71,
+        "pase": 69,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Michael Hoyos",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 34,
+      "nacionalidad": "ARG",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 57,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Cazares",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 33,
+      "nacionalidad": "ECU",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 47,
+        "pase": 75,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gustavo Cortéz",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "ECU",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 70,
+        "pase": 61,
+        "fisico": 81,
+        "arquero": 1
+      }
+    }
+  ]
+}

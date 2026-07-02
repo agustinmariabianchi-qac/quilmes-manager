@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Cagliari",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Andrea Belotti",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "ITA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 60,
+        "pase": 66,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yerry Mina",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "COL",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 84,
+        "pase": 61,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sebastiano Luperto",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "ITA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 82,
+        "pase": 68,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Elia Caprile",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "ITA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 81,
+        "pase": 78,
+        "fisico": 64,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Sebastiano Esposito",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "ITA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 54,
+        "pase": 79,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Michael Folorunsho",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 28,
+      "nacionalidad": "ITA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 78,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zé Pedro",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "POR",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 80,
+        "pase": 71,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gianluca Gaetano",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "ITA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 63,
+        "pase": 79,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gabriele Zappa",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "ITA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 76,
+        "pase": 72,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Michel Ndary Adopo",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "FRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 77,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luca Mazzitelli",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "ITA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 71,
+        "pase": 79,
+        "fisico": 61,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mattia Felici",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "ITA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 60,
+        "pase": 72,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zito Luvumbo",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "ANG",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 60,
+        "pase": 71,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matteo Prati",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 22,
+      "nacionalidad": "ITA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 73,
+        "pase": 77,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Boris Radunović",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "SRB",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 78,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 76
+      }
+    },
+    {
+      "nombreFC26": "Adam Obert",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 23,
+      "nacionalidad": "SVK",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 75,
+        "pase": 70,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Semih Kılıçsoy",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 20,
+      "nacionalidad": "TUR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 54,
+        "pase": 70,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leonardo Pavoletti",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 37,
+      "nacionalidad": "ITA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 57,
+        "pase": 62,
+        "fisico": 63,
+        "arquero": 1
+      }
+    }
+  ]
+}

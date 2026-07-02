@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "AFC Bournemouth",
+  "liga": "premier-league",
+  "region": "europa",
+  "pais": "England",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Antoine Semenyo",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "GHA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 61,
+        "pase": 79,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Evanilson",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "BRA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 59,
+        "pase": 73,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Đorđe Petrović",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 26,
+      "nacionalidad": "SRB",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 83
+      }
+    },
+    {
+      "nombreFC26": "Ryan Christie",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 31,
+      "nacionalidad": "SCO",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 80,
+        "pase": 82,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lewis Cook",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "ENG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 79,
+        "pase": 82,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tyler Adams",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "USA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 83,
+        "pase": 77,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Justin Kluivert",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 26,
+      "nacionalidad": "NED",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 55,
+        "pase": 81,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bafodé Diakité",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "FRA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 84,
+        "pase": 72,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcos Senesi",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "ARG",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 83,
+        "pase": 76,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Amine Adli",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "MAR",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 60,
+        "pase": 76,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Enes Ünal",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "TUR",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 60,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adrien Truffert",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 78,
+        "pase": 77,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcus Tavernier",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 27,
+      "nacionalidad": "ENG",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 69,
+        "pase": 79,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Romain Faivre",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 70,
+        "pase": 82,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David Brooks",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 28,
+      "nacionalidad": "WAL",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 60,
+        "pase": 79,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Julian Araujo",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 24,
+      "nacionalidad": "MEX",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 78,
+        "pase": 71,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alex Scott",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "ENG",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 73,
+        "pase": 79,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Eli Junior Kroupi",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 19,
+      "nacionalidad": "FRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 60,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

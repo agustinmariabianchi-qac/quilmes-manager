@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Aston Villa",
+  "liga": "premier-league",
+  "region": "europa",
+  "pais": "England",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Emiliano Martínez",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "ARG",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 88,
+        "pase": 86,
+        "fisico": 83,
+        "arquero": 87
+      }
+    },
+    {
+      "nombreFC26": "Youri Tielemans",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "BEL",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 79,
+        "pase": 89,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ollie Watkins",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "ENG",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 67,
+        "pase": 79,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Boubacar Kamara",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "FRA",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 86,
+        "pase": 79,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ezri Konsa",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "ENG",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 86,
+        "pase": 77,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Morgan Rogers",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "ENG",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 77,
+        "pase": 84,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "John McGinn",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 31,
+      "nacionalidad": "SCO",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 84,
+        "pase": 83,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Digne",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "FRA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 81,
+        "pase": 84,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jadon Sancho",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 26,
+      "nacionalidad": "ENG",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 53,
+        "pase": 82,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pau Torres",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 84,
+        "pase": 80,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matty Cash",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "POL",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 80,
+        "pase": 77,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Donyell Malen",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "NED",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 55,
+        "pase": 78,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ian Maatsen",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 76,
+        "pase": 80,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Amadou Onana",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "BEL",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 84,
+        "pase": 78,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Evann Guessand",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 24,
+      "nacionalidad": "CIV",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 58,
+        "pase": 79,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marco Bizot",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "NED",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 83,
+        "pase": 78,
+        "fisico": 70,
+        "arquero": 81
+      }
+    },
+    {
+      "nombreFC26": "Tyrone Mings",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "ENG",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 82,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Harvey Elliott",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "ENG",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 61,
+        "pase": 82,
+        "fisico": 69,
+        "arquero": 1
+      }
+    }
+  ]
+}

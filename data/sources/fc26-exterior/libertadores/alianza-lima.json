@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Alianza Lima",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Peru",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Carlos Zambrano",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 36,
+      "nacionalidad": "PER",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 80,
+        "pase": 65,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hernán Barcos",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 41,
+      "nacionalidad": "ARG",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 64,
+        "pase": 73,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sergio Peña",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "PER",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 70,
+        "pase": 81,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Paolo Guerrero",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 42,
+      "nacionalidad": "PER",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 51,
+        "pase": 72,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Guillermo Viscarra",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "BOL",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 78,
+        "pase": 78,
+        "fisico": 60,
+        "arquero": 77
+      }
+    },
+    {
+      "nombreFC26": "Miguel Trauco",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 33,
+      "nacionalidad": "PER",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 74,
+        "pase": 77,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fernando Gaibor",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 34,
+      "nacionalidad": "ECU",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 74,
+        "pase": 78,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gaspar Gentile",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 31,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 60,
+        "pase": 71,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jean-Pierre Archimbaud",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "PER",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 77,
+        "pase": 70,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Renzo Garcés",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "PER",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 77,
+        "pase": 58,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pablo Ceppelini",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 34,
+      "nacionalidad": "URU",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 60,
+        "pase": 81,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Eryc Castillo",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 31,
+      "nacionalidad": "ECU",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 57,
+        "pase": 66,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ángelo Campos",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 32,
+      "nacionalidad": "PER",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 75,
+        "pase": 74,
+        "fisico": 73,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Kevin Quevedo",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 29,
+      "nacionalidad": "PER",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 58,
+        "pase": 68,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pablo Lavandeira",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 35,
+      "nacionalidad": "URU",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 63,
+        "pase": 74,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Guillermo Enrique",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "ARG",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 75,
+        "pase": 61,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alan Cantero",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "ARG",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 50,
+        "pase": 70,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jesus Castillo",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "PER",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 72,
+        "pase": 67,
+        "fisico": 70,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "AS Monaco",
+  "liga": "ligue-1",
+  "region": "europa",
+  "pais": "France",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Denis Zakaria",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "SUI",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 86,
+        "pase": 79,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lukáš Hrádecký",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 36,
+      "nacionalidad": "FIN",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 86,
+        "pase": 71,
+        "fisico": 64,
+        "arquero": 83
+      }
+    },
+    {
+      "nombreFC26": "Maghnes Akliouche",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 61,
+        "pase": 83,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Paul Pogba",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "FRA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 72,
+        "pase": 85,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Eric Dier",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "ENG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 85,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexandr Golovin",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 29,
+      "nacionalidad": "RUS",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 69,
+        "pase": 84,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Thilo Kehrer",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "GER",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 84,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Takumi Minamino",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 31,
+      "nacionalidad": "JPN",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 57,
+        "pase": 80,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mika Biereth",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "DEN",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 55,
+        "pase": 70,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Caio Henrique",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "BRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 76,
+        "pase": 82,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Philipp Köhn",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "SUI",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 82,
+        "pase": 75,
+        "fisico": 70,
+        "arquero": 80
+      }
+    },
+    {
+      "nombreFC26": "Folarin Balogun",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 48,
+        "pase": 69,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vanderson",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 24,
+      "nacionalidad": "BRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 78,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lamine Camara",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "SEN",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 76,
+        "pase": 83,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mohammed Salisu",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "GHA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 83,
+        "pase": 60,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jordan Teze",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "NED",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 81,
+        "pase": 75,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ansu Fati",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 49,
+        "pase": 78,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Christian Mawissa",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 20,
+      "nacionalidad": "FRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 80,
+        "pase": 65,
+        "fisico": 81,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Levante UD",
+  "liga": "laliga",
+  "region": "europa",
+  "pais": "Spain",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Manu Sánchez",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 75,
+        "pase": 71,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Álvarez",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 22,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 55,
+        "pase": 78,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Morales",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 38,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 64,
+        "pase": 78,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Elgezabal",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 81,
+        "pase": 66,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brugui",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 60,
+        "pase": 70,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Olasagasti",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 77,
+        "pase": 78,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jeremy Toljan",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 31,
+      "nacionalidad": "GER",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 72,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Goduine Koyalipou",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "CTA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 53,
+        "pase": 68,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Oriol Rey",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "ESP",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 77,
+        "pase": 78,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pablo Martínez",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 28,
+      "nacionalidad": "ESP",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 72,
+        "pase": 77,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kervin Arriaga",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "HON",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 82,
+        "pase": 70,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dela",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "ESP",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 79,
+        "pase": 70,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Iker Losada",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 55,
+        "pase": 78,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Unai Vencedor",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 75,
+        "pase": 76,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diego Pampín",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 70,
+        "pase": 71,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Iván Romero",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 58,
+        "pase": 67,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Víctor García",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 63,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pablo Campos",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 23,
+      "nacionalidad": "ESP",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 75,
+        "pase": 71,
+        "fisico": 74,
+        "arquero": 74
+      }
+    }
+  ]
+}

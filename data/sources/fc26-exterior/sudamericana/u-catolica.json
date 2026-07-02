@@ -1,0 +1,220 @@
+{
+  "equipoFC26": "U. Católica",
+  "liga": "sudamericana",
+  "region": "sudamerica",
+  "pais": "Chile",
+  "tierExterior": 4,
+  "cantidad": 14,
+  "jugadores": [
+    {
+      "nombreFC26": "Rafael Romo",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 36,
+      "nacionalidad": "VEN",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 78
+      }
+    },
+    {
+      "nombreFC26": "Byron Palacios",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 31,
+      "nacionalidad": "ECU",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 54,
+        "pase": 65,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Cangá",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "ECU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 78,
+        "pase": 64,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mauro Díaz",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 35,
+      "nacionalidad": "ARG",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 61,
+        "pase": 76,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jeronimo Cacciabue",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "ARG",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 71,
+        "pase": 72,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "José Fajardo",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "PAN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 55,
+        "pase": 66,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Eddy Mejía",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "ECU",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 69,
+        "pase": 73,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Facundo Martínez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 41,
+      "nacionalidad": "ARG",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 70,
+        "pase": 74,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gregori Anangonó",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "ECU",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 71,
+        "pase": 69,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jhon Chancellor",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "VEN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 74,
+        "pase": 58,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Medina",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "ECU",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 73,
+        "pase": 58,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mauricio Alonso",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 32,
+      "nacionalidad": "URU",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 55,
+        "pase": 68,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Johan Lara",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "ECU",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 70,
+        "pase": 69,
+        "fisico": 51,
+        "arquero": 70
+      }
+    },
+    {
+      "nombreFC26": "Rooney Troya",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 20,
+      "nacionalidad": "ECU",
+      "ovrFC26": 59,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 66,
+        "pase": 63,
+        "fisico": 70,
+        "arquero": 1
+      }
+    }
+  ]
+}

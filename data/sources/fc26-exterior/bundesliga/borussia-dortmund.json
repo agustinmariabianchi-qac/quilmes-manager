@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Borussia Dortmund",
+  "liga": "bundesliga",
+  "region": "europa",
+  "pais": "Germany",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Serhou Guirassy",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "GUI",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 89,
+        "defensa": 64,
+        "pase": 81,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gregor Kobel",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "SUI",
+      "ovrFC26": 86,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 90,
+        "pase": 71,
+        "fisico": 85,
+        "arquero": 85
+      }
+    },
+    {
+      "nombreFC26": "Nico Schlotterbeck",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "GER",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 88,
+        "pase": 80,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Julian Brandt",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 29,
+      "nacionalidad": "GER",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 61,
+        "pase": 87,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emre Can",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "GER",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 87,
+        "pase": 78,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Waldemar Anton",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "GER",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 88,
+        "pase": 74,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Felix Nmecha",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "GER",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 86,
+        "pase": 79,
+        "fisico": 88,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Niklas Süle",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "GER",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 84,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Karim Adeyemi",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "GER",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 56,
+        "pase": 78,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pascal Groß",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 34,
+      "nacionalidad": "GER",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 79,
+        "pase": 88,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcel Sabitzer",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "AUT",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 81,
+        "pase": 84,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ramy Bensebaini",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 30,
+      "nacionalidad": "ALG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 83,
+        "pase": 76,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Julian Ryerson",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "NOR",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 83,
+        "pase": 77,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fábio Silva",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "POR",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 56,
+        "pase": 71,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maximilian Beier",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "GER",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 59,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yan Couto",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 23,
+      "nacionalidad": "BRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 74,
+        "pase": 82,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daniel Svensson",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "SWE",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 79,
+        "pase": 80,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carney Chukwuemeka",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "ENG",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 68,
+        "pase": 79,
+        "fisico": 76,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Al Khaleej",
+  "liga": "saudi-league",
+  "region": "asia",
+  "pais": "Saudi Arabia",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Konstantinos Fortounis",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 33,
+      "nacionalidad": "GRE",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 60,
+        "pase": 86,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Anthony Moris",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "LUX",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 80,
+        "pase": 85,
+        "fisico": 75,
+        "arquero": 80
+      }
+    },
+    {
+      "nombreFC26": "Joshua King",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 34,
+      "nacionalidad": "NOR",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 59,
+        "pase": 76,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pedro Rebocho",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 31,
+      "nacionalidad": "POR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 75,
+        "pase": 75,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Georgios Masouras",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "GRE",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 64,
+        "pase": 79,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bart Schenkeveld",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "NED",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 78,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dimitrios Kourbelis",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "GRE",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 78,
+        "pase": 71,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Paolo Fernandes",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 27,
+      "nacionalidad": "ESP",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 54,
+        "pase": 72,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Saleh Al Amri",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 32,
+      "nacionalidad": "KSA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 55,
+        "pase": 72,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mansour Hamzi",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 34,
+      "nacionalidad": "KSA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 72,
+        "pase": 69,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mohammed Khubrani",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "KSA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 45,
+        "defensa": 76,
+        "pase": 51,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ahmed Asiri",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "KSA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 46,
+        "defensa": 74,
+        "pase": 55,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Saeed Al Hamsal",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "KSA",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 67,
+        "pase": 58,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hamad Al Jayzani",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 33,
+      "nacionalidad": "KSA",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 65,
+        "pase": 62,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Majed Kanabah",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "KSA",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 66,
+        "pase": 68,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marwan Al Haidari",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "KSA",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 68,
+        "pase": 63,
+        "fisico": 67,
+        "arquero": 66
+      }
+    },
+    {
+      "nombreFC26": "Aref Al Haider",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "KSA",
+      "ovrFC26": 59,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 64,
+        "pase": 60,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bandar Al Mutairi",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 36,
+      "nacionalidad": "KSA",
+      "ovrFC26": 58,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 61,
+        "pase": 60,
+        "fisico": 69,
+        "arquero": 1
+      }
+    }
+  ]
+}

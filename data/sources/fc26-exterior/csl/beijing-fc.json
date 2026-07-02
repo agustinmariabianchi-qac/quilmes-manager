@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Beijing FC",
+  "liga": "csl",
+  "region": "asia",
+  "pais": "China PR",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Fábio Abreu",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "ANG",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 52,
+        "pase": 67,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Guga Rodrigues",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "POR",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 76,
+        "pase": 79,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Michael Ngadeu",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "CMR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 80,
+        "pase": 66,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sai Erjiniao",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "CHN",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 65,
+        "pase": 78,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dawhan",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "BRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 73,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Uroš Spajić",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "SRB",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 76,
+        "pase": 62,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lin Liangming",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 28,
+      "nacionalidad": "CHN",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 49,
+        "pase": 69,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hou Sen",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 36,
+      "nacionalidad": "CHN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 72,
+        "pase": 68,
+        "fisico": 65,
+        "arquero": 71
+      }
+    },
+    {
+      "nombreFC26": "Zhang Yuning",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "CHN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 55,
+        "pase": 66,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Li Lei",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 33,
+      "nacionalidad": "CHN",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 71,
+        "pase": 69,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cao Yongjing",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 29,
+      "nacionalidad": "CHN",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 68,
+        "pase": 65,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Wang Gang",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 37,
+      "nacionalidad": "CHN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 72,
+        "pase": 64,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yang Liyu",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 29,
+      "nacionalidad": "CHN",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 60,
+        "pase": 67,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Wu Shaocong",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "CHN",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 72,
+        "pase": 62,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Han Jiaqi",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 26,
+      "nacionalidad": "CHN",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 70,
+        "pase": 68,
+        "fisico": 74,
+        "arquero": 69
+      }
+    },
+    {
+      "nombreFC26": "Wang Ziming",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "CHN",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 55,
+        "pase": 60,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zhang Xizhe",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 35,
+      "nacionalidad": "CHN",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 59,
+        "pase": 71,
+        "fisico": 60,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bai Yang",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "CHN",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 44,
+        "defensa": 72,
+        "pase": 48,
+        "fisico": 73,
+        "arquero": 1
+      }
+    }
+  ]
+}

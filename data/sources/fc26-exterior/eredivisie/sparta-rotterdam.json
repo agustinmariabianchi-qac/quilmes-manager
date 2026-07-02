@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Sparta Rotterdam",
+  "liga": "eredivisie",
+  "region": "europa",
+  "pais": "Netherlands",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Patrick van Aanholt",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 35,
+      "nacionalidad": "NED",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 74,
+        "pase": 75,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joël Drommel",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "NED",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 80,
+        "fisico": 76,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Tobias Lauritsen",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "NOR",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 62,
+        "pase": 64,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jens Toornstra",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 36,
+      "nacionalidad": "NED",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 74,
+        "pase": 78,
+        "fisico": 65,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mitchell van Bergen",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "NED",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 46,
+        "pase": 68,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joshua Kitolano",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "NOR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 74,
+        "pase": 71,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sayfallah Ltaief",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 25,
+      "nacionalidad": "TUN",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 52,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marvin Young",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 20,
+      "nacionalidad": "NED",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 76,
+        "pase": 68,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bruno Martins Indi",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "NED",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 75,
+        "pase": 65,
+        "fisico": 61,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Shurandy Sambo",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 24,
+      "nacionalidad": "CUW",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 73,
+        "pase": 67,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Shunsuke Mito",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "JPN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 49,
+        "pase": 66,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pelle Clement",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "NED",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 66,
+        "pase": 76,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Saïd Bakari",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 31,
+      "nacionalidad": "COM",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 73,
+        "pase": 69,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Julian Baas",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 69,
+        "pase": 74,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lance Duijvestijn",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "NED",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 58,
+        "pase": 70,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonathan de Guzmán",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 38,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 64,
+        "pase": 76,
+        "fisico": 62,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Filip Bednarek",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "POL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 72,
+        "pase": 71,
+        "fisico": 76,
+        "arquero": 71
+      }
+    },
+    {
+      "nombreFC26": "Tijs Velthuis",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 46,
+        "defensa": 74,
+        "pase": 56,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

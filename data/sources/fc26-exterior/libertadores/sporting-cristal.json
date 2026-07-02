@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Sporting Cristal",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Peru",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Santiago González",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 26,
+      "nacionalidad": "ARG",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 64,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Christofer Gonzáles",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 33,
+      "nacionalidad": "PER",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 62,
+        "pase": 76,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yoshimar Yotún",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 35,
+      "nacionalidad": "PER",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 74,
+        "pase": 79,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolás Pasquini",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 35,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 78,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Martín Távara",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "PER",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 72,
+        "pase": 72,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Iberico",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 28,
+      "nacionalidad": "PER",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 50,
+        "pase": 69,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jhilmar Lora",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "PER",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 72,
+        "pase": 68,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jesús Pretell",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "PER",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Renato Solís",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "PER",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 71,
+        "fisico": 67,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Diego Enríquez",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "PER",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 68,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Catriel Cabellos",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 21,
+      "nacionalidad": "PER",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 68,
+        "pase": 74,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Írven Ávila",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 35,
+      "nacionalidad": "PER",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 52,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leandro Sosa",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 31,
+      "nacionalidad": "URU",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 59,
+        "pase": 73,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maxloren Castro",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 18,
+      "nacionalidad": "PER",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 54,
+        "pase": 64,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alejandro Duarte",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 31,
+      "nacionalidad": "PER",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 71,
+        "fisico": 71,
+        "arquero": 73
+      }
+    },
+    {
+      "nombreFC26": "Rafael Lutiger",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "PER",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 76,
+        "pase": 57,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fernando Pacheco",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "PER",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 61,
+        "pase": 69,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ian Wisdom",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 20,
+      "nacionalidad": "PER",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 66,
+        "pase": 67,
+        "fisico": 69,
+        "arquero": 1
+      }
+    }
+  ]
+}

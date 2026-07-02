@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Gil Vicente",
+  "liga": "liga-portugal",
+  "region": "europa",
+  "pais": "Portugal",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Andrew",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "BRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 80,
+        "pase": 82,
+        "fisico": 62,
+        "arquero": 80
+      }
+    },
+    {
+      "nombreFC26": "Ghislain Konan",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 30,
+      "nacionalidad": "CIV",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 76,
+        "pase": 73,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Murilo",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 31,
+      "nacionalidad": "BRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 48,
+        "pase": 72,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zé Carlos",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "POR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 73,
+        "pase": 65,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daniel Figueira",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "POR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 76,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Luís Esteves",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "POR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 66,
+        "pase": 76,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Buatu",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "ANG",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 78,
+        "pase": 61,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Facundo Agustín Cáseres",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "ARG",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 71,
+        "pase": 71,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pablo Felipe",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 22,
+      "nacionalidad": "BRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 52,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Santi García",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 67,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bermejo",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 28,
+      "nacionalidad": "ESP",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 55,
+        "pase": 73,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hevertton",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 72,
+        "pase": 71,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tidjany Touré",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 49,
+        "pase": 68,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gustavo Varela",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 21,
+      "nacionalidad": "POR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 46,
+        "pase": 60,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Espigares",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 21,
+      "nacionalidad": "ESP",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 73,
+        "pase": 64,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zé Carlos",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 24,
+      "nacionalidad": "POR",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 69,
+        "pase": 67,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonathan Mutombo",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 71,
+        "pase": 62,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marvin Elimbi",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 73,
+        "pase": 49,
+        "fisico": 71,
+        "arquero": 1
+      }
+    }
+  ]
+}

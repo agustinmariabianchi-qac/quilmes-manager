@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Arouca",
+  "liga": "liga-portugal",
+  "region": "europa",
+  "pais": "Portugal",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "David Simão",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 35,
+      "nacionalidad": "POR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 75,
+        "pase": 79,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tiago Esgaio",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "POR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 75,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nico Mantl",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 26,
+      "nacionalidad": "GER",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 78,
+        "pase": 75,
+        "fisico": 75,
+        "arquero": 77
+      }
+    },
+    {
+      "nombreFC26": "Alfonso Trezza",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "URU",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 64,
+        "pase": 69,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "José Fontán",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 77,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Taichi Fukui",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 21,
+      "nacionalidad": "JPN",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 61,
+        "pase": 74,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dylan Nandín",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "URU",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 47,
+        "pase": 55,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alex Pinto",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "POR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 74,
+        "pase": 63,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Näis Djouahra",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 26,
+      "nacionalidad": "FRA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 50,
+        "pase": 70,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Amadou Dante",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "MLI",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 72,
+        "pase": 64,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brian Mansilla",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "URU",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 60,
+        "pase": 71,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pedro Santos",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "POR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 70,
+        "pase": 73,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lee Hyun Ju",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "KOR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 50,
+        "pase": 70,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pablo Gozálbez",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 57,
+        "pase": 73,
+        "fisico": 61,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Barbero",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "ESP",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 48,
+        "pase": 64,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Boris Popović",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "SRB",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 74,
+        "pase": 60,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Miguel Puche",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 58,
+        "pase": 67,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "João Valido",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 26,
+      "nacionalidad": "POR",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 71,
+        "pase": 75,
+        "fisico": 64,
+        "arquero": 73
+      }
+    }
+  ]
+}

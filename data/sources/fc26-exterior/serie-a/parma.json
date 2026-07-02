@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Parma",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Hernani",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "BRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 79,
+        "pase": 77,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Patrick Cutrone",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "ITA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 52,
+        "pase": 71,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Enrico Delprato",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "ITA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 79,
+        "pase": 70,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emanuele Valeri",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "ITA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 76,
+        "pase": 79,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdoulaye Ndiaye",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "SEN",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 80,
+        "pase": 60,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adrián Bernabé",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 74,
+        "pase": 80,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zion Suzuki",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 23,
+      "nacionalidad": "JPN",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 77,
+        "fisico": 83,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Gaetano Oristanio",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "ITA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 64,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jacob Ondrejka",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "SWE",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 59,
+        "pase": 77,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Oliver Sørensen",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "DEN",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 78,
+        "pase": 75,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mandela Keita",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "BEL",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 78,
+        "pase": 73,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matija Frigan",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "CRO",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 59,
+        "pase": 68,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pontus Almqvist",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "SWE",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 52,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Christian Ordoñez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 21,
+      "nacionalidad": "ARG",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 76,
+        "pase": 71,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Milan Đurić",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 35,
+      "nacionalidad": "BIH",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 57,
+        "pase": 64,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nahuel Estévez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "ARG",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 72,
+        "pase": 79,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adrian Benedyczak",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 25,
+      "nacionalidad": "POL",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 54,
+        "pase": 72,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alessandro Circati",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "AUS",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 79,
+        "pase": 62,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

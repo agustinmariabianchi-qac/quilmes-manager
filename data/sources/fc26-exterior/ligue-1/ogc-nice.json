@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "OGC Nice",
+  "liga": "ligue-1",
+  "region": "europa",
+  "pais": "France",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Jonathan Clauss",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 33,
+      "nacionalidad": "FRA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 78,
+        "pase": 81,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dante",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 42,
+      "nacionalidad": "BRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 83,
+        "pase": 75,
+        "fisico": 63,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yehvann Diouf",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 26,
+      "nacionalidad": "SEN",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 83,
+        "pase": 81,
+        "fisico": 69,
+        "arquero": 82
+      }
+    },
+    {
+      "nombreFC26": "Melvin Bard",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "FRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 80,
+        "pase": 75,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Charles Vanhoutte",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "BEL",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 79,
+        "pase": 81,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hicham Boudaoui",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "ALG",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 80,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Youssouf Ndayishimiye",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "BDI",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 83,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Morgan Sanson",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 77,
+        "pase": 82,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jérémie Boga",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 29,
+      "nacionalidad": "CIV",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 56,
+        "pase": 78,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sofiane Diop",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 25,
+      "nacionalidad": "MAR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 63,
+        "pase": 80,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ali Abdi",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "TUN",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 77,
+        "pase": 76,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mohamed-Ali Cho",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 22,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 48,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Moïse Bombito",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "CAN",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 80,
+        "pase": 66,
+        "fisico": 88,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Terem Moffi",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "NGA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 51,
+        "pase": 63,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maxime Dupé",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "FRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 78,
+        "fisico": 77,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Tanguy Ndombele",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "FRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 73,
+        "pase": 81,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mohamed Abdelmonem",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "EGY",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 79,
+        "pase": 70,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Salis Abdul Samed",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "GHA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 79,
+        "pase": 70,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

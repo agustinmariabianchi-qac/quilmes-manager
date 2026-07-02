@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Excelsior",
+  "liga": "eredivisie",
+  "region": "europa",
+  "pais": "Netherlands",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Casper Widell",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "SWE",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 49,
+        "defensa": 76,
+        "pase": 60,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Stijn van Gassel",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "NED",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 75,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Derensili Sanches Fernandes",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 55,
+        "pase": 67,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mathijs Tielemans",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 68,
+        "pase": 74,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Stefan Mitrović",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "SRB",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Chris-Kévin Nadje",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "CIV",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 74,
+        "pase": 70,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arthur Zagré",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 67,
+        "pase": 68,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Szymon Włodarczyk",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "POL",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 49,
+        "pase": 60,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Calvin Raatsie",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 75,
+        "fisico": 68,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Ilias Bronkhorst",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 71,
+        "pase": 62,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adam Carlén",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "SWE",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 72,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rick Meissen",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 74,
+        "pase": 54,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gyan de Regt",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 22,
+      "nacionalidad": "NED",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 49,
+        "pase": 66,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Noah Naujoks",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 69,
+        "pase": 68,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lennard Hartjes",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "NED",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 66,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Stan Henderikx",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "NED",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 49,
+        "defensa": 71,
+        "pase": 54,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mike van Duinen",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 34,
+      "nacionalidad": "NED",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 62,
+        "pase": 66,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Irakli Yegoian",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "GEO",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 55,
+        "pase": 68,
+        "fisico": 64,
+        "arquero": 1
+      }
+    }
+  ]
+}

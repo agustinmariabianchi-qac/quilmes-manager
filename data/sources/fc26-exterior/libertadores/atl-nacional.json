@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Atl. Nacional",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Colombia",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "David Ospina",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 37,
+      "nacionalidad": "COL",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 82,
+        "pase": 82,
+        "fisico": 59,
+        "arquero": 81
+      }
+    },
+    {
+      "nombreFC26": "Mateus Uribe",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 35,
+      "nacionalidad": "COL",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alfredo Morelos",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "COL",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 63,
+        "pase": 73,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Edwin Cardona",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 33,
+      "nacionalidad": "COL",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 54,
+        "pase": 82,
+        "fisico": 65,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "William Tesillo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 36,
+      "nacionalidad": "COL",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 80,
+        "pase": 69,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jorman Campuzano",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "COL",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 77,
+        "pase": 68,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Felipe Román",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "COL",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Facundo Batista",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "URU",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 46,
+        "pase": 64,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marino Hinestroza",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "COL",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 46,
+        "pase": 71,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Camilo Cándido",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 30,
+      "nacionalidad": "URU",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 69,
+        "pase": 73,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joan Castro",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "COL",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 73,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andrés Sarmiento",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 28,
+      "nacionalidad": "COL",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 50,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Harlen Castillo",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 32,
+      "nacionalidad": "COL",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 75,
+        "pase": 80,
+        "fisico": 72,
+        "arquero": 76
+      }
+    },
+    {
+      "nombreFC26": "Billy Arce",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "ECU",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 52,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "César Haydar",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "COL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 74,
+        "pase": 55,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Manuel Zapata",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "COL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 72,
+        "pase": 71,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dairon Asprilla",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 33,
+      "nacionalidad": "COL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 61,
+        "pase": 69,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marlos Moreno",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 29,
+      "nacionalidad": "COL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 48,
+        "pase": 68,
+        "fisico": 76,
+        "arquero": 1
+      }
+    }
+  ]
+}

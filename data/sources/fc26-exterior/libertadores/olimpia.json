@@ -1,0 +1,220 @@
+{
+  "equipoFC26": "Olimpia",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Paraguay",
+  "tierExterior": 3,
+  "cantidad": 14,
+  "jugadores": [
+    {
+      "nombreFC26": "Gastón Olveira",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 32,
+      "nacionalidad": "URU",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 78,
+        "pase": 72,
+        "fisico": 70,
+        "arquero": 78
+      }
+    },
+    {
+      "nombreFC26": "Derlis González",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "PAR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 60,
+        "pase": 77,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Iván Leguizamón",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 23,
+      "nacionalidad": "PAR",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 54,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Richard Ortiz",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 35,
+      "nacionalidad": "PAR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 76,
+        "pase": 74,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rodney Redes",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 26,
+      "nacionalidad": "PAR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 60,
+        "pase": 71,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Orlando Barreto",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "PAR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 76,
+        "pase": 64,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Javier Domínguez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "PAR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 67,
+        "pase": 69,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "César Olmedo",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 23,
+      "nacionalidad": "PAR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 70,
+        "pase": 69,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Erik López",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 24,
+      "nacionalidad": "PAR",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 49,
+        "pase": 67,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alex Franco",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "PAR",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 65,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abel Paredes",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "PAR",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 71,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Verza",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "PAR",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 68,
+        "pase": 66,
+        "fisico": 60,
+        "arquero": 68
+      }
+    },
+    {
+      "nombreFC26": "Alan Tobias Morinigo",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 20,
+      "nacionalidad": "ARG",
+      "ovrFC26": 59,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 61,
+        "pase": 68,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Paulo Riveros",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 20,
+      "nacionalidad": "PAR",
+      "ovrFC26": 58,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 57,
+        "pase": 66,
+        "fisico": 68,
+        "arquero": 1
+      }
+    }
+  ]
+}

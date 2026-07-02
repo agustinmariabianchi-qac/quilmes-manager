@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Rayo Vallecano",
+  "liga": "laliga",
+  "region": "europa",
+  "pais": "Spain",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Isi",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 31,
+      "nacionalidad": "ESP",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 57,
+        "pase": 84,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Álvaro García",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 33,
+      "nacionalidad": "ESP",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 59,
+        "pase": 82,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Augusto Batalla",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "ARG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 83,
+        "pase": 79,
+        "fisico": 78,
+        "arquero": 82
+      }
+    },
+    {
+      "nombreFC26": "Andrei Rațiu",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "ROU",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Florian Lejeune",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "FRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 83,
+        "pase": 74,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Óscar Valentín",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 31,
+      "nacionalidad": "ESP",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 81,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "De Frutos",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 58,
+        "pase": 79,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdul Mumin",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "GHA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 82,
+        "pase": 69,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pathé Ciss",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "SEN",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 84,
+        "pase": 71,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pep Chavarría",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "ESP",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 78,
+        "pase": 77,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Iván Balliu",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 34,
+      "nacionalidad": "ALB",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 77,
+        "pase": 75,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Unai López",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "ESP",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 75,
+        "pase": 82,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dani Cárdenas",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 80,
+        "pase": 79,
+        "fisico": 61,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Luiz Felipe",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "ITA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 79,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pedro Díaz",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 76,
+        "pase": 81,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alfonso Espino",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 34,
+      "nacionalidad": "URU",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 79,
+        "pase": 74,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gumbau",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "ESP",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 78,
+        "pase": 80,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sergio Camello",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 53,
+        "pase": 74,
+        "fisico": 73,
+        "arquero": 1
+      }
+    }
+  ]
+}

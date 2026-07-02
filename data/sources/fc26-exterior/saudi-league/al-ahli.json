@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Al Ahli",
+  "liga": "saudi-league",
+  "region": "asia",
+  "pais": "Saudi Arabia",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Riyad Mahrez",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 35,
+      "nacionalidad": "ALG",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 56,
+        "pase": 85,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ibañez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "BRA",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 88,
+        "pase": 57,
+        "fisico": 89,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ivan Toney",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "ENG",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 68,
+        "pase": 77,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Galeno",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 28,
+      "nacionalidad": "BRA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 61,
+        "pase": 77,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Franck Yannick Kessié",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "CIV",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 84,
+        "pase": 79,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Édouard Mendy",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 34,
+      "nacionalidad": "SEN",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 80,
+        "fisico": 78,
+        "arquero": 83
+      }
+    },
+    {
+      "nombreFC26": "Merih Demiral",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "TUR",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 84,
+        "pase": 59,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Enzo Millot",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 68,
+        "pase": 80,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Firas Al Birekan",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 25,
+      "nacionalidad": "KSA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 58,
+        "pase": 69,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Valentin Atangana",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 20,
+      "nacionalidad": "FRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 75,
+        "pase": 74,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ali Majrashi",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "KSA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 73,
+        "pase": 61,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matteo Dams",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 22,
+      "nacionalidad": "BEL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 74,
+        "pase": 64,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ziyad Al Johani",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "KSA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 69,
+        "pase": 71,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdullah Al Ammar",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "KSA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 69,
+        "pase": 71,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdulelah Al Khaibari",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "KSA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 69,
+        "pase": 66,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Saad Balobaid",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "KSA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 68,
+        "pase": 55,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sumayhan Al Nabit",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 30,
+      "nacionalidad": "KSA",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 49,
+        "pase": 65,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bassam Al Hurayji",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "KSA",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 68,
+        "pase": 64,
+        "fisico": 73,
+        "arquero": 1
+      }
+    }
+  ]
+}

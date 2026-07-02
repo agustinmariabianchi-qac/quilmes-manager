@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "LDU Quito",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Ecuador",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Alexander Domínguez",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 38,
+      "nacionalidad": "ECU",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 77,
+        "fisico": 81,
+        "arquero": 78
+      }
+    },
+    {
+      "nombreFC26": "Carlos Gruezo",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "ECU",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 75,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leonel Quiñonez",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "ECU",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 74,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fernando Cornejo",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "CHI",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 74,
+        "pase": 76,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "José Quintero",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 35,
+      "nacionalidad": "ECU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 74,
+        "pase": 70,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jeison Medina",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 31,
+      "nacionalidad": "COL",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 55,
+        "pase": 68,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexander Alvarado",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 26,
+      "nacionalidad": "ECU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 69,
+        "pase": 75,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gonzalo Valle",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "ECU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 75,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Michael Estrada",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "ECU",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 51,
+        "pase": 60,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lisandro Alzugaray",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 35,
+      "nacionalidad": "ARG",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 64,
+        "pase": 74,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kevin Minda",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "ECU",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 75,
+        "pase": 70,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alejandro Cabeza",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "ECU",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 55,
+        "pase": 66,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Richard Mina",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "ECU",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 75,
+        "pase": 61,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gabriel Villamíl",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "BOL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 63,
+        "pase": 72,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lautaro Pastrán",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 23,
+      "nacionalidad": "ARG",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 45,
+        "pase": 65,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Darío Aimar",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "ECU",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 48,
+        "defensa": 73,
+        "pase": 55,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexis Villa",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "ECU",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 69,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 69
+      }
+    },
+    {
+      "nombreFC26": "Yeltzin Erique",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 23,
+      "nacionalidad": "ECU",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 65,
+        "pase": 55,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

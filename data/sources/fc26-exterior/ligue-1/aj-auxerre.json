@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "AJ Auxerre",
+  "liga": "ligue-1",
+  "region": "europa",
+  "pais": "France",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Donovan Léon",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 82,
+        "pase": 85,
+        "fisico": 83,
+        "arquero": 81
+      }
+    },
+    {
+      "nombreFC26": "Gideon Mensah",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "GHA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lassine Sinayoko",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "MLI",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 61,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kévin Danois",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 21,
+      "nacionalidad": "FRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 74,
+        "pase": 77,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Clément Akpa",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "CIV",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 79,
+        "pase": 69,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Elisha Owusu",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "GHA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 76,
+        "pase": 74,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Danny Namaso",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "CMR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 48,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sinaly Diomandé",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "CIV",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 79,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ibrahim Osman",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 21,
+      "nacionalidad": "GHA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 49,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Josué Casimir",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 60,
+        "pase": 70,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Francisco Sierralta",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "CHI",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 76,
+        "pase": 61,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sékou Mara",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 50,
+        "pase": 62,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Assane Dioussé",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "SEN",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 72,
+        "pase": 71,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marvin Senaya",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "FRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 73,
+        "pase": 65,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lasso Coulibaly",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "CIV",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 53,
+        "pase": 66,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Oussama El Azzouzi",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "MAR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 72,
+        "pase": 72,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fredrik Oppegård",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 23,
+      "nacionalidad": "NOR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 69,
+        "pase": 68,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Théo De Percin",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 25,
+      "nacionalidad": "FRA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 71,
+        "arquero": 73
+      }
+    }
+  ]
+}

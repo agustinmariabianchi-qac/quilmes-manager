@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Vitória SC",
+  "liga": "liga-portugal",
+  "region": "europa",
+  "pais": "Portugal",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Samu",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "POR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 69,
+        "pase": 78,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nuno Santos",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 27,
+      "nacionalidad": "POR",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 71,
+        "pase": 77,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "João Mendes",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "POR",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 75,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nélson Oliveira",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 34,
+      "nacionalidad": "POR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 58,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rodrigo Abascal",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "URU",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 79,
+        "pase": 64,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Telmo Arcanjo",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "CPV",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 55,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Miguel Maga",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 23,
+      "nacionalidad": "POR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 69,
+        "pase": 71,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Charles",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 32,
+      "nacionalidad": "BRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 76,
+        "pase": 68,
+        "fisico": 61,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Orest Lebedenko",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "UKR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 71,
+        "pase": 70,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Beni",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "ANG",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 72,
+        "pase": 70,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Óscar Rivas",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 75,
+        "pase": 60,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Miguel Nóbrega",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "POR",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 74,
+        "pase": 56,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gonçalo Nogueira",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "POR",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 68,
+        "pase": 68,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vando Félix",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "GNB",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 45,
+        "pase": 63,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fabio Blanco",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 22,
+      "nacionalidad": "ESP",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 45,
+        "pase": 68,
+        "fisico": 65,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Oumar Camara",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 18,
+      "nacionalidad": "FRA",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 47,
+        "pase": 62,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rodrigo Duarte",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 20,
+      "nacionalidad": "POR",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 44,
+        "pase": 66,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gui",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 19,
+      "nacionalidad": "POR",
+      "ovrFC26": 59,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 68,
+        "pase": 65,
+        "fisico": 61,
+        "arquero": 67
+      }
+    }
+  ]
+}

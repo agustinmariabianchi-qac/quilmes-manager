@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Paris FC",
+  "liga": "ligue-1",
+  "region": "europa",
+  "pais": "France",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Kevin Trapp",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "GER",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 85,
+        "pase": 79,
+        "fisico": 80,
+        "arquero": 84
+      }
+    },
+    {
+      "nombreFC26": "Hamari Traoré",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 34,
+      "nacionalidad": "MLI",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 80,
+        "pase": 78,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pierre Lees-Melou",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "FRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 79,
+        "pase": 82,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Moses Simon",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 30,
+      "nacionalidad": "NGA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 55,
+        "pase": 76,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maxime Lopez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 69,
+        "pase": 82,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonathan Ikoné",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 52,
+        "pase": 78,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ilan Kebbal",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "ALG",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 45,
+        "pase": 78,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Otávio",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "BRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 81,
+        "pase": 62,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jean-Philippe Krasso",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "CIV",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 48,
+        "pase": 71,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mathieu Cafaro",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 29,
+      "nacionalidad": "FRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 61,
+        "pase": 76,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Obed Nkambadio",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 74,
+        "fisico": 57,
+        "arquero": 77
+      }
+    },
+    {
+      "nombreFC26": "Thibault De Smet",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "BEL",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 75,
+        "pase": 71,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Willem Geubbels",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 50,
+        "pase": 68,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Moustapha Mbow",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "SEN",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 79,
+        "pase": 61,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adama Camara",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "FRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 70,
+        "pase": 74,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Timothée Kolodziejczak",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "FRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 76,
+        "pase": 71,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vincent Marchetti",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "FRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alimami Gory",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "FRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 48,
+        "pase": 67,
+        "fisico": 79,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "N.E.C. Nijmegen",
+  "liga": "eredivisie",
+  "region": "europa",
+  "pais": "Netherlands",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Jasper Cillessen",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 36,
+      "nacionalidad": "NED",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 77,
+        "fisico": 74,
+        "arquero": 82
+      }
+    },
+    {
+      "nombreFC26": "Tjaronn Chery",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 37,
+      "nacionalidad": "SUR",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 52,
+        "pase": 79,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Philippe Sandler",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "NED",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 79,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ahmetcan Kaplan",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "TUR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 78,
+        "pase": 66,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Virgil Misidjan",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 32,
+      "nacionalidad": "SUR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 53,
+        "pase": 71,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gonzalo Crettaz",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 26,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 76,
+        "pase": 78,
+        "fisico": 71,
+        "arquero": 77
+      }
+    },
+    {
+      "nombreFC26": "Dirk Proper",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 71,
+        "pase": 72,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kodai Sano",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "JPN",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 69,
+        "pase": 75,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bram Nuytinck",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "NED",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 78,
+        "pase": 60,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bryan Linssen",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 35,
+      "nacionalidad": "NED",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 61,
+        "pase": 74,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Thomas Ouwejan",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 29,
+      "nacionalidad": "NED",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 70,
+        "pase": 80,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vito van Crooij",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 30,
+      "nacionalidad": "NED",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 58,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Youssef El Kachati",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "MAR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 50,
+        "pase": 66,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Koki Ogawa",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "JPN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 51,
+        "pase": 65,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sami Ouaissa",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 21,
+      "nacionalidad": "NED",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 57,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rober",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 46,
+        "pase": 72,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brayann Pereira",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 22,
+      "nacionalidad": "FRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 69,
+        "pase": 65,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Başar Önal",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 21,
+      "nacionalidad": "TUR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 51,
+        "pase": 67,
+        "fisico": 78,
+        "arquero": 1
+      }
+    }
+  ]
+}

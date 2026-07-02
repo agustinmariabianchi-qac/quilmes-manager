@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Juventus",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Bremer",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "BRA",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 88,
+        "pase": 66,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Manuel Locatelli",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "ITA",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 84,
+        "pase": 84,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Loïs Openda",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "BEL",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 56,
+        "pase": 75,
+        "fisico": 91,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonathan David",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "CAN",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 57,
+        "pase": 77,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dušan Vlahović",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "SRB",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 55,
+        "pase": 75,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Filip Kostić",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 33,
+      "nacionalidad": "SRB",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 78,
+        "pase": 85,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Michele Di Gregorio",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "ITA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 87,
+        "pase": 84,
+        "fisico": 74,
+        "arquero": 85
+      }
+    },
+    {
+      "nombreFC26": "Teun Koopmeiners",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 28,
+      "nacionalidad": "NED",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 80,
+        "pase": 87,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Khéphren Thuram",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "FRA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 85,
+        "pase": 82,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pierre Kalulu",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "FRA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 84,
+        "pase": 74,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Federico Gatti",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "ITA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 85,
+        "pase": 62,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arkadiusz Milik",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "POL",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 58,
+        "pase": 78,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Edon Zhegrova",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "KVX",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 48,
+        "pase": 81,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andrea Cambiaso",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "ITA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 79,
+        "pase": 82,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Francisco Conceição",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "POR",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 51,
+        "pase": 79,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kenan Yıldız",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 20,
+      "nacionalidad": "TUR",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 55,
+        "pase": 79,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mattia Perin",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "ITA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 83,
+        "pase": 77,
+        "fisico": 61,
+        "arquero": 82
+      }
+    },
+    {
+      "nombreFC26": "Weston McKennie",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "USA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 84,
+        "pase": 82,
+        "fisico": 83,
+        "arquero": 1
+      }
+    }
+  ]
+}

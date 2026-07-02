@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Atlético de Madrid",
+  "liga": "laliga",
+  "region": "europa",
+  "pais": "Spain",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Jan Oblak",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "SVN",
+      "ovrFC26": 88,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 89,
+        "pase": 83,
+        "fisico": 83,
+        "arquero": 89
+      }
+    },
+    {
+      "nombreFC26": "Julián Alvarez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "ARG",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 90,
+        "defensa": 71,
+        "pase": 85,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Antoine Griezmann",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 35,
+      "nacionalidad": "FRA",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 90,
+        "defensa": 70,
+        "pase": 89,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexander Sørloth",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "NOR",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 60,
+        "pase": 77,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcos Llorente",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 31,
+      "nacionalidad": "ESP",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 84,
+        "pase": 83,
+        "fisico": 89,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Álex Baena",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 73,
+        "pase": 88,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "José María Giménez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "URU",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 88,
+        "pase": 68,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robin Le Normand",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 87,
+        "pase": 67,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dávid Hancko",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "SVK",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 86,
+        "pase": 79,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pablo Barrios",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "ESP",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Koke",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 34,
+      "nacionalidad": "ESP",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 81,
+        "pase": 87,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Conor Gallagher",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "ENG",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 84,
+        "pase": 84,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Giuliano Simeone",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "ARG",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 64,
+        "pase": 78,
+        "fisico": 89,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Johnny Cardoso",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 84,
+        "pase": 81,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Clément Lenglet",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "FRA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 84,
+        "pase": 75,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Javi Galán",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 31,
+      "nacionalidad": "ESP",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 81,
+        "pase": 80,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Musso",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 31,
+      "nacionalidad": "ARG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 85,
+        "pase": 79,
+        "fisico": 76,
+        "arquero": 83
+      }
+    },
+    {
+      "nombreFC26": "Nahuel Molina",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "ARG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 81,
+        "arquero": 1
+      }
+    }
+  ]
+}

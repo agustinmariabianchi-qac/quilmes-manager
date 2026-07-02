@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Bolívar",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Bolivia",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Martín Cauteruccio",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 38,
+      "nacionalidad": "URU",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 58,
+        "pase": 70,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daniel Cataño",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 34,
+      "nacionalidad": "COL",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 60,
+        "pase": 76,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Lampe",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 39,
+      "nacionalidad": "BOL",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 77
+      }
+    },
+    {
+      "nombreFC26": "Damian Batallini",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 29,
+      "nacionalidad": "ARG",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 66,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Patricio Rodríguez",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 35,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 44,
+        "pase": 74,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Federico Lanzillotta",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 76,
+        "pase": 71,
+        "fisico": 72,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Carlos Melgar",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "BOL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 63,
+        "pase": 78,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Miguel Ángel Torrén",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 37,
+      "nacionalidad": "ARG",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 75,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "José Sagredo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "BOL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 74,
+        "pase": 64,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Santiago Echeverría",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 36,
+      "nacionalidad": "ARG",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 43,
+        "defensa": 76,
+        "pase": 52,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Erwin Saavedra",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "BOL",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 67,
+        "pase": 72,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leonel Justiniano",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 33,
+      "nacionalidad": "BOL",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 73,
+        "pase": 68,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rubén Cordano",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "BOL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 69,
+        "fisico": 55,
+        "arquero": 72
+      }
+    },
+    {
+      "nombreFC26": "Rubén Ramírez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "VEN",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 74,
+        "pase": 61,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jesús Sagredo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "BOL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 73,
+        "pase": 57,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yomar Rocha",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 22,
+      "nacionalidad": "BOL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 67,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dorny Romero",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "DOM",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 51,
+        "pase": 65,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robson Matheus",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "BOL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 64,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

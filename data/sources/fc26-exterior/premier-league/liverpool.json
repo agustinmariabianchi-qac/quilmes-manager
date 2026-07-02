@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Liverpool",
+  "liga": "premier-league",
+  "region": "europa",
+  "pais": "England",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Mohamed Salah",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 33,
+      "nacionalidad": "EGY",
+      "ovrFC26": 91,
+      "atributos": {
+        "ataque": 92,
+        "defensa": 63,
+        "pase": 89,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Virgil van Dijk",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "NED",
+      "ovrFC26": 90,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 92,
+        "pase": 78,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alisson",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "BRA",
+      "ovrFC26": 89,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 91,
+        "pase": 89,
+        "fisico": 83,
+        "arquero": 90
+      }
+    },
+    {
+      "nombreFC26": "Florian Wirtz",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "GER",
+      "ovrFC26": 89,
+      "atributos": {
+        "ataque": 89,
+        "defensa": 66,
+        "pase": 91,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexander Isak",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "SWE",
+      "ovrFC26": 88,
+      "atributos": {
+        "ataque": 90,
+        "defensa": 60,
+        "pase": 79,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexis Mac Allister",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "ARG",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 82,
+        "pase": 89,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ibrahima Konaté",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "FRA",
+      "ovrFC26": 86,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 89,
+        "pase": 70,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ryan Gravenberch",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 85,
+        "pase": 85,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cody Gakpo",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 26,
+      "nacionalidad": "NED",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 64,
+        "pase": 84,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Giorgi Mamardashvili",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 25,
+      "nacionalidad": "GEO",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 88,
+        "pase": 78,
+        "fisico": 79,
+        "arquero": 85
+      }
+    },
+    {
+      "nombreFC26": "Dominik Szoboszlai",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "HUN",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 76,
+        "pase": 88,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jeremie Frimpong",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "NED",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 75,
+        "pase": 79,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hugo Ekitiké",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 55,
+        "pase": 75,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andrew Robertson",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "SCO",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 83,
+        "pase": 84,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Milos Kerkez",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 22,
+      "nacionalidad": "HUN",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 83,
+        "pase": 80,
+        "fisico": 88,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Federico Chiesa",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 28,
+      "nacionalidad": "ITA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 60,
+        "pase": 80,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Curtis Jones",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "ENG",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 79,
+        "pase": 81,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joe Gomez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "ENG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 82,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      }
+    }
+  ]
+}

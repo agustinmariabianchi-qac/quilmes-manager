@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Al Ettifaq",
+  "liga": "saudi-league",
+  "region": "asia",
+  "pais": "Saudi Arabia",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Georginio Wijnaldum",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 35,
+      "nacionalidad": "NED",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 81,
+        "pase": 82,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Medrán",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 32,
+      "nacionalidad": "ESP",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 72,
+        "pase": 84,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ondrej Duda",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "SVK",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 73,
+        "pase": 79,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marek Rodák",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "SVK",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 74,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Jack Hendry",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "SCO",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 79,
+        "pase": 70,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ahmed Hassan",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "EGY",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 55,
+        "pase": 64,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "João Costa",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 21,
+      "nacionalidad": "BRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 56,
+        "pase": 70,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Moussa Dembélé",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "FRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 55,
+        "pase": 68,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Francisco Calvo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "CRC",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 76,
+        "pase": 67,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mukhtar Ali",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "KSA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 69,
+        "pase": 71,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Radhi Al Otaibi",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "KSA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 68,
+        "pase": 69,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdullah Madu",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "KSA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 44,
+        "defensa": 74,
+        "pase": 55,
+        "fisico": 61,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdullah Al Khatib",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "KSA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 74,
+        "pase": 60,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdulbasit Hindi",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "KSA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 73,
+        "pase": 59,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Madallah Al Olayan",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 31,
+      "nacionalidad": "KSA",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 69,
+        "pase": 67,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ahmad Al Ruhaili",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 31,
+      "nacionalidad": "KSA",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 68,
+        "pase": 63,
+        "fisico": 79,
+        "arquero": 67
+      }
+    },
+    {
+      "nombreFC26": "Meshal Sibyani",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "KSA",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 70,
+        "pase": 57,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Khalid Al Ghannam",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 25,
+      "nacionalidad": "KSA",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 45,
+        "pase": 62,
+        "fisico": 64,
+        "arquero": 1
+      }
+    }
+  ]
+}

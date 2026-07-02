@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "PEC Zwolle",
+  "liga": "eredivisie",
+  "region": "europa",
+  "pais": "Netherlands",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Jasper Schendelaar",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 25,
+      "nacionalidad": "NED",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 78,
+        "pase": 73,
+        "fisico": 60,
+        "arquero": 76
+      }
+    },
+    {
+      "nombreFC26": "Jamiro Monteiro",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 32,
+      "nacionalidad": "CPV",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 66,
+        "pase": 76,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zico Buurmeester",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 73,
+        "pase": 73,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Braydon Manu",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 29,
+      "nacionalidad": "GHA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 59,
+        "pase": 68,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Simon Graves",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "DEN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 76,
+        "pase": 67,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dylan Mbayo",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "BEL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 47,
+        "pase": 66,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Anselmo García MacNulty",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "IRL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 76,
+        "pase": 64,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Koen Kostons",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "NED",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 51,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ryan Thomas",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "NZL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 68,
+        "pase": 74,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sherel Floranus",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "CUW",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 72,
+        "pase": 64,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Odysseus Velanas",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 27,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 59,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Thijs Oosting",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 67,
+        "pase": 73,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Thomas Buitink",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "NED",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 58,
+        "pase": 68,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Shola Shoretire",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 22,
+      "nacionalidad": "ENG",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 54,
+        "pase": 69,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Damian van der Haar",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 21,
+      "nacionalidad": "NED",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 71,
+        "pase": 61,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Olivier Aertssen",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 21,
+      "nacionalidad": "NED",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 73,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nick Fichtinger",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 21,
+      "nacionalidad": "NED",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 70,
+        "pase": 67,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kaj de Rooij",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 25,
+      "nacionalidad": "NED",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 50,
+        "pase": 68,
+        "fisico": 71,
+        "arquero": 1
+      }
+    }
+  ]
+}

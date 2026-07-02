@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Lombardia FC",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Lautaro Martínez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "ARG",
+      "ovrFC26": 88,
+      "atributos": {
+        "ataque": 89,
+        "defensa": 69,
+        "pase": 80,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yann Sommer",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 37,
+      "nacionalidad": "SUI",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 89,
+        "pase": 89,
+        "fisico": 74,
+        "arquero": 89
+      }
+    },
+    {
+      "nombreFC26": "Nicolò Barella",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "ITA",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 84,
+        "pase": 88,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alessandro Bastoni",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "ITA",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 89,
+        "pase": 80,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hakan Çalhanoğlu",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "TUR",
+      "ovrFC26": 86,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 84,
+        "pase": 90,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Federico Dimarco",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "ITA",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 83,
+        "pase": 88,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcus Thuram",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "FRA",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 67,
+        "pase": 81,
+        "fisico": 87,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Stefan de Vrij",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "NED",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 86,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Francesco Acerbi",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 38,
+      "nacionalidad": "ITA",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 89,
+        "pase": 72,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Denzel Dumfries",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "NED",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 84,
+        "pase": 80,
+        "fisico": 88,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Henrikh Mkhitaryan",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 37,
+      "nacionalidad": "ARM",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 79,
+        "pase": 86,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Manuel Akanji",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "SUI",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 86,
+        "pase": 75,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matteo Darmian",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 36,
+      "nacionalidad": "ITA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 83,
+        "pase": 79,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Davide Frattesi",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "ITA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 79,
+        "pase": 83,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Augusto",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "BRA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 83,
+        "pase": 82,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Piotr Zieliński",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "POL",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 74,
+        "pase": 84,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Henrique",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "BRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 69,
+        "pase": 77,
+        "fisico": 88,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yann Aurel Bisseck",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "GER",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 81,
+        "pase": 70,
+        "fisico": 82,
+        "arquero": 1
+      }
+    }
+  ]
+}

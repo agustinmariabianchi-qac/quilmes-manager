@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Udinese",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Oumar Solet",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "FRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 84,
+        "pase": 69,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolò Zaniolo",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "ITA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 72,
+        "pase": 79,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jesper Karlström",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "SWE",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 79,
+        "pase": 78,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sandi Lovrič",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "SVN",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 75,
+        "pase": 80,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jurgen Ekkelenkamp",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "NED",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 75,
+        "pase": 79,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maduka Okoye",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 26,
+      "nacionalidad": "NGA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 80,
+        "pase": 74,
+        "fisico": 80,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Adam Buksa",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "POL",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 56,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kingsley Ehizibue",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "NGA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Christian Kabasele",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "BEL",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 79,
+        "pase": 60,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hassane Kamara",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "CIV",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Keinan Davis",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "ENG",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 60,
+        "pase": 64,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Thomas Kristensen",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "DEN",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 79,
+        "pase": 60,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alessandro Zanoli",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "ITA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 75,
+        "pase": 72,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Oier Zarraga",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "ESP",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 69,
+        "pase": 77,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Răzvan Sava",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 23,
+      "nacionalidad": "ROU",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 78,
+        "pase": 72,
+        "fisico": 66,
+        "arquero": 76
+      }
+    },
+    {
+      "nombreFC26": "Lennon Miller",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 19,
+      "nacionalidad": "SCO",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 71,
+        "pase": 77,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jordan Zemura",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "ZIM",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 69,
+        "pase": 73,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Idrissa Gueye",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 19,
+      "nacionalidad": "SEN",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 48,
+        "pase": 59,
+        "fisico": 73,
+        "arquero": 1
+      }
+    }
+  ]
+}

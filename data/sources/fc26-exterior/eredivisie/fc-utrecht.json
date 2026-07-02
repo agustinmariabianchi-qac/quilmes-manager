@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "FC Utrecht",
+  "liga": "eredivisie",
+  "region": "europa",
+  "pais": "Netherlands",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Sébastien Haller",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 31,
+      "nacionalidad": "CIV",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 66,
+        "pase": 69,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mike van der Hoorn",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "NED",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 82,
+        "pase": 61,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Souffian El Karouani",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "MAR",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 75,
+        "pase": 80,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yoann Cathline",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 57,
+        "pase": 73,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vasilios Barkas",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 31,
+      "nacionalidad": "GRE",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 76,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Nick Viergever",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 36,
+      "nacionalidad": "NED",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 79,
+        "pase": 71,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Miguel Rodríguez",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 22,
+      "nacionalidad": "ESP",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 66,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mike Eerdhuijzen",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "NED",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 46,
+        "defensa": 80,
+        "pase": 63,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dani de Wit",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 28,
+      "nacionalidad": "NED",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 80,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Siebe Horemans",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "BEL",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 78,
+        "pase": 69,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alonzo Engwanda",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "BEL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 74,
+        "pase": 68,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Michael Brouwer",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "NED",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 54,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Victor Jensen",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 26,
+      "nacionalidad": "DEN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 66,
+        "pase": 72,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zidane Iqbal",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 22,
+      "nacionalidad": "IRQ",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 70,
+        "pase": 71,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Derry John Murkin",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "ENG",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 72,
+        "pase": 71,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matisse Didden",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "BEL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 76,
+        "pase": 64,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gjivai Zechiël",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 21,
+      "nacionalidad": "NED",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Niklas Vesterlund",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "DEN",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 73,
+        "pase": 65,
+        "fisico": 79,
+        "arquero": 1
+      }
+    }
+  ]
+}

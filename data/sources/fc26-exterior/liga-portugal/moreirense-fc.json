@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Moreirense FC",
+  "liga": "liga-portugal",
+  "region": "europa",
+  "pais": "Portugal",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Alan",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 26,
+      "nacionalidad": "BRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 59,
+        "pase": 77,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maracás",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "BRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 79,
+        "pase": 60,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lawrence Ofori",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "GHA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kiko Bondoso",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 30,
+      "nacionalidad": "POR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 50,
+        "pase": 74,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Guilherme Schettine",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "BRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 49,
+        "pase": 67,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Benny",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 28,
+      "nacionalidad": "POR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 50,
+        "pase": 75,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cedric Teguia",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 68,
+        "pase": 69,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dinis Pinto",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "POR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 71,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vasco Sousa",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "POR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 58,
+        "pase": 74,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diogo Travassos",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 22,
+      "nacionalidad": "POR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 72,
+        "pase": 73,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "André Ferreira",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "POR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 73,
+        "fisico": 81,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Caio Secco",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "BRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 68,
+        "fisico": 69,
+        "arquero": 72
+      }
+    },
+    {
+      "nombreFC26": "Mika",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "POR",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 71,
+        "fisico": 79,
+        "arquero": 72
+      }
+    },
+    {
+      "nombreFC26": "Jorquera",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 47,
+        "pase": 70,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jimi Gower",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 21,
+      "nacionalidad": "ENG",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 64,
+        "pase": 73,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rodri Alonso",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "ESP",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 60,
+        "pase": 73,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gilberto",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "GNB",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 73,
+        "pase": 62,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luís Semedo",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 22,
+      "nacionalidad": "POR",
+      "ovrFC26": 58,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 49,
+        "pase": 55,
+        "fisico": 71,
+        "arquero": 1
+      }
+    }
+  ]
+}

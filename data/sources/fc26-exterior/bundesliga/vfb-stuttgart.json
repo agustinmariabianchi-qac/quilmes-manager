@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "VfB Stuttgart",
+  "liga": "bundesliga",
+  "region": "europa",
+  "pais": "Germany",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Angelo Stiller",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "GER",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 79,
+        "pase": 87,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maximilian Mittelstädt",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 29,
+      "nacionalidad": "GER",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 82,
+        "pase": 82,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexander Nübel",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "GER",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 88,
+        "fisico": 79,
+        "arquero": 84
+      }
+    },
+    {
+      "nombreFC26": "Ermedin Demirović",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "BIH",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 62,
+        "pase": 79,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Deniz Undav",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "GER",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 56,
+        "pase": 79,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Julian Chabot",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "GER",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 84,
+        "pase": 58,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Chris Führich",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 28,
+      "nacionalidad": "GER",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 62,
+        "pase": 77,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dan-Axel Zagadou",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 83,
+        "pase": 68,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Atakan Karazor",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "TUR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 81,
+        "pase": 70,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tiago Tomás",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 23,
+      "nacionalidad": "POR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 58,
+        "pase": 74,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bilal El Khannouss",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 21,
+      "nacionalidad": "MAR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 54,
+        "pase": 81,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lorenz Assignon",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 79,
+        "pase": 71,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jamie Leweling",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 25,
+      "nacionalidad": "GER",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 63,
+        "pase": 72,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Badredine Bouanani",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 21,
+      "nacionalidad": "ALG",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 51,
+        "pase": 80,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Josha Vagnoman",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "GER",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 78,
+        "pase": 75,
+        "fisico": 88,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Silas",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "COD",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 66,
+        "pase": 69,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ameen Al Dakhil",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "BEL",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 79,
+        "pase": 60,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Finn Jeltsch",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 19,
+      "nacionalidad": "GER",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 79,
+        "pase": 64,
+        "fisico": 76,
+        "arquero": 1
+      }
+    }
+  ]
+}

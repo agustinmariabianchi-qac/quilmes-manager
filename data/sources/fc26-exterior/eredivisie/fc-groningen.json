@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "FC Groningen",
+  "liga": "eredivisie",
+  "region": "europa",
+  "pais": "Netherlands",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Etienne Vaessen",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "SUR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 77,
+        "pase": 72,
+        "fisico": 64,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Stije Resink",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 22,
+      "nacionalidad": "NED",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 72,
+        "pase": 72,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marvin Peersman",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "BEL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 76,
+        "pase": 65,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Oskar Zawada",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "POL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 60,
+        "pase": 64,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marco Rente",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "GER",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 75,
+        "pase": 62,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tygo Land",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 20,
+      "nacionalidad": "NED",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 60,
+        "pase": 77,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mats Seuntjens",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 33,
+      "nacionalidad": "NED",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 64,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Thijmen Blokzijl",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 21,
+      "nacionalidad": "NED",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 74,
+        "pase": 61,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Thom van Bergen",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 22,
+      "nacionalidad": "NED",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 60,
+        "pase": 64,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Younes Taha",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "MAR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 52,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hidde Jurjus",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 32,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 70,
+        "fisico": 70,
+        "arquero": 72
+      }
+    },
+    {
+      "nombreFC26": "Tika de Jonge",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 69,
+        "pase": 73,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jorg Schreuders",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 21,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 68,
+        "pase": 68,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dies Janse",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 20,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 74,
+        "pase": 69,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brynjólfur Willumsson",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "ISL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 58,
+        "pase": 63,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rui Mendes",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "POR",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 48,
+        "pase": 64,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Wouter Prins",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 22,
+      "nacionalidad": "NED",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 69,
+        "pase": 60,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tyrique Mercera",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 22,
+      "nacionalidad": "CUW",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 68,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

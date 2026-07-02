@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "FC Lorient",
+  "liga": "ligue-1",
+  "region": "europa",
+  "pais": "France",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Laurent Abergel",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 33,
+      "nacionalidad": "FRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 78,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Montassar Talbi",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "TUN",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 79,
+        "pase": 53,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bamo Meïté",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "CIV",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 79,
+        "pase": 57,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Darlin Yongwa",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "CMR",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 74,
+        "pase": 69,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aiyegun Tosin",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "BEN",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 59,
+        "pase": 68,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sambou Soumano",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "SEN",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 48,
+        "pase": 64,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Isaak Touré",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 79,
+        "pase": 60,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bamba Dieng",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "SEN",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 52,
+        "pase": 68,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joel Mvuka",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "NOR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 56,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arthur Avom Ebong",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 21,
+      "nacionalidad": "CMR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 72,
+        "pase": 73,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bingourou Kamara",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "SEN",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 76,
+        "pase": 73,
+        "fisico": 82,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Igor Silva",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "BRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 72,
+        "pase": 70,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Panos Katseris",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "GRE",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 69,
+        "pase": 72,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Noah Cadiou",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 77,
+        "pase": 71,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mohamed Bamba",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "CIV",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 52,
+        "pase": 64,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jean-Victor Makengo",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 75,
+        "pase": 74,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Théo Le Bris",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 68,
+        "pase": 76,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Benjamin Leroy",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 36,
+      "nacionalidad": "FRA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 51,
+        "arquero": 74
+      }
+    }
+  ]
+}

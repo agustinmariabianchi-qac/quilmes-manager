@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Burnley",
+  "liga": "premier-league",
+  "region": "europa",
+  "pais": "England",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Florentino",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "POR",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 85,
+        "pase": 72,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kyle Walker",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 35,
+      "nacionalidad": "ENG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 82,
+        "pase": 80,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Martin Dúbravka",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 37,
+      "nacionalidad": "SVK",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 82,
+        "pase": 83,
+        "fisico": 68,
+        "arquero": 82
+      }
+    },
+    {
+      "nombreFC26": "Quilindschy Hartman",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 79,
+        "pase": 80,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Josh Cullen",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "IRL",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 77,
+        "pase": 80,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcus Edwards",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "ENG",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 47,
+        "pase": 76,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maxime Estève",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 83,
+        "pase": 65,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Connor Roberts",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "WAL",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 78,
+        "pase": 77,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zeki Amdouni",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "SUI",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 62,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jacob Bruun Larsen",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 27,
+      "nacionalidad": "DEN",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 67,
+        "pase": 76,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jordan Beyer",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "GER",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 79,
+        "pase": 70,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jaidon Anthony",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 26,
+      "nacionalidad": "ENG",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 57,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hannibal",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "TUN",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 78,
+        "pase": 79,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Pires",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 77,
+        "pase": 75,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Josh Laurent",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "ENG",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 81,
+        "pase": 71,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joe Worrall",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "ENG",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 45,
+        "defensa": 80,
+        "pase": 60,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Axel Tuanzebe",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "COD",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 79,
+        "pase": 71,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zian Flemming",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "NED",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 69,
+        "pase": 77,
+        "fisico": 79,
+        "arquero": 1
+      }
+    }
+  ]
+}

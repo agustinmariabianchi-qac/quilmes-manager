@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Como",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Morata",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "ESP",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 55,
+        "pase": 79,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Stefan Posch",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "AUT",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 83,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nico Paz",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 21,
+      "nacionalidad": "ARG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 64,
+        "pase": 82,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diego Carlos",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "BRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 82,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolas Kühn",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 26,
+      "nacionalidad": "GER",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 63,
+        "pase": 76,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Martin Baturina",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "CRO",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 69,
+        "pase": 83,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sergi Roberto",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 34,
+      "nacionalidad": "ESP",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 77,
+        "pase": 83,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maxence Caqueret",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "FRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 79,
+        "pase": 80,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jean Butez",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 81,
+        "pase": 83,
+        "fisico": 69,
+        "arquero": 81
+      }
+    },
+    {
+      "nombreFC26": "Assane Diao",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 20,
+      "nacionalidad": "SEN",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 54,
+        "pase": 74,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alberto Moreno",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 33,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 74,
+        "pase": 77,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mërgim Vojvoda",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 31,
+      "nacionalidad": "KVX",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 78,
+        "pase": 79,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Da Cunha",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 75,
+        "pase": 79,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jesús Rodríguez",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 20,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 50,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marc-Oliver Kempf",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "GER",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 80,
+        "pase": 64,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alberto Dossena",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "ITA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 80,
+        "pase": 61,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tasos Douvikas",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "GRE",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Máximo Perrone",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "ARG",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 74,
+        "pase": 76,
+        "fisico": 75,
+        "arquero": 1
+      }
+    }
+  ]
+}

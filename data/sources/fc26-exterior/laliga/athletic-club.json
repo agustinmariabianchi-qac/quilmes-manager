@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Athletic Club",
+  "liga": "laliga",
+  "region": "europa",
+  "pais": "Spain",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Nico Williams",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "ESP",
+      "ovrFC26": 86,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 55,
+        "pase": 84,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Unai Simón",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "ESP",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 88,
+        "pase": 81,
+        "fisico": 81,
+        "arquero": 86
+      }
+    },
+    {
+      "nombreFC26": "Sancet",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 88,
+        "defensa": 79,
+        "pase": 84,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vivian",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 88,
+        "pase": 70,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Iñaki Williams",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 31,
+      "nacionalidad": "GHA",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 65,
+        "pase": 79,
+        "fisico": 92,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Álex Berenguer",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 30,
+      "nacionalidad": "ESP",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 73,
+        "pase": 84,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ruiz de Galarreta",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "ESP",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 81,
+        "pase": 82,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yuri Berchiche",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 36,
+      "nacionalidad": "ESP",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 83,
+        "pase": 79,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Guruzeta",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 67,
+        "pase": 78,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aitor Paredes",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 83,
+        "pase": 60,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Beñat Prados",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 81,
+        "pase": 78,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jauregizar",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "ESP",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 79,
+        "pase": 80,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gorosabel",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 78,
+        "pase": 76,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Areso",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 78,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lekue",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 32,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 78,
+        "pase": 76,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vesga",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 79,
+        "pase": 75,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robert Navarro",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 54,
+        "pase": 76,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Unai Gómez",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "ESP",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 57,
+        "pase": 78,
+        "fisico": 73,
+        "arquero": 1
+      }
+    }
+  ]
+}

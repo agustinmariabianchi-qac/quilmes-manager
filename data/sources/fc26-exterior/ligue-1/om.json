@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "OM",
+  "liga": "ligue-1",
+  "region": "europa",
+  "pais": "France",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Benjamin Pavard",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "FRA",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 88,
+        "pase": 81,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pierre-Emile Højbjerg",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "DEN",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 84,
+        "pase": 83,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gerónimo Rulli",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "ARG",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 86,
+        "pase": 84,
+        "fisico": 79,
+        "arquero": 85
+      }
+    },
+    {
+      "nombreFC26": "Mason Greenwood",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "ENG",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 55,
+        "pase": 82,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pierre-Emerick Aubameyang",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 36,
+      "nacionalidad": "GAB",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 55,
+        "pase": 78,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leonardo Balerdi",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "ARG",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 85,
+        "pase": 72,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nayef Aguerd",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "MAR",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 84,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Igor Paixão",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 54,
+        "pase": 80,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Facundo Medina",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "ARG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 84,
+        "pase": 76,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Amine Gouiri",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "ALG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 62,
+        "pase": 81,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Geoffrey Kondogbia",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "CTA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 84,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matt O'Riley",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "DEN",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 75,
+        "pase": 84,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emerson",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 31,
+      "nacionalidad": "ITA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 77,
+        "pase": 80,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hamed Junior Traoré",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 26,
+      "nacionalidad": "CIV",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 66,
+        "pase": 78,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Timothy Weah",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "USA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 74,
+        "pase": 78,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arthur Vermeeren",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 21,
+      "nacionalidad": "BEL",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 74,
+        "pase": 82,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Amir Murillo",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "PAN",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 78,
+        "pase": 76,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Angel Gomes",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "ENG",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 76,
+        "pase": 80,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

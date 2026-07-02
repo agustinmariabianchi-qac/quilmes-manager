@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "AS Roma",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Paulo Dybala",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 32,
+      "nacionalidad": "ARG",
+      "ovrFC26": 86,
+      "atributos": {
+        "ataque": 89,
+        "defensa": 58,
+        "pase": 88,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gianluca Mancini",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "ITA",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 88,
+        "pase": 65,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Artem Dovbyk",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "UKR",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 58,
+        "pase": 74,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mile Svilar",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 26,
+      "nacionalidad": "SRB",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 86,
+        "pase": 82,
+        "fisico": 69,
+        "arquero": 85
+      }
+    },
+    {
+      "nombreFC26": "Evan Ndicka",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "CIV",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 85,
+        "pase": 75,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bryan Cristante",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "ITA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 84,
+        "pase": 83,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lorenzo Pellegrini",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 29,
+      "nacionalidad": "ITA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 79,
+        "pase": 84,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mario Hermoso",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "ESP",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 84,
+        "pase": 79,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Stephan El Shaarawy",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 33,
+      "nacionalidad": "ITA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 61,
+        "pase": 81,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Angeliño",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 78,
+        "pase": 85,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leon Bailey",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 28,
+      "nacionalidad": "JAM",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 55,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kouadio Manu Koné",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 81,
+        "pase": 80,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Soulé",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "ARG",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 54,
+        "pase": 81,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kostas Tsimikas",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 29,
+      "nacionalidad": "GRE",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 79,
+        "pase": 80,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Neil El Aynaoui",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "MAR",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 79,
+        "pase": 81,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Wesley",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 22,
+      "nacionalidad": "BRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 79,
+        "pase": 76,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zeki Çelik",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "TUR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 79,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tommaso Baldanzi",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "ITA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 54,
+        "pase": 79,
+        "fisico": 69,
+        "arquero": 1
+      }
+    }
+  ]
+}

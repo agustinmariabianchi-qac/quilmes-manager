@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Heidenheim",
+  "liga": "bundesliga",
+  "region": "europa",
+  "pais": "Germany",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Patrick Mainka",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "GER",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 84,
+        "pase": 60,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marvin Pieringer",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "GER",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 59,
+        "pase": 67,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kevin Müller",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "GER",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 75,
+        "fisico": 81,
+        "arquero": 78
+      }
+    },
+    {
+      "nombreFC26": "Niklas Dorsch",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "GER",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 77,
+        "pase": 78,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mathias Honsak",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 29,
+      "nacionalidad": "AUT",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 66,
+        "pase": 74,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jan Schöppner",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "GER",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 83,
+        "pase": 71,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diant Ramaj",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "GER",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 85,
+        "fisico": 71,
+        "arquero": 80
+      }
+    },
+    {
+      "nombreFC26": "Adrian Beck",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "GER",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 77,
+        "pase": 77,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Omar Haktab Traoré",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "GER",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 75,
+        "pase": 69,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leart Paqarada",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 31,
+      "nacionalidad": "KVX",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 74,
+        "pase": 79,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marnon Busch",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 31,
+      "nacionalidad": "GER",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 74,
+        "pase": 71,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Budu Zivzivadze",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 31,
+      "nacionalidad": "GEO",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 56,
+        "pase": 66,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tim Siersleben",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "GER",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 79,
+        "pase": 59,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Benedikt Gimber",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "GER",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 79,
+        "pase": 67,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonas Föhrenbach",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 30,
+      "nacionalidad": "GER",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 76,
+        "pase": 67,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luca Kerber",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "GER",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 75,
+        "pase": 72,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sirlord Conteh",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "GER",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 55,
+        "pase": 64,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Julian Niehues",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "GER",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 77,
+        "pase": 68,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

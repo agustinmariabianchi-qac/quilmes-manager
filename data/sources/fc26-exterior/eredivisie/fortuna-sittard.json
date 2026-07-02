@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Fortuna Sittard",
+  "liga": "eredivisie",
+  "region": "europa",
+  "pais": "Netherlands",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Mattijs Branderhorst",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 32,
+      "nacionalidad": "NED",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 77,
+        "pase": 73,
+        "fisico": 72,
+        "arquero": 76
+      }
+    },
+    {
+      "nombreFC26": "Alen Halilović",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 29,
+      "nacionalidad": "CRO",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 55,
+        "pase": 78,
+        "fisico": 59,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mohamed Ihattaren",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 24,
+      "nacionalidad": "MAR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 59,
+        "pase": 78,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ivo Pinto",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 36,
+      "nacionalidad": "POR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 73,
+        "pase": 70,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kristoffer Peterson",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 31,
+      "nacionalidad": "SWE",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 54,
+        "pase": 71,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daley Sinkgraven",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 30,
+      "nacionalidad": "NED",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 71,
+        "pase": 77,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Iván Márquez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "ESP",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 77,
+        "pase": 60,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Houboulang Mendes",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "GNB",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 75,
+        "pase": 67,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kaj Sierhuis",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "NED",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 52,
+        "pase": 64,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dimitris Limnios",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 27,
+      "nacionalidad": "GRE",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 55,
+        "pase": 71,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Édouard Michut",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 69,
+        "pase": 74,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ryan Fosso",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "SUI",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 70,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Samuel Bastien",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "COD",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 71,
+        "pase": 73,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Shawn Adewoye",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "BEL",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 45,
+        "defensa": 75,
+        "pase": 56,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Syb van Ottele",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 76,
+        "pase": 60,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Justin Lonwijk",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "SUR",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 73,
+        "pase": 70,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jasper Dahlhaus",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 67,
+        "pase": 66,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Philip Brittijn",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 21,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 71,
+        "pase": 70,
+        "fisico": 71,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Spurs",
+  "liga": "premier-league",
+  "region": "europa",
+  "pais": "England",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "James Maddison",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "ENG",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 68,
+        "pase": 89,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Xavi Simons",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "NED",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 71,
+        "pase": 84,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Palhinha",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "POR",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 88,
+        "pase": 76,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dejan Kulusevski",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "SWE",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 74,
+        "pase": 88,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cristian Romero",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "ARG",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 86,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Guglielmo Vicario",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "ITA",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 86,
+        "pase": 83,
+        "fisico": 68,
+        "arquero": 85
+      }
+    },
+    {
+      "nombreFC26": "Pedro Porro",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 82,
+        "pase": 85,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Micky van de Ven",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 85,
+        "pase": 71,
+        "fisico": 89,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Randal Kolo Muani",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 56,
+        "pase": 77,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dominic Solanke",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "ENG",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 63,
+        "pase": 73,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rodrigo Bentancur",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "URU",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 81,
+        "pase": 83,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mohammed Kudus",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 25,
+      "nacionalidad": "GHA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 71,
+        "pase": 78,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Destiny Udogie",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 23,
+      "nacionalidad": "ITA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 82,
+        "pase": 79,
+        "fisico": 88,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kevin Danso",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "AUT",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 84,
+        "pase": 65,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brennan Johnson",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 24,
+      "nacionalidad": "WAL",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 58,
+        "pase": 78,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pape Matar Sarr",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "SEN",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 82,
+        "pase": 81,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Richarlison",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "BRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 68,
+        "pase": 78,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yves Bissouma",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "MLI",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 80,
+        "pase": 79,
+        "fisico": 76,
+        "arquero": 1
+      }
+    }
+  ]
+}

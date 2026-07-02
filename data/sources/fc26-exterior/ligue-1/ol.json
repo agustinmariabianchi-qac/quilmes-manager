@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "OL",
+  "liga": "ligue-1",
+  "region": "europa",
+  "pais": "France",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Corentin Tolisso",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "FRA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 83,
+        "pase": 83,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolás Tagliafico",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 33,
+      "nacionalidad": "ARG",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 82,
+        "pase": 76,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Malick Fofana",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 21,
+      "nacionalidad": "BEL",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 53,
+        "pase": 76,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dominik Greif",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "SVK",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 82,
+        "pase": 83,
+        "fisico": 68,
+        "arquero": 82
+      }
+    },
+    {
+      "nombreFC26": "Clinton Mata",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "ANG",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 82,
+        "pase": 74,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ainsley Maitland-Niles",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "ENG",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Moussa Niakhaté",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "SEN",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 83,
+        "pase": 70,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Orel Mangala",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "BEL",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 78,
+        "pase": 78,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pavel Šulc",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "CZE",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 56,
+        "pase": 79,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tanner Tessmann",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 79,
+        "pase": 77,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ernest Nuamah",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 22,
+      "nacionalidad": "GHA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 46,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abner Vinícius",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 74,
+        "pase": 78,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Martín Satriano",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "URU",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rémy Descamps",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "FRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 72,
+        "fisico": 70,
+        "arquero": 77
+      }
+    },
+    {
+      "nombreFC26": "Tyler Morton",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "ENG",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 73,
+        "pase": 79,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adam Karabec",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "CZE",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 54,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ruben Kluivert",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 74,
+        "pase": 62,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Afonso Moreira",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 21,
+      "nacionalidad": "POR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Feyenoord",
+  "liga": "eredivisie",
+  "region": "europa",
+  "pais": "Netherlands",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Quinten Timber",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 82,
+        "pase": 81,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sem Steijn",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 61,
+        "pase": 79,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cyle Larin",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "CAN",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 54,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hwang In Beom",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "KOR",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 71,
+        "pase": 81,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Timon Wellenreuther",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "GER",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 80,
+        "pase": 75,
+        "fisico": 77,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Anis Hadj-Moussa",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 24,
+      "nacionalidad": "ALG",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 48,
+        "pase": 74,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gernot Trauner",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "AUT",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 81,
+        "pase": 72,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Justin Bijlow",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "NED",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 80,
+        "pase": 80,
+        "fisico": 72,
+        "arquero": 80
+      }
+    },
+    {
+      "nombreFC26": "Jordan Lotomba",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "SUI",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 77,
+        "pase": 72,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jakub Moder",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "POL",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tsuyoshi Watanabe",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "JPN",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 82,
+        "pase": 61,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Givairo Read",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 19,
+      "nacionalidad": "NED",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 77,
+        "pase": 75,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bart Nieuwkoop",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "NED",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 78,
+        "pase": 78,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Anel Ahmedhodžić",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "BIH",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 80,
+        "pase": 67,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ayase Ueda",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "JPN",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 51,
+        "pase": 66,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gijs Smal",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "NED",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 76,
+        "pase": 80,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Casper Tengstedt",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "DEN",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 56,
+        "pase": 70,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Thomas Beelen",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 80,
+        "pase": 70,
+        "fisico": 82,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "FC Volendam",
+  "liga": "eredivisie",
+  "region": "europa",
+  "pais": "Netherlands",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Xavier Mbuyamba",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 78,
+        "pase": 58,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Henk Veerman",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 35,
+      "nacionalidad": "NED",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 54,
+        "pase": 58,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mawouna Amevor",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "TOG",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 75,
+        "pase": 67,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robert Mühren",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 36,
+      "nacionalidad": "NED",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 59,
+        "pase": 69,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brandley Kuwas",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 33,
+      "nacionalidad": "CUW",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 53,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yannick Leliendal",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 23,
+      "nacionalidad": "SUR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 67,
+        "pase": 66,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kayne van Oevelen",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 22,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 76,
+        "fisico": 76,
+        "arquero": 73
+      }
+    },
+    {
+      "nombreFC26": "Alex Plat",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "NED",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 72,
+        "pase": 63,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Déron Payne",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 69,
+        "pase": 62,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aaron Meijers",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 38,
+      "nacionalidad": "NED",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 72,
+        "pase": 69,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ozan Kökçü",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "AZE",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 56,
+        "pase": 72,
+        "fisico": 65,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Anthony Descotte",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 22,
+      "nacionalidad": "BEL",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 50,
+        "pase": 63,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joel Ideho",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 22,
+      "nacionalidad": "NED",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 53,
+        "pase": 68,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nordin Bukala",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 20,
+      "nacionalidad": "NED",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 67,
+        "pase": 70,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aurelio Oehlers",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 22,
+      "nacionalidad": "NED",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 47,
+        "pase": 60,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Precious Ugwu",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 20,
+      "nacionalidad": "NED",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 69,
+        "pase": 56,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gibson Yah",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "NED",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 72,
+        "pase": 71,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Silvinho Esajas",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "SUR",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 71,
+        "pase": 48,
+        "fisico": 68,
+        "arquero": 1
+      }
+    }
+  ]
+}

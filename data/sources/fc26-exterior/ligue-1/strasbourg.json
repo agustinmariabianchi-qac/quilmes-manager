@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Strasbourg",
+  "liga": "ligue-1",
+  "region": "europa",
+  "pais": "France",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Emanuel Emegha",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 55,
+        "pase": 66,
+        "fisico": 88,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ben Chilwell",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 29,
+      "nacionalidad": "ENG",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 79,
+        "pase": 82,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diego Moreira",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 21,
+      "nacionalidad": "BEL",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 72,
+        "pase": 75,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Guéla Doué",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 23,
+      "nacionalidad": "CIV",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 80,
+        "pase": 76,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sebastian Nanasi",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "SWE",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 53,
+        "pase": 79,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ismaël Doukouré",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 81,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Félix Lemaréchal",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 71,
+        "pase": 79,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mamadou Sarr",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 20,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 81,
+        "pase": 64,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Valentín Barco",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 21,
+      "nacionalidad": "ARG",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 73,
+        "pase": 80,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joaquín Panichelli",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "ARG",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 54,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Julio César Enciso",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "PAR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 50,
+        "pase": 76,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andrew Omobamidele",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "IRL",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 79,
+        "pase": 61,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mike Penders",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 20,
+      "nacionalidad": "BEL",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 81,
+        "fisico": 77,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Kendry Páez",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 18,
+      "nacionalidad": "ECU",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 56,
+        "pase": 75,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Soumaila Coulibaly",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "FRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 77,
+        "pase": 63,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abakar Sylla",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "CIV",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 79,
+        "pase": 64,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mathis Amougou",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 20,
+      "nacionalidad": "FRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Saïdou Sow",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "GUI",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 76,
+        "pase": 63,
+        "fisico": 71,
+        "arquero": 1
+      }
+    }
+  ]
+}

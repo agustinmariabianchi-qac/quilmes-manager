@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Peñarol",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Uruguay",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Leonardo Fernández",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "URU",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 60,
+        "pase": 83,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Martín Campaña",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 36,
+      "nacionalidad": "URU",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 78,
+        "fisico": 84,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Brayan Cortés",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 31,
+      "nacionalidad": "CHI",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 77,
+        "pase": 77,
+        "fisico": 76,
+        "arquero": 77
+      }
+    },
+    {
+      "nombreFC26": "Javier Cabrera",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 34,
+      "nacionalidad": "URU",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 66,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David Terans",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 31,
+      "nacionalidad": "URU",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 51,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Javier Méndez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "URU",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 79,
+        "pase": 68,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emanuel Gularte",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "URU",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 49,
+        "defensa": 79,
+        "pase": 51,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maximiliano Silvera",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "URU",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 51,
+        "pase": 65,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maximiliano Olivera",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 34,
+      "nacionalidad": "URU",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 77,
+        "pase": 74,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Arezo",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "URU",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 59,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gastón Silva",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "URU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 77,
+        "pase": 73,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diego García",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 29,
+      "nacionalidad": "URU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 58,
+        "pase": 76,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jesús Trindade",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "URU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 76,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alejo Cruz",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 25,
+      "nacionalidad": "URU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 51,
+        "pase": 73,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ignacio Sosa",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "URU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 70,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pedro Milans",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 24,
+      "nacionalidad": "URU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 73,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Hernández",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 33,
+      "nacionalidad": "URU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 75,
+        "pase": 74,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Damián Suárez",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 37,
+      "nacionalidad": "URU",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 1
+      }
+    }
+  ]
+}

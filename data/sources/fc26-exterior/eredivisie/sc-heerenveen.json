@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "sc Heerenveen",
+  "liga": "eredivisie",
+  "region": "europa",
+  "pais": "Netherlands",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Ringo Meerveld",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 64,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joris van Overeem",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "NED",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 72,
+        "pase": 75,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dylan Vente",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "SUR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 48,
+        "pase": 64,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jacob Trenskow",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 25,
+      "nacionalidad": "DEN",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 59,
+        "pase": 71,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andries Noppert",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 31,
+      "nacionalidad": "NED",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 75,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Paweł Bochniewicz",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "POL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 76,
+        "pase": 61,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Oliver Braude",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 22,
+      "nacionalidad": "NOR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 70,
+        "pase": 72,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcus Linday",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "SWE",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 72,
+        "pase": 69,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maxence Rivera",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 53,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luuk Brouwers",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "NED",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 73,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nikolai Hopland",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 21,
+      "nacionalidad": "NOR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 74,
+        "pase": 60,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Levi Smans",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 58,
+        "pase": 70,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sam Kersten",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 74,
+        "pase": 58,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vasilios Zagaritis",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "GRE",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 69,
+        "pase": 63,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Václav Sejk",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "CZE",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 51,
+        "pase": 55,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nordin Bakker",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 69,
+        "fisico": 59,
+        "arquero": 72
+      }
+    },
+    {
+      "nombreFC26": "Hristiyan Petrov",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "BUL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 74,
+        "pase": 55,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Amourricho van Axel Dongen",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 21,
+      "nacionalidad": "NED",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 48,
+        "pase": 67,
+        "fisico": 73,
+        "arquero": 1
+      }
+    }
+  ]
+}

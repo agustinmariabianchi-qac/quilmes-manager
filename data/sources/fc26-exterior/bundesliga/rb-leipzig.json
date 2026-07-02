@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "RB Leipzig",
+  "liga": "bundesliga",
+  "region": "europa",
+  "pais": "Germany",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Péter Gulácsi",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "HUN",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 89,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 86
+      }
+    },
+    {
+      "nombreFC26": "Willi Orban",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "HUN",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 89,
+        "pase": 64,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David Raum",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "GER",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 80,
+        "pase": 84,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Benjamin Henrichs",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "GER",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 82,
+        "pase": 81,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Xaver Schlager",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "AUT",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 81,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Castello Lukeba",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 84,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lukas Klostermann",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "GER",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 83,
+        "pase": 71,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ridle Baku",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "GER",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 78,
+        "pase": 79,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Johan Bakayoko",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 22,
+      "nacionalidad": "BEL",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 53,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kevin Kampl",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 35,
+      "nacionalidad": "SVN",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 69,
+        "pase": 84,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Timo Werner",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 30,
+      "nacionalidad": "GER",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 55,
+        "pase": 74,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Amadou Haidara",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "MLI",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 78,
+        "pase": 82,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Christoph Baumgartner",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 26,
+      "nacionalidad": "AUT",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 61,
+        "pase": 78,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolas Seiwald",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "AUT",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 80,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maarten Vandevoordt",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "BEL",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 81,
+        "pase": 80,
+        "fisico": 67,
+        "arquero": 81
+      }
+    },
+    {
+      "nombreFC26": "Antonio Nusa",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 20,
+      "nacionalidad": "NOR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 58,
+        "pase": 74,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rômulo",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "BRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 58,
+        "pase": 70,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "El Chadaille Bitshiabu",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 20,
+      "nacionalidad": "FRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 81,
+        "pase": 68,
+        "fisico": 81,
+        "arquero": 1
+      }
+    }
+  ]
+}

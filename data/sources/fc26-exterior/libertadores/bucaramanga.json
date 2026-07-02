@@ -1,0 +1,250 @@
+{
+  "equipoFC26": "Bucaramanga",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Colombia",
+  "tierExterior": 3,
+  "cantidad": 16,
+  "jugadores": [
+    {
+      "nombreFC26": "Fabián Sambueza",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 37,
+      "nacionalidad": "ARG",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 51,
+        "pase": 79,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aldair Quintana",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 31,
+      "nacionalidad": "COL",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 78,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 77
+      }
+    },
+    {
+      "nombreFC26": "Luciano Pons",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 35,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 48,
+        "pase": 60,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fredy Hinestroza",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 35,
+      "nacionalidad": "COL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 60,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Israel Alba",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "COL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 74,
+        "pase": 71,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Henao",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 37,
+      "nacionalidad": "COL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 79,
+        "pase": 56,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jhon Vásquez",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 31,
+      "nacionalidad": "COL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 50,
+        "pase": 70,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kevin Londoño",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 32,
+      "nacionalidad": "COL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 68,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Faber Gil",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 31,
+      "nacionalidad": "COL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 59,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aldair Gutiérrez",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "COL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 70,
+        "pase": 62,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leonardo Flores",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "VEN",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 70,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jefferson Mena",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 36,
+      "nacionalidad": "COL",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 74,
+        "pase": 51,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Romaña",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "COL",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 45,
+        "defensa": 74,
+        "pase": 49,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Vásquez",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "COL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 72,
+        "pase": 69,
+        "fisico": 60,
+        "arquero": 71
+      }
+    },
+    {
+      "nombreFC26": "Felix Charrupí",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 24,
+      "nacionalidad": "COL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 50,
+        "pase": 66,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alejandro Artunduaga",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "COL",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 63,
+        "pase": 67,
+        "fisico": 69,
+        "arquero": 1
+      }
+    }
+  ]
+}

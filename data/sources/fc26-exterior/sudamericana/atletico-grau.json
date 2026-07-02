@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Atlético Grau",
+  "liga": "sudamericana",
+  "region": "sudamerica",
+  "pais": "Peru",
+  "tierExterior": 4,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Neri Bandiera",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 36,
+      "nacionalidad": "ARG",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 58,
+        "pase": 71,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Patricio Álvarez",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 32,
+      "nacionalidad": "PER",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 75,
+        "pase": 72,
+        "fisico": 57,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Juan Garro",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "ARG",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 49,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rodrigo Tapia",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "ARG",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 74,
+        "pase": 62,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rafael Guarderas",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "PER",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 73,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daniel Franco",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "ARG",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 74,
+        "pase": 56,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Paulo de la Cruz",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 26,
+      "nacionalidad": "PER",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 48,
+        "pase": 73,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Elsar Rodas",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "PER",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 66,
+        "pase": 64,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diego Soto",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 24,
+      "nacionalidad": "PER",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 68,
+        "pase": 69,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "José Bolívar",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "PER",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 69,
+        "pase": 69,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tomás Sandoval",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "ARG",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 52,
+        "pase": 55,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jeremy Rostaing",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "PER",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 69,
+        "pase": 66,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Christopher Olivares",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "PER",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 53,
+        "pase": 63,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rodrigo Vilca",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "PER",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 58,
+        "pase": 67,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Renato Rojas",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "PER",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 43,
+        "defensa": 71,
+        "pase": 53,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aldair Vásquez",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "PER",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 50,
+        "pase": 68,
+        "fisico": 63,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joel Herrera",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 21,
+      "nacionalidad": "PER",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 56,
+        "pase": 67,
+        "fisico": 60,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Francesco Cavagna",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "PER",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 41,
+        "defensa": 69,
+        "pase": 46,
+        "fisico": 69,
+        "arquero": 1
+      }
+    }
+  ]
+}

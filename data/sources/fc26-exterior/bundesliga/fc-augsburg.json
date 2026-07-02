@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "FC Augsburg",
+  "liga": "bundesliga",
+  "region": "europa",
+  "pais": "Germany",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Jeffrey Gouweleeuw",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "NED",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 83,
+        "pase": 73,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexis Claude-Maurice",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 74,
+        "pase": 79,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Finn Dahmen",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "GER",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 82,
+        "pase": 85,
+        "fisico": 64,
+        "arquero": 82
+      }
+    },
+    {
+      "nombreFC26": "Chrislain Matsima",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 82,
+        "pase": 61,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cédric Zesiger",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "SUI",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 82,
+        "pase": 64,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dimitris Giannoulis",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 30,
+      "nacionalidad": "GRE",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 75,
+        "pase": 75,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Keven Schlotterbeck",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "GER",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 82,
+        "pase": 62,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kristijan Jakić",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "CRO",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 82,
+        "pase": 72,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marius Wolf",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "GER",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 78,
+        "pase": 77,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Phillip Tietz",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "GER",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 58,
+        "pase": 65,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arne Maier",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "GER",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 76,
+        "pase": 79,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Elvis Rexhbeçaj",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "KVX",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 76,
+        "pase": 77,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Samuel Essende",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "COD",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 53,
+        "pase": 60,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fabian Rieder",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 24,
+      "nacionalidad": "SUI",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 63,
+        "pase": 77,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Steve Mounié",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 31,
+      "nacionalidad": "BEN",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 63,
+        "pase": 71,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ismaël Gharbi",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 21,
+      "nacionalidad": "TUN",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 56,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robin Fellhauer",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "GER",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 78,
+        "pase": 74,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nediljko Labrović",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 26,
+      "nacionalidad": "CRO",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 70,
+        "fisico": 83,
+        "arquero": 77
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Sassuolo",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Domenico Berardi",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 31,
+      "nacionalidad": "ITA",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 55,
+        "pase": 84,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Armand Laurienté",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 53,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nemanja Matić",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 37,
+      "nacionalidad": "SRB",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 80,
+        "pase": 79,
+        "fisico": 62,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andrea Pinamonti",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "ITA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 51,
+        "pase": 64,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kristian Thorstvedt",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "NOR",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 78,
+        "pase": 79,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aster Vranckx",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "BEL",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 79,
+        "pase": 77,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Stefano Turati",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "ITA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 81,
+        "pase": 77,
+        "fisico": 63,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Daniel Boloca",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "ROU",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 76,
+        "pase": 76,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Josh Doig",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 23,
+      "nacionalidad": "SCO",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 74,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arijanet Murić",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "KVX",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 78,
+        "pase": 80,
+        "fisico": 77,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Woyo Coulibaly",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "FRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 76,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jay Idzes",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "IDN",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 79,
+        "pase": 68,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ismaël Koné",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "CAN",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 73,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Walid Cheddira",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "MAR",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 60,
+        "pase": 71,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicholas Pierini",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "ITA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 55,
+        "pase": 72,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sebastian Walukiewicz",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "POL",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 79,
+        "pase": 60,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fali Candé",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "GNB",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 78,
+        "pase": 69,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alieu Fadera",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "GAM",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 69,
+        "pase": 71,
+        "fisico": 81,
+        "arquero": 1
+      }
+    }
+  ]
+}

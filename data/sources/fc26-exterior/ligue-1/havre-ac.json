@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Havre AC",
+  "liga": "ligue-1",
+  "region": "europa",
+  "pais": "France",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Abdoulaye Touré",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "GUI",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 79,
+        "pase": 73,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gautier Lloris",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "FRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 81,
+        "pase": 63,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arouna Sangante",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "SEN",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 79,
+        "pase": 67,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yassine Kechta",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "MAR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 71,
+        "pase": 78,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Loïc Négo",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 35,
+      "nacionalidad": "HUN",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ally Samatta",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "TAN",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 58,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Issa Soumaré",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 25,
+      "nacionalidad": "SEN",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 44,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Reda Khadra",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 24,
+      "nacionalidad": "GER",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 61,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Étienne Youté Kinkoué",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 49,
+        "defensa": 79,
+        "pase": 60,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Thomas Delaine",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 34,
+      "nacionalidad": "FRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 74,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Younes Namli",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 31,
+      "nacionalidad": "DEN",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 59,
+        "pase": 76,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mory Diaw",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 32,
+      "nacionalidad": "SEN",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 77,
+        "pase": 77,
+        "fisico": 78,
+        "arquero": 77
+      }
+    },
+    {
+      "nombreFC26": "Rassoul Ndiaye",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "SEN",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 71,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yanis Zouaoui",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 71,
+        "pase": 71,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ayumu Seko",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "JPN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 76,
+        "pase": 63,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fodé Doucouré",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "MLI",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 71,
+        "pase": 65,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lionel Mpasi",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 31,
+      "nacionalidad": "COD",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 73,
+        "fisico": 74,
+        "arquero": 73
+      }
+    },
+    {
+      "nombreFC26": "Oualid El Hajjam",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 35,
+      "nacionalidad": "MAR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 74,
+        "pase": 70,
+        "fisico": 73,
+        "arquero": 1
+      }
+    }
+  ]
+}

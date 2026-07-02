@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Sunderland",
+  "liga": "premier-league",
+  "region": "europa",
+  "pais": "England",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Granit Xhaka",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 33,
+      "nacionalidad": "SUI",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 84,
+        "pase": 89,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nordi Mukiele",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "FRA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 84,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Reinildo",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "MOZ",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 82,
+        "pase": 74,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Omar Alderete",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "PAR",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 84,
+        "pase": 69,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lutsharel Geertruida",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "NED",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 83,
+        "pase": 76,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brian Brobbey",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 55,
+        "pase": 64,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Habib Diarra",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "SEN",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 77,
+        "pase": 77,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Enzo Le Fée",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 68,
+        "pase": 81,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Simon Adingra",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "CIV",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 49,
+        "pase": 76,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bertrand Traoré",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 30,
+      "nacionalidad": "BFA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 61,
+        "pase": 78,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arthur Masuaku",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "COD",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 77,
+        "pase": 79,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robin Roefs",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 74,
+        "fisico": 71,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Trai Hume",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 24,
+      "nacionalidad": "NIR",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 79,
+        "pase": 69,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Noah Sadiki",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 21,
+      "nacionalidad": "COD",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 76,
+        "pase": 74,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daniel Ballard",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "NIR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 80,
+        "pase": 62,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Anthony Patterson",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 25,
+      "nacionalidad": "ENG",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 78,
+        "fisico": 66,
+        "arquero": 78
+      }
+    },
+    {
+      "nombreFC26": "Dan Neil",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "ENG",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 77,
+        "pase": 73,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Chemsdine Talbi",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 20,
+      "nacionalidad": "MAR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 60,
+        "pase": 71,
+        "fisico": 79,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "equipoFC26": "Once Caldas",
+  "liga": "sudamericana",
+  "region": "sudamerica",
+  "pais": "Colombia",
+  "tierExterior": 4,
+  "cantidad": 11,
+  "jugadores": [
+    {
+      "nombreFC26": "Dayro Moreno",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 40,
+      "nacionalidad": "COL",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 57,
+        "pase": 79,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Michael Barrios",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 34,
+      "nacionalidad": "COL",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 55,
+        "pase": 72,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "James Aguirre",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "COL",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 78,
+        "pase": 75,
+        "fisico": 53,
+        "arquero": 77
+      }
+    },
+    {
+      "nombreFC26": "Iván Rojas",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "COL",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 76,
+        "pase": 67,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jerson Malagón",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "COL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 46,
+        "defensa": 77,
+        "pase": 52,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Déinner Quiñones",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 30,
+      "nacionalidad": "COL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 61,
+        "pase": 70,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jeider Riquett",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "COL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 44,
+        "defensa": 76,
+        "pase": 58,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alejandro García",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "COL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 60,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Sánchez",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "COL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 59,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Felipe Gómez",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 26,
+      "nacionalidad": "COL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 45,
+        "pase": 64,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Camilo García",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "COL",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 64,
+        "pase": 64,
+        "fisico": 68,
+        "arquero": 1
+      }
+    }
+  ]
+}

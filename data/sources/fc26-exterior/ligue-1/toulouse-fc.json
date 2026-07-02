@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Toulouse FC",
+  "liga": "ligue-1",
+  "region": "europa",
+  "pais": "France",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Guillaume Restes",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 21,
+      "nacionalidad": "FRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 83,
+        "pase": 84,
+        "fisico": 72,
+        "arquero": 83
+      }
+    },
+    {
+      "nombreFC26": "Rasmus Nicolaisen",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "DEN",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 82,
+        "pase": 65,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aron Dønnum",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "NOR",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 67,
+        "pase": 75,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yann Gboho",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "FRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 55,
+        "pase": 76,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Djibril Sidibé",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "FRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 80,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mark McKenzie",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "USA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 79,
+        "pase": 60,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cristian Cásseres Jr",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "VEN",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 79,
+        "pase": 74,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Charlie Cresswell",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "ENG",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 79,
+        "pase": 60,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Niklas Schmidt",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "GER",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 69,
+        "pase": 79,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Warren Kamanzi",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "NOR",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Frank Magri",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "CMR",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 46,
+        "pase": 67,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kjetil Haug",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "NOR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 76,
+        "pase": 74,
+        "fisico": 67,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Abu Francis",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "GHA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 72,
+        "pase": 72,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Santiago Hidalgo",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 21,
+      "nacionalidad": "ARG",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 50,
+        "pase": 72,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mario Sauer",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 21,
+      "nacionalidad": "SVK",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 62,
+        "pase": 73,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Álex Domínguez",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "ESP",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 72,
+        "fisico": 52,
+        "arquero": 72
+      }
+    },
+    {
+      "nombreFC26": "Noah Edjouma",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 20,
+      "nacionalidad": "FRA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 47,
+        "pase": 69,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emersonn",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 21,
+      "nacionalidad": "BRA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 51,
+        "pase": 64,
+        "fisico": 76,
+        "arquero": 1
+      }
+    }
+  ]
+}

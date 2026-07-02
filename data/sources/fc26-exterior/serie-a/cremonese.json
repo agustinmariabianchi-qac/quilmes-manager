@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Cremonese",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Emil Audero",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "IDN",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 78,
+        "fisico": 64,
+        "arquero": 81
+      }
+    },
+    {
+      "nombreFC26": "Antonio Sanabria",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "PAR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 51,
+        "pase": 74,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Federico Baschirotto",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "ITA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 83,
+        "pase": 68,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Franco Vázquez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 37,
+      "nacionalidad": "ARG",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 69,
+        "pase": 82,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David Okereke",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "NGA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 50,
+        "pase": 66,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leonardo Sernicola",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 29,
+      "nacionalidad": "ITA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 76,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alessio Zerbin",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "ITA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 74,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Martín Payero",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "ARG",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 72,
+        "pase": 78,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Faris Pemi Moumbagna",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "CMR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 55,
+        "pase": 65,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marco Silvestri",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "ITA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 65,
+        "fisico": 68,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Federico Ceccherini",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "ITA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 78,
+        "pase": 64,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jari Vandeputte",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "BEL",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 69,
+        "pase": 79,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Warren Bondo",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "FRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 72,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Michele Collocolo",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "ITA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 77,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matteo Bianchetti",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "ITA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 78,
+        "pase": 64,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Giuseppe Pezzella",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 28,
+      "nacionalidad": "ITA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 75,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dennis Johnsen",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "NOR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 58,
+        "pase": 74,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Filippo Terracciano",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 23,
+      "nacionalidad": "ITA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 73,
+        "pase": 77,
+        "fisico": 76,
+        "arquero": 1
+      }
+    }
+  ]
+}

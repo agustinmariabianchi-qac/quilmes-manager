@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Bologna",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Riccardo Orsolini",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 29,
+      "nacionalidad": "ITA",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 63,
+        "pase": 84,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Remo Freuler",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 33,
+      "nacionalidad": "SUI",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 81,
+        "pase": 81,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Łukasz Skorupski",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 34,
+      "nacionalidad": "POL",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 74,
+        "fisico": 66,
+        "arquero": 82
+      }
+    },
+    {
+      "nombreFC26": "Ciro Immobile",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 36,
+      "nacionalidad": "ITA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 59,
+        "pase": 73,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lewis Ferguson",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "SCO",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Federico Bernardeschi",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 32,
+      "nacionalidad": "ITA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 66,
+        "pase": 82,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jhon Lucumí",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "COL",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 82,
+        "pase": 69,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jens Odgaard",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "DEN",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 62,
+        "pase": 78,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Miranda",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 76,
+        "pase": 79,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Thijs Dallinga",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "NED",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 50,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Santiago Castro",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 21,
+      "nacionalidad": "ARG",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 58,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolò Casale",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "ITA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 81,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nikola Moro",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "CRO",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 77,
+        "pase": 79,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonathan Rowe",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 22,
+      "nacionalidad": "ENG",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 55,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emil Holm",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "SWE",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 77,
+        "pase": 74,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tommaso Pobega",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "ITA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 79,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nadir Zortea",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "ITA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 76,
+        "pase": 74,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Martin Vitík",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "CZE",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 79,
+        "pase": 64,
+        "fisico": 79,
+        "arquero": 1
+      }
+    }
+  ]
+}

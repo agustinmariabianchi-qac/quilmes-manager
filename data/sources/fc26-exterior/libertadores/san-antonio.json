@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "San Antonio",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Bolivia",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Rodrigo Saracho",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 32,
+      "nacionalidad": "ARG",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 76,
+        "pase": 64,
+        "fisico": 72,
+        "arquero": 73
+      }
+    },
+    {
+      "nombreFC26": "Adalid Terrazas",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "BOL",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 70,
+        "pase": 72,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Erwin Junior Sánchez",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 33,
+      "nacionalidad": "BOL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 58,
+        "pase": 71,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Máximo Alonso",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "URU",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 56,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jorge Enrique Flores",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "BOL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 69,
+        "pase": 64,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hernán Rodríguez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "BOL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 68,
+        "pase": 65,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Montenegro",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 29,
+      "nacionalidad": "BOL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 46,
+        "pase": 68,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Widen Saucedo",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "BOL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 49,
+        "defensa": 71,
+        "pase": 60,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Suárez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 33,
+      "nacionalidad": "VEN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 70,
+        "pase": 64,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Julio Herrera",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "BOL",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 64,
+        "pase": 70,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Barbosa",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "BOL",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 45,
+        "defensa": 74,
+        "pase": 46,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "José Peñarrieta",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 37,
+      "nacionalidad": "BOL",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 70,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 69
+      }
+    },
+    {
+      "nombreFC26": "Santiago Arce",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "BOL",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 69,
+        "pase": 66,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rodrigo Vargas",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 31,
+      "nacionalidad": "BOL",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 43,
+        "pase": 63,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gustavo Salvatierra",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "BOL",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 69,
+        "pase": 67,
+        "fisico": 64,
+        "arquero": 69
+      }
+    },
+    {
+      "nombreFC26": "Leonardo Justiniano",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "BOL",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 69,
+        "pase": 65,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gustavo Mendoza",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 21,
+      "nacionalidad": "BOL",
+      "ovrFC26": 59,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 62,
+        "pase": 62,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcelo de Lima",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 20,
+      "nacionalidad": "BOL",
+      "ovrFC26": 57,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 43,
+        "pase": 57,
+        "fisico": 63,
+        "arquero": 1
+      }
+    }
+  ]
+}

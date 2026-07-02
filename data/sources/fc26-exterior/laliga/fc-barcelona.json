@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "FC Barcelona",
+  "liga": "laliga",
+  "region": "europa",
+  "pais": "Spain",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Raphinha",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 29,
+      "nacionalidad": "BRA",
+      "ovrFC26": 89,
+      "atributos": {
+        "ataque": 89,
+        "defensa": 68,
+        "pase": 89,
+        "fisico": 87,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pedri",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "ESP",
+      "ovrFC26": 89,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 83,
+        "pase": 89,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lamine Yamal",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 18,
+      "nacionalidad": "ESP",
+      "ovrFC26": 89,
+      "atributos": {
+        "ataque": 89,
+        "defensa": 45,
+        "pase": 89,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robert Lewandowski",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 37,
+      "nacionalidad": "POL",
+      "ovrFC26": 88,
+      "atributos": {
+        "ataque": 90,
+        "defensa": 64,
+        "pase": 84,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Frenkie de Jong",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "NED",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 83,
+        "pase": 89,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jules Koundé",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 89,
+        "pase": 79,
+        "fisico": 88,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marc-André ter Stegen",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "GER",
+      "ovrFC26": 86,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 88,
+        "pase": 92,
+        "fisico": 83,
+        "arquero": 89
+      }
+    },
+    {
+      "nombreFC26": "Dani Olmo",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "ESP",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 61,
+        "pase": 87,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Wojciech Szczęsny",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "POL",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 87,
+        "pase": 80,
+        "fisico": 72,
+        "arquero": 86
+      }
+    },
+    {
+      "nombreFC26": "Ferran Torres",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 55,
+        "pase": 84,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ronald Araujo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "URU",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 86,
+        "pase": 70,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joan García",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "ESP",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 87,
+        "pase": 82,
+        "fisico": 67,
+        "arquero": 86
+      }
+    },
+    {
+      "nombreFC26": "Balde",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 22,
+      "nacionalidad": "ESP",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 80,
+        "pase": 80,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gavi",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 21,
+      "nacionalidad": "ESP",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 75,
+        "pase": 83,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pau Cubarsí",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 19,
+      "nacionalidad": "ESP",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 86,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andreas Christensen",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "DEN",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 84,
+        "pase": 74,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcus Rashford",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 28,
+      "nacionalidad": "ENG",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 53,
+        "pase": 82,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fermín",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "ESP",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 68,
+        "pase": 80,
+        "fisico": 71,
+        "arquero": 1
+      }
+    }
+  ]
+}

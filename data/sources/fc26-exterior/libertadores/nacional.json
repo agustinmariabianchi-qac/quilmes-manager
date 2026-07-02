@@ -1,0 +1,265 @@
+{
+  "equipoFC26": "Nacional",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Uruguay",
+  "tierExterior": 3,
+  "cantidad": 17,
+  "jugadores": [
+    {
+      "nombreFC26": "Sebastián Coates",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "URU",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 86,
+        "pase": 63,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolas López",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "URU",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 47,
+        "pase": 80,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Julián Millán",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "COL",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 79,
+        "pase": 65,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luciano Boggio",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "URU",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 71,
+        "pase": 79,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Mejía",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "PAN",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 78,
+        "pase": 74,
+        "fisico": 81,
+        "arquero": 76
+      }
+    },
+    {
+      "nombreFC26": "Romulo Otero",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 33,
+      "nacionalidad": "VEN",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 57,
+        "pase": 79,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Christian Oliva",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "URU",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 77,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mauricio Pereyra",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 36,
+      "nacionalidad": "URU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 64,
+        "pase": 79,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gonzalo Carneiro",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "URU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 51,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolás Rodríguez",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 34,
+      "nacionalidad": "URU",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 70,
+        "pase": 79,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emiliano Ancheta",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "URU",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 77,
+        "pase": 66,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ignacio Suárez",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "URU",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 74,
+        "fisico": 64,
+        "arquero": 73
+      }
+    },
+    {
+      "nombreFC26": "Franco Catarozzi",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "URU",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 73,
+        "pase": 68,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Exequiel Mereles",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 20,
+      "nacionalidad": "URU",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Paolo Calione",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 19,
+      "nacionalidad": "URU",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 45,
+        "defensa": 72,
+        "pase": 60,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Renzo Sanchez",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 22,
+      "nacionalidad": "URU",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 51,
+        "pase": 66,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jairo Amaro",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "URU",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 71,
+        "pase": 69,
+        "fisico": 72,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Wolves",
+  "liga": "premier-league",
+  "region": "europa",
+  "pais": "England",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Emmanuel Agbadou",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "CIV",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 84,
+        "pase": 70,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Toluwalase Arokodare",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "NGA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 56,
+        "pase": 65,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jørgen Strand Larsen",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "NOR",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 57,
+        "pase": 69,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jhon Arias",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 28,
+      "nacionalidad": "COL",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 60,
+        "pase": 79,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ladislav Krejčí",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "CZE",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 83,
+        "pase": 74,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "João Gomes",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 81,
+        "pase": 78,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "André",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "BRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "José Sá",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "POR",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 82,
+        "pase": 76,
+        "fisico": 80,
+        "arquero": 80
+      }
+    },
+    {
+      "nombreFC26": "Sam Johnstone",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "ENG",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 81,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 80
+      }
+    },
+    {
+      "nombreFC26": "Marshall Munetsi",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "ZIM",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 81,
+        "pase": 77,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Santiago Bueno",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "URU",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 82,
+        "pase": 64,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hwang Hee Chan",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "KOR",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 58,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jean-Ricner Bellegarde",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 77,
+        "pase": 78,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Toti",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "POR",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 80,
+        "pase": 72,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matt Doherty",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "IRL",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 79,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ki-Jana Hoever",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 24,
+      "nacionalidad": "NED",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 76,
+        "pase": 75,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hugo Bueno",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 23,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 79,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jackson Tchatchoua",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 24,
+      "nacionalidad": "CMR",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 76,
+        "pase": 70,
+        "fisico": 88,
+        "arquero": 1
+      }
+    }
+  ]
+}

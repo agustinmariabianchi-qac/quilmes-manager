@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Sporting CP",
+  "liga": "liga-portugal",
+  "region": "europa",
+  "pais": "Portugal",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Pedro Gonçalves",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "POR",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 71,
+        "pase": 87,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Morten Hjulmand",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "DEN",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 85,
+        "pase": 83,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Trincão",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 26,
+      "nacionalidad": "POR",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 59,
+        "pase": 84,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rui Silva",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 32,
+      "nacionalidad": "POR",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 86,
+        "pase": 82,
+        "fisico": 81,
+        "arquero": 84
+      }
+    },
+    {
+      "nombreFC26": "Gonçalo Inácio",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "POR",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 86,
+        "pase": 77,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ousmane Diomande",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "CIV",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 85,
+        "pase": 60,
+        "fisico": 87,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nuno Santos",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 31,
+      "nacionalidad": "POR",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 76,
+        "pase": 81,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hidemasa Morita",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "JPN",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 79,
+        "pase": 81,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daniel Bragança",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "POR",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 73,
+        "pase": 82,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zeno Debast",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 22,
+      "nacionalidad": "BEL",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 82,
+        "pase": 81,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Geny Catamo",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 25,
+      "nacionalidad": "MOZ",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 69,
+        "pase": 75,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matheus Reis",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "BRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 83,
+        "pase": 74,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Javier Suárez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "COL",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 60,
+        "pase": 73,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Eduardo Quaresma",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "POR",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 82,
+        "pase": 73,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maximiliano Araújo",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 26,
+      "nacionalidad": "URU",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 74,
+        "pase": 76,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fotis Ioannidis",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "GRE",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 58,
+        "pase": 69,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jeremiah St. Juste",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "NED",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 80,
+        "pase": 72,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Geovany Quenda",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 18,
+      "nacionalidad": "POR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 59,
+        "pase": 77,
+        "fisico": 81,
+        "arquero": 1
+      }
+    }
+  ]
+}

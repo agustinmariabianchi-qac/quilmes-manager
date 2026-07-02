@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "FC Bayern München",
+  "liga": "bundesliga",
+  "region": "europa",
+  "pais": "Germany",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Harry Kane",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "ENG",
+      "ovrFC26": 89,
+      "atributos": {
+        "ataque": 91,
+        "defensa": 66,
+        "pase": 87,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joshua Kimmich",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 31,
+      "nacionalidad": "GER",
+      "ovrFC26": 89,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 86,
+        "pase": 92,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jamal Musiala",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "GER",
+      "ovrFC26": 88,
+      "atributos": {
+        "ataque": 89,
+        "defensa": 73,
+        "pase": 84,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonathan Tah",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "GER",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 90,
+        "pase": 68,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Michael Olise",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 86,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 64,
+        "pase": 88,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dayot Upamecano",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 88,
+        "pase": 71,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Díaz",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 29,
+      "nacionalidad": "COL",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 63,
+        "pase": 81,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Manuel Neuer",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 40,
+      "nacionalidad": "GER",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 87,
+        "pase": 93,
+        "fisico": 84,
+        "arquero": 88
+      }
+    },
+    {
+      "nombreFC26": "Alphonso Davies",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "CAN",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 80,
+        "pase": 83,
+        "fisico": 89,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Serge Gnabry",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 30,
+      "nacionalidad": "GER",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 60,
+        "pase": 83,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leon Goretzka",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "GER",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 85,
+        "pase": 84,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Konrad Laimer",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "AUT",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 84,
+        "pase": 81,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kim Min Jae",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "KOR",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 87,
+        "pase": 66,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Raphaël Guerreiro",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "POR",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 74,
+        "pase": 89,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolas Jackson",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "SEN",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 60,
+        "pase": 75,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aleksandar Pavlović",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 21,
+      "nacionalidad": "GER",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 79,
+        "pase": 84,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hiroki Ito",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "JPN",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 83,
+        "pase": 77,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Josip Stanišić",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "CRO",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 83,
+        "pase": 72,
+        "fisico": 79,
+        "arquero": 1
+      }
+    }
+  ]
+}

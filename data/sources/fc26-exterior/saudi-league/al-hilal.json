@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Al Hilal",
+  "liga": "saudi-league",
+  "region": "asia",
+  "pais": "Saudi Arabia",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "João Cancelo",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 31,
+      "nacionalidad": "POR",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 82,
+        "pase": 88,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sergej Milinković-Savić",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "SRB",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 85,
+        "pase": 85,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rúben Neves",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "POR",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 82,
+        "pase": 90,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Theo Hernández",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "FRA",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 84,
+        "pase": 83,
+        "fisico": 89,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kalidou Koulibaly",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "SEN",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 87,
+        "pase": 69,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yassine Bounou",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 34,
+      "nacionalidad": "MAR",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 87,
+        "pase": 81,
+        "fisico": 75,
+        "arquero": 85
+      }
+    },
+    {
+      "nombreFC26": "Salem Al Dawsari",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 34,
+      "nacionalidad": "KSA",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 71,
+        "pase": 80,
+        "fisico": 88,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Malcom",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 29,
+      "nacionalidad": "BRA",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 61,
+        "pase": 84,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Darwin Núñez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "URU",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 67,
+        "pase": 78,
+        "fisico": 89,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcos Leonardo",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 22,
+      "nacionalidad": "BRA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 50,
+        "pase": 70,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Renan Lodi",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "BRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 78,
+        "pase": 81,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kaio César",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 22,
+      "nacionalidad": "BRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 48,
+        "pase": 72,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mohammed Kanno",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "KSA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 77,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hassan Tombakti",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "KSA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 79,
+        "pase": 65,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ali Lajami",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "KSA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 77,
+        "pase": 66,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ali Al Bulayhi",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 36,
+      "nacionalidad": "KSA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 79,
+        "pase": 54,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nasser Al Dawsari",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "KSA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 71,
+        "pase": 76,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Muteb Al Harbi",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "KSA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 65,
+        "pase": 69,
+        "fisico": 81,
+        "arquero": 1
+      }
+    }
+  ]
+}

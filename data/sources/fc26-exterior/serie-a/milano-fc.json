@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Milano FC",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Mike Maignan",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "FRA",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 89,
+        "pase": 89,
+        "fisico": 87,
+        "arquero": 89
+      }
+    },
+    {
+      "nombreFC26": "Christian Pulisic",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 27,
+      "nacionalidad": "USA",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 88,
+        "defensa": 61,
+        "pase": 84,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rafael Leão",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 26,
+      "nacionalidad": "POR",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 53,
+        "pase": 84,
+        "fisico": 88,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luka Modrić",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 40,
+      "nacionalidad": "CRO",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 74,
+        "pase": 89,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adrien Rabiot",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 30,
+      "nacionalidad": "FRA",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 84,
+        "pase": 85,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Christopher Nkunku",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 28,
+      "nacionalidad": "FRA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 56,
+        "pase": 84,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fikayo Tomori",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "ENG",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 85,
+        "pase": 68,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Youssouf Fofana",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 83,
+        "pase": 80,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ruben Loftus-Cheek",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "ENG",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 82,
+        "pase": 84,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pervis Estupiñán",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "ECU",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 79,
+        "pase": 82,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexis Saelemaekers",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "BEL",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 72,
+        "pase": 80,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Santiago Giménez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "MEX",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 62,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pietro Terracciano",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 36,
+      "nacionalidad": "ITA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 78,
+        "fisico": 68,
+        "arquero": 82
+      }
+    },
+    {
+      "nombreFC26": "Matteo Gabbia",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "ITA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 84,
+        "pase": 63,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yacine Adli",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "FRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 78,
+        "pase": 84,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Samuele Ricci",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "ITA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 79,
+        "pase": 80,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ardon Jashari",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "SUI",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 80,
+        "pase": 80,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Strahinja Pavlović",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "SRB",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 82,
+        "pase": 60,
+        "fisico": 81,
+        "arquero": 1
+      }
+    }
+  ]
+}

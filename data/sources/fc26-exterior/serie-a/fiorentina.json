@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Fiorentina",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "De Gea",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "ESP",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 89,
+        "pase": 77,
+        "fisico": 50,
+        "arquero": 85
+      }
+    },
+    {
+      "nombreFC26": "Moise Kean",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "ITA",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 60,
+        "pase": 66,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Edin Džeko",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 40,
+      "nacionalidad": "BIH",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 60,
+        "pase": 79,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robin Gosens",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 31,
+      "nacionalidad": "GER",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 82,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Albert Guðmundsson",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "ISL",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 57,
+        "pase": 76,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dodô",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "BRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 77,
+        "pase": 79,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rolando Mandragora",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "ITA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 79,
+        "pase": 81,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolò Fagioli",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "ITA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 74,
+        "pase": 83,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luca Ranieri",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "ITA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 80,
+        "pase": 67,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Roberto Piccoli",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "ITA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 58,
+        "pase": 64,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hans Nicolussi Caviglia",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "ITA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 75,
+        "pase": 82,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fabiano Parisi",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "ITA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 76,
+        "pase": 76,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pablo Marí",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 80,
+        "pase": 59,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marin Pongračić",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "CRO",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 80,
+        "pase": 61,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Simon Sohm",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "SUI",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 79,
+        "pase": 76,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pietro Comuzzo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 21,
+      "nacionalidad": "ITA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 79,
+        "pase": 60,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdelhamid Sabiri",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 29,
+      "nacionalidad": "MAR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 71,
+        "pase": 77,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tariq Lamptey",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "GHA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 70,
+        "pase": 73,
+        "fisico": 73,
+        "arquero": 1
+      }
+    }
+  ]
+}

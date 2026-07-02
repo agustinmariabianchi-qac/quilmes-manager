@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "U. de Chile",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Chile",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Sebastián Rodríguez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "URU",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 74,
+        "pase": 80,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Charles Aránguiz",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 36,
+      "nacionalidad": "CHI",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 72,
+        "pase": 82,
+        "fisico": 60,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leandro Fernández",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 35,
+      "nacionalidad": "ARG",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 60,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rodrigo Contreras",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "ARG",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 58,
+        "pase": 69,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Di Yorio",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "ARG",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 54,
+        "pase": 68,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gabriel Castellón",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 32,
+      "nacionalidad": "CHI",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 66,
+        "fisico": 84,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Marcelo Díaz",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 39,
+      "nacionalidad": "CHI",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 71,
+        "pase": 80,
+        "fisico": 55,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Zaldivia",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "CHI",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 79,
+        "pase": 68,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Javier Altamirano",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 26,
+      "nacionalidad": "CHI",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 71,
+        "pase": 76,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Franco Calderón",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "ARG",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 79,
+        "pase": 58,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cristopher Toselli",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 37,
+      "nacionalidad": "CHI",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 75,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Fabián Hormazábal",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "CHI",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 70,
+        "pase": 67,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Sepúlveda",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "CHI",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 71,
+        "pase": 77,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Israel Poblete",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "CHI",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 71,
+        "pase": 73,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolás Ramírez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "CHI",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 75,
+        "pase": 60,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolás Guerra",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "CHI",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 48,
+        "pase": 63,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolás Fernández",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "CHI",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 69,
+        "pase": 66,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Assadi",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "CHI",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 48,
+        "pase": 69,
+        "fisico": 68,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Cerro Largo",
+  "liga": "sudamericana",
+  "region": "sudamerica",
+  "pais": "Uruguay",
+  "tierExterior": 4,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Sebastián Assís",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 33,
+      "nacionalidad": "URU",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 74,
+        "pase": 73,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolás Bertocchi",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 36,
+      "nacionalidad": "ARG",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 74,
+        "pase": 75,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Facundo Bonifazi",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 30,
+      "nacionalidad": "URU",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 70,
+        "pase": 60,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gino Santilli",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "ARG",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 70,
+        "fisico": 61,
+        "arquero": 72
+      }
+    },
+    {
+      "nombreFC26": "Martín Gianoli",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "URU",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 74,
+        "pase": 57,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Correa",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "URU",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 74,
+        "pase": 60,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alan Di Pippa",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "ARG",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 70,
+        "pase": 66,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mario García",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "URU",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 68,
+        "pase": 69,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brian Ferrares",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "URU",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 40,
+        "defensa": 73,
+        "pase": 60,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Facundo Parada",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "URU",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 73,
+        "pase": 54,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maximiliano Añasco",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "URU",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 55,
+        "pase": 70,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Federico Pintado",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "URU",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 72,
+        "pase": 71,
+        "fisico": 58,
+        "arquero": 72
+      }
+    },
+    {
+      "nombreFC26": "Agustín Pérez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "URU",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 66,
+        "pase": 62,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Federico Medina",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 22,
+      "nacionalidad": "ARG",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 64,
+        "pase": 69,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Franco Rossi",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "URU",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 46,
+        "pase": 59,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bruno Hernández",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 21,
+      "nacionalidad": "URU",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 47,
+        "pase": 64,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ezequiel Olivera",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 22,
+      "nacionalidad": "URU",
+      "ovrFC26": 59,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 64,
+        "pase": 49,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cristian González",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "URU",
+      "ovrFC26": 59,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 64,
+        "pase": 61,
+        "fisico": 69,
+        "arquero": 1
+      }
+    }
+  ]
+}

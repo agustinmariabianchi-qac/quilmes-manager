@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "AZ",
+  "liga": "eredivisie",
+  "region": "europa",
+  "pais": "Netherlands",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Jordy Clasie",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 34,
+      "nacionalidad": "NED",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 77,
+        "pase": 84,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Wouter Goes",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 21,
+      "nacionalidad": "NED",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 83,
+        "pase": 65,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sven Mijnans",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 26,
+      "nacionalidad": "NED",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 73,
+        "pase": 79,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Troy Parrott",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "IRL",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 61,
+        "pase": 71,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Peer Koopmeiners",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "NED",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 79,
+        "pase": 78,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexandre Penetra",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "POR",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 80,
+        "pase": 64,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Seiya Maikuma",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "JPN",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 77,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mexx Meerdink",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 22,
+      "nacionalidad": "NED",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 57,
+        "pase": 66,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ibrahim Sadiq",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 25,
+      "nacionalidad": "GHA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kees Smit",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 20,
+      "nacionalidad": "NED",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 69,
+        "pase": 77,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mateo Chávez",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 21,
+      "nacionalidad": "MEX",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 73,
+        "pase": 71,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rome-Jayden Owusu-Oduro",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 21,
+      "nacionalidad": "NED",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 77,
+        "pase": 74,
+        "fisico": 68,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Isak Jensen",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 22,
+      "nacionalidad": "DEN",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 57,
+        "pase": 70,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Myron van Brederode",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 22,
+      "nacionalidad": "NED",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 49,
+        "pase": 69,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jeroen Zoet",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "NED",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 76,
+        "fisico": 74,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Denso Kasius",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 69,
+        "pase": 70,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mees de Wit",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "NED",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 72,
+        "pase": 72,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maxim Dekker",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 21,
+      "nacionalidad": "NED",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 74,
+        "pase": 63,
+        "fisico": 68,
+        "arquero": 1
+      }
+    }
+  ]
+}

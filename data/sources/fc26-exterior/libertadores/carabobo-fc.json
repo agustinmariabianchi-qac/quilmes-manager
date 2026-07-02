@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Carabobo FC",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Venezuela",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Miguel Ángel Pernía",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "VEN",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 73,
+        "pase": 68,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gustavo González",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "VEN",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 72,
+        "pase": 74,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Bruera",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "ARG",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 73,
+        "fisico": 63,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Edson Tortolero",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 28,
+      "nacionalidad": "VEN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 55,
+        "pase": 73,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leonardo Aponte",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "VEN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 75,
+        "pase": 61,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcel Guaramato",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 32,
+      "nacionalidad": "VEN",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 71,
+        "pase": 67,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Flabián Londoño",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "COL",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 46,
+        "pase": 62,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Camilo Pérez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "VEN",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 66,
+        "pase": 74,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Norman Rodríguez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "URU",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 43,
+        "defensa": 76,
+        "pase": 45,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joshuan Berríos",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 29,
+      "nacionalidad": "COL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 45,
+        "pase": 64,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ezequiel Neira",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "ARG",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 45,
+        "defensa": 75,
+        "pase": 48,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robert Hernández",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 32,
+      "nacionalidad": "VEN",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 58,
+        "pase": 68,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pablo Bonilla",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "VEN",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 66,
+        "pase": 70,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Núñez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "ARG",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 69,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Franner López",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "VEN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 67,
+        "pase": 69,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diego Gil",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "VEN",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 69,
+        "pase": 66,
+        "fisico": 51,
+        "arquero": 68
+      }
+    },
+    {
+      "nombreFC26": "Freiver Ruíz",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 22,
+      "nacionalidad": "VEN",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 41,
+        "pase": 61,
+        "fisico": 63,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Ramos",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "VEN",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 68,
+        "pase": 63,
+        "fisico": 69,
+        "arquero": 1
+      }
+    }
+  ]
+}

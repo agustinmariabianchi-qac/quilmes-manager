@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Paris SG",
+  "liga": "ligue-1",
+  "region": "europa",
+  "pais": "France",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Ousmane Dembélé",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "FRA",
+      "ovrFC26": 90,
+      "atributos": {
+        "ataque": 93,
+        "defensa": 64,
+        "pase": 87,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Achraf Hakimi",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "MAR",
+      "ovrFC26": 89,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 85,
+        "pase": 86,
+        "fisico": 89,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vitinha",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "POR",
+      "ovrFC26": 89,
+      "atributos": {
+        "ataque": 88,
+        "defensa": 79,
+        "pase": 89,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marquinhos",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "BRA",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 89,
+        "pase": 80,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Khvicha Kvaratskhelia",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 25,
+      "nacionalidad": "GEO",
+      "ovrFC26": 87,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 71,
+        "pase": 87,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nuno Mendes",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 23,
+      "nacionalidad": "POR",
+      "ovrFC26": 86,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 84,
+        "pase": 81,
+        "fisico": 89,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Willian Pacho",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "ECU",
+      "ovrFC26": 86,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 89,
+        "pase": 69,
+        "fisico": 87,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fabián Ruiz",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 79,
+        "pase": 84,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Désiré Doué",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 20,
+      "nacionalidad": "FRA",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 88,
+        "defensa": 69,
+        "pase": 82,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "João Neves",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 21,
+      "nacionalidad": "POR",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 86,
+        "pase": 84,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bradley Barcola",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 57,
+        "pase": 83,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Chevalier",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 83,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 87,
+        "pase": 79,
+        "fisico": 62,
+        "arquero": 84
+      }
+    },
+    {
+      "nombreFC26": "Lucas Hernández",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "FRA",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 84,
+        "pase": 78,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gonçalo Ramos",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "POR",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 65,
+        "pase": 71,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Warren Zaïre-Emery",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 20,
+      "nacionalidad": "FRA",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 81,
+        "pase": 81,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lee Kang In",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 25,
+      "nacionalidad": "KOR",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 63,
+        "pase": 84,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Illia Zabarnyi",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "UKR",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 84,
+        "pase": 71,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matvey Safonov",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "RUS",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 80,
+        "fisico": 72,
+        "arquero": 82
+      }
+    }
+  ]
+}

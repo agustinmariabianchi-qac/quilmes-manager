@@ -1,0 +1,160 @@
+{
+  "equipoFC26": "Boston River",
+  "liga": "sudamericana",
+  "region": "sudamerica",
+  "pais": "Uruguay",
+  "tierExterior": 4,
+  "cantidad": 10,
+  "jugadores": [
+    {
+      "nombreFC26": "Juan Acosta",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 32,
+      "nacionalidad": "URU",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 75,
+        "pase": 66,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Baltasar Barcia",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 25,
+      "nacionalidad": "URU",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 72,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fredy Martínez",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 24,
+      "nacionalidad": "URU",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 69,
+        "pase": 62,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Agustín Anello",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "USA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 52,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Facundo Rodríguez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "URU",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 45,
+        "pase": 67,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gustavo Viera",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 25,
+      "nacionalidad": "URU",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 53,
+        "pase": 66,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Agustín Albarracín",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 20,
+      "nacionalidad": "URU",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 53,
+        "pase": 70,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ernesto Hernández",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 40,
+      "nacionalidad": "URU",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 70,
+        "pase": 79,
+        "fisico": 62,
+        "arquero": 72
+      }
+    },
+    {
+      "nombreFC26": "Martín González",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "URU",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 73,
+        "pase": 45,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Valentín Adamo",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "URU",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 49,
+        "pase": 64,
+        "fisico": 71,
+        "arquero": 1
+      }
+    }
+  ]
+}

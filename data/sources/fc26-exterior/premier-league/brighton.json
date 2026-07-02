@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Brighton",
+  "liga": "premier-league",
+  "region": "europa",
+  "pais": "England",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Kaoru Mitoma",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 28,
+      "nacionalidad": "JPN",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 67,
+        "pase": 81,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Baleba",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 22,
+      "nacionalidad": "CMR",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 84,
+        "pase": 80,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maxim De Cuyper",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "BEL",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 80,
+        "pase": 84,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jan Paul van Hecke",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "NED",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 84,
+        "pase": 78,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Olivier Boscagli",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "FRA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 83,
+        "pase": 82,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ferdi Kadıoğlu",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "TUR",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Danny Welbeck",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 35,
+      "nacionalidad": "ENG",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 64,
+        "pase": 79,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joël Veltman",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 34,
+      "nacionalidad": "NED",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 84,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mats Wieffer",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "NED",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 82,
+        "pase": 79,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bart Verbruggen",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 83,
+        "pase": 81,
+        "fisico": 78,
+        "arquero": 82
+      }
+    },
+    {
+      "nombreFC26": "Lewis Dunk",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "ENG",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 83,
+        "pase": 73,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Georginio Rutter",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 71,
+        "pase": 80,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yankuba Minteh",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 21,
+      "nacionalidad": "GAM",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 64,
+        "pase": 73,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Solly March",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 31,
+      "nacionalidad": "ENG",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 69,
+        "pase": 80,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adam Webster",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "ENG",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 80,
+        "pase": 68,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yasin Ayari",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "SWE",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 74,
+        "pase": 79,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jack Hinshelwood",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 20,
+      "nacionalidad": "ENG",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diego Coppola",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "ITA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 79,
+        "pase": 64,
+        "fisico": 69,
+        "arquero": 1
+      }
+    }
+  ]
+}

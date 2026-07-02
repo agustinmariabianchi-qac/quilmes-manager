@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "NAC Breda",
+  "liga": "eredivisie",
+  "region": "europa",
+  "pais": "Netherlands",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Lewis Holtby",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 35,
+      "nacionalidad": "GER",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 70,
+        "pase": 79,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leo Greiml",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "AUT",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 75,
+        "pase": 59,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Clint Leemans",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "NED",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 69,
+        "pase": 77,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daniel Bielica",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 26,
+      "nacionalidad": "POL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 67,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Sydney van Hooijdonk",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "NED",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 51,
+        "pase": 65,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kamal Sowah",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "GHA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 61,
+        "pase": 71,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Max Balard",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "AUS",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 71,
+        "pase": 70,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mohamed Nassoh",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "MAR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 57,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Konstantinos Lamprou",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 34,
+      "nacionalidad": "GRE",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 74,
+        "fisico": 55,
+        "arquero": 72
+      }
+    },
+    {
+      "nombreFC26": "Terence Kongolo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 73,
+        "pase": 67,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Boy Kemper",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 74,
+        "pase": 62,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Charles-Andreas Brym",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "CAN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 50,
+        "pase": 63,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Moussa Soumano",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 20,
+      "nacionalidad": "FRA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 51,
+        "pase": 60,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Raul Paula",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 22,
+      "nacionalidad": "GER",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 56,
+        "pase": 71,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cherrion Valerius",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 20,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 72,
+        "pase": 64,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juho Talvitie",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 21,
+      "nacionalidad": "FIN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 48,
+        "pase": 69,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fredrik Oldrup Jensen",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "NOR",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 74,
+        "pase": 65,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Roy Kortsmit",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "NED",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 72,
+        "pase": 68,
+        "fisico": 71,
+        "arquero": 70
+      }
+    }
+  ]
+}

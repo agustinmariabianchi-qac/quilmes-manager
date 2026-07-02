@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "FC Porto",
+  "liga": "liga-portugal",
+  "region": "europa",
+  "pais": "Portugal",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Diogo Costa",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 26,
+      "nacionalidad": "POR",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 88,
+        "pase": 86,
+        "fisico": 70,
+        "arquero": 86
+      }
+    },
+    {
+      "nombreFC26": "Alan Varela",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "ARG",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 81,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Samu",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 21,
+      "nacionalidad": "ESP",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 60,
+        "pase": 66,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luuk de Jong",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 35,
+      "nacionalidad": "NED",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 69,
+        "pase": 78,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pepê",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 29,
+      "nacionalidad": "BRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 63,
+        "pase": 78,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Francisco Moura",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "POR",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 79,
+        "pase": 80,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Stephen Eustáquio",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "CAN",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 79,
+        "pase": 81,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jakub Kiwior",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "POL",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 82,
+        "pase": 73,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nehuén Pérez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "ARG",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 83,
+        "pase": 63,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gabri Veiga",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "ESP",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 69,
+        "pase": 76,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rodrigo Mora",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 18,
+      "nacionalidad": "POR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 51,
+        "pase": 79,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pablo Rosario",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "DOM",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 81,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Borja Sainz",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 60,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Martim Fernandes",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 20,
+      "nacionalidad": "POR",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 74,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cláudio Ramos",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 34,
+      "nacionalidad": "POR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 71,
+        "fisico": 80,
+        "arquero": 78
+      }
+    },
+    {
+      "nombreFC26": "Jan Bednarek",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "POL",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 80,
+        "pase": 64,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zaidu Sanusi",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "NGA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 76,
+        "pase": 64,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dominik Prpić",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 21,
+      "nacionalidad": "CRO",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 78,
+        "pase": 64,
+        "fisico": 79,
+        "arquero": 1
+      }
+    }
+  ]
+}

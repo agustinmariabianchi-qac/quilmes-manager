@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Bergamo Calcio",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Ademola Lookman",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "NGA",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 89,
+        "defensa": 53,
+        "pase": 79,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marco Carnesecchi",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 25,
+      "nacionalidad": "ITA",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 89,
+        "pase": 77,
+        "fisico": 64,
+        "arquero": 86
+      }
+    },
+    {
+      "nombreFC26": "Charles De Ketelaere",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "BEL",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 85,
+        "defensa": 68,
+        "pase": 84,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Éderson",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "BRA",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 84,
+        "pase": 82,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marten de Roon",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 35,
+      "nacionalidad": "NED",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 86,
+        "pase": 82,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mario Pašalić",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "CRO",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 76,
+        "pase": 82,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Odilon Kossounou",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "CIV",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 84,
+        "pase": 71,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sead Kolašinac",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "BIH",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 84,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Berat Djimsiti",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "ALB",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 84,
+        "pase": 68,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Davide Zappacosta",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 33,
+      "nacionalidad": "ITA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 79,
+        "pase": 82,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gianluca Scamacca",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "ITA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 56,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Raoul Bellanova",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 25,
+      "nacionalidad": "ITA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 78,
+        "pase": 78,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Isak Hien",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "SWE",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 84,
+        "pase": 59,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Giorgio Scalvini",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "ITA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 82,
+        "pase": 65,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marco Sportiello",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "ITA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 82,
+        "pase": 79,
+        "fisico": 73,
+        "arquero": 80
+      }
+    },
+    {
+      "nombreFC26": "Nicola Zalewski",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "POL",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 69,
+        "pase": 79,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mitchel Bakker",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "NED",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 79,
+        "pase": 75,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lazar Samardžić",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "SRB",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 68,
+        "pase": 80,
+        "fisico": 71,
+        "arquero": 1
+      }
+    }
+  ]
+}

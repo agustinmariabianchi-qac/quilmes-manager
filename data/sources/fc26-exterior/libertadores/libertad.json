@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Libertad",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Paraguay",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Diego Viera",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "PAR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 48,
+        "defensa": 84,
+        "pase": 55,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lorenzo Melgarejo",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 35,
+      "nacionalidad": "PAR",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 67,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Espinoza",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "PAR",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 74,
+        "pase": 71,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Óscar Cardozo",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 42,
+      "nacionalidad": "PAR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 50,
+        "pase": 71,
+        "fisico": 61,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Iván Ramírez",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 31,
+      "nacionalidad": "PAR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robert Rojas",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "PAR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 76,
+        "pase": 70,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Iván Franco",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 25,
+      "nacionalidad": "PAR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 55,
+        "pase": 71,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rodrigo Morínigo",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "PAR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 77,
+        "pase": 71,
+        "fisico": 58,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Álvaro Campuzano",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "PAR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 77,
+        "pase": 66,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Sanabria",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 26,
+      "nacionalidad": "PAR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 65,
+        "pase": 78,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Martín Silva",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 43,
+      "nacionalidad": "URU",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 78,
+        "fisico": 54,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Hugo Fernández",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 28,
+      "nacionalidad": "PAR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 57,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Néstor Giménez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "PAR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 75,
+        "pase": 61,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jorge Recalde",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "PAR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 46,
+        "pase": 63,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hugo Martínez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "PAR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 71,
+        "pase": 70,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Roque Santa Cruz",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 44,
+      "nacionalidad": "PAR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 55,
+        "pase": 68,
+        "fisico": 57,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hernesto Caballero",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 34,
+      "nacionalidad": "PAR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 67,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ángel Cardozo Lucena",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "PAR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 73,
+        "pase": 73,
+        "fisico": 73,
+        "arquero": 1
+      }
+    }
+  ]
+}

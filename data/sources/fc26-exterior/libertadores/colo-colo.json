@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Colo-Colo",
+  "liga": "libertadores",
+  "region": "sudamerica",
+  "pais": "Chile",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Claudio Aquino",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 34,
+      "nacionalidad": "ARG",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 63,
+        "pase": 80,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arturo Vidal",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 38,
+      "nacionalidad": "CHI",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sebastián Vegas",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "CHI",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 79,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vicente Pizarro",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "CHI",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alan Saldivia",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "URU",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 78,
+        "pase": 57,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Cepeda",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 23,
+      "nacionalidad": "CHI",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 66,
+        "pase": 72,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mauricio Isla",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 37,
+      "nacionalidad": "CHI",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 74,
+        "pase": 77,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Javier Correa",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "ARG",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 55,
+        "pase": 65,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fernando De Paul",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 34,
+      "nacionalidad": "CHI",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 78,
+        "pase": 73,
+        "fisico": 72,
+        "arquero": 76
+      }
+    },
+    {
+      "nombreFC26": "Felipe Méndez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "CHI",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 74,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Esteban Pavez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 35,
+      "nacionalidad": "CHI",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 76,
+        "pase": 70,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emiliano Amor",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "SYR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 76,
+        "pase": 57,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tomás Alarcón",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "CHI",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 75,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Erick Wiemberg",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 31,
+      "nacionalidad": "CHI",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 74,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Salomón Rodríguez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "URU",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 53,
+        "pase": 64,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Óscar Opazo",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 35,
+      "nacionalidad": "CHI",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 69,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcos Bolados",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 30,
+      "nacionalidad": "CHI",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 58,
+        "pase": 70,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonathan Villagra",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "CHI",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 45,
+        "defensa": 74,
+        "pase": 53,
+        "fisico": 76,
+        "arquero": 1
+      }
+    }
+  ]
+}

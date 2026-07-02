@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "FBC Melgar",
+  "liga": "sudamericana",
+  "region": "sudamerica",
+  "pais": "Peru",
+  "tierExterior": 4,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Cristian Bordacahar",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 34,
+      "nacionalidad": "ARG",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 50,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pier Barrios",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "ARG",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 79,
+        "pase": 71,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Cáceda",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 34,
+      "nacionalidad": "PER",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 77,
+        "pase": 74,
+        "fisico": 64,
+        "arquero": 76
+      }
+    },
+    {
+      "nombreFC26": "Bernardo Cuesta",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 37,
+      "nacionalidad": "ARG",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 52,
+        "pase": 64,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tomás Martínez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "ARG",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 62,
+        "pase": 77,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leonel González",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 77,
+        "pase": 65,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Horacio Orzán",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 37,
+      "nacionalidad": "ARG",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 73,
+        "pase": 76,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nelson Cabanillas",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 25,
+      "nacionalidad": "PER",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 69,
+        "pase": 72,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Lazo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "PER",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 46,
+        "defensa": 75,
+        "pase": 54,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lautaro Guzmán",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 26,
+      "nacionalidad": "ARG",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alec Deneumostier",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "PER",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 49,
+        "defensa": 73,
+        "pase": 60,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Walter Tandazo",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "PER",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 71,
+        "pase": 70,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alejandro Ramos",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "PER",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 69,
+        "pase": 63,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexis Arias",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "PER",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 69,
+        "pase": 70,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gregorio Rodríguez",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "ARG",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 50,
+        "pase": 67,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Percy Liza",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "PER",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 58,
+        "pase": 68,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mathías Llontop",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 23,
+      "nacionalidad": "PER",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 70,
+        "pase": 65,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ricardo Farro",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 41,
+      "nacionalidad": "PER",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 69,
+        "pase": 68,
+        "fisico": 81,
+        "arquero": 69
+      }
+    }
+  ]
+}

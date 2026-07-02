@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Cienciano",
+  "liga": "sudamericana",
+  "region": "sudamerica",
+  "pais": "Peru",
+  "tierExterior": 4,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Alejandro Hohberg",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 34,
+      "nacionalidad": "PER",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 53,
+        "pase": 75,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Garcés",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 36,
+      "nacionalidad": "ECU",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 56,
+        "pase": 61,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leonel Galeano",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "ARG",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 76,
+        "pase": 66,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Benítes",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 29,
+      "nacionalidad": "PER",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 45,
+        "pase": 69,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Claudio Torrejón",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "USA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 75,
+        "pase": 69,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alfredo Ramúa",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 39,
+      "nacionalidad": "ARG",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 57,
+        "pase": 73,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jimmy Valoyes",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 39,
+      "nacionalidad": "COL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 74,
+        "pase": 52,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Agustín González",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 29,
+      "nacionalidad": "URU",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 68,
+        "pase": 69,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Osnar Noronha",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 34,
+      "nacionalidad": "PER",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 49,
+        "pase": 61,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Danilo Ortiz",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "PAR",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 74,
+        "pase": 46,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Cruz Bolado",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "ARG",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 66,
+        "fisico": 50,
+        "arquero": 71
+      }
+    },
+    {
+      "nombreFC26": "Cristian Souza",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 30,
+      "nacionalidad": "URU",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 45,
+        "pase": 68,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yimy Gamero",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "PER",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 71,
+        "pase": 67,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "João Ortiz",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 35,
+      "nacionalidad": "CHI",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 65,
+        "pase": 67,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Beto da Silva",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "PER",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 48,
+        "pase": 66,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gonzalo Aguirre",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "PER",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 66,
+        "pase": 67,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolás Amasifuén",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 20,
+      "nacionalidad": "PER",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 45,
+        "defensa": 69,
+        "pase": 52,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Denzel Caña",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 23,
+      "nacionalidad": "PER",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 67,
+        "pase": 64,
+        "fisico": 67,
+        "arquero": 67
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "VfL Wolfsburg",
+  "liga": "bundesliga",
+  "region": "europa",
+  "pais": "Germany",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Mohamed Amoura",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "ALG",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 87,
+        "defensa": 60,
+        "pase": 77,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maximilian Arnold",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 31,
+      "nacionalidad": "GER",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 80,
+        "pase": 84,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kamil Grabara",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "POL",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 85,
+        "pase": 79,
+        "fisico": 77,
+        "arquero": 83
+      }
+    },
+    {
+      "nombreFC26": "Joakim Mæhle",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "DEN",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 80,
+        "pase": 77,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Denis Vavro",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "SVK",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 85,
+        "pase": 66,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonas Wind",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "DEN",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 59,
+        "pase": 78,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lovro Majer",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "CRO",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 70,
+        "pase": 84,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andreas Skov Olsen",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 26,
+      "nacionalidad": "DEN",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 58,
+        "pase": 79,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Patrick Wimmer",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 24,
+      "nacionalidad": "AUT",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 64,
+        "pase": 78,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Konstantinos Koulierakis",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "GRE",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 83,
+        "pase": 64,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mattias Svanberg",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "SWE",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 74,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Moritz Jenz",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "GER",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 83,
+        "pase": 60,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Vinicius Souza",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "BRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 83,
+        "pase": 72,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marius Müller",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 32,
+      "nacionalidad": "GER",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 81,
+        "pase": 69,
+        "fisico": 80,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Yannick Gerhardt",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 32,
+      "nacionalidad": "GER",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 78,
+        "pase": 79,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jesper Lindstrøm",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "DEN",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 58,
+        "pase": 78,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kilian Fischer",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "GER",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 75,
+        "pase": 71,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rogério",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "BRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 73,
+        "pase": 74,
+        "fisico": 72,
+        "arquero": 1
+      }
+    }
+  ]
+}

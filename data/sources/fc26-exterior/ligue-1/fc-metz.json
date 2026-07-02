@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "FC Metz",
+  "liga": "ligue-1",
+  "region": "europa",
+  "pais": "France",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Gauthier Hein",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 29,
+      "nacionalidad": "FRA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 53,
+        "pase": 79,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Benjamin Stambouli",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 35,
+      "nacionalidad": "FRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 77,
+        "pase": 73,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Habib Diallo",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "SEN",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 50,
+        "pase": 67,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jessy Deminguet",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "FRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 74,
+        "pase": 78,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cheikh Sabaly",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "SEN",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 45,
+        "pase": 73,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Giorgi Tsitaishvili",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 25,
+      "nacionalidad": "GEO",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 49,
+        "pase": 71,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Koffi Kouao",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "CIV",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 74,
+        "pase": 65,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Boubacar Traoré",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "MLI",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sadibou Sané",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 21,
+      "nacionalidad": "SEN",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 77,
+        "pase": 59,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maxime Colin",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 34,
+      "nacionalidad": "FRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 74,
+        "pase": 68,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonathan Fischer",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "DEN",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 75,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Terry Yegbe",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "GHA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 76,
+        "pase": 59,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jean-Philippe Gbamin",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "CIV",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 76,
+        "pase": 74,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joel Asoro",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "SWE",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 48,
+        "pase": 64,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Urie-Michel Mboula",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "GAB",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 46,
+        "defensa": 74,
+        "pase": 51,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yannis Lawson",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 21,
+      "nacionalidad": "BEL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 72,
+        "pase": 60,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Malick Mbaye",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 21,
+      "nacionalidad": "SEN",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 50,
+        "pase": 66,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Morgan Bokele",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 22,
+      "nacionalidad": "CMR",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 46,
+        "pase": 65,
+        "fisico": 70,
+        "arquero": 1
+      }
+    }
+  ]
+}

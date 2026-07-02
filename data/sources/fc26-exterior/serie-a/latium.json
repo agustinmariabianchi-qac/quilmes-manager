@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Latium",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Mattia Zaccagni",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 30,
+      "nacionalidad": "ITA",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 86,
+        "defensa": 68,
+        "pase": 82,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alessio Romagnoli",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "ITA",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 87,
+        "pase": 64,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ivan Provedel",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 32,
+      "nacionalidad": "ITA",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 87,
+        "pase": 84,
+        "fisico": 64,
+        "arquero": 86
+      }
+    },
+    {
+      "nombreFC26": "Mattéo Guendouzi",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "FRA",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 82,
+        "pase": 84,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Valentin Castellanos",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "ARG",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 63,
+        "pase": 77,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Boulaye Dia",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "SEN",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 61,
+        "pase": 74,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolò Rovella",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "ITA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 79,
+        "pase": 82,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mario Gila",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "ESP",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 84,
+        "pase": 74,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adam Marušić",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 33,
+      "nacionalidad": "MNE",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 81,
+        "pase": 74,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Manuel Lazzari",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 32,
+      "nacionalidad": "ITA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 74,
+        "pase": 80,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nuno Tavares",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "POR",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 78,
+        "pase": 78,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pedro",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 38,
+      "nacionalidad": "ESP",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 51,
+        "pase": 80,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Danilo Cataldi",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 31,
+      "nacionalidad": "ITA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 78,
+        "pase": 82,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Samuel Gigot",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "FRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 82,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Vecino",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 34,
+      "nacionalidad": "URU",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 83,
+        "pase": 80,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gustav Isaksen",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "DEN",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 53,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Patric",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "ESP",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 79,
+        "pase": 74,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luca Pellegrini",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "ITA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 74,
+        "pase": 73,
+        "fisico": 71,
+        "arquero": 1
+      }
+    }
+  ]
+}

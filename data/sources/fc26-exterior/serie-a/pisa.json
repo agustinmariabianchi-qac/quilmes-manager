@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Pisa",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Juan Cuadrado",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 37,
+      "nacionalidad": "COL",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 76,
+        "pase": 81,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Calvin Stengs",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "NED",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 63,
+        "pase": 82,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "M'Bala Nzola",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "ANG",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Michel Aebischer",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "SUI",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 79,
+        "pase": 78,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mattéo Tramoni",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 26,
+      "nacionalidad": "FRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 65,
+        "pase": 76,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Simone Scuffet",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "ITA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 71,
+        "fisico": 72,
+        "arquero": 76
+      }
+    },
+    {
+      "nombreFC26": "Antonio Caracciolo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "ITA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 79,
+        "pase": 58,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Stefano Moreo",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 32,
+      "nacionalidad": "ITA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 65,
+        "pase": 73,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Idrissa Touré",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "GER",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 73,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adrian Šemper",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "CRO",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 77,
+        "pase": 73,
+        "fisico": 60,
+        "arquero": 76
+      }
+    },
+    {
+      "nombreFC26": "Emanuel Vignato",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "ITA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 53,
+        "pase": 75,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Simone Canestrelli",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "ITA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 79,
+        "pase": 61,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marius Marin",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "ROU",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Samuele Angori",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 22,
+      "nacionalidad": "ITA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 71,
+        "pase": 71,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Arturo Calabresi",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "ITA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 76,
+        "pase": 66,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mehdi Léris",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "ALG",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 71,
+        "pase": 72,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gabriele Piccinini",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "ITA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 71,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicolas",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 37,
+      "nacionalidad": "BRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 71,
+        "fisico": 82,
+        "arquero": 74
+      }
+    }
+  ]
+}

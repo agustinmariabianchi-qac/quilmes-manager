@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Unión Española",
+  "liga": "sudamericana",
+  "region": "sudamerica",
+  "pais": "Chile",
+  "tierExterior": 4,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Pablo Aránguiz",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 29,
+      "nacionalidad": "CHI",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 52,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Marín",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 26,
+      "nacionalidad": "CHI",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 44,
+        "pase": 73,
+        "fisico": 63,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ariel Uribe",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 27,
+      "nacionalidad": "CHI",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 54,
+        "pase": 72,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brayan Véjar",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 30,
+      "nacionalidad": "CHI",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 69,
+        "pase": 69,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ignacio Jeraldino",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "CHI",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 50,
+        "pase": 57,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Simón Ramírez",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "CHI",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 69,
+        "pase": 69,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bryan Carvallo",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 29,
+      "nacionalidad": "CHI",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 48,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fernando Ovelar",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 22,
+      "nacionalidad": "PAR",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Agustín Nadruz",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "URU",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 72,
+        "pase": 66,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Felipe Espinoza",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "CHI",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 67,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ignacio Núñez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "CHI",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 67,
+        "pase": 72,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Martín Parra",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 25,
+      "nacionalidad": "CHI",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 72,
+        "pase": 65,
+        "fisico": 61,
+        "arquero": 70
+      }
+    },
+    {
+      "nombreFC26": "Bastián Roco",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "CHI",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 74,
+        "pase": 49,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Valentín Vidal",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 21,
+      "nacionalidad": "CHI",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 44,
+        "defensa": 75,
+        "pase": 46,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sebastián Pereira",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "CHI",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 41,
+        "defensa": 74,
+        "pase": 45,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bruno Jáuregui",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 22,
+      "nacionalidad": "CHI",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 70,
+        "pase": 61,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gabriel Norambuena",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 22,
+      "nacionalidad": "CHI",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 50,
+        "pase": 60,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Felipe Massri",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "CHI",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 69,
+        "pase": 68,
+        "fisico": 78,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "equipoFC26": "Puerto Cabello",
+  "liga": "sudamericana",
+  "region": "sudamerica",
+  "pais": "Venezuela",
+  "tierExterior": 4,
+  "cantidad": 9,
+  "jugadores": [
+    {
+      "nombreFC26": "Luis Romero",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "VEN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 75,
+        "pase": 72,
+        "fisico": 64,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Mamadou Mbaye",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "SEN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 46,
+        "defensa": 74,
+        "pase": 64,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gerardo Padrón",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "VEN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 58,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Edwin Peraza",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "VEN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 45,
+        "defensa": 74,
+        "pase": 54,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Raudy Guerrero",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 32,
+      "nacionalidad": "VEN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 52,
+        "pase": 67,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Casiani",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 24,
+      "nacionalidad": "VEN",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 68,
+        "pase": 66,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rubén Rojas",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "VEN",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 42,
+        "pase": 66,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Junior Cedeño",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 34,
+      "nacionalidad": "VEN",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 66,
+        "pase": 70,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Heiber Linares",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "VEN",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 71,
+        "pase": 55,
+        "fisico": 66,
+        "arquero": 1
+      }
+    }
+  ]
+}

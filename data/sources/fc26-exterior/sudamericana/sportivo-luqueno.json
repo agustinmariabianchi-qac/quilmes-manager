@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Sportivo Luqueño",
+  "liga": "sudamericana",
+  "region": "sudamerica",
+  "pais": "Paraguay",
+  "tierExterior": 4,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Federico Santander",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 34,
+      "nacionalidad": "PAR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Walter González",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "PAR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 52,
+        "pase": 60,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alfredo Aguilar",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 37,
+      "nacionalidad": "PAR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 84,
+        "arquero": 73
+      }
+    },
+    {
+      "nombreFC26": "Walter Rodríguez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "PAR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 64,
+        "pase": 74,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lautaro Comas",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 31,
+      "nacionalidad": "ARG",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 43,
+        "pase": 69,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rubén Darío Ríos",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "ARG",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 68,
+        "pase": 72,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brahian Ayala",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 30,
+      "nacionalidad": "PAR",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 44,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ángel Benítez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "PAR",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 70,
+        "pase": 66,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexis Villalba",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "PAR",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 71,
+        "pase": 65,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Julio Báez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "PAR",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 62,
+        "pase": 69,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kevin Pereira",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 22,
+      "nacionalidad": "PAR",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 44,
+        "pase": 69,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fernando Benítez",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "PAR",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 69,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mathías Suárez",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 21,
+      "nacionalidad": "PAR",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 68,
+        "pase": 67,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rodrigo Alborno",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "PAR",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 67,
+        "pase": 68,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcelo Pérez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "PAR",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 45,
+        "pase": 55,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sebastián Maldonado",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "PAR",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 68,
+        "pase": 63,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aldo Parra",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "PAR",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 48,
+        "pase": 62,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Santiago Ocampos",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 24,
+      "nacionalidad": "PAR",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 64,
+        "pase": 64,
+        "fisico": 72,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Torino",
+  "liga": "serie-a",
+  "region": "europa",
+  "pais": "Italy",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Duván Zapata",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 35,
+      "nacionalidad": "COL",
+      "ovrFC26": 82,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 59,
+        "pase": 71,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nikola Vlašić",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 28,
+      "nacionalidad": "CRO",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 69,
+        "pase": 81,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cristiano Biraghi",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 33,
+      "nacionalidad": "ITA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 79,
+        "pase": 83,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ché Adams",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "SCO",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 61,
+        "pase": 71,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Perr Schuurs",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "NED",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 81,
+        "pase": 77,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Valentino Lazaro",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 30,
+      "nacionalidad": "AUT",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 75,
+        "pase": 81,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Guillermo Maripán",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "CHI",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 83,
+        "pase": 66,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ivan Ilić",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "SRB",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 74,
+        "pase": 82,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Saúl Coco",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "EQG",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 83,
+        "pase": 66,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Giovanni Simeone",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "ARG",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 60,
+        "pase": 70,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Franco Israel",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 25,
+      "nacionalidad": "URU",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 83,
+        "pase": 77,
+        "fisico": 84,
+        "arquero": 80
+      }
+    },
+    {
+      "nombreFC26": "Adrien Tameze",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "FRA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 79,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adam Masina",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "MAR",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 79,
+        "pase": 73,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zakaria Aboukhlal",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 26,
+      "nacionalidad": "MAR",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 60,
+        "pase": 75,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ardian Ismajli",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "ALB",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 81,
+        "pase": 59,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kristjan Asllani",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "ALB",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 74,
+        "pase": 79,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cesare Casadei",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "ITA",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 76,
+        "pase": 79,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Saba Sazonov",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "GEO",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 78,
+        "pase": 66,
+        "fisico": 72,
+        "arquero": 1
+      }
+    }
+  ]
+}

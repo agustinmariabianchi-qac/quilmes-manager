@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Deportes Iquique",
+  "liga": "sudamericana",
+  "region": "sudamerica",
+  "pais": "Chile",
+  "tierExterior": 4,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Édson Puch",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 39,
+      "nacionalidad": "CHI",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 59,
+        "pase": 74,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Álvaro Ramos",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "CHI",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 52,
+        "pase": 64,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Misael Dávila",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 34,
+      "nacionalidad": "CHI",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 68,
+        "pase": 72,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "César Fuentes",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "CHI",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 73,
+        "pase": 69,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Steffan Pino",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "CHI",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 53,
+        "pase": 55,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Casanova",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "CHI",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 49,
+        "defensa": 74,
+        "pase": 60,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Rodríguez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "URU",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 74,
+        "pase": 55,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Moya",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 28,
+      "nacionalidad": "ARG",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 56,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rubén Farfán",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 34,
+      "nacionalidad": "CHI",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 53,
+        "pase": 69,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "César González",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 29,
+      "nacionalidad": "CHI",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 49,
+        "pase": 67,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcelo Jorquera",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 33,
+      "nacionalidad": "CHI",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 69,
+        "pase": 67,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Leandro Requena",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 38,
+      "nacionalidad": "ARG",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 70,
+        "pase": 76,
+        "fisico": 67,
+        "arquero": 71
+      }
+    },
+    {
+      "nombreFC26": "Enzo Hoyos",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "ARG",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 51,
+        "pase": 71,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hans Salinas",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 35,
+      "nacionalidad": "CHI",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 68,
+        "pase": 70,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Pablo Gómez",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 34,
+      "nacionalidad": "ARG",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 69,
+        "pase": 65,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matías Blázquez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "CHI",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 44,
+        "defensa": 74,
+        "pase": 54,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Javier Parraguez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 36,
+      "nacionalidad": "CHI",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 50,
+        "pase": 59,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diego Fernández",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "CHI",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 68,
+        "pase": 65,
+        "fisico": 73,
+        "arquero": 1
+      }
+    }
+  ]
+}

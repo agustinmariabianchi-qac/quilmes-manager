@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Guaraní",
+  "liga": "sudamericana",
+  "region": "sudamerica",
+  "pais": "Paraguay",
+  "tierExterior": 4,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Fernando Fernández",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 34,
+      "nacionalidad": "PAR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 52,
+        "pase": 65,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diego Fernández",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "PAR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 60,
+        "pase": 74,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Agustín Manzur",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "PLE",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 69,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Daniel Pérez",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 32,
+      "nacionalidad": "PAR",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 74,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "William Mendieta",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 37,
+      "nacionalidad": "PAR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 51,
+        "pase": 74,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mario López Quintana",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "PAR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 48,
+        "defensa": 76,
+        "pase": 54,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Juan Patiño",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 36,
+      "nacionalidad": "PAR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 45,
+        "defensa": 74,
+        "pase": 58,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Derlis Rodríguez",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 28,
+      "nacionalidad": "PAR",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 50,
+        "pase": 67,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Paul Riveros",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "PAR",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 49,
+        "defensa": 74,
+        "pase": 53,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Martín Rodríguez",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 36,
+      "nacionalidad": "URU",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 76,
+        "fisico": 64,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Richard Torales",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "PAR",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 45,
+        "pase": 52,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fernando Román",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "PAR",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 72,
+        "pase": 53,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Gilberto Martínez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "PAR",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 68,
+        "pase": 71,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alan Pereira",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "PAR",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 43,
+        "pase": 58,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alcides Benítez",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "PAR",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 65,
+        "pase": 65,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aldo Pérez",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 25,
+      "nacionalidad": "PAR",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 69,
+        "pase": 66,
+        "fisico": 67,
+        "arquero": 69
+      }
+    },
+    {
+      "nombreFC26": "Aldo Maíz",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "PAR",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 65,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Thiago Servín",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "PAR",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 71,
+        "pase": 53,
+        "fisico": 70,
+        "arquero": 1
+      }
+    }
+  ]
+}

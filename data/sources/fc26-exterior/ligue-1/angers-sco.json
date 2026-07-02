@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Angers SCO",
+  "liga": "ligue-1",
+  "region": "europa",
+  "pais": "France",
+  "tierExterior": 1,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Himad Abdelli",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 26,
+      "nacionalidad": "ALG",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 71,
+        "pase": 81,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Haris Belkebla",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "ALG",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 76,
+        "pase": 77,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jordan Lefort",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "FRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 79,
+        "pase": 72,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hervé Koffi",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "BFA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 74,
+        "fisico": 77,
+        "arquero": 77
+      }
+    },
+    {
+      "nombreFC26": "Florent Hanin",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 36,
+      "nacionalidad": "FRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 76,
+        "pase": 73,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jim Allevinah",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 31,
+      "nacionalidad": "GAB",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 58,
+        "pase": 73,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlens Arcus",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "HAI",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 75,
+        "pase": 73,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdoulaye Bamba",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "CIV",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 76,
+        "pase": 71,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pierrick Capelle",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 38,
+      "nacionalidad": "FRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 72,
+        "pase": 78,
+        "fisico": 61,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Louis Mouton",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yassin Belkhdim",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lilian Raolisoa",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "FRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 73,
+        "pase": 65,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emmanuel Biumla",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 20,
+      "nacionalidad": "FRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 77,
+        "pase": 62,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jacques Ekomié",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 22,
+      "nacionalidad": "GAB",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 71,
+        "pase": 66,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ousmane Camara",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 75,
+        "pase": 66,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Melvin Zinga",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 75,
+        "fisico": 53,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Marius Courcoul",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 19,
+      "nacionalidad": "FRA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 72,
+        "pase": 63,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sidiki Chérif",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 19,
+      "nacionalidad": "FRA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 50,
+        "pase": 64,
+        "fisico": 69,
+        "arquero": 1
+      }
+    }
+  ]
+}

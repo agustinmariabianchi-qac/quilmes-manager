@@ -1,0 +1,250 @@
+{
+  "equipoFC26": "Damac",
+  "liga": "saudi-league",
+  "region": "asia",
+  "pais": "Saudi Arabia",
+  "tierExterior": 2,
+  "cantidad": 16,
+  "jugadores": [
+    {
+      "nombreFC26": "Abdelkader Bedrane",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "ALG",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 79,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Morlaye Sylla",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 27,
+      "nacionalidad": "GUI",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 69,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nabil Alioui",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 27,
+      "nacionalidad": "FRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 47,
+        "pase": 72,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adam Maher",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 32,
+      "nacionalidad": "NED",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 69,
+        "pase": 75,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Assan Ceesay",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "GAM",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 55,
+        "pase": 64,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dhari Al Enazi",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "KSA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 66,
+        "pase": 60,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Riyadh Sharahili",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "KSA",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 72,
+        "pase": 64,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Khaled Al Samiri",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "KSA",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 66,
+        "pase": 68,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sanousi Hawsawi",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "KSA",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 68,
+        "pase": 56,
+        "fisico": 88,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Moataz Al Baqawi",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "KSA",
+      "ovrFC26": 59,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 67,
+        "pase": 64,
+        "fisico": 63,
+        "arquero": 66
+      }
+    },
+    {
+      "nombreFC26": "Noor Al Rashidi",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "KSA",
+      "ovrFC26": 58,
+      "atributos": {
+        "ataque": 46,
+        "defensa": 67,
+        "pase": 54,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hazzaa Al Ghamdi",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 25,
+      "nacionalidad": "KSA",
+      "ovrFC26": 57,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 50,
+        "pase": 60,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Abdullah Al Qahtani",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 27,
+      "nacionalidad": "KSA",
+      "ovrFC26": 56,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 46,
+        "pase": 59,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rayan Al Qahtani",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 24,
+      "nacionalidad": "KSA",
+      "ovrFC26": 52,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 44,
+        "pase": 60,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nasser Al Ghamdi",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 25,
+      "nacionalidad": "KSA",
+      "ovrFC26": 51,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 60,
+        "pase": 60,
+        "fisico": 48,
+        "arquero": 60
+      }
+    },
+    {
+      "nombreFC26": "Jawad Al Hassan",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 22,
+      "nacionalidad": "KSA",
+      "ovrFC26": 51,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 55,
+        "pase": 55,
+        "fisico": 64,
+        "arquero": 1
+      }
+    }
+  ]
+}

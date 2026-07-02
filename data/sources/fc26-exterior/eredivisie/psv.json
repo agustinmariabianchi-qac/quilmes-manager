@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "PSV",
+  "liga": "eredivisie",
+  "region": "europa",
+  "pais": "Netherlands",
+  "tierExterior": 2,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Ivan Perišić",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 37,
+      "nacionalidad": "CRO",
+      "ovrFC26": 81,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 77,
+        "pase": 85,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jerdy Schouten",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "NED",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 83,
+        "pase": 78,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mauro Júnior",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "BRA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 75,
+        "pase": 81,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sergiño Dest",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 25,
+      "nacionalidad": "USA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 78,
+        "pase": 80,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joey Veerman",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "NED",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 74,
+        "pase": 88,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ismael Saibari",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 24,
+      "nacionalidad": "MAR",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 67,
+        "pase": 79,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alassane Pléa",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "FRA",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 57,
+        "pase": 84,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nick Olij",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "NED",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 84,
+        "pase": 69,
+        "fisico": 61,
+        "arquero": 80
+      }
+    },
+    {
+      "nombreFC26": "Guus Til",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 28,
+      "nacionalidad": "NED",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 74,
+        "pase": 78,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ryan Flamingo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "NED",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 83,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dennis Man",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "ROU",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 62,
+        "pase": 76,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ricardo Pepi",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "USA",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 63,
+        "pase": 68,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matěj Kovář",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 25,
+      "nacionalidad": "CZE",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 80,
+        "pase": 83,
+        "fisico": 64,
+        "arquero": 81
+      }
+    },
+    {
+      "nombreFC26": "Myron Boadu",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "NED",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 51,
+        "pase": 69,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ruben van Bommel",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 21,
+      "nacionalidad": "NED",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 49,
+        "pase": 72,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Armando Obispo",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "NED",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 79,
+        "pase": 68,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kiliann Sildillia",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 23,
+      "nacionalidad": "FRA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 79,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yarek",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 21,
+      "nacionalidad": "ESP",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 78,
+        "pase": 71,
+        "fisico": 72,
+        "arquero": 1
+      }
+    }
+  ]
+}
