@@ -199,7 +199,41 @@ Reglas fijas para TODAS las sesiones:
   media 62, $121.000) fue aceptado: presupuesto bajó de $500.000 a $379.000, el
   jugador desapareció del mercado exterior y apareció el mensaje de bandeja
   correspondiente. Sin errores de consola.
-- [ ] Sesión 5 — Ofertas del exterior: vender (+ reemplazo de generarOfertasIA)
+- [x] Sesión 5 — Ofertas del exterior: vender (+ acotado de generarOfertasIA). Nuevo
+  `generarOfertasExterior(save, rng)` en `src/engine/exteriorEngine.ts`: solo corre en
+  apertura de ventana (`esAperturaDeVentana`), elegibilidad por media del jugador de
+  Quilmes (70-77 → T4/T3, 78-83 → T3/T2, 84+ → T2/T1; joven <23 con potencial ≥78 baja
+  el umbral 2 puntos), ~8-12 % de prob por jugador elegible, **máx 2 ofertas simultáneas
+  por ventana**. Monto = `valorMercado × mult del tier comprador` (T4 ×1.2-1.5, T3 ×1.5-2,
+  T2 ×2-3, T1 ×3-5); ofertante concreto elegido por **cercanía de nivel** (los 3 clubes
+  del tier con media de plantel más cercana, priorizando los que pueden pagar). Las ofertas
+  llegan como `MensajeInbox` con payload `oferta?: OfertaExterior` (campo nuevo en
+  types.ts) y opciones **Aceptar/Rechazar** renderizadas en `Inbox.tsx`; la acción
+  `resolverOfertaExterior(mensajeId, aceptar)` (gameStore + engine puro) mueve jugador y
+  plata vía `procesarTransferencia` (Quilmes → club exterior) al aceptar, y al rechazar
+  baja **−5 moral** si la oferta era T1/T2. Enganchado en dos aperturas: mitad de temporada
+  en `aplicarPostJornada` (`jornada === VENTANA_MITAD.desde`, cubre partido simulado e
+  interactivo) e inicio de temporada en el rollover (`cerrarTemporada`, jornada 0 tras
+  resetear la bandeja). **Desvío/decisión documentada**: NO se unificaron los motores.
+  `generarOfertasIA` (doméstico) se mantiene aparte — otro UX (se "escuchan" en el Mercado,
+  no llegan como noticia) y otra escala de montos — pero se **acotó su ofertante** a rivales
+  de la MISMA categoría de Quilmes o de Primera (antes: cualquiera al azar, R3), además de
+  la exclusión del exterior ya existente. **Presupuestos (tarea 3): suficientes sin
+  cambios** — test lo verifica: T1 200M > ×5 sobre una figura de 90 (~5,75M → ~28,7M);
+  T2 60M > ×3, T3 25M > ×2, T4 12M > ×1,5. **Gap menor anotado**: la ventana de inicio de
+  la PARTIDA NUEVA (no rollover) no dispara ofertas — el plantel inicial del Nacional rara
+  vez tiene figuras 70+ y el primer disparo real llega en J16; se puede cerrar en Sesión 6
+  si se desea. Tests nuevos `tests/exteriorOffers.test.ts` (8, en verde): figura 85 recibe
+  T2/T1 sobre 60 ventanas, jugador 65 nunca recibe oferta (ni T1) sobre 200 ventanas, solo
+  en apertura, tope de 2 por ventana, aceptar mueve plata+jugador y lo saca del plantel y
+  del once (`elegirOnce`), rechazo T1/T2 −5 moral, idempotencia, y presupuestos por tier.
+  `npx tsc --noEmit` y `npm run build` en verde; `npm test` = **193 pass / 5 fail** (los
+  mismos 5 preexistentes de main en financeEngine/seasonEngine, verificado con `git stash`;
+  +8 nuevos). Preview: partida nueva, simuladas 16 jornadas → en J16 llegaron **2 ofertas**
+  a la bandeja (FBC Melgar por Marinelli $600k / U. Católica por Kippes $469k, ambas T4)
+  con botones Aceptar/Rechazar; aceptar la primera subió el presupuesto de Quilmes
+  $719.360 → $1.319.360, movió al jugador a FBC Melgar (−$600k a su presupuesto) y dejó el
+  mensaje en "✓ Decisión tomada"; sin errores de consola.
 - [ ] Sesión 6 — Pantalla Otras Ligas, campeones del exterior y regeneración
 
 Marcar cada casilla al terminar la sesión y anotar debajo cualquier desvío.

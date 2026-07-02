@@ -35,7 +35,11 @@ import {
 import { crearRng } from '../engine/rng';
 import { aplicarBalanceJornada, calcularSalarioRenovacion } from '../engine/financeEngine';
 import { procesarTransferencia as _procesarTransferencia } from '../engine/transferEngine';
-import { intentarFichajeExterior as _intentarFichajeExterior } from '../engine/exteriorEngine';
+import {
+  intentarFichajeExterior as _intentarFichajeExterior,
+  generarOfertasExterior,
+  resolverOfertaExterior as _resolverOfertaExterior,
+} from '../engine/exteriorEngine';
 import { avanzarSemana } from '../engine/trainingEngine';
 import { procesarFatiga, procesarLesiones, recuperarJugadores } from '../engine/injuryEngine';
 import {
@@ -49,7 +53,7 @@ import {
   resolverElegirOpcion,
 } from '../engine/eventEngine';
 import { generarMensajeResultado } from '../engine/mensajesEngine';
-import { procesarMercadoIA, VENTANA_MITAD, estaEnVentana } from '../engine/aiTransferEngine';
+import { procesarMercadoIA, VENTANA_MITAD, estaEnVentana, esAperturaDeVentana } from '../engine/aiTransferEngine';
 
 const LS_KEY = 'quilmes-save';
 
@@ -410,6 +414,23 @@ function aplicarPostJornada(
     }
     const mensaje = crearMensajeDesdeEvento(disparo, nuevoSave);
     nuevoSave = { ...nuevoSave, bandejaEntrada: [...nuevoSave.bandejaEntrada, mensaje] };
+  }
+
+  // ── 8b. Ofertas del exterior por las figuras de Quilmes (apertura de ventana) ─
+  // Corre en la apertura de la ventana de mitad de temporada (la de inicio se
+  // dispara en el rollover de temporada). generarOfertasExterior ya valida la
+  // apertura internamente (PLAN-EXTERIOR §4, Sesión 5).
+  if (esAperturaDeVentana(jornada)) {
+    const rngOfertasExt = crearRng(
+      `${save.seed}:ofertas-exterior:${save.temporadaActual}:${jornada}`,
+    );
+    const ofertasExt = generarOfertasExterior(nuevoSave, rngOfertasExt);
+    if (ofertasExt.length > 0) {
+      nuevoSave = {
+        ...nuevoSave,
+        bandejaEntrada: [...nuevoSave.bandejaEntrada, ...ofertasExt],
+      };
+    }
   }
 
   // ── 9. Mensajes de ambiente (comisión / hinchada) según el resultado ──────
@@ -775,6 +796,11 @@ interface GameState {
   cerrarTemporada: () => void;
   /** Aplica la opción elegida de un mensaje-evento de la bandeja y autosalva. */
   elegirOpcionMensaje: (mensajeId: string, indiceOpcion: number) => void;
+  /**
+   * Resuelve una oferta del exterior de la bandeja (Sesión 5): aceptar mueve
+   * jugador y plata; rechazar puede bajar la moral si era T1/T2. Autosalva.
+   */
+  resolverOfertaExterior: (mensajeId: string, aceptar: boolean) => void;
   /** Marca todos los mensajes de la bandeja como leídos (apaga el indicador). */
   marcarMensajesLeidos: () => void;
   /** Sube un juvenil de la cantera al plantel del club del jugador (en cualquier momento). */
@@ -1443,14 +1469,37 @@ export const useGameStore = create<GameState>((set, get) => ({
         bandejaEntrada: [msgFinTemporada, msgInicioTemporada],
       };
 
-      autosave(nuevoSaveConMensajes);
-      return { save: nuevoSaveConMensajes, sesion: null };
+      // Ventana de inicio: los clubes del exterior ofertan por las figuras de
+      // Quilmes (PLAN-EXTERIOR §4, Sesión 5). Se appendea a la bandeja recién
+      // reseteada (jornadaActual ya es 0 → apertura de ventana).
+      const rngOfertasExt = crearRng(
+        `${save.seed}:ofertas-exterior:${temporadaNueva}:inicio`,
+      );
+      const ofertasExt = generarOfertasExterior(nuevoSaveConMensajes, rngOfertasExt);
+      const saveFinal: SaveGame =
+        ofertasExt.length > 0
+          ? {
+              ...nuevoSaveConMensajes,
+              bandejaEntrada: [...nuevoSaveConMensajes.bandejaEntrada, ...ofertasExt],
+            }
+          : nuevoSaveConMensajes;
+
+      autosave(saveFinal);
+      return { save: saveFinal, sesion: null };
     }),
 
   elegirOpcionMensaje: (mensajeId, indiceOpcion) =>
     set((state) => {
       if (!state.save) return state;
       const nuevoSave = resolverElegirOpcion(state.save, mensajeId, indiceOpcion);
+      autosave(nuevoSave);
+      return { save: nuevoSave };
+    }),
+
+  resolverOfertaExterior: (mensajeId, aceptar) =>
+    set((state) => {
+      if (!state.save) return state;
+      const nuevoSave = _resolverOfertaExterior(state.save, mensajeId, aceptar);
       autosave(nuevoSave);
       return { save: nuevoSave };
     }),

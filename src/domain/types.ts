@@ -261,6 +261,22 @@ export interface OpcionInbox {
   indiceOpcion: number; // índice de la opción dentro de la definición
 }
 
+/**
+ * Oferta de compra de un club del exterior por una figura de Quilmes
+ * (PLAN-EXTERIOR.md §4, Sesión 5). Viaja como payload de un MensajeInbox: el
+ * jugador la Acepta o Rechaza desde la bandeja. A diferencia de OpcionInbox
+ * (ligada a EVENTOS estáticos), lleva sus datos concretos porque cada oferta es
+ * dinámica (jugador, club, monto y tier resueltos al generarla).
+ */
+export interface OfertaExterior {
+  jugadorId: string;
+  /** Id del club del exterior que oferta (equipoOrigen del pago). */
+  clubOfertanteId: string;
+  monto: number;
+  /** Tier del club comprador (1 = élite europea … 4 = Sudamericana). */
+  tierComprador: 1 | 2 | 3 | 4;
+}
+
 export interface MensajeInbox {
   id: string;
   temporada: number;
@@ -271,6 +287,8 @@ export interface MensajeInbox {
   leido: boolean;
   resuelto: boolean; // true si ya se eligió una opción (o no tenía opciones)
   opciones: OpcionInbox[];
+  /** Solo en mensajes de oferta del exterior: datos para Aceptar/Rechazar. */
+  oferta?: OfertaExterior;
 }
 
 export type ValorFlag = boolean | number | string;

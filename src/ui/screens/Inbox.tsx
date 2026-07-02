@@ -10,6 +10,7 @@ import type { MensajeInbox } from '../../domain/types';
 export default function Inbox() {
   const save = useGameStore((s) => s.save);
   const elegirOpcionMensaje = useGameStore((s) => s.elegirOpcionMensaje);
+  const resolverOfertaExterior = useGameStore((s) => s.resolverOfertaExterior);
   const marcarMensajesLeidos = useGameStore((s) => s.marcarMensajesLeidos);
   const irA = useUiStore((s) => s.irA);
 
@@ -40,7 +41,8 @@ export default function Inbox() {
 
       <div className="inbox-lista">
         {mensajes.map((m) => {
-          const pendiente = !m.resuelto && m.opciones.length > 0;
+          const esOferta = Boolean(m.oferta);
+          const pendiente = !m.resuelto && (m.opciones.length > 0 || esOferta);
           return (
             <div
               key={m.id}
@@ -57,18 +59,35 @@ export default function Inbox() {
 
               {pendiente ? (
                 <div className="inbox-opciones">
-                  {m.opciones.map((op, i) => (
-                    <button
-                      key={i}
-                      className="inbox-opcion"
-                      onClick={() => elegirOpcionMensaje(m.id, op.indiceOpcion)}
-                    >
-                      {op.etiqueta}
-                    </button>
-                  ))}
+                  {esOferta ? (
+                    <>
+                      <button
+                        className="inbox-opcion"
+                        onClick={() => resolverOfertaExterior(m.id, true)}
+                      >
+                        Aceptar
+                      </button>
+                      <button
+                        className="inbox-opcion"
+                        onClick={() => resolverOfertaExterior(m.id, false)}
+                      >
+                        Rechazar
+                      </button>
+                    </>
+                  ) : (
+                    m.opciones.map((op, i) => (
+                      <button
+                        key={i}
+                        className="inbox-opcion"
+                        onClick={() => elegirOpcionMensaje(m.id, op.indiceOpcion)}
+                      >
+                        {op.etiqueta}
+                      </button>
+                    ))
+                  )}
                 </div>
               ) : (
-                m.opciones.length > 0 && (
+                (m.opciones.length > 0 || esOferta) && (
                   <span className="inbox-decidido">✓ Decisión tomada</span>
                 )
               )}

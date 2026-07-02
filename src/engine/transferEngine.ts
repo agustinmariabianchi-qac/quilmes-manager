@@ -19,21 +19,32 @@ export interface OfertaIA {
 }
 
 /**
- * La IA genera ofertas por jugadores de Quilmes.
+ * La IA genera ofertas DOMÉSTICAS (argentinas) por jugadores de Quilmes.
  * ~15 % de probabilidad por jugador por llamada.
  * Monto: 80-120 % del valorMercado, redondeado a miles.
+ *
+ * Las ofertas grandes del exterior (por tier, con Aceptar/Rechazar en la
+ * bandeja) viven aparte en exteriorEngine.generarOfertasExterior (Sesión 5):
+ * son otro flujo de UX (llegan como noticia, no se "escuchan" en el mercado) y
+ * otra escala de montos, así que no se unifican con este motor doméstico.
  */
 export function generarOfertasIA(save: SaveGame, rng: Rng): OfertaIA[] {
   const quilmesId = save.clubJugador;
   const club = save.equipos[quilmesId];
   if (!club) return [];
 
-  // Excluir el exterior del sorteo de ofertante: la venta al exterior realista
-  // (por tier) llega en Sesión 5. Sin esto, el Real Madrid ofertaría al azar
-  // por un suplente (PLAN-EXTERIOR §3, R3).
-  const equiposRivales = Object.keys(save.equipos).filter(
-    (id) => id !== quilmesId && !esEquipoExterior(save.equipos[id]?.categoriaActual),
-  );
+  // Ofertantes plausibles: rivales de la MISMA categoría que Quilmes o de Primera
+  // (que mira hacia abajo para reforzarse). Se excluye el exterior — su compra
+  // realista por tier llega en generarOfertasExterior — y también clubes de otras
+  // categorías argentinas (un Primera B no puja por una figura del Nacional).
+  // Sin esta acotación las ofertas eran de cualquiera al azar (PLAN-EXTERIOR §3, R3).
+  const catQuilmes = club.categoriaActual;
+  const equiposRivales = Object.keys(save.equipos).filter((id) => {
+    if (id === quilmesId) return false;
+    const cat = save.equipos[id]?.categoriaActual ?? '';
+    if (esEquipoExterior(cat)) return false;
+    return cat === catQuilmes || esEquipoPrimera(cat);
+  });
   if (equiposRivales.length === 0) return [];
 
   const ofertas: OfertaIA[] = [];

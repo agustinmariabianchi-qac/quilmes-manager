@@ -6,7 +6,9 @@ import type { Rng } from './rng';
 import { esEquipoExterior } from '../domain/categorias';
 import { calcularMedia } from '../data/proceduralGen';
 import { procesarTransferencia } from './transferEngine';
-import { estaEnVentana, VENTANA_INICIO } from './aiTransferEngine';
+import { estaEnVentana, esAperturaDeVentana, VENTANA_INICIO } from './aiTransferEngine';
+
+type Tier = 1 | 2 | 3 | 4;
 
 const PREFIJO_PRIMERA = 'primera-division';
 const PREFIJO_NACIONAL = 'primera-nacional';
@@ -202,4 +204,188 @@ export function intentarFichajeExterior(
     motivo: `${jugador.nombre} rechazó la oferta de Quilmes.`,
     save: { ...save, flags: { ...save.flags, [flagKey]: true } },
   };
+}
+
+// ── Ofertas del exterior POR figuras de Quilmes (vender) — Sesión 5 ───────────
+// La vía realista de ingresos grandes: en cada apertura de ventana, algunos
+// clubes del exterior ofertan por las figuras del plantel. La oferta llega a la
+// bandeja con opciones Aceptar/Rechazar (PLAN-EXTERIOR §4).
+
+/** Máximo de ofertas simultáneas del exterior por ventana. */
+const MAX_OFERTAS_EXTERIOR = 2;
+
+/** Multiplicador de compra sobre valorMercado por tier del club comprador. */
+const MULTIPLICADOR_TIER: Record<Tier, [number, number]> = {
+  1: [3, 5],
+  2: [2, 3],
+  3: [1.5, 2],
+  4: [1.2, 1.5],
+};
+
+/**
+ * Tiers que ofertan según la media (efectiva) del jugador de Quilmes:
+ * 70-77 → T4/T3, 78-83 → T3/T2, 84+ → T2/T1. Por debajo de 70 nadie oferta.
+ */
+function tiersOfertantes(mediaEfectiva: number): Tier[] {
+  if (mediaEfectiva >= 84) return [2, 1];
+  if (mediaEfectiva >= 78) return [3, 2];
+  if (mediaEfectiva >= 70) return [4, 3];
+  return [];
+}
+
+/** Media de plantel de un club (promedio simple), para elegir ofertante por cercanía. */
+function mediaPlantel(equipo: Equipo, save: SaveGame): number | null {
+  const medias = equipo.jugadores
+    .map((id) => save.jugadores[id])
+    .filter((j): j is Jugador => Boolean(j))
+    .map((j) => calcularMedia(j.posicion, j.atributos));
+  if (medias.length === 0) return null;
+  return medias.reduce((a, b) => a + b, 0) / medias.length;
+}
+
+function mensajeOfertaExterior(
+  save: SaveGame,
+  jugador: Jugador,
+  comprador: Equipo,
+  monto: number,
+  tier: Tier,
+): MensajeInbox {
+  const nombreClub = comprador.nombreCorto ?? comprador.nombre;
+  return {
+    id: `oferta-exterior-${save.temporadaActual}-${save.jornadaActual}-${jugador.id}`,
+    temporada: save.temporadaActual,
+    jornada: save.jornadaActual,
+    remitente: nombreClub,
+    titulo: `Oferta de ${nombreClub} por ${jugador.nombre}`,
+    cuerpo:
+      `${comprador.nombre} (${comprador.liga ?? 'el exterior'}) pone $${monto.toLocaleString('es-AR')} ` +
+      `sobre la mesa por ${jugador.nombre}. Es mucho más de lo que pagaría cualquier club argentino. ` +
+      `¿Lo dejás ir o te lo quedás?`,
+    leido: false,
+    resuelto: false,
+    opciones: [],
+    oferta: {
+      jugadorId: jugador.id,
+      clubOfertanteId: comprador.id,
+      monto,
+      tierComprador: tier,
+    },
+  };
+}
+
+/**
+ * Genera ofertas del exterior por las figuras de Quilmes. Solo corre en apertura
+ * de ventana (esAperturaDeVentana). Devuelve los MensajeInbox a agregar a la
+ * bandeja (máx MAX_OFERTAS_EXTERIOR). Función pura: el caller decide dónde
+ * appendearlos.
+ */
+export function generarOfertasExterior(save: SaveGame, rng: Rng): MensajeInbox[] {
+  if (!esAperturaDeVentana(save.jornadaActual)) return [];
+  const quilmes = save.equipos[save.clubJugador];
+  if (!quilmes) return [];
+
+  // Clubes del exterior agrupados por tier, con su media de plantel (cercanía).
+  const clubesPorTier = new Map<Tier, { equipo: Equipo; media: number }[]>();
+  for (const equipo of Object.values(save.equipos)) {
+    if (!esEquipoExterior(equipo.categoriaActual)) continue;
+    const tier = equipo.tierExterior;
+    if (!tier) continue;
+    const media = mediaPlantel(equipo, save);
+    if (media === null) continue;
+    const arr = clubesPorTier.get(tier) ?? [];
+    arr.push({ equipo, media });
+    clubesPorTier.set(tier, arr);
+  }
+
+  const ofertas: MensajeInbox[] = [];
+  for (const jugadorId of quilmes.jugadores) {
+    if (ofertas.length >= MAX_OFERTAS_EXTERIOR) break;
+    const jugador = save.jugadores[jugadorId];
+    if (!jugador) continue;
+
+    const media = calcularMedia(jugador.posicion, jugador.atributos);
+    // Los de afuera compran promesas: joven (<23) con potencial alto baja el umbral 2 puntos.
+    const esPromesa = jugador.edad < 23 && (jugador.potencial ?? 0) >= 78;
+    const mediaEfectiva = media + (esPromesa ? 2 : 0);
+
+    const tiers = tiersOfertantes(mediaEfectiva);
+    if (tiers.length === 0) continue;
+
+    // ~8-12 % de probabilidad por jugador elegible por ventana.
+    const prob = 0.08 + rng.next() * 0.04;
+    if (!rng.chance(prob)) continue;
+
+    const tier = rng.pick(tiers);
+    const candidatos = clubesPorTier.get(tier) ?? [];
+    if (candidatos.length === 0) continue;
+
+    const [minMult, maxMult] = MULTIPLICADOR_TIER[tier];
+    const mult = minMult + rng.next() * (maxMult - minMult);
+    const monto = Math.max(1000, Math.round((jugador.valorMercado * mult) / 1000) * 1000);
+
+    // Ofertante concreto por cercanía de nivel: entre los 3 clubes del tier con
+    // media más cercana a la del jugador, priorizando los que pueden pagar.
+    const cercanos = [...candidatos]
+      .sort((a, b) => Math.abs(a.media - media) - Math.abs(b.media - media))
+      .slice(0, 3);
+    const asequibles = cercanos.filter((c) => c.equipo.presupuesto >= monto);
+    const pool = asequibles.length > 0 ? asequibles : cercanos;
+    const comprador = rng.pick(pool).equipo;
+    if (comprador.presupuesto < monto) continue; // ningún club del tier puede pagar
+
+    ofertas.push(mensajeOfertaExterior(save, jugador, comprador, monto, tier));
+  }
+
+  return ofertas;
+}
+
+/**
+ * Resuelve una oferta del exterior desde la bandeja. Aceptar mueve jugador y
+ * plata (procesarTransferencia Quilmes → club exterior); rechazar baja 5 puntos
+ * la moral si la oferta era T1/T2 (se le escapó Europa). Idempotente: si el
+ * mensaje no existe, ya está resuelto o el jugador ya no está, marca resuelto.
+ */
+export function resolverOfertaExterior(
+  save: SaveGame,
+  mensajeId: string,
+  aceptar: boolean,
+): SaveGame {
+  const mensaje = save.bandejaEntrada.find((m) => m.id === mensajeId);
+  if (!mensaje || mensaje.resuelto || !mensaje.oferta) return save;
+
+  const marcarResuelto = (s: SaveGame): SaveGame => ({
+    ...s,
+    bandejaEntrada: s.bandejaEntrada.map((m) =>
+      m.id === mensajeId ? { ...m, resuelto: true, leido: true } : m,
+    ),
+  });
+
+  const { jugadorId, clubOfertanteId, monto, tierComprador } = mensaje.oferta;
+  const quilmesId = save.clubJugador;
+  const quilmes = save.equipos[quilmesId];
+  const club = save.equipos[clubOfertanteId];
+  const jugador = save.jugadores[jugadorId];
+
+  // La oferta caducó (el jugador ya se fue, el club no existe): solo cerrarla.
+  if (!quilmes || !club || !jugador || !quilmes.jugadores.includes(jugadorId)) {
+    return marcarResuelto(save);
+  }
+
+  if (aceptar) {
+    const transferido = procesarTransferencia(save, jugadorId, quilmesId, clubOfertanteId, monto);
+    return marcarResuelto(transferido);
+  }
+
+  // Rechazo: si la oferta era T1/T2, al jugador se le escapó Europa (−5 moral).
+  let s = save;
+  if (tierComprador <= 2) {
+    s = {
+      ...s,
+      jugadores: {
+        ...s.jugadores,
+        [jugadorId]: { ...jugador, moral: Math.max(0, jugador.moral - 5) },
+      },
+    };
+  }
+  return marcarResuelto(s);
 }
