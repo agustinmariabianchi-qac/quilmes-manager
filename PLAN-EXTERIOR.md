@@ -234,7 +234,62 @@ Reglas fijas para TODAS las sesiones:
   con botones Aceptar/Rechazar; aceptar la primera subió el presupuesto de Quilmes
   $719.360 → $1.319.360, movió al jugador a FBC Melgar (−$600k a su presupuesto) y dejó el
   mensaje en "✓ Decisión tomada"; sin errores de consola.
-- [ ] Sesión 6 — Pantalla Otras Ligas, campeones del exterior y regeneración
+- [x] Sesión 6 — Pantalla Otras Ligas, campeones del exterior y regeneración. Cierre
+  de la expansión.
+  · **Pantalla** (`src/ui/screens/OtrasLigas.tsx`): dos solapas (`mercado-tabs`/`tab-activo`,
+    estilo existente). ARGENTINA = las competiciones donde Quilmes no juega (sin cambios).
+    EXTERIOR = drill-down región → liga → clubes → plantel. Nivel región muestra
+    Europa 7/132, Sudamérica 3/50, Asia 3/46 (= 228). Clubes por liga vía
+    `listarEquiposExterior(save, liga, mediaDe)` nuevo en `exteriorEngine.ts` (patrón de
+    `listarEquiposPrimera`): media titular top-11, figura, valor total; ordenados por media.
+    Plantel del club: jugadores con Pos/Edad/Nac/Media/Valor. La liga muestra "Últimos
+    campeones" desde `campeonesHistoricos`.
+  · **Campeones del exterior** (`coronarCampeonesExterior` en `seasonEngine.ts`, corrido
+    dentro de `avanzarTemporada` con los planteles vigentes antes de envejecer): 1 campeón
+    por liga (13/temporada), elegido por **softmax de media de plantel** con `TAU_CAMPEON=1.5`
+    (las medias titular están MUY comprimidas —Premier real 77.5-83.8 en 20 clubes— así que
+    un exponente sobre la media cruda no favorecía a los grandes; verificado con Monte Carlo
+    de 500 sorteos: los top-3 por media se llevan el **62%** de los títulos, Liverpool 29% /
+    City 19% / Arsenal 13%, y una sorpresa tipo Everton cae a <1%). Se guardan en
+    `campeonesHistoricos` con `competicionId "exterior-<liga>"`, `tipo: 'exterior'`.
+    **Verificado (grep) que NADA asume que `competicionId` referencia una Competición real**:
+    los únicos `save.competiciones[competicionId]` viven en `resolverFinTemporada*` (que
+    reciben ids reales del `resolverCierreTemporada` iterando `save.competiciones`, nunca ids
+    exterior); `CampeonesHistoricos.tsx` usa el `competicionNombre` guardado y busca el equipo
+    en `save.equipos` (donde el club del exterior SÍ existe) → sin cambios necesarios, solo se
+    agregó `exterior: 'Exterior'` al mapa de etiquetas. Mensaje **"Noticias del mundo"**
+    (`construirMensajeNoticiasMundo`) con los campeones de las 5 ligas top (T1), agregado a la
+    bandeja en `gameStore.cerrarTemporada` (la bandeja se resetea después de coronar, por eso
+    se appendea ahí). Nuevo módulo de datos puros `src/domain/ligas.ts` (nombres/región/top).
+  · **Regeneración (R4)** (`regenerarPlantelesExterior` en `avanzarTemporada`, tras retirar a
+    los >35): todo club del exterior con <16 jugadores se rellena hasta 16 con reemplazos
+    procedurales — nombres por región (`nombreProceduralRegion` en `youthEngine.ts` +
+    `data/names/regionales.json` con pools de nombres/apellidos BRA/europa/asia; Sudamérica
+    hispana usa el pool argentino), edad 19-24, media = media actual del plantel −2 ±3,
+    potencial alto, `esStatGenerado: true`, nacionalidad = modal del plantel, plantilla mínima
+    ARQ2/DEF5/MED6/DEL3 para que queden jugables. Los planteles quedan estables en tamaño para
+    siempre.
+  · **Limpieza de retirados (tamaño del save):** verificado que el juego **NO** limpia
+    retirados en general (cuando un >35 sale del plantel, su objeto Jugador queda en
+    `save.jugadores`; solo se depuran juveniles de cantera no promovidos). Para el exterior eso
+    es insostenible (228 clubes renovando cada año), así que se limpian **solo los del
+    exterior**: se captura el set de ids de jugadores de clubes exterior al inicio de
+    `avanzarTemporada` y, tras el rollover, los que quedaron sin referencia en ningún plantel se
+    ELIMINAN de `save.jugadores`. No se toca el comportamiento del fútbol argentino (evita
+    romper otros tests). Documentado en el código.
+  · **Tests** `tests/exteriorWorld.test.ts` (5, en verde): 10 temporadas seed fija → ningún
+    plantel exterior <16; regenerados con `esStatGenerado` y edad 19-24; 1 campeón por liga y
+    temporada (13/temp, club real de esa liga); los retirados del exterior se eliminan (ningún
+    original huérfano sobrevive; algunos SÍ se retiraron; ningún `-regen-` huérfano); guard de
+    aislamiento del mundo intacto.
+  · `npx tsc --noEmit` y `npm run build` en verde; `npm test` = **198 pass / 5 fail** (los
+    mismos 5 preexistentes de main en financeEngine/seasonEngine, verificado con `git stash -u`;
+    +5 nuevos sobre los 193 de la Sesión 5). Preview: pantalla Otras Ligas → Exterior navegada
+    (regiones 132/50/46 = 228, Brasileirão 12, plantel de Flamengo con 18 jugadores y
+    nacionalidades reales URU/BRA/ARG); temporada simulada y cerrada → 13 campeones exterior
+    registrados y "Noticias del mundo" en la bandeja con los 5 campeones de ligas top. Sin
+    errores de consola. **GDD.md §9.5** actualizado con el alcance del mundo exterior (README es
+    el template default de Vite, sin scope de juego que tocar).
 
 Marcar cada casilla al terminar la sesión y anotar debajo cualquier desvío.
 

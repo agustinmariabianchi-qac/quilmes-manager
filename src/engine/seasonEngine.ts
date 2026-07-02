@@ -18,9 +18,10 @@ import {
   type ResultadoFinalZonas,
 } from './tournamentEngine';
 import { progresarJugador } from './progressionEngine';
-import { generarCantera, esPromesa, nombreProcedural } from './youthEngine';
+import { generarCantera, esPromesa, nombreProcedural, nombreProceduralRegion } from './youthEngine';
 import { cargarCalibracion } from '../data/loader';
 import { esEquipoExterior } from '../domain/categorias';
+import { LIGAS_TOP, nombreLiga } from '../domain/ligas';
 import { generarAtributos, calcularMedia } from '../data/proceduralGen';
 import { valorDesdeMedia } from './progressionEngine';
 
@@ -593,6 +594,240 @@ function generarPlantelBNacional(
   return jugadores;
 }
 
+// ── Mundo exterior: campeones y regeneración de planteles (Sesión 6) ─────────
+
+/** Media "titular" (top-11) de un plantel, para ponderar campeones del exterior. */
+function mediaTitular(equipo: Equipo, jugadores: Record<string, Jugador>): number {
+  const medias = equipo.jugadores
+    .map((id) => jugadores[id])
+    .filter((j): j is Jugador => Boolean(j))
+    .map((j) => calcularMedia(j.posicion, j.atributos))
+    .sort((a, b) => b - a);
+  if (medias.length === 0) return 0;
+  const top = medias.slice(0, 11);
+  return top.reduce((s, m) => s + m, 0) / top.length;
+}
+
+/**
+ * Temperatura del softmax que pondera al campeón por media de plantel. Las medias
+ * "titular" del exterior están comprimidas (~74-84), así que un exponente sobre la
+ * media cruda casi no favorece a los grandes (Everton campeón de Premier). Con un
+ * softmax `exp((media - maxMedia)/TAU)` y TAU bajo el título va casi siempre a un
+ * club top, dejando lugar a alguna sorpresa. Las medias titular del exterior están
+ * MUY comprimidas (Premier real: 77.5-83.8 en 20 clubes), por eso TAU=1.5: así los
+ * top-3 se llevan ~60% de los títulos y una sorpresa tipo Everton cae a <1%.
+ */
+const TAU_CAMPEON = 1.5;
+
+/**
+ * Corona un campeón por cada liga del exterior (color, sin partidos): elige con
+ * probabilidad ponderada por la media de plantel (rng con seed del save).
+ *
+ * IMPORTANTE: no hay `Competicion` asociada. El `competicionId` resultante es
+ * "exterior-<liga>", que NUNCA coincide con un `competicion.id` real. Por eso
+ * las pantallas de historia leen solo `competicionNombre`/`equipoId` guardados
+ * y jamás resuelven `save.competiciones[competicionId]` (verificado en Sesión 6:
+ * CampeonesHistoricos.tsx usa el nombre guardado y busca el equipo en
+ * save.equipos, donde los clubes del exterior SÍ existen).
+ */
+export function coronarCampeonesExterior(
+  equipos: Record<string, Equipo>,
+  jugadores: Record<string, Jugador>,
+  temporada: number,
+  rng: Rng,
+): CampeonHistorico[] {
+  const porLiga = new Map<string, Equipo[]>();
+  for (const eq of Object.values(equipos)) {
+    if (!esEquipoExterior(eq.categoriaActual) || !eq.liga) continue;
+    const arr = porLiga.get(eq.liga) ?? [];
+    arr.push(eq);
+    porLiga.set(eq.liga, arr);
+  }
+
+  const campeones: CampeonHistorico[] = [];
+  // Orden estable de ligas y de clubes → el rng es reproducible con la seed.
+  for (const liga of [...porLiga.keys()].sort()) {
+    const clubes = [...porLiga.get(liga)!].sort((a, b) => a.id.localeCompare(b.id));
+    const medias = clubes.map((c) => mediaTitular(c, jugadores));
+    const maxMedia = Math.max(...medias);
+    const pesos = medias.map((m) => Math.exp((m - maxMedia) / TAU_CAMPEON));
+    const total = pesos.reduce((a, b) => a + b, 0);
+    if (total <= 0) continue;
+
+    let r = rng.next() * total;
+    let ganador = clubes[0];
+    for (let i = 0; i < clubes.length; i++) {
+      r -= pesos[i];
+      if (r <= 0) {
+        ganador = clubes[i];
+        break;
+      }
+    }
+
+    campeones.push({
+      temporada,
+      competicionId: `exterior-${liga}`,
+      competicionNombre: nombreLiga(liga),
+      equipoId: ganador.id,
+      tipo: 'exterior',
+    });
+  }
+  return campeones;
+}
+
+/**
+ * Construye el mensaje "Noticias del mundo" con los campeones de las ligas top
+ * (tier 1) de una temporada, o null si no hay. Función pura: el caller decide
+ * dónde appendearlo (en el rollover, la bandeja se resetea después de coronar).
+ */
+export function construirMensajeNoticiasMundo(
+  save: SaveGame,
+  temporada: number,
+): MensajeInbox | null {
+  const campeones = (save.campeonesHistoricos ?? []).filter(
+    (c) =>
+      c.tipo === 'exterior' &&
+      c.temporada === temporada &&
+      LIGAS_TOP.includes(c.competicionId.replace('exterior-', '')),
+  );
+  if (campeones.length === 0) return null;
+
+  const lineas = campeones.map((c) => {
+    const eq = save.equipos[c.equipoId];
+    const nombreEq = eq?.nombreCorto ?? eq?.nombre ?? c.equipoId;
+    return `🏆 ${c.competicionNombre}: ${nombreEq}`;
+  });
+
+  return {
+    id: `noticias-mundo-${temporada}`,
+    temporada,
+    jornada: 0,
+    remitente: 'Noticias del mundo',
+    titulo: `Se coronaron los campeones del mundo (${temporada})`,
+    cuerpo:
+      `Mientras Quilmes hacía lo suyo, el fútbol siguió girando por el planeta. ` +
+      `Campeones de la temporada ${temporada}:\n\n${lineas.join('\n')}`,
+    leido: false,
+    resuelto: true,
+    opciones: [],
+  };
+}
+
+/** Tamaño estable al que se rellenan los planteles del exterior tras los retiros. */
+const OBJETIVO_PLANTEL_EXTERIOR = 16;
+
+/** Plantilla mínima por posición para que el relleno mantenga planteles jugables. */
+const TEMPLATE_POSICIONES: Record<Posicion, number> = { ARQ: 2, DEF: 5, MED: 6, DEL: 3 };
+
+/** Nacionalidad más frecuente del plantel (para que los reemplazos no sean todos ARG). */
+function nacionalidadModal(equipo: Equipo, jugadores: Record<string, Jugador>): string {
+  const conteo = new Map<string, number>();
+  for (const id of equipo.jugadores) {
+    const j = jugadores[id];
+    if (!j) continue;
+    conteo.set(j.nacionalidad, (conteo.get(j.nacionalidad) ?? 0) + 1);
+  }
+  let best = '';
+  let max = 0;
+  for (const [nac, n] of conteo) {
+    if (n > max) {
+      max = n;
+      best = nac;
+    }
+  }
+  return best;
+}
+
+/**
+ * Regenera los planteles del exterior tras los retiros de >35 (riesgo R4): todo
+ * equipo del exterior con menos de 16 jugadores recibe reemplazos procedurales
+ * hasta 16. Nombres según la región/liga del club, edad 19-24, media = media
+ * actual del plantel −2 ±3, potencial alto, `esStatGenerado: true`. Así los
+ * planteles del exterior quedan estables en tamaño para siempre.
+ *
+ * Muta `equipos` y `jugadores` en el lugar (copias ya clonadas por el caller).
+ */
+function regenerarPlantelesExterior(
+  equipos: Record<string, Equipo>,
+  jugadores: Record<string, Jugador>,
+  temporada: number,
+  rng: Rng,
+): void {
+  const perfil = cargarCalibracion('primera');
+
+  for (const eqId of Object.keys(equipos)) {
+    const eq = equipos[eqId];
+    if (!esEquipoExterior(eq.categoriaActual)) continue;
+
+    const faltan = OBJETIVO_PLANTEL_EXTERIOR - eq.jugadores.length;
+    if (faltan <= 0) continue;
+
+    const mediasActuales = eq.jugadores
+      .map((id) => jugadores[id])
+      .filter((j): j is Jugador => Boolean(j))
+      .map((j) => calcularMedia(j.posicion, j.atributos));
+    const mediaBase =
+      mediasActuales.length > 0
+        ? mediasActuales.reduce((a, b) => a + b, 0) / mediasActuales.length
+        : 65;
+
+    const nac = nacionalidadModal(eq, jugadores) || 'ARG';
+
+    const conteoPos: Record<Posicion, number> = { ARQ: 0, DEF: 0, MED: 0, DEL: 0 };
+    for (const id of eq.jugadores) {
+      const j = jugadores[id];
+      if (j) conteoPos[j.posicion]++;
+    }
+    let dorsal = Math.max(0, ...eq.jugadores.map((id) => jugadores[id]?.dorsal ?? 0));
+    const nuevosIds: string[] = [];
+
+    for (let i = 0; i < faltan; i++) {
+      // Posición con mayor déficit respecto de la plantilla mínima.
+      let pos: Posicion = 'MED';
+      let peorDeficit = -Infinity;
+      for (const p of Object.keys(TEMPLATE_POSICIONES) as Posicion[]) {
+        const deficit = TEMPLATE_POSICIONES[p] - conteoPos[p];
+        if (deficit > peorDeficit) {
+          peorDeficit = deficit;
+          pos = p;
+        }
+      }
+      conteoPos[pos]++;
+
+      const objetivo = Math.max(45, Math.min(90, Math.round(mediaBase - 2 + (rng.next() * 6 - 3))));
+      const atributos = generarAtributos({ posicion: pos, perfil, rng, ratingObjetivo: objetivo });
+      const media = calcularMedia(pos, atributos);
+      const potencial = Math.min(94, Math.round(media + 8 + rng.next() * 8));
+      const edad = 19 + Math.floor(rng.next() * 6); // 19-24
+      const id = `${eqId}-regen-${temporada}-${i}`;
+
+      jugadores[id] = {
+        id,
+        nombre: nombreProceduralRegion(rng, eq.region, eq.liga),
+        posicion: pos,
+        edad,
+        dorsal: ++dorsal,
+        nacionalidad: nac,
+        atributos,
+        moral: 70,
+        condicionFisica: 100,
+        lesionado: { activa: false, semanasRestantes: 0 },
+        contrato: {
+          salarioSemanal: Math.max(200, Math.round(media * 7)),
+          expiraTemporada: temporada + rng.int(1, 3),
+        },
+        valorMercado: valorDesdeMedia(media),
+        statsTemporada: { partidos: 0, goles: 0, asistencias: 0, amarillas: 0, rojas: 0 },
+        esStatGenerado: true,
+        potencial,
+      };
+      nuevosIds.push(id);
+    }
+
+    equipos[eqId] = { ...eq, jugadores: [...eq.jugadores, ...nuevosIds] };
+  }
+}
+
 /**
  * Avanza la temporada: incrementa el año, envejece jugadores, vence contratos,
  * regenera el fixture de cada competición y resetea el estado transitorio.
@@ -601,6 +836,23 @@ function generarPlantelBNacional(
  */
 export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
   const nuevaTemporada = save.temporadaActual + 1;
+
+  // ── 0. Campeones del exterior de la temporada que cierra (color, sin partidos)
+  // Se calcula con los planteles vigentes (antes de envejecer/retirar) y se
+  // acumula en campeonesHistoricos con competicionId "exterior-<liga>".
+  const campeonesExterior = coronarCampeonesExterior(
+    save.equipos, save.jugadores, save.temporadaActual, rng,
+  );
+
+  // Ids de jugadores que hoy pertenecen a un club del exterior: se usan al final
+  // para ELIMINAR del save a los que se retiren (evita que save.jugadores crezca
+  // sin límite temporada a temporada). Solo se tocan los del exterior — ver nota
+  // en la limpieza de abajo.
+  const idsExteriorAntes = new Set<string>();
+  for (const eq of Object.values(save.equipos)) {
+    if (!esEquipoExterior(eq.categoriaActual)) continue;
+    for (const jId of eq.jugadores) idsExteriorAntes.add(jId);
+  }
 
   // ── 1. Progresar (por edad + desempeño), envejecer y resetear jugadores ────
   // La progresión usa la edad y las stats vigentes de la temporada que cierra,
@@ -645,6 +897,27 @@ export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
       }
     }
     nuevosEquipos[eqId] = { ...equipo, jugadores: jugadoresParaSiguienteTemporada };
+  }
+
+  // ── 2b. Regenerar planteles del exterior hasta 16 (riesgo R4) ──────────────
+  // Tras retirar a los >35, los clubes del exterior que quedaron cortos reciben
+  // reemplazos procedurales regionales. Así su tamaño queda estable para siempre.
+  regenerarPlantelesExterior(nuevosEquipos, nuevosJugadores, nuevaTemporada, rng);
+
+  // ── 2c. Eliminar del save a los retirados del EXTERIOR ─────────────────────
+  // El juego NO limpia a los jugadores retirados en general: cuando un >35 sale
+  // de su plantel, su objeto Jugador queda en save.jugadores para siempre (solo
+  // se depuran los juveniles de cantera no promovidos). Para el exterior eso es
+  // insostenible: 228 clubes que renuevan cada temporada harían crecer el save
+  // sin techo. Por eso limpiamos SOLO los del exterior (los que estaban en un
+  // club del exterior y ya no están en NINGÚN plantel), sin tocar el
+  // comportamiento existente del fútbol argentino (evita romper otros tests).
+  const referenciados = new Set<string>();
+  for (const eq of Object.values(nuevosEquipos)) {
+    for (const jId of eq.jugadores) referenciados.add(jId);
+  }
+  for (const jId of idsExteriorAntes) {
+    if (!referenciados.has(jId)) delete nuevosJugadores[jId];
   }
 
   // ── 3. Regenerar fixture por competición ──────────────────────────────────
@@ -803,6 +1076,7 @@ export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
     competiciones: nuevasCompeticiones,
     partidos: nuevosPartidos,
     cantera: nuevaCantera,
+    campeonesHistoricos: [...(save.campeonesHistoricos ?? []), ...campeonesExterior],
   };
 }
 

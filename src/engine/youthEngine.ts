@@ -12,6 +12,7 @@ import { generarAtributos, calcularMedia, type PerfilCategoria } from '../data/p
 import { valorDesdeMedia } from './progressionEngine';
 import nombres from '../../data/names/nombres.json';
 import apellidos from '../../data/names/apellidos.json';
+import regionales from '../../data/names/regionales.json';
 
 /** Distribución de posiciones de una camada juvenil (ARQ es raro). */
 const POSICIONES: { pos: Posicion; peso: number }[] = [
@@ -37,6 +38,32 @@ function elegirPosicion(rng: Rng): Posicion {
 export function nombreProcedural(rng: Rng): string {
   const n = (nombres as string[])[Math.floor(rng.next() * (nombres as string[]).length)];
   const a = (apellidos as string[])[Math.floor(rng.next() * (apellidos as string[]).length)];
+  return `${n} ${a}`;
+}
+
+type PoolRegional = { nombres: string[]; apellidos: string[] };
+const POOLS_REGIONALES = regionales as Record<string, PoolRegional>;
+
+/**
+ * Nombre procedural sesgado a la región/liga del club del exterior (PLAN-EXTERIOR
+ * §Sesión 6 / R4): Brasil usa nombres portugueses, Europa y Asia sus propios
+ * pools; el resto (Sudamérica de habla hispana) cae al pool argentino por defecto.
+ */
+export function nombreProceduralRegion(
+  rng: Rng,
+  region: string | undefined,
+  liga: string | undefined,
+): string {
+  let clave: string | null = null;
+  if (liga === 'libertadores-brasil') clave = 'bra';
+  else if (region === 'europa') clave = 'europa';
+  else if (region === 'asia') clave = 'asia';
+
+  const pool = clave ? POOLS_REGIONALES[clave] : null;
+  if (!pool) return nombreProcedural(rng);
+
+  const n = pool.nombres[Math.floor(rng.next() * pool.nombres.length)];
+  const a = pool.apellidos[Math.floor(rng.next() * pool.apellidos.length)];
   return `${n} ${a}`;
 }
 

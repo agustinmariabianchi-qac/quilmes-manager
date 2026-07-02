@@ -45,6 +45,7 @@ import { procesarFatiga, procesarLesiones, recuperarJugadores } from '../engine/
 import {
   resolverCierreTemporada,
   avanzarTemporada,
+  construirMensajeNoticiasMundo,
 } from '../engine/seasonEngine';
 import {
   evaluarEventos,
@@ -1464,9 +1465,16 @@ export const useGameStore = create<GameState>((set, get) => ({
         opciones: [],
       };
 
+      // Noticias del mundo: campeones de las ligas top del exterior de la
+      // temporada que cerró (avanzarTemporada ya los registró en
+      // campeonesHistoricos; la bandeja recién se resetea, así que se agrega acá).
+      const msgMundo = construirMensajeNoticiasMundo(saveAvanzado, temporadaVieja);
+
       const nuevoSaveConMensajes: SaveGame = {
         ...nuevoSave,
-        bandejaEntrada: [msgFinTemporada, msgInicioTemporada],
+        bandejaEntrada: msgMundo
+          ? [msgFinTemporada, msgInicioTemporada, msgMundo]
+          : [msgFinTemporada, msgInicioTemporada],
       };
 
       // Ventana de inicio: los clubes del exterior ofertan por las figuras de

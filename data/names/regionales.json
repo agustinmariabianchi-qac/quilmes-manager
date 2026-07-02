@@ -1,0 +1,14 @@
+{
+  "bra": {
+    "nombres": ["Gabriel", "Lucas", "Matheus", "João", "Pedro", "Rafael", "Bruno", "Felipe", "Gustavo", "Rodrigo", "Thiago", "Vinícius", "Carlos", "Éverton", "Douglas", "Wesley", "Igor", "Caio", "Leandro", "Marcelo"],
+    "apellidos": ["Silva", "Santos", "Oliveira", "Souza", "Pereira", "Costa", "Almeida", "Ferreira", "Rodrigues", "Alves", "Ribeiro", "Carvalho", "Gomes", "Martins", "Araújo", "Barbosa", "Rocha", "Cardoso", "Nascimento", "Moreira", "Correia", "Teixeira", "Vieira", "Mendes", "Freitas", "Lima"]
+  },
+  "europa": {
+    "nombres": ["Luca", "Marco", "Thomas", "Leon", "Julien", "Sergio", "Pablo", "Andrea", "Matteo", "Kevin", "Noah", "Enzo", "Diego", "Rúben", "Pedro", "Mateusz", "Stefan", "Youssef", "Adam", "Nikola"],
+    "apellidos": ["Müller", "Rossi", "Dubois", "Fernández", "Silva", "Kovač", "Nowak", "Janssen", "Bianchi", "Moreau", "Schmidt", "Ferrari", "Costa", "Andersen", "Novák", "Popescu", "Nielsen", "Ivanov", "Lemaire", "Weber", "Conti", "Marín", "Sørensen", "Horváth", "Duarte", "Wagner"]
+  },
+  "asia": {
+    "nombres": ["Min-jun", "Ji-ho", "Seo-jun", "Hao", "Wei", "Yuki", "Haruto", "Tariq", "Faisal", "Abdullah", "Sun", "Feng", "Do-yun", "Jun-seo", "Ren", "Sota", "Omar", "Khalid", "Jae-won", "Cheng"],
+    "apellidos": ["Kim", "Lee", "Park", "Choi", "Wang", "Li", "Zhang", "Chen", "Tanaka", "Suzuki", "Sato", "Al-Dossari", "Al-Shehri", "Al-Qahtani", "Jung", "Kang", "Liu", "Yang", "Watanabe", "Nakamura", "Al-Otaibi", "Han", "Yoon", "Zhao", "Ito", "Hwang"]
+  }
+}

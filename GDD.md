@@ -416,6 +416,24 @@ El `eventEngine`:
 - Clasificación a Libertadores/Sudamericana (nueva competición internacional).
 - Audios filtrados, ofertas por tu crack, lluvia que suspende la fecha, etc.
 
+### 9.5 Mundo exterior (implementado — ver `PLAN-EXTERIOR.md`)
+
+Además del fútbol argentino jugable, el juego carga **228 clubes de 13 ligas
+internacionales** (7 de Europa, 3 de Sudamérica —incluido un Brasileirão curado a
+mano— y 3 de Asia) SOLO para consulta y mercado: no pertenecen a ninguna
+`Competición`, no juegan partidos ni ascienden/descienden (su `categoriaActual`
+es `exterior-<liga>`, que nunca matchea un `competicion.id`). Alcance:
+
+- **Consulta:** pantalla *Otras Ligas → Exterior*, con drill-down región → liga
+  → tabla de clubes (media, figura, valor) → plantel consultable.
+- **Mercado:** se puede comprar del exterior (con fricción: el jugador debe
+  aceptar venir) y los clubes de afuera ofertan por las figuras de Quilmes —la
+  vía realista de ingresos grandes.
+- **El mundo vive:** al cerrar cada temporada se corona un campeón por liga
+  (ponderado por media de plantel; los top de las ligas top llegan como *Noticias
+  del mundo* a la bandeja) y los planteles que pierden veteranos se regeneran con
+  juveniles regionales, de modo que las ligas nunca se vacían con los años.
+
 ---
 
 ## 10. UI / Pantallas (estética retro)

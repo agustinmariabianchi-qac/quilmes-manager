@@ -51,6 +51,32 @@ export function listarMercadoExterior(
   return resultado.sort((a, b) => a.jugador.valorMercado - b.jugador.valorMercado);
 }
 
+/**
+ * Clubes de una liga del exterior ordenados por media de plantel (top-11), con
+ * su figura y el valor total del plantel. Para la pantalla Otras Ligas → Exterior
+ * (mismo patrón que listarEquiposPrimera de transferEngine).
+ */
+export function listarEquiposExterior(
+  save: SaveGame,
+  liga: string,
+  mediaDe: (j: Jugador) => number,
+): { equipoId: string; media: number; figura: Jugador | null; valorTotal: number }[] {
+  const filas: { equipoId: string; media: number; figura: Jugador | null; valorTotal: number }[] = [];
+  for (const [equipoId, equipo] of Object.entries(save.equipos)) {
+    if (!esEquipoExterior(equipo.categoriaActual) || equipo.liga !== liga) continue;
+    const plantel = equipo.jugadores
+      .map((id) => save.jugadores[id])
+      .filter((j): j is Jugador => Boolean(j));
+    if (plantel.length === 0) continue;
+    const ordenados = [...plantel].sort((a, b) => mediaDe(b) - mediaDe(a));
+    const top = ordenados.slice(0, 11);
+    const media = top.reduce((s, j) => s + mediaDe(j), 0) / top.length;
+    const valorTotal = plantel.reduce((s, j) => s + j.valorMercado, 0);
+    filas.push({ equipoId, media: Math.round(media), figura: ordenados[0] ?? null, valorTotal });
+  }
+  return filas.sort((a, b) => b.media - a.media);
+}
+
 /** Techo de media que Quilmes puede "atraer" cómodamente, según categoría y reputación. */
 function techoMedia(quilmes: Equipo): number {
   if (esEquipoPrimera(quilmes.categoriaActual)) return 55 + quilmes.reputacion * 0.4;
