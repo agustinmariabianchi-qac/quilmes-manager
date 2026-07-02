@@ -10,19 +10,44 @@ import {
   type OfertaIA,
 } from '../../engine/transferEngine';
 import { estaEnVentana, etiquetaVentana } from '../../engine/aiTransferEngine';
+import {
+  listarMercadoExterior,
+  probabilidadAceptacion,
+  disposicionCualitativa,
+} from '../../engine/exteriorEngine';
 import { crearRng } from '../../engine/rng';
 import { calcularMedia } from '../../data/proceduralGen';
 import type { Jugador, Posicion } from '../../domain/types';
 
-type Seccion = 'vender' | 'comprar' | 'ofertas';
+type Seccion = 'vender' | 'comprar' | 'ofertas' | 'exterior';
 type FiltroPos = 'TODOS' | Posicion;
 type FuenteCompra = 'nacional' | 'primera';
 
 const FILTROS: FiltroPos[] = ['TODOS', 'ARQ', 'DEF', 'MED', 'DEL'];
 
+/** Código de 3 letras por liga del exterior, a falta de país por club (bandera simplificada). */
+const CODIGO_LIGA: Record<string, string> = {
+  'premier-league': 'ENG',
+  laliga: 'ESP',
+  'serie-a': 'ITA',
+  bundesliga: 'GER',
+  'ligue-1': 'FRA',
+  'liga-portugal': 'POR',
+  eredivisie: 'NED',
+  'saudi-league': 'KSA',
+  'k-league': 'KOR',
+  csl: 'CHN',
+  libertadores: 'CONM',
+  sudamericana: 'CONM',
+  'libertadores-brasil': 'BRA',
+};
+
+const REGIONES = ['sudamerica', 'europa', 'asia'] as const;
+
 export default function Transfers() {
   const save = useGameStore((s) => s.save);
   const realizarTransferencia = useGameStore((s) => s.realizarTransferencia);
+  const intentarFichajeExterior = useGameStore((s) => s.intentarFichajeExterior);
   const irA = useUiStore((s) => s.irA);
 
   const [seccion, setSeccion] = useState<Seccion>('vender');
@@ -30,6 +55,8 @@ export default function Transfers() {
   const [ofertasConsultadas, setOfertasConsultadas] = useState(false);
   const [filtroPos, setFiltroPos] = useState<FiltroPos>('TODOS');
   const [fuenteCompra, setFuenteCompra] = useState<FuenteCompra>('nacional');
+  const [filtroRegion, setFiltroRegion] = useState<string>('TODOS');
+  const [filtroLiga, setFiltroLiga] = useState<string>('TODOS');
   const [mensaje, setMensaje] = useState('');
 
   if (!save) return null;
@@ -88,6 +115,11 @@ export default function Transfers() {
     );
   };
 
+  const handleFicharExterior = (jugadorId: string) => {
+    const resultado = intentarFichajeExterior(jugadorId);
+    setMensaje(resultado.motivo);
+  };
+
   const listaCompra =
     fuenteCompra === 'primera'
       ? listarMercadoPrimera(save)
@@ -96,6 +128,21 @@ export default function Transfers() {
     filtroPos === 'TODOS'
       ? listaCompra
       : listaCompra.filter((d) => d.jugador.posicion === filtroPos);
+
+  const ligasDisponibles = Array.from(
+    new Set(
+      Object.values(save.equipos)
+        .filter((e) => (filtroRegion === 'TODOS' ? Boolean(e.liga) : e.region === filtroRegion))
+        .map((e) => e.liga)
+        .filter((l): l is string => Boolean(l)),
+    ),
+  ).sort();
+
+  const listaExterior = listarMercadoExterior(save, {
+    region: filtroRegion === 'TODOS' ? undefined : filtroRegion,
+    liga: filtroLiga === 'TODOS' ? undefined : filtroLiga,
+    posicion: filtroPos === 'TODOS' ? undefined : filtroPos,
+  });
 
   const nombreEquipo = (id: string) =>
     save.equipos[id]?.nombreCorto ?? save.equipos[id]?.nombre ?? id;
@@ -145,6 +192,14 @@ export default function Transfers() {
           title={!ventanaAbierta ? 'El mercado está cerrado' : undefined}
         >
           OFERTAS RECIBIDAS{ofertas.length > 0 ? ` (${ofertas.length})` : ''}
+        </button>
+        <button
+          className={seccion === 'exterior' ? 'tab-activo' : ''}
+          onClick={() => setSeccion('exterior')}
+          disabled={!ventanaAbierta}
+          title={!ventanaAbierta ? 'El mercado está cerrado' : undefined}
+        >
+          EXTERIOR
         </button>
       </div>
 
@@ -363,6 +418,121 @@ export default function Transfers() {
               </tbody>
             </table>
           )}
+        </>
+      )}
+
+      {/* ── EXTERIOR ───────────────────────────────────────────────────────── */}
+      {seccion === 'exterior' && (
+        <>
+          <div className="mercado-nota-primera">
+            Fichar del exterior no depende solo de la plata: el jugador tiene que
+            querer venir. La disposición mejora con tu reputación y categoría.
+          </div>
+          <div className="mercado-filtros">
+            <span className="filtro-label">REGIÓN:</span>
+            <button
+              className={filtroRegion === 'TODOS' ? 'tab-activo' : ''}
+              onClick={() => {
+                setFiltroRegion('TODOS');
+                setFiltroLiga('TODOS');
+              }}
+            >
+              TODAS
+            </button>
+            {REGIONES.map((r) => (
+              <button
+                key={r}
+                className={filtroRegion === r ? 'tab-activo' : ''}
+                onClick={() => {
+                  setFiltroRegion(r);
+                  setFiltroLiga('TODOS');
+                }}
+              >
+                {r.toUpperCase()}
+              </button>
+            ))}
+          </div>
+          <div className="mercado-filtros">
+            <span className="filtro-label">LIGA:</span>
+            <select value={filtroLiga} onChange={(e) => setFiltroLiga(e.target.value)}>
+              <option value="TODOS">TODAS</option>
+              {ligasDisponibles.map((liga) => (
+                <option key={liga} value={liga}>
+                  {liga}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="mercado-filtros">
+            <span className="filtro-label">POSICIÓN:</span>
+            {FILTROS.map((pos) => (
+              <button
+                key={pos}
+                className={filtroPos === pos ? 'tab-activo' : ''}
+                onClick={() => setFiltroPos(pos)}
+              >
+                {pos}
+              </button>
+            ))}
+            <span style={{ marginLeft: 'auto', opacity: 0.6, fontSize: 11 }}>
+              {listaExterior.length} disponibles
+            </span>
+          </div>
+          <div style={{ overflowY: 'auto', maxHeight: 'calc(100vh - 300px)' }}>
+            <table className="tabla-plantel">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Pos</th>
+                  <th className="num">Edad</th>
+                  <th className="num">Media</th>
+                  <th className="num">Valor</th>
+                  <th>Club</th>
+                  <th>Disposición</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {listaExterior.slice(0, 40).map(({ jugador: j, equipoActualId }) => {
+                  const equipo = save.equipos[equipoActualId];
+                  const codigo = equipo?.liga ? CODIGO_LIGA[equipo.liga] ?? '???' : '???';
+                  const prob = probabilidadAceptacion(j, club, save);
+                  const disposicion = disposicionCualitativa(prob);
+                  return (
+                    <tr key={j.id}>
+                      <td className="nombre">{j.nombre}</td>
+                      <td className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</td>
+                      <td className="num">{j.edad}</td>
+                      <td className="num media">{calcularMedia(j.posicion, j.atributos)}</td>
+                      <td className="num" style={{ color: '#80e080' }}>
+                        ${j.valorMercado.toLocaleString('es-AR')}
+                      </td>
+                      <td style={{ fontSize: 11, opacity: 0.75 }}>
+                        [{codigo}] {nombreEquipo(equipoActualId)}
+                      </td>
+                      <td style={{ fontSize: 11 }}>{disposicion}</td>
+                      <td>
+                        <button
+                          className="btn-ver"
+                          disabled={club.presupuesto < j.valorMercado}
+                          onClick={() => handleFicharExterior(j.id)}
+                        >
+                          INTENTAR
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+                {listaExterior.length === 0 && (
+                  <tr>
+                    <td colSpan={8} style={{ textAlign: 'center', padding: 12, opacity: 0.5 }}>
+                      Sin jugadores disponibles con este filtro.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         </>
       )}
     </div>

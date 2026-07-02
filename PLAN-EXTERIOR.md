@@ -168,7 +168,37 @@ Reglas fijas para TODAS las sesiones:
   `npm run build` en verde; `npm test` = 178 pass / 5 fail (los mismos 5 preexistentes de
   main). Preview: home, Mercado VENDER/COMPRAR idénticos (solo tabs NACIONAL/PRIMERA, sin
   jugadores del exterior a la vista) y consola sin errores.
-- [ ] Sesión 4 — Mercado exterior: comprar
+- [x] Sesión 4 — Mercado exterior: comprar. Nuevo `src/engine/exteriorEngine.ts`:
+  `listarMercadoExterior` (filtros región/liga/posición, orden ascendente por valor),
+  `probabilidadAceptacion` (techo de media según categoría+reputación de Quilmes —
+  Primera `55 + rep×0.4`, Nacional `35 + rep×0.25` — menos brecha media-techo ×0.035,
+  bonus por edad 30+/33+, gate duro T1 exige Primera + reputación ≥85 como proxy de
+  "campeón de Primera" ya que la reputación solo llega a ese piso ganando títulos,
+  T2 penalizado ×0.4 fuera de Primera) y `intentarFichajeExterior` (valida ventana +
+  presupuesto, tira la probabilidad con el rng del caller, aplica
+  `procesarTransferencia` si acepta y agrega mensaje de bandeja "¡Refuerzo desde el
+  exterior!"; si rechaza, graba flag `rechazoFichaje:<jugadorId>:<temporada>:<inicio|
+  mitad>` que bloquea reintentos en la misma ventana). Acción nueva en gameStore
+  `intentarFichajeExterior(jugadorId)` con rng seedeado por seed+temporada+jornada+
+  jugadorId. UI: pestaña EXTERIOR en Transfers.tsx con filtros región/liga/posición,
+  columna club con código de 3 letras por liga (aproximación: no hay país por club
+  en el dato, así que el código es por liga, no por nacionalidad exacta) y columna
+  de disposición cualitativa (`disposicionCualitativa`: Ni te atiende / Difícil /
+  Escucha ofertas / Interesado) sin exponer el número crudo. Tests nuevos
+  `tests/exteriorMarket.test.ts` (9, todos en verde): filtro/orden de
+  `listarMercadoExterior`, gating Nacional rep50 vs jugador 85 (probabilidad 0),
+  gating Primera rep88 vs T3 84 (probabilidad > 0.3), consumo del intento por
+  ventana, transferencia efectiva mueve plata/jugador y agrega mensaje, bloqueo
+  fuera de ventana; `exteriorGuard.test.ts` (7) sigue en verde. `npx tsc --noEmit`
+  y `npm run build` en verde; `npm test` = **185 pass / 5 fail** (los mismos 5
+  preexistentes de main en financeEngine/seasonEngine, +14 tests nuevos sobre los
+  171 previos — ver Sesión 1/2). Preview: partida en jornada 0 (mercado abierto),
+  tab EXTERIOR muestra 3.814 jugadores con disposición; un intento de fichaje T4
+  barato (Nacional Potosí, media 60, $88.000) fue rechazado y el reintento quedó
+  bloqueado ("Ya rechazó tu oferta en esta ventana"); otro intento (Atlético Grau,
+  media 62, $121.000) fue aceptado: presupuesto bajó de $500.000 a $379.000, el
+  jugador desapareció del mercado exterior y apareció el mensaje de bandeja
+  correspondiente. Sin errores de consola.
 - [ ] Sesión 5 — Ofertas del exterior: vender (+ reemplazo de generarOfertasIA)
 - [ ] Sesión 6 — Pantalla Otras Ligas, campeones del exterior y regeneración
 

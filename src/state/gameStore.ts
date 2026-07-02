@@ -35,6 +35,7 @@ import {
 import { crearRng } from '../engine/rng';
 import { aplicarBalanceJornada, calcularSalarioRenovacion } from '../engine/financeEngine';
 import { procesarTransferencia as _procesarTransferencia } from '../engine/transferEngine';
+import { intentarFichajeExterior as _intentarFichajeExterior } from '../engine/exteriorEngine';
 import { avanzarSemana } from '../engine/trainingEngine';
 import { procesarFatiga, procesarLesiones, recuperarJugadores } from '../engine/injuryEngine';
 import {
@@ -762,6 +763,12 @@ interface GameState {
     monto: number,
   ) => void;
   /**
+   * Intenta fichar un jugador del exterior: valida ventana/presupuesto, tira la
+   * probabilidad de aceptación (PLAN-EXTERIOR §4) y aplica la transferencia si
+   * el jugador acepta. Devuelve el resultado para que la UI muestre el motivo.
+   */
+  intentarFichajeExterior: (jugadorId: string) => { exito: boolean; motivo: string };
+  /**
    * Cierra la temporada actual: resuelve ascensos/descensos y avanza al siguiente año.
    * Solo invocable cuando la temporada está terminada (jornadaActual >= jornadasTotales).
    */
@@ -1080,6 +1087,18 @@ export const useGameStore = create<GameState>((set, get) => ({
       autosave(newSave);
       return { save: newSave };
     }),
+
+  intentarFichajeExterior: (jugadorId) => {
+    const { save } = get();
+    if (!save) return { exito: false, motivo: 'Sin partida en curso.' };
+    const rng = crearRng(
+      `${save.seed}:fichajeExterior:${save.temporadaActual}:${save.jornadaActual}:${jugadorId}`,
+    );
+    const resultado = _intentarFichajeExterior(save, jugadorId, rng);
+    autosave(resultado.save);
+    set({ save: resultado.save });
+    return { exito: resultado.exito, motivo: resultado.motivo };
+  },
 
   cerrarTemporada: () =>
     set((state) => {
