@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name=quilmes-manager",
     "build:quilmes": "node scripts/build-quilmes.ts"
   },
   "dependencies": {
@@ -35,6 +36,7 @@
     "typescript-eslint": "^8.59.2",
     "vite": "^8.0.12",
     "vite-plugin-singlefile": "^2.3.3",
-    "vitest": "^4.1.8"
+    "vitest": "^4.1.8",
+    "wrangler": "^4.107.0"
   }
 }

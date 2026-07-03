@@ -6,6 +6,7 @@
 // vuelca al save al finalizar el partido y la jornada.
 
 import { create } from 'zustand';
+import { VERSION } from '../version';
 import type {
   Jugador,
   MensajeInbox,
@@ -130,7 +131,7 @@ function elegirAsistente(
 
 export function crearSaveVacio(seed: string): SaveGame {
   return {
-    version: '0.1.0',
+    version: VERSION,
     seed,
     fechaCreacion: new Date().toISOString(),
     temporadaActual: 2026,

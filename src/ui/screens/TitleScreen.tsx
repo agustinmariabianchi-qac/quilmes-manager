@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
 import { NUM_RANURAS, type ResumenRanura } from '../../state/persistence';
+import { VERSION, buildBugReportUrl } from '../../version';
 
 type Vista = 'menu' | 'nueva' | 'continuar' | 'importar' | 'exportar' | 'creditos';
 
@@ -24,12 +25,12 @@ export default function TitleScreen() {
   const listarRanurasFn = useGameStore((s) => s.listarRanuras);
   const importarPartida = useGameStore((s) => s.importarPartida);
   const exportarPartida = useGameStore((s) => s.exportarPartida);
+  const save = useGameStore((s) => s.save);
   const irA = useUiStore((s) => s.irA);
 
   const [vista, setVista] = useState<Vista>('menu');
   const [ranuras, setRanuras] = useState<(ResumenRanura | null)[]>([]);
   const [mensaje, setMensaje] = useState<string | null>(null);
-  const [avisoReporte, setAvisoReporte] = useState(false);
   const ranuraImportObjetivo = useRef<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -89,6 +90,11 @@ export default function TitleScreen() {
     reader.readAsText(file);
   };
 
+  const handleReportarBug = () => {
+    const url = buildBugReportUrl(save?.temporadaActual, save?.jornadaActual);
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
   const handleExportarEnRanura = (ranura: number, resumen: ResumenRanura | null) => {
     if (!resumen) return;
     cargarRanura(ranura);
@@ -101,17 +107,17 @@ export default function TitleScreen() {
       <div className="titulo-crt">
         <div className="titulo-logo">
           <span className="titulo-nombre">QUILMES<br />MANAGER</span>
-          <span className="titulo-beta">BETA v0.1</span>
+          <span className="titulo-beta">BETA v{VERSION}</span>
         </div>
 
-        {vista === 'menu' && !avisoReporte && (
+        {vista === 'menu' && (
           <nav className="titulo-menu">
             <button onClick={() => abrirVista('nueva')}>NUEVA PARTIDA</button>
             <button onClick={() => abrirVista('continuar')}>CONTINUAR</button>
             <button onClick={() => abrirVista('importar')}>IMPORTAR PARTIDA</button>
             <button onClick={() => abrirVista('exportar')}>EXPORTAR PARTIDA</button>
             <button onClick={() => abrirVista('creditos')}>CRÉDITOS</button>
-            <button onClick={() => setAvisoReporte(true)}>REPORTAR UN ERROR</button>
+            <button onClick={handleReportarBug}>REPORTAR UN ERROR</button>
           </nav>
         )}
 
@@ -245,22 +251,14 @@ export default function TitleScreen() {
           <div className="titulo-sub">
             <span className="titulo-sub-header">CRÉDITOS</span>
             <div className="titulo-creditos">
-              <p>QUILMES MANAGER — un manager de fútbol hecho por un hincha, para hinchas.</p>
-              <p>Diseño, código y datos: Agustín Bianchi.</p>
+              <p>QUILMES MANAGER v{VERSION} — un manager de fútbol hecho por un hincha, para hinchas.</p>
               <p>Hecho con Claude Code.</p>
+              <p>
+                BETA: tu partida se guarda solo en este navegador — no hay servidor ni
+                nube. Exportá tu partida seguido para no perderla.
+              </p>
             </div>
             <button className="titulo-volver" onClick={volverAlMenu}>‹ VOLVER</button>
-          </div>
-        )}
-
-        {avisoReporte && (
-          <div className="titulo-sub">
-            <span className="titulo-sub-header">REPORTAR UN ERROR</span>
-            <div className="titulo-creditos">
-              <p>Próximamente un link directo para reportar errores.</p>
-              <p>Por ahora, guardá los detalles y avisale al desarrollador.</p>
-            </div>
-            <button className="titulo-volver" onClick={() => setAvisoReporte(false)}>‹ VOLVER</button>
           </div>
         )}
       </div>

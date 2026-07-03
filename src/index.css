@@ -258,6 +258,13 @@ td.pts { font-weight: bold; color: var(--celeste); }
 }
 .btn-reiniciar:hover { background: rgba(140, 30, 30, 0.9); border-color: #e07070; color: #ffd0d0; }
 
+.btn-reportar-bug {
+  background: rgba(90, 70, 20, 0.6);
+  border-color: rgba(224, 196, 74, 0.6);
+  color: #e8c44a;
+}
+.btn-reportar-bug:hover { background: rgba(120, 95, 25, 0.8); border-color: #e8c44a; }
+
 .btn-scout {
   background: rgba(20, 60, 100, 0.6);
   border-color: rgba(107, 184, 232, 0.5);

@@ -17,7 +17,8 @@ export type Pantalla =
   | 'otras-ligas'
   | 'bandeja'
   | 'scout'
-  | 'campeones-historicos';
+  | 'campeones-historicos'
+  | 'creditos';
 
 interface UiState {
   pantalla: Pantalla;

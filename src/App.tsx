@@ -15,6 +15,7 @@ import OtrasLigas from './ui/screens/OtrasLigas';
 import Inbox from './ui/screens/Inbox';
 import RivalScout from './ui/screens/RivalScout';
 import CampeonesHistoricos from './ui/screens/CampeonesHistoricos';
+import Creditos from './ui/screens/Creditos';
 
 export default function App() {
   const save = useGameStore((s) => s.save);
@@ -37,6 +38,7 @@ export default function App() {
     bandeja: 'BANDEJA DE ENTRADA',
     scout: 'SCOUT DE RIVAL',
     'campeones-historicos': 'HISTORIA — CAMPEONES',
+    creditos: 'CRÉDITOS',
   };
 
   return (
@@ -59,6 +61,7 @@ export default function App() {
         {pantalla === 'bandeja' && <Inbox />}
         {pantalla === 'scout' && <RivalScout />}
         {pantalla === 'campeones-historicos' && <CampeonesHistoricos />}
+        {pantalla === 'creditos' && <Creditos />}
       </main>
     </div>
   );

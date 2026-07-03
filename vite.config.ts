@@ -10,6 +10,9 @@ const single = process.env.GAME === '1';
 export default defineConfig({
   base: './',
   plugins: [react(), ...(single ? [viteSingleFile()] : [])],
+  server: {
+    port: process.env.PORT ? Number(process.env.PORT) : 5173,
+  },
   test: {
     include: ['tests/**/*.test.ts'],
   },

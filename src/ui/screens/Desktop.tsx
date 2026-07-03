@@ -5,6 +5,7 @@ import { useUiStore } from '../../state/uiStore';
 import type { Partido } from '../../domain/types';
 import { calcularTabla } from '../../engine/tournamentEngine';
 import { crearRng } from '../../engine/rng';
+import { buildBugReportUrl } from '../../version';
 
 function buscarPartidoQuilmes(
   partidos: Record<string, Partido>,
@@ -189,6 +190,11 @@ export default function Desktop() {
     if (ok) handleNuevaPartida();
   };
 
+  const handleReportarBug = () => {
+    const url = buildBugReportUrl(save.temporadaActual, save.jornadaActual);
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <div className="desktop">
       <div className="desktop-header">
@@ -321,6 +327,8 @@ export default function Desktop() {
           {noLeidos > 0 && <span className="bandeja-badge">{noLeidos}</span>}
         </button>
         <button onClick={() => irA('campeones-historicos')}>HISTORIA</button>
+        <button onClick={() => irA('creditos')}>CRÉDITOS</button>
+        <button className="btn-reportar-bug" onClick={handleReportarBug}>⚑ REPORTAR BUG</button>
         <button className="btn-reiniciar" onClick={handleReiniciar}>↺ NUEVA PARTIDA</button>
         <button onClick={() => irA('titulo')}>‹ MENÚ</button>
       </div>
