@@ -3,6 +3,7 @@
 import { create } from 'zustand';
 
 export type Pantalla =
+  | 'titulo'
   | 'escritorio'
   | 'plantel'
   | 'tactica'
@@ -30,7 +31,7 @@ interface UiState {
 }
 
 export const useUiStore = create<UiState>((set) => ({
-  pantalla: 'escritorio',
+  pantalla: 'titulo',
   irA: (pantalla) => set({ pantalla }),
   partidoActualId: null,
   setPartidoActual: (id) => set({ partidoActualId: id }),

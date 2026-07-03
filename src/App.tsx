@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
 import { useGameStore } from './state/gameStore';
 import { useUiStore } from './state/uiStore';
+import TitleScreen from './ui/screens/TitleScreen';
 import Desktop from './ui/screens/Desktop';
 import Squad from './ui/screens/Squad';
 import Tactics from './ui/screens/Tactics';
@@ -18,14 +18,9 @@ import CampeonesHistoricos from './ui/screens/CampeonesHistoricos';
 
 export default function App() {
   const save = useGameStore((s) => s.save);
-  const nuevaPartida = useGameStore((s) => s.nuevaPartida);
   const pantalla = useUiStore((s) => s.pantalla);
 
-  useEffect(() => {
-    if (!save) nuevaPartida('quilmes-2026');
-  }, [save, nuevaPartida]);
-
-  if (!save) return <div className="pantalla"><div className="barra-titulo">QUILMES MANAGER</div><div className="contenido">Cargando…</div></div>;
+  if (pantalla === 'titulo' || !save) return <TitleScreen />;
 
   const tituloBarras: Record<string, string> = {
     escritorio: `QUILMES MANAGER v${save.version}`,

@@ -322,6 +322,7 @@ export default function Desktop() {
         </button>
         <button onClick={() => irA('campeones-historicos')}>HISTORIA</button>
         <button className="btn-reiniciar" onClick={handleReiniciar}>↺ NUEVA PARTIDA</button>
+        <button onClick={() => irA('titulo')}>‹ MENÚ</button>
       </div>
 
       <div className="desktop-actions">
