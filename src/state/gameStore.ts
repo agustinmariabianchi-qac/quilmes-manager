@@ -55,8 +55,20 @@ import {
 } from '../engine/eventEngine';
 import { generarMensajeResultado } from '../engine/mensajesEngine';
 import { procesarMercadoIA, VENTANA_MITAD, estaEnVentana, esAperturaDeVentana } from '../engine/aiTransferEngine';
-
-const LS_KEY = 'quilmes-save';
+import {
+  TACTICA_DEFAULT,
+  migrarSave,
+  migrarClaveLegacy,
+  guardarEnRanura,
+  cargarDeRanura,
+  borrarRanura as borrarRanuraStorage,
+  listarRanuras,
+  getRanuraActiva,
+  setRanuraActiva,
+  importarSaveDesdeJson,
+  exportarSaveComoArchivo,
+  type ResumenRanura,
+} from './persistence';
 
 /** Tramos del partido y ventanas de cambios (al final de cada uno menos el último). */
 const TRAMOS: { desde: number; hasta: number }[] = [
@@ -65,8 +77,6 @@ const TRAMOS: { desde: number; hasta: number }[] = [
   { desde: 61, hasta: 75 },
   { desde: 76, hasta: 90 },
 ];
-
-const TACTICA_DEFAULT: TacticaJugador = { formacion: '4-4-2', sistema: 'equilibrado' };
 
 /** Devuelve una copia de las flags sin las claves indicadas (las flags son un Record). */
 function sinFlags(
@@ -171,102 +181,29 @@ export function crearSaveInicial(seed: string): SaveGame {
   return { ...base, partidos, cantera };
 }
 
+/**
+ * Guarda el save en la ranura activa. Si falla (cuota llena / storage
+ * deshabilitado) publica el motivo en `errorGuardado` para que la UI avise;
+ * el setState va en microtask porque autosave corre dentro de callbacks de set().
+ */
 function autosave(save: SaveGame): void {
-  try {
-    localStorage.setItem(LS_KEY, JSON.stringify(save));
-  } catch {
-    // localStorage puede estar lleno o deshabilitado; no rompemos el juego
-  }
+  const resultado = guardarEnRanura(getRanuraActiva(), save);
+  const motivo = resultado.ok ? null : resultado.motivo;
+  queueMicrotask(() => {
+    if (useGameStore.getState().errorGuardado !== motivo) {
+      useGameStore.setState({ errorGuardado: motivo });
+    }
+  });
 }
 
 /**
- * Migra saves viejos a las reglas/estructuras actuales (la competición se hornea
- * dentro del save al crear la partida, así que un cambio en la data no llega a las
- * partidas ya empezadas; lo arreglamos al cargar). Muta el save recibido.
+ * Estado inicial de persistencia: si existe el save único del sistema viejo lo
+ * mueve a una ranura, y carga la partida de la ranura activa (si hay).
  */
-function migrarSave(save: SaveGame): SaveGame {
-  if (!save.tacticaJugador) save.tacticaJugador = { ...TACTICA_DEFAULT };
-  if (!save.cantera) save.cantera = {};
-  if (!save.campeonesHistoricos) save.campeonesHistoricos = [];
-  if (!save.historialPromedios) save.historialPromedios = {};
-
-  // Corregir contratos que vencen en la temporada actual o anterior
-  // (bug de datos: el converter usó 2025 como año base; la mayoría vencían en 2026).
-  for (const jId of Object.keys(save.jugadores)) {
-    const j = save.jugadores[jId];
-    if (j && j.contrato.expiraTemporada <= save.temporadaActual) {
-      save.jugadores[jId] = {
-        ...j,
-        contrato: { ...j.contrato, expiraTemporada: save.temporadaActual + 2 },
-      };
-    }
-  }
-
-  // Alerta de contratos a vencer si no se envió ya este año
-  const alertaId = `contratos-vencen-${save.temporadaActual}`;
-  const yaEnviada = save.bandejaEntrada.some((m) => m.id === alertaId);
-  if (!yaEnviada) {
-    const club = save.equipos[save.clubJugador];
-    if (club) {
-      const porVencer = club.jugadores.filter((id) => {
-        const j = save.jugadores[id];
-        return j && j.contrato.expiraTemporada <= save.temporadaActual + 1;
-      });
-      if (porVencer.length > 0) {
-        const nombres = porVencer
-          .map((id) => save.jugadores[id]?.nombre)
-          .filter(Boolean)
-          .join(', ');
-        save.bandejaEntrada = [
-          ...save.bandejaEntrada,
-          {
-            id: alertaId,
-            temporada: save.temporadaActual,
-            jornada: save.jornadaActual,
-            remitente: 'Secretaría Técnica',
-            titulo: `${porVencer.length} contrato${porVencer.length > 1 ? 's' : ''} vencen pronto`,
-            cuerpo: `Los siguientes jugadores tienen contratos que finalizan en ${save.temporadaActual} o ${save.temporadaActual + 1}: ${nombres}. Podés renovarlos desde la pantalla PLANTEL antes de que el plazo venza.`,
-            leido: false,
-            resuelto: true,
-            opciones: [],
-          },
-        ];
-      }
-    }
-  }
-  for (const comp of Object.values(save.competiciones)) {
-    if (!comp.zonaEquipos || comp.zonaEquipos.length < 2) continue;
-    // Descenso simétrico por zona: convertir la vieja regla de tabla combinada
-    // (sin porZona) en una competición de zonas a "2 últimos de cada zona".
-    for (const regla of comp.reglas.descensos) {
-      if ((regla.tipo === 'tabla-anual' || regla.tipo === 'directo') && !regla.porZona) {
-        regla.cantidad = 2;
-        regla.porZona = true;
-        regla.descripcion = 'Los 2 últimos de cada zona descienden a la Primera B / Federal A';
-      }
-    }
-    // Gran Final: convertir la vieja regla "directo × 2" de zonas a "final-zonas × 1".
-    for (const regla of comp.reglas.ascensos) {
-      if (regla.tipo === 'directo' && regla.cantidad === 2) {
-        (regla as { tipo: string }).tipo = 'final-zonas';
-        regla.cantidad = 1;
-        regla.descripcion = 'Los primeros de Zona A y Zona B juegan una Gran Final; el ganador asciende directo';
-      }
-    }
-  }
-  return save;
-}
-
-function cargarDesdeLocalStorage(): SaveGame | null {
-  try {
-    const raw = localStorage.getItem(LS_KEY);
-    if (!raw) return null;
-    const save = JSON.parse(raw) as SaveGame;
-    if (Object.keys(save.partidos).length === 0) return null;
-    return migrarSave(save);
-  } catch {
-    return null;
-  }
+function cargarSaveInicial(): { save: SaveGame | null; ranuraActiva: number } {
+  migrarClaveLegacy();
+  const ranuraActiva = getRanuraActiva();
+  return { save: cargarDeRanura(ranuraActiva), ranuraActiva };
 }
 
 // ── Pipeline post-jornada (compartido por avance simple e interactivo) ─────────
@@ -749,9 +686,36 @@ interface GameState {
   save: SaveGame | null;
   /** Partido de Quilmes en curso (simulación por tramos). null si no hay ninguno. */
   sesion: SesionPartido | null;
+  /** Ranura (1..3) donde autosavea la partida en curso. */
+  ranuraActiva: number;
+  /**
+   * Motivo del último guardado fallido (cuota llena / storage deshabilitado),
+   * o null si el último autosave anduvo. La UI debe avisar cuando no es null.
+   */
+  errorGuardado: string | null;
+  /** Crea una partida nueva en la ranura activa. */
   nuevaPartida: (seed: string) => void;
+  /** Crea una partida nueva en la ranura indicada y la vuelve activa (pisa lo que hubiera). */
+  nuevaPartidaEnRanura: (ranura: number, seed: string) => void;
   cargarSave: (save: SaveGame) => void;
+  /** Recarga la partida de la ranura activa desde localStorage. */
   cargarDesdeLocalStorage: () => void;
+  /** Resumen de las 3 ranuras para el menú de carga (null = vacía). */
+  listarRanuras: () => (ResumenRanura | null)[];
+  /** Carga la partida de la ranura y la vuelve activa. Devuelve false si está vacía. */
+  cargarRanura: (ranura: number) => boolean;
+  /** Borra la partida guardada en la ranura (la confirmación es de la UI). */
+  borrarRanura: (ranura: number) => void;
+  /** Descarga la partida en curso como archivo .json. */
+  exportarPartida: () => void;
+  /**
+   * Importa una partida desde el contenido de un .json exportado, la guarda en
+   * la ranura indicada (o la activa) y la deja en juego. Devuelve el motivo si
+   * el archivo no sirve.
+   */
+  importarPartida: (json: string, ranura?: number) => { exito: boolean; motivo?: string };
+  /** Apaga el aviso de errorGuardado una vez mostrado. */
+  limpiarErrorGuardado: () => void;
   /** Guarda la formación + sistema de juego del club del jugador. */
   setTactica: (tactica: TacticaJugador) => void;
   /**
@@ -815,14 +779,25 @@ interface GameState {
   renovarContrato: (jugadorId: string, años: number) => void;
 }
 
+const estadoInicial = cargarSaveInicial();
+
 export const useGameStore = create<GameState>((set, get) => ({
-  save: cargarDesdeLocalStorage(),
+  save: estadoInicial.save,
   sesion: null,
+  ranuraActiva: estadoInicial.ranuraActiva,
+  errorGuardado: null,
 
   nuevaPartida: (seed) => {
     const save = crearSaveInicial(seed);
     autosave(save);
     set({ save, sesion: null });
+  },
+
+  nuevaPartidaEnRanura: (ranura, seed) => {
+    setRanuraActiva(ranura);
+    const save = crearSaveInicial(seed);
+    autosave(save);
+    set({ save, sesion: null, ranuraActiva: getRanuraActiva() });
   },
 
   cargarSave: (save) => {
@@ -832,9 +807,43 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   cargarDesdeLocalStorage: () => {
-    const save = cargarDesdeLocalStorage();
+    const save = cargarDeRanura(getRanuraActiva());
     if (save) set({ save });
   },
+
+  listarRanuras: () => listarRanuras(),
+
+  cargarRanura: (ranura) => {
+    const save = cargarDeRanura(ranura);
+    if (!save) return false;
+    setRanuraActiva(ranura);
+    set({ save, sesion: null, ranuraActiva: getRanuraActiva() });
+    return true;
+  },
+
+  borrarRanura: (ranura) => {
+    borrarRanuraStorage(ranura);
+  },
+
+  exportarPartida: () => {
+    const { save } = get();
+    if (save) exportarSaveComoArchivo(save);
+  },
+
+  importarPartida: (json, ranura) => {
+    try {
+      const save = importarSaveDesdeJson(json);
+      const destino = ranura ?? get().ranuraActiva;
+      setRanuraActiva(destino);
+      autosave(save);
+      set({ save, sesion: null, ranuraActiva: getRanuraActiva() });
+      return { exito: true };
+    } catch (e) {
+      return { exito: false, motivo: e instanceof Error ? e.message : 'Archivo inválido.' };
+    }
+  },
+
+  limpiarErrorGuardado: () => set({ errorGuardado: null }),
 
   setTactica: (tactica) =>
     set((state) => {

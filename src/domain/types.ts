@@ -419,6 +419,8 @@ export interface SaveGame {
   version: string;
   seed: string; // para RNG determinista
   fechaCreacion: string;
+  /** ISO date del último guardado; lo sella la capa de persistencia al escribir. */
+  guardadoEn?: string;
   temporadaActual: number; // 2026, 2027...
   jornadaActual: number;
   // mundo
