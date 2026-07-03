@@ -386,7 +386,7 @@
     {
       "id": "quilmes-ramiro-luna",
       "nombre": "Ramiro Luna",
-      "posicion": "DEL",
+      "posicion": "MED",
       "edad": 27,
       "dorsal": 11,
       "nacionalidad": "ARG",
@@ -488,7 +488,7 @@
     {
       "id": "quilmes-joaquin-postigo",
       "nombre": "Joaquin Postigo",
-      "posicion": "DEF",
+      "posicion": "MED",
       "edad": 26,
       "dorsal": 14,
       "nacionalidad": "ARG",
