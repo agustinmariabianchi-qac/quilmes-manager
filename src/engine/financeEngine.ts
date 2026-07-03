@@ -27,7 +27,7 @@ export function calcularSueldosSemana(
  * del break-even sobre la temporada: ~19 partidos de local ≈ ~19 semanas de
  * sueldo. Clubes con mucha hinchada ganan plata; los de poca, pierden.
  */
-const RECAUDACION_LOCAL_BASE = 65_000;
+const RECAUDACION_LOCAL_BASE = 50_000;
 
 export function calcularIngresosJornada(
   equipo: Equipo,
@@ -44,7 +44,7 @@ export function calcularIngresosJornada(
  * Se acreditan una vez por "semana" (jornadas impares). Escala con la hinchada
  * del club (más hinchas → más socios y mejor contrato de sponsor).
  */
-const SOCIOS_BASE = 35_000;
+const SOCIOS_BASE = 15_000;
 
 export function calcularIngresosSocios(equipo: Equipo): number {
   const factor = 0.3 + equipo.hinchada / 100; // 0.30 – 1.30

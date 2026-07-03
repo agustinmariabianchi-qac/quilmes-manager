@@ -398,7 +398,7 @@ describe('avanzarTemporada', () => {
     }
   });
 
-  it('condicionFisica se resetea a 80 y lesiones a inactiva', () => {
+  it('condicionFisica se resetea a 100 y lesiones a inactiva', () => {
     const save = crearSaveConTemporadaJugada();
     const primerJugador = Object.keys(save.jugadores)[0];
     const saveModificado: SaveGame = {
@@ -420,7 +420,7 @@ describe('avanzarTemporada', () => {
       // Solo los jugadores preexistentes se resetean; los juveniles nuevos (camada
       // de la temporada, propios o promovidos por la IA) arrancan frescos.
       if (!idsAntes.has(id)) continue;
-      expect(j.condicionFisica).toBe(80);
+      expect(j.condicionFisica).toBe(100);
       expect(j.lesionado.activa).toBe(false);
       expect(j.lesionado.semanasRestantes).toBe(0);
     }
