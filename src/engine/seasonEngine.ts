@@ -123,6 +123,11 @@ export interface ResultadoFinTemporada {
   descienden: string[];
   /** Resultado de la Gran Final entre los primeros de zona, si la hubo. */
   finalZonas: ResultadoFinalZonas | null;
+  /**
+   * Campeones del formato apertura-clausura (solo si la competición es LPF).
+   * Los usa la clasificación a copas internacionales (copaEngine).
+   */
+  lpf?: { campeonApertura: string; campeonClausura: string; campeonLiga: string };
   save: SaveGame;
 }
 
@@ -441,7 +446,17 @@ export function resolverFinTemporada(
   // Formato apertura-clausura (LPF): flujo propio con playoffs por torneo
   if (comp.formato === 'apertura-clausura') {
     const res = resolverFinTemporadaLPF(save, competicionId, rng);
-    return { ascienden: res.ascienden, descienden: res.descienden, finalZonas: null, save: res.save };
+    return {
+      ascienden: res.ascienden,
+      descienden: res.descienden,
+      finalZonas: null,
+      lpf: {
+        campeonApertura: res.campeonApertura,
+        campeonClausura: res.campeonClausura,
+        campeonLiga: res.campeonLiga,
+      },
+      save: res.save,
+    };
   }
 
   const partidosComp = Object.values(save.partidos).filter(
@@ -635,10 +650,15 @@ export function coronarCampeonesExterior(
   jugadores: Record<string, Jugador>,
   temporada: number,
   rng: Rng,
+  ligasExcluidas?: Set<string>,
 ): CampeonHistorico[] {
   const porLiga = new Map<string, Equipo[]>();
   for (const eq of Object.values(equipos)) {
     if (!esEquipoExterior(eq.categoriaActual) || !eq.liga) continue;
+    // Ligas excluidas: ej. cuando Quilmes ganó la Libertadores/Sudamericana esta
+    // temporada, el campeón real ya está en campeonesHistoricos (tipo 'copa') y
+    // no debe coronarse otro "de color" para el mismo torneo y año.
+    if (ligasExcluidas?.has(eq.liga)) continue;
     const arr = porLiga.get(eq.liga) ?? [];
     arr.push(eq);
     porLiga.set(eq.liga, arr);
@@ -834,14 +854,18 @@ function regenerarPlantelesExterior(
  *
  * Función pura: no muta el save recibido.
  */
-export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
+export function avanzarTemporada(
+  save: SaveGame,
+  rng: Rng,
+  ligasExcluidasCampeones?: Set<string>,
+): SaveGame {
   const nuevaTemporada = save.temporadaActual + 1;
 
   // ── 0. Campeones del exterior de la temporada que cierra (color, sin partidos)
   // Se calcula con los planteles vigentes (antes de envejecer/retirar) y se
   // acumula en campeonesHistoricos con competicionId "exterior-<liga>".
   const campeonesExterior = coronarCampeonesExterior(
-    save.equipos, save.jugadores, save.temporadaActual, rng,
+    save.equipos, save.jugadores, save.temporadaActual, rng, ligasExcluidasCampeones,
   );
 
   // Ids de jugadores que hoy pertenecen a un club del exterior: se usan al final
@@ -1077,6 +1101,15 @@ export function avanzarTemporada(save: SaveGame, rng: Rng): SaveGame {
     partidos: nuevosPartidos,
     cantera: nuevaCantera,
     campeonesHistoricos: [...(save.campeonesHistoricos ?? []), ...campeonesExterior],
+    // Estado interactivo que no debe sobrevivir al cambio de año: el Reducido
+    // siempre se limpia; la copa solo sigue si quedó "pendiente" para jugarse
+    // en la temporada que arranca (clasificación obtenida al cierre).
+    reducidoInteractivo: undefined,
+    copaInternacional:
+      save.copaInternacional?.fase === 'pendiente' &&
+      save.copaInternacional.temporada === nuevaTemporada
+        ? save.copaInternacional
+        : undefined,
   };
 }
 

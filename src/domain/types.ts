@@ -415,6 +415,44 @@ export interface ReducidoInteractivoState {
   rondaNum: number;
 }
 
+// ── Copas internacionales (Libertadores / Sudamericana / Intercontinental) ───
+// Se juegan FUERA del sistema de Competicion (regla de oro del exterior): los
+// partidos viven en save.partidos con competicionId "copa-…" (que nunca
+// coincide con un competicion.id) y fechas 3001+, siguiendo el patrón del
+// Reducido interactivo. Solo se materializa el camino de Quilmes.
+
+export type TipoCopa = 'libertadores' | 'sudamericana';
+
+export type FaseCopa =
+  | 'pendiente' // clasificado; se juega al cierre de la temporada indicada
+  | 'grupos' // fase de grupos: fechas 3001-3006 (grupo de 4, ida y vuelta)
+  | 'octavos' // fecha 3007 (partido único)
+  | 'cuartos' // fecha 3008
+  | 'semifinal' // fecha 3009
+  | 'final' // fecha 3010 (final única)
+  | 'inter-semifinal' // fecha 3011: vs campeón de Asia (solo campeón de Libertadores)
+  | 'inter-final' // fecha 3012: vs campeón de Europa
+  | 'terminada';
+
+export interface CopaInternacionalState {
+  tipo: TipoCopa;
+  /** Temporada en la que se JUEGA la copa (la clasificación es del año anterior). */
+  temporada: number;
+  /** Id de los partidos de la copa (ej. "copa-libertadores-2028"). Nunca es un competicion.id. */
+  competicionId: string;
+  fase: FaseCopa;
+  /** Ids del grupo de Quilmes (4 equipos, Quilmes incluido), tras el sorteo. */
+  grupo: string[];
+  /** Rivales ya enfrentados en eliminatorias (no se repiten). */
+  rivalesUsados: string[];
+  /** Fase en la que Quilmes quedó eliminado (si no salió campeón). */
+  eliminadoEn?: FaseCopa;
+  /** true si Quilmes ganó la copa (Libertadores o Sudamericana). */
+  campeonCopa?: boolean;
+  /** true si Quilmes ganó además la final intercontinental. */
+  campeonMundo?: boolean;
+}
+
 export interface SaveGame {
   version: string;
   seed: string; // para RNG determinista
@@ -456,4 +494,10 @@ export interface SaveGame {
    * Reducido ronda a ronda. Se limpia al terminar (victoria o eliminación).
    */
   reducidoInteractivo?: ReducidoInteractivoState;
+  /**
+   * Copa internacional de Quilmes (Libertadores / Sudamericana). Se setea
+   * 'pendiente' al clasificar (cierre de temporada en Primera) y se juega al
+   * cierre de la temporada siguiente. undefined si no hay clasificación.
+   */
+  copaInternacional?: CopaInternacionalState;
 }

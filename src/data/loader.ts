@@ -92,6 +92,21 @@ function slug(nombre: string): string {
     .replace(/^-|-$/g, '');
 }
 
+/**
+ * Genera ids de jugador únicos dentro de un plantel: dos homónimos (ej. los dos
+ * "Zé Carlos" de Gil Vicente) producirían el mismo slug y el segundo pisaría al
+ * primero en save.jugadores; al repetirse, se sufija -2, -3, …
+ */
+function crearGeneradorIdJugador(equipoId: string): (nombre: string) => string {
+  const vistos = new Map<string, number>();
+  return (nombre: string) => {
+    const base = `${equipoId}-${slug(nombre)}`;
+    const n = (vistos.get(base) ?? 0) + 1;
+    vistos.set(base, n);
+    return n === 1 ? base : `${base}-${n}`;
+  };
+}
+
 /** Convierte un archivo fc26-lpf en un Equipo + sus Jugadores (identidad real). */
 function convertirEquipoPrimera(rutaArchivo: string, data: ArchivoFC26): {
   equipo: Equipo;
@@ -99,10 +114,11 @@ function convertirEquipoPrimera(rutaArchivo: string, data: ArchivoFC26): {
 } {
   const id = rutaArchivo.split('/').pop()!.replace('.json', '');
   const nombre = data.equipoFC26;
+  const idJugador = crearGeneradorIdJugador(id);
   const jugadores: Jugador[] = data.jugadores.map((p, idx) => {
     const media = calcularMedia(p.posicion, p.atributos);
     return {
-      id: `${id}-${slug(p.nombreFC26)}`,
+      id: idJugador(p.nombreFC26),
       nombre: p.nombreFC26,
       posicion: p.posicion,
       edad: p.edad,
@@ -183,10 +199,11 @@ function convertirEquipoExterior(rutaArchivo: string, data: ArchivoFC26Exterior)
   // Vencimientos escalonados: 2027 + hash(id) % 3 → no vencen todos a la vez.
   const expiraTemporada = 2027 + (hashDeterminista(id) % 3);
 
+  const idJugador = crearGeneradorIdJugador(id);
   const jugadores: Jugador[] = data.jugadores.map((p, idx) => {
     const media = calcularMedia(p.posicion, p.atributos);
     return {
-      id: `${id}-${slug(p.nombreFC26)}`,
+      id: idJugador(p.nombreFC26),
       nombre: p.nombreFC26,
       posicion: p.posicion,
       edad: p.edad,
@@ -260,5 +277,28 @@ export function cargarMundoInicial(): MundoInicial {
     const comp = data as Competicion;
     if (comp?.id) competiciones[comp.id] = comp;
   }
+
+  // ── Normalización de categorías ─────────────────────────────────────────────
+  // 1. La membresía manda: si un equipo figura en una competición, su
+  //    categoriaActual es esa (corrige archivos con categoría desactualizada,
+  //    ej. un ascendido a Primera cuyo JSON todavía dice Nacional).
+  for (const comp of Object.values(competiciones)) {
+    for (const id of comp.equipos) {
+      if (equipos[id]) equipos[id].categoriaActual = comp.id;
+    }
+  }
+  // 2. Equipos "zombi": su categoriaActual apunta a una competición en la que
+  //    NO juegan (ej. los extras del Nacional que no entraron al sorteo 2026).
+  //    Sin esto quedan estancados para siempre: no juegan, no entran al pool de
+  //    ascensos y su plantel se vacía al vencer los contratos. Van al pool
+  //    inferior de esa competición, solo si es un pool estático (sin año).
+  for (const equipo of Object.values(equipos)) {
+    const comp = competiciones[equipo.categoriaActual];
+    if (comp && !comp.equipos.includes(equipo.id)) {
+      const pool = comp.descenderA;
+      if (pool && !/\d{4}/.test(pool)) equipo.categoriaActual = pool;
+    }
+  }
+
   return { equipos, jugadores, competiciones };
 }

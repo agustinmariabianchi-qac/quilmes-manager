@@ -8,6 +8,7 @@
 import { create } from 'zustand';
 import { VERSION } from '../version';
 import type {
+  CopaInternacionalState,
   Jugador,
   MensajeInbox,
   Partido,
@@ -22,10 +23,17 @@ import { cargarMundoInicial, cargarCalibracion } from '../data/loader';
 import {
   generarFixture,
   calcularTabla,
+  calcularTablaAnualLPF,
   obtenerParticipantesReducido,
   generarPartidosRondaReducido,
   simularPenales,
 } from '../engine/tournamentEngine';
+import {
+  clasificacionCopas,
+  iniciarFaseGrupos,
+  procesarFaseCopa,
+  nombreCopa,
+} from '../engine/copaEngine';
 import { generarCantera } from '../engine/youthEngine';
 import {
   simularPartido,
@@ -434,6 +442,16 @@ function partidoDesdeSesion(sesion: SesionPartido, quilmesId: string): Partido {
     golesVisitante,
     eventos: [...sesion.eventos].sort((a, b) => a.minuto - b.minuto),
   };
+}
+
+/**
+ * Avanza la máquina de estados de la copa internacional si la jornada recién
+ * jugada fue una fecha de copa (3001+). No-op en jornadas de liga.
+ */
+function procesarCopaTrasJornada(save: SaveGame, jornada: number): SaveGame {
+  if (jornada < 3001 || !save.copaInternacional) return save;
+  const rng = crearRng(`${save.seed}:copa-fase:${save.temporadaActual}:${jornada}`);
+  return procesarFaseCopa(save, rng);
 }
 
 // ── Reducido interactivo ──────────────────────────────────────────────────────
@@ -943,9 +961,10 @@ export const useGameStore = create<GameState>((set, get) => ({
       const partidoQuilmes = Object.values(actualizados).find(
         (p) => p.localId === quilmesId || p.visitanteId === quilmesId,
       );
-      const nuevoSave = aplicarPostJornada(
+      let nuevoSave = aplicarPostJornada(
         conPartidos, jornada, partidoQuilmes, titularesQuilmesEnPartido,
       );
+      nuevoSave = procesarCopaTrasJornada(nuevoSave, jornada);
 
       autosave(nuevoSave);
       return { save: nuevoSave };
@@ -1078,7 +1097,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (avanzada.tramo >= TRAMOS.length) {
         const rng = crearRng(`${save.seed}:${save.temporadaActual}:reducido:${avanzada.jornada}`);
         const saveFin = finalizarSesionPartido(save, avanzada);
-        const nuevoSave = procesarFinRondaReducido(saveFin, avanzada, rng);
+        let nuevoSave = procesarFinRondaReducido(saveFin, avanzada, rng);
+        nuevoSave = procesarCopaTrasJornada(nuevoSave, avanzada.jornada);
         autosave(nuevoSave);
         return { save: nuevoSave, sesion: avanzada };
       }
@@ -1102,7 +1122,8 @@ export const useGameStore = create<GameState>((set, get) => ({
       }
       const rng = crearRng(`${save.seed}:${save.temporadaActual}:reducido:${actual.jornada}`);
       const saveFin = finalizarSesionPartido(save, actual);
-      const nuevoSave = procesarFinRondaReducido(saveFin, actual, rng);
+      let nuevoSave = procesarFinRondaReducido(saveFin, actual, rng);
+      nuevoSave = procesarCopaTrasJornada(nuevoSave, actual.jornada);
       autosave(nuevoSave);
       return { save: nuevoSave, sesion: actual };
     }),
@@ -1278,7 +1299,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         if (reglaReducido) {
           const rngCheck = crearRng(`${save.seed}:check-reducido:${save.temporadaActual}`);
           const partidosComp = Object.values(save.partidos).filter(
-            (p) => p.competicionId === compCheck.id && p.fecha < 1001,
+            (p) => p.competicionId === compCheck.id && p.fecha < 999,
           );
           const tablaCheck = calcularTabla(compCheck, partidosComp, rngCheck);
           const excluidos = new Set<string>();
@@ -1302,6 +1323,21 @@ export const useGameStore = create<GameState>((set, get) => ({
             return { save: saveReducido };
           }
         }
+      }
+
+      // ── Pre-check 2: copa internacional (Libertadores / Sudamericana) ──────
+      // Si Quilmes clasificó el año pasado, la copa se juega al cierre de esta
+      // temporada (después de resolver Gran Final / Reducido si los hubo).
+      const copaPend = save.copaInternacional;
+      if (copaPend && copaPend.temporada === save.temporadaActual && !save.reducidoInteractivo) {
+        if (copaPend.fase === 'pendiente') {
+          const rngCopa = crearRng(`${save.seed}:copa-sorteo:${save.temporadaActual}`);
+          const saveCopa = iniciarFaseGrupos(save, rngCopa);
+          autosave(saveCopa);
+          return { save: saveCopa };
+        }
+        // Copa en curso: la temporada no puede cerrarse hasta que termine.
+        if (copaPend.fase !== 'terminada') return state;
       }
 
       const rngCerrar = crearRng(`${save.seed}:cerrar:${save.temporadaActual}`);
@@ -1404,8 +1440,72 @@ export const useGameStore = create<GameState>((set, get) => ({
         saveEventos = { ...saveEventos, flags };
       }
 
+      // ── Clasificación a copas internacionales (regla argentina, solo LPF) ──
+      // Libertadores: campeón Apertura + campeón Clausura + mejores de la tabla
+      // anual hasta 6 plazas. Sudamericana: los siguientes 6 de la tabla anual.
+      // La copa clasificada se juega al cierre de la temporada siguiente.
+      const lpfQuilmes = resultadoQuilmes?.lpf;
+      const compLPF = save.competiciones[quilmesCompId];
+      let copaNueva: CopaInternacionalState | undefined;
+      let msgCopaClasif: MensajeInbox | null = null;
+      if (lpfQuilmes && compLPF) {
+        const rngTablaCopa = crearRng(`${save.seed}:tabla-copas:${save.temporadaActual}`);
+        const partidosLPF = Object.values(saveResuelto.partidos).filter(
+          (p) => p.competicionId === quilmesCompId,
+        );
+        const tablaAnualCopa = calcularTablaAnualLPF(compLPF, partidosLPF, rngTablaCopa);
+        const clasif = clasificacionCopas(
+          lpfQuilmes.campeonApertura,
+          lpfQuilmes.campeonClausura,
+          tablaAnualCopa.map((f) => f.equipoId),
+        );
+        const tipoCopa = clasif.libertadores.includes(quilmesId)
+          ? ('libertadores' as const)
+          : clasif.sudamericana.includes(quilmesId)
+          ? ('sudamericana' as const)
+          : null;
+        if (tipoCopa) {
+          const temporadaCopa = save.temporadaActual + 1;
+          copaNueva = {
+            tipo: tipoCopa,
+            temporada: temporadaCopa,
+            competicionId: `copa-${tipoCopa}-${temporadaCopa}`,
+            fase: 'pendiente',
+            grupo: [],
+            rivalesUsados: [],
+          };
+          const eqNombre = (id: string) =>
+            saveResuelto.equipos[id]?.nombreCorto ?? saveResuelto.equipos[id]?.nombre ?? id;
+          msgCopaClasif = {
+            id: `copa-clasificacion-${temporadaCopa}`,
+            temporada: temporadaCopa,
+            jornada: 0,
+            remitente: 'CONMEBOL',
+            titulo: `¡QUILMES CLASIFICADO A LA ${nombreCopa(tipoCopa).toUpperCase()} ${temporadaCopa}!`,
+            cuerpo:
+              `Por su campaña ${save.temporadaActual}, Quilmes jugará la ${nombreCopa(tipoCopa)} ` +
+              `${temporadaCopa}. La copa se disputa al final de la temporada (fase de grupos ida y ` +
+              `vuelta + eliminatorias a partido único).\n\n` +
+              `Clasificados a la Libertadores: ${clasif.libertadores.map(eqNombre).join(', ')}.\n` +
+              `Clasificados a la Sudamericana: ${clasif.sudamericana.map(eqNombre).join(', ')}.`,
+            leido: false,
+            resuelto: true,
+            opciones: [],
+          };
+        }
+      }
+      saveEventos = { ...saveEventos, copaInternacional: copaNueva };
+
+      // Si Quilmes ganó la copa esta temporada, su liga "de color" del exterior
+      // no corona campeón propio (el título real ya quedó registrado).
+      const copaJugada = save.copaInternacional;
+      const ligasExcluidas =
+        copaJugada?.campeonCopa && copaJugada.temporada === save.temporadaActual
+          ? new Set([copaJugada.tipo === 'libertadores' ? 'libertadores' : 'sudamericana'])
+          : undefined;
+
       const rngAvanzar = crearRng(`${save.seed}:avanzar:${save.temporadaActual}`);
-      const saveAvanzado = avanzarTemporada(saveEventos, rngAvanzar);
+      const saveAvanzado = avanzarTemporada(saveEventos, rngAvanzar, ligasExcluidas);
 
       // Ventana de inicio: mercado IA corre al arrancar la nueva temporada
       const rngMercadoInicio = crearRng(`${save.seed}:mercado-ia:${saveAvanzado.temporadaActual}:inicio`);
@@ -1480,11 +1580,12 @@ export const useGameStore = create<GameState>((set, get) => ({
       // campeonesHistoricos; la bandeja recién se resetea, así que se agrega acá).
       const msgMundo = construirMensajeNoticiasMundo(saveAvanzado, temporadaVieja);
 
+      const bandejaNueva: MensajeInbox[] = [msgFinTemporada, msgInicioTemporada];
+      if (msgMundo) bandejaNueva.push(msgMundo);
+      if (msgCopaClasif) bandejaNueva.push(msgCopaClasif);
       const nuevoSaveConMensajes: SaveGame = {
         ...nuevoSave,
-        bandejaEntrada: msgMundo
-          ? [msgFinTemporada, msgInicioTemporada, msgMundo]
-          : [msgFinTemporada, msgInicioTemporada],
+        bandejaEntrada: bandejaNueva,
       };
 
       // Ventana de inicio: los clubes del exterior ofertan por las figuras de

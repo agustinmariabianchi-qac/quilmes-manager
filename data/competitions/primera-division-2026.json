@@ -10,23 +10,71 @@
     "playoffPorZona": 8
   },
   "equipos": [
-    "aldosivi", "argentinos-jrs", "atletico-tucuman", "banfield", "barracas-central",
-    "belgrano", "boca-juniors", "central-cordoba", "defensa", "dep-riestra",
-    "estudiantes", "gimnasia", "godoy-cruz", "huracan", "ind-rivadavia",
-    "independiente", "instituto", "lanus", "newell-s", "platense",
-    "racing-club", "river-plate", "rosario-central", "san-lorenzo", "san-martin",
-    "sarmiento", "talleres", "tigre", "union", "velez-sarsfield"
+    "aldosivi",
+    "argentinos-jrs",
+    "atletico-tucuman",
+    "banfield",
+    "barracas-central",
+    "belgrano",
+    "boca-juniors",
+    "central-cordoba",
+    "defensa",
+    "dep-riestra",
+    "estudiantes",
+    "gimnasia",
+    "gimnasia-mendoza",
+    "huracan",
+    "ind-rivadavia",
+    "independiente",
+    "instituto",
+    "lanus",
+    "newell-s",
+    "platense",
+    "racing-club",
+    "river-plate",
+    "rosario-central",
+    "san-lorenzo",
+    "san-martin",
+    "sarmiento",
+    "talleres",
+    "tigre",
+    "union",
+    "velez-sarsfield"
   ],
   "zonaEquipos": [
     [
-      "aldosivi", "argentinos-jrs", "atletico-tucuman", "banfield", "barracas-central",
-      "belgrano", "boca-juniors", "central-cordoba", "defensa", "dep-riestra",
-      "estudiantes", "gimnasia", "godoy-cruz", "huracan", "ind-rivadavia"
+      "aldosivi",
+      "argentinos-jrs",
+      "atletico-tucuman",
+      "banfield",
+      "barracas-central",
+      "belgrano",
+      "boca-juniors",
+      "central-cordoba",
+      "defensa",
+      "dep-riestra",
+      "estudiantes",
+      "gimnasia",
+      "gimnasia-mendoza",
+      "huracan",
+      "ind-rivadavia"
     ],
     [
-      "independiente", "instituto", "lanus", "newell-s", "platense",
-      "racing-club", "river-plate", "rosario-central", "san-lorenzo", "san-martin",
-      "sarmiento", "talleres", "tigre", "union", "velez-sarsfield"
+      "independiente",
+      "instituto",
+      "lanus",
+      "newell-s",
+      "platense",
+      "racing-club",
+      "river-plate",
+      "rosario-central",
+      "san-lorenzo",
+      "san-martin",
+      "sarmiento",
+      "talleres",
+      "tigre",
+      "union",
+      "velez-sarsfield"
     ]
   ],
   "reglas": {
@@ -46,7 +94,12 @@
         "descripcion": "El último de la tabla de promedios (puntos/PJ acumulados en las últimas 3 temporadas, solo fase de zonas) desciende a la Primera Nacional"
       }
     ],
-    "criteriosDesempate": ["puntos", "dif-gol", "goles-favor", "sorteo"]
+    "criteriosDesempate": [
+      "puntos",
+      "dif-gol",
+      "goles-favor",
+      "sorteo"
+    ]
   },
   "descenderA": "primera-nacional-2027"
 }

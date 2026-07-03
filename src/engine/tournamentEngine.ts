@@ -569,7 +569,12 @@ export function resolverFinTemporada(
   jugadores: Record<string, Jugador>,
   rng: Rng,
 ): ResultadoTemporada {
-  const tabla = calcularTabla(competicion, partidos, rng);
+  // La tabla se calcula SOLO con la fase regular: los partidos de fase final
+  // (Gran Final fecha=999, Reducido fecha>=1001) pueden venir ya jugados en
+  // `partidos` (flujo interactivo de Quilmes) y contaminarían puntos/PJ,
+  // haciendo que un finalista del Reducido "gane" también su zona y ascienda
+  // dos veces (dejando a la categoría superior con un equipo menos).
+  const tabla = calcularTabla(competicion, partidos.filter((p) => p.fecha < 999), rng);
   const ascendeDirecto: string[] = [];
   let asciendePorReducido: ResultadoReducido | null = null;
   let finalZonas: ResultadoFinalZonas | null = null;

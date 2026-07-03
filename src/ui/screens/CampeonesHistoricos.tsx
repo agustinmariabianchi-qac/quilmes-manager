@@ -10,6 +10,7 @@ const TIPO_LABEL: Record<string, string> = {
   reducido: 'Reducido',
   campeonato: 'Campeonato',
   exterior: 'Exterior',
+  copa: 'Copa',
 };
 
 export default function CampeonesHistoricos() {

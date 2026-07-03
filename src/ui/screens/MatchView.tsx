@@ -29,6 +29,29 @@ function claseEnergia(energia: number): string {
   return 'cond-alta';
 }
 
+/**
+ * Etiqueta legible de una fecha de partido: las fechas especiales (Gran Final
+ * 999, Reducido 1001+, playoffs LPF 1001+/2001+, copa internacional 3001+) no
+ * son "jornadas" de liga y se nombran por su torneo.
+ */
+function etiquetaJornada(fecha: number, competicionId: string): string {
+  if (fecha >= 3001 && competicionId.startsWith('copa-')) {
+    if (fecha <= 3006) return `COPA — FECHA ${fecha - 3000} DEL GRUPO`;
+    const FASE: Record<number, string> = {
+      3007: 'COPA — OCTAVOS DE FINAL',
+      3008: 'COPA — CUARTOS DE FINAL',
+      3009: 'COPA — SEMIFINAL',
+      3010: 'COPA — FINAL',
+      3011: 'INTERCONTINENTAL — SEMIFINAL',
+      3012: 'FINAL INTERCONTINENTAL',
+    };
+    return FASE[fecha] ?? 'COPA INTERNACIONAL';
+  }
+  if (fecha === 999) return 'GRAN FINAL';
+  if (fecha >= 1001) return `FASE FINAL — RONDA ${fecha % 1000}`;
+  return `JORNADA ${fecha}`;
+}
+
 const ICONOS: Record<EventoPartido['tipo'], string> = {
   gol: '⚽',
   ocasion: '💨',
@@ -228,7 +251,7 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
   return (
     <div className="pantalla-inner">
       <div className="sub-header">
-        <span>★ JORNADA {sesion.jornada} — EN VIVO</span>
+        <span>★ {etiquetaJornada(sesion.jornada, sesion.competicionId)} — EN VIVO</span>
         <span className="detalle">
           {terminado ? 'FT' : animando ? `▶ ${minutoVisible}′` : TRAMO_LABEL[sesion.tramo]}
         </span>
@@ -428,7 +451,7 @@ function PartidoReplay({ partido }: { partido: Partido }) {
     <div className="pantalla-inner">
       <div className="sub-header">
         <button onClick={() => irA('escritorio')}>&lt; VOLVER</button>
-        <span>{esQuilmes ? '★ ' : ''}JORNADA {partido.fecha}</span>
+        <span>{esQuilmes ? '★ ' : ''}{etiquetaJornada(partido.fecha, partido.competicionId)}</span>
         <span className="detalle">{corriendo ? '▶ en curso...' : terminado ? 'FT' : ''}</span>
       </div>
 

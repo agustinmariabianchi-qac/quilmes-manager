@@ -1,0 +1,291 @@
+// Verificación integral: juega 5 temporadas completas a través del store,
+// reproduciendo el flujo real de la UI (partido interactivo por tramos para
+// Quilmes, avance simple para fechas libres, cierre de temporada con Gran
+// Final / Reducido interactivo). Chequea invariantes del mundo en cada cierre.
+
+import { beforeEach, describe, expect, it } from 'vitest';
+import { useGameStore } from '../src/state/gameStore';
+import { esEquipoExterior } from '../src/domain/categorias';
+import type { SaveGame } from '../src/domain/types';
+
+// ── Helpers de flujo (imitan Desktop.tsx / MatchView.tsx) ─────────────────────
+
+function getSave(): SaveGame {
+  const save = useGameStore.getState().save;
+  if (!save) throw new Error('sin save');
+  return save;
+}
+
+function compDeQuilmes(save: SaveGame) {
+  const quilmesId = save.clubJugador;
+  return (
+    Object.values(save.competiciones).find((c) => c.equipos.includes(quilmesId)) ??
+    Object.values(save.competiciones)[0]
+  );
+}
+
+function jornadasTotales(save: SaveGame): number {
+  const comp = compDeQuilmes(save);
+  if (!comp) return 0;
+  return Math.max(
+    ...Object.values(save.partidos)
+      .filter((p) => p.competicionId === comp.id)
+      .map((p) => p.fecha),
+    0,
+  );
+}
+
+/** Flag global de test: se jugó al menos una fecha de copa internacional (3001+). */
+let seJugoFechaCopa = false;
+
+/** Juega una jornada como lo haría el usuario: interactivo si juega Quilmes. */
+function jugarProximaJornada(): void {
+  const store = useGameStore.getState();
+  const save = getSave();
+  const quilmesId = save.clubJugador;
+  const proxima = save.jornadaActual + 1;
+  if (proxima >= 3001) seJugoFechaCopa = true;
+  const partidoQuilmes = Object.values(save.partidos).find(
+    (p) =>
+      p.fecha === proxima &&
+      !p.jugado &&
+      (p.localId === quilmesId || p.visitanteId === quilmesId),
+  );
+  if (partidoQuilmes) {
+    const abrio = store.iniciarPartidoInteractivo();
+    if (abrio) {
+      useGameStore.getState().saltarAlFinal();
+      useGameStore.getState().cerrarSesionPartido();
+    }
+    // si no abrió (forfait), iniciarPartidoInteractivo ya avanzó la jornada
+  } else {
+    store.avanzarJornada();
+  }
+}
+
+/**
+ * Juega la temporada completa hasta que cerrarTemporada() avanza el año.
+ * Devuelve el número de invocaciones de cerrarTemporada (Gran Final / Reducido
+ * agregan fases intermedias). Tira si el flujo no converge.
+ */
+function jugarTemporadaCompleta(): void {
+  const temporadaInicio = getSave().temporadaActual;
+  let guard = 0;
+  while (getSave().temporadaActual === temporadaInicio) {
+    if (++guard > 300) throw new Error('la temporada no converge (loop infinito)');
+    const save = getSave();
+    const copa = save.copaInternacional;
+    const copaEnCurso =
+      copa &&
+      copa.temporada === save.temporadaActual &&
+      copa.fase !== 'pendiente' &&
+      copa.fase !== 'terminada';
+    const totales = jornadasTotales(save);
+    if (copaEnCurso) {
+      // Como en la UI: mientras la copa está activa se juegan sus fechas.
+      jugarProximaJornada();
+    } else if (totales > 0 && save.jornadaActual >= totales) {
+      useGameStore.getState().cerrarTemporada();
+    } else {
+      jugarProximaJornada();
+    }
+  }
+}
+
+/** Potencia el plantel de Quilmes para forzar el camino ascenso → campeón. */
+function potenciarQuilmes(): void {
+  const save = getSave();
+  const quilmesId = save.clubJugador;
+  const jugadores = { ...save.jugadores };
+  for (const id of save.equipos[quilmesId].jugadores) {
+    const j = jugadores[id];
+    if (!j) continue;
+    jugadores[id] = {
+      ...j,
+      edad: Math.min(j.edad, 26),
+      atributos: {
+        ataque: 90,
+        defensa: 90,
+        pase: 90,
+        fisico: 90,
+        arquero: j.posicion === 'ARQ' ? 92 : 1,
+      },
+      potencial: 95,
+      moral: 90,
+    };
+  }
+  useGameStore.setState({ save: { ...save, jugadores } });
+}
+
+// ── Invariantes del mundo ─────────────────────────────────────────────────────
+
+function verificarInvariantes(save: SaveGame, contexto: string): string[] {
+  const errores: string[] = [];
+  const err = (msg: string) => errores.push(`[${contexto}] ${msg}`);
+
+  // 1. Competiciones: tamaño, zonas y membresía coherentes
+  const vistosEnComp = new Map<string, string>();
+  for (const comp of Object.values(save.competiciones)) {
+    if (comp.equipos.length !== comp.cantidadEquipos) {
+      err(`${comp.id}: ${comp.equipos.length} equipos (esperados ${comp.cantidadEquipos})`);
+    }
+    const set = new Set(comp.equipos);
+    if (set.size !== comp.equipos.length) err(`${comp.id}: equipos duplicados`);
+    if (comp.zonaEquipos) {
+      const flat = comp.zonaEquipos.flat();
+      if (flat.length !== comp.equipos.length || !flat.every((id) => set.has(id))) {
+        err(`${comp.id}: zonaEquipos no particiona equipos`);
+      }
+      const tam = comp.zonaEquipos.map((z) => z.length);
+      if (Math.max(...tam) - Math.min(...tam) > 1) {
+        err(`${comp.id}: zonas desbalanceadas ${tam.join('/')}`);
+      }
+    }
+    for (const id of comp.equipos) {
+      if (vistosEnComp.has(id)) {
+        err(`${id} está en ${comp.id} y en ${vistosEnComp.get(id)}`);
+      }
+      vistosEnComp.set(id, comp.id);
+      const eq = save.equipos[id];
+      if (!eq) err(`${comp.id}: equipo ${id} no existe en save.equipos`);
+      else if (eq.categoriaActual !== comp.id) {
+        err(`${id}: categoriaActual=${eq.categoriaActual} pero juega ${comp.id}`);
+      }
+    }
+  }
+
+  // 2. Fixture: cada equipo de cada comp tiene partidos de liga
+  for (const comp of Object.values(save.competiciones)) {
+    const deLiga = Object.values(save.partidos).filter(
+      (p) => p.competicionId === comp.id && p.fecha < 999,
+    );
+    for (const id of comp.equipos) {
+      const n = deLiga.filter((p) => p.localId === id || p.visitanteId === id).length;
+      if (n === 0) err(`${comp.id}: ${id} sin partidos de liga`);
+    }
+  }
+
+  // 3. Jugadores: sin NaN, cada uno referenciado por a lo sumo un equipo
+  const dueño = new Map<string, string>();
+  for (const eq of Object.values(save.equipos)) {
+    for (const jId of eq.jugadores) {
+      if (dueño.has(jId)) err(`jugador ${jId} en ${eq.id} y en ${dueño.get(jId)}`);
+      dueño.set(jId, eq.id);
+      const j = save.jugadores[jId];
+      if (!j) {
+        err(`jugador ${jId} de ${eq.id} no existe en save.jugadores`);
+        continue;
+      }
+      for (const [k, v] of Object.entries(j.atributos)) {
+        if (!Number.isFinite(v) || v < 1 || v > 99) err(`${jId}: atributo ${k}=${v}`);
+      }
+      if (!Number.isFinite(j.valorMercado) || j.valorMercado < 0) {
+        err(`${jId}: valorMercado=${j.valorMercado}`);
+      }
+      if (j.edad > 48) err(`${jId}: edad=${j.edad} (retiro no aplicado)`);
+    }
+  }
+
+  // 4. Presupuestos finitos
+  for (const eq of Object.values(save.equipos)) {
+    if (!Number.isFinite(eq.presupuesto)) err(`${eq.id}: presupuesto=${eq.presupuesto}`);
+  }
+
+  // 5. Quilmes: plantel jugable y contratos vigentes
+  const quilmes = save.equipos[save.clubJugador];
+  if (quilmes.jugadores.length < 11) {
+    err(`Quilmes con plantel de ${quilmes.jugadores.length} (<11)`);
+  }
+
+  // 6. Exterior: planteles estables (≥16 tras regeneración) y sin competición
+  for (const eq of Object.values(save.equipos)) {
+    if (!esEquipoExterior(eq.categoriaActual)) continue;
+    if (vistosEnComp.has(eq.id)) err(`equipo exterior ${eq.id} metido en una competición`);
+    if (eq.jugadores.length < 16) {
+      err(`exterior ${eq.id}: plantel ${eq.jugadores.length} (<16)`);
+    }
+  }
+
+  // 7. historialPromedios acotado a 3 temporadas
+  for (const [id, h] of Object.entries(save.historialPromedios)) {
+    if (h.temporadas.length > 3) err(`historialPromedios[${id}]: ${h.temporadas.length} temporadas`);
+  }
+
+  return errores;
+}
+
+// ── Tests ─────────────────────────────────────────────────────────────────────
+
+describe('simulación larga (5 temporadas, flujo real de UI)', () => {
+  beforeEach(() => {
+    useGameStore.setState({ save: null, sesion: null });
+  });
+
+  it('camino del campeón: asciende y gana títulos en Primera', () => {
+    useGameStore.getState().nuevaPartida('verificacion-campeon');
+    potenciarQuilmes();
+
+    const crónica: string[] = [];
+    const todosErrores: string[] = [];
+    seJugoFechaCopa = false;
+
+    for (let t = 0; t < 5; t++) {
+      const temporada = getSave().temporadaActual;
+      jugarTemporadaCompleta();
+      const save = getSave();
+      todosErrores.push(...verificarInvariantes(save, `campeón T${temporada}`));
+
+      const cat = save.equipos[save.clubJugador].categoriaActual;
+      const logros = save.palmares.filter((p) => p.temporada === temporada).map((p) => p.logro);
+      const copasT = save.campeonesHistoricos.filter(
+        (c) => c.temporada === temporada && c.tipo === 'copa',
+      );
+      crónica.push(
+        `${temporada}: → ${cat} | logros: ${logros.join('; ') || '—'}` +
+          (copasT.length ? ` | copas: ${copasT.map((c) => c.competicionNombre).join(', ')}` : ''),
+      );
+    }
+
+    // Reporte visible al correr con --reporter=verbose
+     
+    console.log('CRÓNICA CAMPEÓN\n' + crónica.join('\n'));
+     
+    if (todosErrores.length) console.log('ERRORES:\n' + todosErrores.join('\n'));
+
+    expect(todosErrores).toEqual([]);
+    // Con plantel 90 debe haber ascendido a Primera en algún momento
+    const save = getSave();
+    expect(save.equipos[save.clubJugador].categoriaActual).toContain('primera-division');
+    expect(save.palmares.length).toBeGreaterThan(0);
+    // La temporada avanzó 5 años
+    expect(save.temporadaActual).toBe(2031);
+    // Campeón de Liga en Primera → clasifica y juega la copa internacional
+    expect(seJugoFechaCopa).toBe(true);
+  });
+
+  it('mundo estable con Quilmes sin potenciar (2 seeds × 5 temporadas)', () => {
+    for (const seed of ['beta-seed-1', 'beta-seed-2']) {
+      useGameStore.setState({ save: null, sesion: null });
+      useGameStore.getState().nuevaPartida(seed);
+      const todosErrores: string[] = [];
+      const jugadoresPorTemporada: number[] = [];
+
+      for (let t = 0; t < 5; t++) {
+        const temporada = getSave().temporadaActual;
+        jugarTemporadaCompleta();
+        const save = getSave();
+        todosErrores.push(...verificarInvariantes(save, `${seed} T${temporada}`));
+        jugadoresPorTemporada.push(Object.keys(save.jugadores).length);
+      }
+
+       
+      if (todosErrores.length) console.log(`ERRORES ${seed}:\n` + todosErrores.join('\n'));
+      expect(todosErrores).toEqual([]);
+
+      // El save no crece sin techo: la población de jugadores se mantiene acotada
+      const primero = jugadoresPorTemporada[0];
+      const ultimo = jugadoresPorTemporada[jugadoresPorTemporada.length - 1];
+      expect(ultimo).toBeLessThan(primero * 1.5);
+    }
+  }, 120_000);
+});
