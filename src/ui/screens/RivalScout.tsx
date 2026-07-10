@@ -152,7 +152,7 @@ export default function RivalScout() {
   const sistRival = FACTOR_SISTEMA.equilibrado;
   const fRival = { ataque: fRivalRaw.ataque * sistRival.ataque, defensa: fRivalRaw.defensa * sistRival.defensa };
 
-  const fQuilmesRaw = calcularFuerzas(onceQuilmes, minuto);
+  const fQuilmesRaw = calcularFuerzas(onceQuilmes, minuto, save.tacticaJugador.formacion);
   const sistQ = FACTOR_SISTEMA[save.tacticaJugador.sistema];
   const fQuilmes = { ataque: fQuilmesRaw.ataque * sistQ.ataque, defensa: fQuilmesRaw.defensa * sistQ.defensa };
 

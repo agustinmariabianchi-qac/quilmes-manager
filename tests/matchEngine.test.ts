@@ -48,8 +48,12 @@ const POSICIONES_11: Posicion[] = [
   'DEL', 'DEL',
 ];
 
-function crearAlineacion(idEquipo: string, media: number): AlineacionEquipo {
-  const titulares = POSICIONES_11.map((pos, i) =>
+function crearAlineacion(
+  idEquipo: string,
+  media: number,
+  posiciones: Posicion[] = POSICIONES_11,
+): AlineacionEquipo {
+  const titulares = posiciones.map((pos, i) =>
     jugadorSintetico(`${idEquipo}-${i}`, pos, media, i + 1),
   );
   const equipo: Equipo = {
@@ -355,6 +359,79 @@ describe('matchEngine — sistema de juego', () => {
       recibeDef += def.golesVisitante;
     }
     expect(recibeDef).toBeLessThan(recibeOf);
+  });
+});
+
+describe('matchEngine — formación', () => {
+  const POS_343: Posicion[] = [
+    'ARQ', 'DEF', 'DEF', 'DEF', 'MED', 'MED', 'MED', 'MED', 'DEL', 'DEL', 'DEL',
+  ];
+  const POS_532: Posicion[] = [
+    'ARQ', 'DEF', 'DEF', 'DEF', 'DEF', 'DEF', 'MED', 'MED', 'MED', 'DEL', 'DEL',
+  ];
+
+  it('declarar 4-4-2 con un XI natural 4-4-2 no cambia las fuerzas (base de calibración)', () => {
+    const { titulares } = crearAlineacion('a', 65);
+    expect(calcularFuerzas(titulares, 1, '4-4-2')).toEqual(calcularFuerzas(titulares, 1));
+  });
+
+  it('a igual media, 3-4-3 tiene más ataque y menos defensa que 5-3-2', () => {
+    const f343 = calcularFuerzas(crearAlineacion('a', 65, POS_343).titulares, 1, '3-4-3');
+    const f532 = calcularFuerzas(crearAlineacion('b', 65, POS_532).titulares, 1, '5-3-2');
+    expect(f343.ataque).toBeGreaterThan(f532.ataque);
+    expect(f343.defensa).toBeLessThan(f532.defensa);
+  });
+
+  it('jugadores fuera de posición rinden menos que un XI natural de la formación', () => {
+    // XI natural 4-4-2 forzado a 3-4-3: un DEF termina jugando de DEL penalizado.
+    const forzado = calcularFuerzas(crearAlineacion('a', 65).titulares, 1, '3-4-3');
+    const natural = calcularFuerzas(crearAlineacion('b', 65, POS_343).titulares, 1, '3-4-3');
+    expect(forzado.ataque).toBeLessThan(natural.ataque);
+  });
+
+  it('jugando 3-4-3 se marca y se recibe más que jugando 5-3-2 (misma media)', () => {
+    const N = 300;
+    let marca343 = 0;
+    let marca532 = 0;
+    let recibe343 = 0;
+    let recibe532 = 0;
+    for (let i = 0; i < N; i++) {
+      const p343 = simularPartido({
+        id: `f343-${i}`, competicionId: 'c', fecha: 1,
+        local: crearAlineacion('a', 65, POS_343), visitante: crearAlineacion('b', 65),
+        rng: crearRng(`form-${i}`), formacionLocal: '3-4-3',
+      });
+      const p532 = simularPartido({
+        id: `f532-${i}`, competicionId: 'c', fecha: 1,
+        local: crearAlineacion('a', 65, POS_532), visitante: crearAlineacion('b', 65),
+        rng: crearRng(`form-${i}`), formacionLocal: '5-3-2',
+      });
+      marca343 += p343.golesLocal;
+      marca532 += p532.golesLocal;
+      recibe343 += p343.golesVisitante;
+      recibe532 += p532.golesVisitante;
+    }
+    expect(marca343).toBeGreaterThan(marca532);
+    expect(recibe343).toBeGreaterThan(recibe532);
+  });
+
+  it('la formación declarada también influye en los tramos (simularSegmento)', () => {
+    const N = 400;
+    let marcaOfensiva = 0;
+    let marcaDefensiva = 0;
+    for (let i = 0; i < N; i++) {
+      const of = simularSegmento({
+        local: crearAlineacion('a', 65, POS_343), visitante: crearAlineacion('b', 65),
+        desde: 46, hasta: 90, rng: crearRng(`segf-${i}`), formacionLocal: '3-4-3',
+      });
+      const df = simularSegmento({
+        local: crearAlineacion('a', 65, POS_532), visitante: crearAlineacion('b', 65),
+        desde: 46, hasta: 90, rng: crearRng(`segf-${i}`), formacionLocal: '5-3-2',
+      });
+      marcaOfensiva += of.golesLocal;
+      marcaDefensiva += df.golesLocal;
+    }
+    expect(marcaOfensiva).toBeGreaterThan(marcaDefensiva);
   });
 });
 

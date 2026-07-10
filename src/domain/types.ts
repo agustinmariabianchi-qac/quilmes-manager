@@ -263,6 +263,8 @@ export interface SesionPartido {
   rivalLesionados?: string[];
   /** Mentalidad vigente del partido (se puede cambiar en las ventanas). Default: la táctica guardada. */
   sistema?: SistemaJuego;
+  /** Formación vigente del partido (se puede cambiar en las ventanas). Default: la táctica guardada. */
+  formacion?: NombreFormacion;
 }
 
 export interface OpcionInbox {

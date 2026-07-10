@@ -7,9 +7,15 @@
 import { useState, useEffect, useRef } from 'react';
 import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
-import { staminaEnPartido } from '../../engine/matchEngine';
+import { FORMACIONES, staminaEnPartido } from '../../engine/matchEngine';
 import { calcularMedia } from '../../data/proceduralGen';
-import type { EventoPartido, Jugador, Partido, SesionPartido } from '../../domain/types';
+import type {
+  EventoPartido,
+  Jugador,
+  NombreFormacion,
+  Partido,
+  SesionPartido,
+} from '../../domain/types';
 
 const DELAY_MS = 1400; // ms entre eventos (replay)
 const DELAY_EN_VIVO_MS = 900; // ms entre eventos (partido en vivo)
@@ -107,6 +113,7 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
   const saltarAlFinal = useGameStore((s) => s.saltarAlFinal);
   const hacerCambios = useGameStore((s) => s.hacerCambios);
   const setSistemaPartido = useGameStore((s) => s.setSistemaPartido);
+  const setFormacionPartido = useGameStore((s) => s.setFormacionPartido);
   const cerrarSesionPartido = useGameStore((s) => s.cerrarSesionPartido);
   const irA = useUiStore((s) => s.irA);
 
@@ -245,6 +252,7 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
     resultante <= capacidad;
   const jugandoConMenos = sesion.titularesIds.length < capacidad || expulsadosSet.size > 0;
   const sistemaActual = sesion.sistema ?? save.tacticaJugador.sistema;
+  const formacionActual = sesion.formacion ?? save.tacticaJugador.formacion;
 
   const aplicar = () => {
     if (!cambioValido) return;
@@ -312,6 +320,21 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
                   onClick={() => setSistemaPartido(s)}
                 >
                   {s.toUpperCase()}
+                </button>
+              ))}
+            </span>
+          </div>
+          <div className="cambios-header" style={{ borderTop: 'none' }}>
+            <span className="detalle">FORMACIÓN:</span>
+            <span style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+              {(Object.keys(FORMACIONES) as NombreFormacion[]).map((f) => (
+                <button
+                  key={f}
+                  className={formacionActual === f ? 'tab-activo' : ''}
+                  style={{ fontSize: 10, padding: '2px 8px' }}
+                  onClick={() => setFormacionPartido(f)}
+                >
+                  {f}
                 </button>
               ))}
             </span>

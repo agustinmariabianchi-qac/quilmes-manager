@@ -11,6 +11,7 @@ import type {
   CopaInternacionalState,
   Jugador,
   MensajeInbox,
+  NombreFormacion,
   Partido,
   ReducidoInteractivoState,
   SaveGame,
@@ -452,15 +453,18 @@ function simularTramoDeSesion(save: SaveGame, sesion: SesionPartido, tramoIdx: n
   const rivalAline: AlineacionEquipo = { equipo: rivalEquipo, titulares: rivalTitulares };
   const rng = crearRng(`${save.seed}:partido:${sesion.partidoId}:t${tramoIdx}`);
   const sistemaQuilmes = sesion.sistema ?? save.tacticaJugador.sistema;
+  const formacionQuilmes = sesion.formacion ?? save.tacticaJugador.formacion;
 
   const res = sesion.quilmesEsLocal
     ? simularSegmento({
         local: quilmesAline, visitante: rivalAline, desde: tramo.desde, hasta: tramo.hasta,
         rng, flags: save.flags, sistemaLocal: sistemaQuilmes, sistemaVisitante: 'equilibrado',
+        formacionLocal: formacionQuilmes,
       })
     : simularSegmento({
         local: rivalAline, visitante: quilmesAline, desde: tramo.desde, hasta: tramo.hasta,
         rng, flags: save.flags, sistemaLocal: 'equilibrado', sistemaVisitante: sistemaQuilmes,
+        formacionVisitante: formacionQuilmes,
       });
 
   const golesQuilmes = sesion.quilmesEsLocal ? res.golesLocal : res.golesVisitante;
@@ -849,6 +853,8 @@ interface GameState {
   hacerCambios: (salidaIds: string[], entradaIds: string[]) => void;
   /** Cambia la mentalidad (ofensivo/equilibrado/defensivo) para los tramos restantes. */
   setSistemaPartido: (sistema: SistemaJuego) => void;
+  /** Cambia la formación para los tramos restantes del partido en vivo. */
+  setFormacionPartido: (formacion: NombreFormacion) => void;
   /** Juega el siguiente tramo; al completar el último, finaliza el partido y la jornada. */
   continuarPartido: () => void;
   /** Simula todos los tramos restantes con el XI actual y finaliza. */
@@ -1041,6 +1047,8 @@ export const useGameStore = create<GameState>((set, get) => ({
           flags: save.flags,
           sistemaLocal,
           sistemaVisitante,
+          formacionLocal: partido.localId === quilmesId ? formacion : undefined,
+          formacionVisitante: partido.visitanteId === quilmesId ? formacion : undefined,
         });
       }
 
@@ -1133,6 +1141,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       rivalExpulsados: [],
       rivalLesionados: [],
       sistema: save.tacticaJugador.sistema,
+      formacion: save.tacticaJugador.formacion,
     };
 
     // Primer tramo (1-45').
@@ -1209,6 +1218,12 @@ export const useGameStore = create<GameState>((set, get) => ({
     set((state) => {
       if (!state.sesion) return state;
       return { sesion: { ...state.sesion, sistema } };
+    }),
+
+  setFormacionPartido: (formacion) =>
+    set((state) => {
+      if (!state.sesion) return state;
+      return { sesion: { ...state.sesion, formacion } };
     }),
 
   continuarPartido: () =>

@@ -48,6 +48,13 @@ export interface OpcionesPartido {
   /** Sistema de juego de cada lado (default 'equilibrado'). */
   sistemaLocal?: SistemaJuego;
   sistemaVisitante?: SistemaJuego;
+  /**
+   * Formación declarada de cada lado. Si se pasa, la distribución DEF/MED/DEL
+   * modula ataque/defensa y los jugadores fuera de posición rinden menos. Si se
+   * omite (equipos IA), las fuerzas se calculan como siempre: neutro.
+   */
+  formacionLocal?: NombreFormacion;
+  formacionVisitante?: NombreFormacion;
 }
 
 /** Opciones para simular un tramo (segmento) de partido — cambios en vivo. */
@@ -63,6 +70,8 @@ export interface OpcionesSegmento {
   flags?: Record<string, ValorFlag>;
   sistemaLocal?: SistemaJuego;
   sistemaVisitante?: SistemaJuego;
+  formacionLocal?: NombreFormacion;
+  formacionVisitante?: NombreFormacion;
 }
 
 export interface ResultadoTramo {
@@ -104,6 +113,55 @@ const FACTOR_SISTEMA: Record<SistemaJuego, { ataque: number; defensa: number }> 
   equilibrado: { ataque: 1, defensa: 1 },
   defensivo: { ataque: 0.9, defensa: 1.12 },
 };
+
+// ── Formación declarada (GDD §8) ─────────────────────────────────────────────
+// La distribución DEF/MED/DEL del XI modula ataque/defensa alrededor del 4-4-2,
+// que es la base de calibración: con 4-4-2 y todos en su posición natural los
+// factores valen exactamente 1 y las fuerzas coinciden con las de siempre. El
+// efecto extremo (3-4-3 vs 5-3-2) es ±6%, menor que la mentalidad (±12%).
+const LINEAS_BASE = FORMACIONES['4-4-2'];
+const ATAQUE_POR_DELANTERO = 0.04; // cada DEL por encima/debajo de 2
+const ATAQUE_POR_DEFENSOR = 0.02; // cada DEF de más resta empuje
+const DEFENSA_POR_DEFENSOR = 0.04;
+const DEFENSA_POR_DELANTERO = 0.02;
+/** Rendimiento de un jugador cubriendo una línea que no es la suya. */
+const PENALIZACION_FUERA_POSICION = 0.85;
+
+type Linea = 'DEF' | 'MED' | 'DEL';
+
+/** A qué líneas puede ir cada posición natural, de la más cercana a la más lejana. */
+const PREFERENCIA_LINEA: Record<Linea, Linea[]> = {
+  DEF: ['DEF', 'MED', 'DEL'],
+  MED: ['MED', 'DEF', 'DEL'],
+  DEL: ['DEL', 'MED', 'DEF'],
+};
+
+/**
+ * Asigna cada jugador de campo a una línea de la formación declarada: primero
+ * los naturales de cada línea, y los que no tienen cupo cubren los huecos que
+ * queden (fuera de posición). El ARQ nunca entra acá. Si no hay cupo libre
+ * (equipo con menos de 11), el jugador queda en su línea natural.
+ */
+function asignarLineas(titulares: Jugador[], formacion: NombreFormacion): Map<string, Linea> {
+  const cupos = { ...FORMACIONES[formacion] };
+  const asignacion = new Map<string, Linea>();
+  const sinCupo: Jugador[] = [];
+  for (const j of titulares) {
+    if (j.posicion === 'ARQ') continue;
+    if (cupos[j.posicion] > 0) {
+      cupos[j.posicion]--;
+      asignacion.set(j.id, j.posicion);
+    } else {
+      sinCupo.push(j);
+    }
+  }
+  for (const j of sinCupo) {
+    const linea = PREFERENCIA_LINEA[j.posicion as Linea].find((l) => cupos[l] > 0);
+    if (linea) cupos[linea]--;
+    asignacion.set(j.id, linea ?? (j.posicion as Linea));
+  }
+  return asignacion;
+}
 
 /** Cuánto pesa cada posición en la fuerza ofensiva del equipo. */
 const PESO_ATAQUE: Record<Posicion, number> = { ARQ: 0, DEF: 0.3, MED: 0.8, DEL: 1 };
@@ -153,23 +211,46 @@ function factorEstado(j: Jugador, minuto: number): number {
  * Fuerza ofensiva/defensiva del 11: promedio ponderado por posición. `minuto`
  * es el momento del partido en el que se evalúa el estado (la energía baja con
  * los minutos). Por defecto el arranque (minuto 1), donde la energía es ~plena.
+ *
+ * Si se pasa `formacion`, cada jugador pesa según la LÍNEA que cubre en esa
+ * formación (no su posición natural), los fuera de posición rinden menos y la
+ * distribución de líneas modula el balance ataque/defensa alrededor del 4-4-2.
  */
-export function calcularFuerzas(titulares: Jugador[], minuto = 1): Fuerzas {
+export function calcularFuerzas(
+  titulares: Jugador[],
+  minuto = 1,
+  formacion?: NombreFormacion,
+): Fuerzas {
+  const asignacion = formacion ? asignarLineas(titulares, formacion) : undefined;
   let ataque = 0;
   let pesoAtaque = 0;
   let defensa = 0;
   let pesoDefensa = 0;
+  const lineas = { DEF: 0, MED: 0, DEL: 0 };
   for (const j of titulares) {
-    const estado = factorEstado(j, minuto);
-    const pa = PESO_ATAQUE[j.posicion];
+    const posicion = j.posicion === 'ARQ' ? 'ARQ' : (asignacion?.get(j.id) ?? j.posicion);
+    if (posicion !== 'ARQ') lineas[posicion]++;
+    const fueraDePosicion = posicion !== j.posicion;
+    const estado = factorEstado(j, minuto) * (fueraDePosicion ? PENALIZACION_FUERA_POSICION : 1);
+    const pa = PESO_ATAQUE[posicion];
     ataque += pa * (0.65 * j.atributos.ataque + 0.35 * j.atributos.pase) * estado;
     pesoAtaque += pa;
-    const pd = PESO_DEFENSA[j.posicion];
-    const valorDefensivo = j.posicion === 'ARQ' ? j.atributos.arquero : j.atributos.defensa;
+    const pd = PESO_DEFENSA[posicion];
+    const valorDefensivo = posicion === 'ARQ' ? j.atributos.arquero : j.atributos.defensa;
     defensa += pd * valorDefensivo * estado;
     pesoDefensa += pd;
   }
-  return { ataque: ataque / pesoAtaque, defensa: defensa / pesoDefensa };
+  const fuerzas = { ataque: ataque / pesoAtaque, defensa: defensa / pesoDefensa };
+  if (!formacion) return fuerzas;
+  const factorAtaque =
+    1 +
+    ATAQUE_POR_DELANTERO * (lineas.DEL - LINEAS_BASE.DEL) -
+    ATAQUE_POR_DEFENSOR * (lineas.DEF - LINEAS_BASE.DEF);
+  const factorDefensa =
+    1 +
+    DEFENSA_POR_DEFENSOR * (lineas.DEF - LINEAS_BASE.DEF) -
+    DEFENSA_POR_DELANTERO * (lineas.DEL - LINEAS_BASE.DEL);
+  return { ataque: fuerzas.ataque * factorAtaque, defensa: fuerzas.defensa * factorDefensa };
 }
 
 /** Poisson por el método de Knuth, sobre el Rng seedeado. */
@@ -354,6 +435,8 @@ function construirLados(
   sistemaLocal: SistemaJuego | undefined,
   sistemaVisitante: SistemaJuego | undefined,
   minuto: number,
+  formacionLocal?: NombreFormacion,
+  formacionVisitante?: NombreFormacion,
 ): { ladoLocal: LadoPartido; ladoVisitante: LadoPartido } {
   // Jugar con menos de 11 (expulsión) achica las fuerzas proporcionalmente:
   // el promedio ponderado por posición no distingue 10 de 11 por sí solo.
@@ -362,11 +445,11 @@ function construirLados(
     defensa: f.defensa * (n / 11),
   });
   const fuerzasLocal = escalar(
-    aplicarSistema(calcularFuerzas(local.titulares, minuto), sistemaLocal),
+    aplicarSistema(calcularFuerzas(local.titulares, minuto, formacionLocal), sistemaLocal),
     local.titulares.length,
   );
   const fuerzasVisitante = escalar(
-    aplicarSistema(calcularFuerzas(visitante.titulares, minuto), sistemaVisitante),
+    aplicarSistema(calcularFuerzas(visitante.titulares, minuto, formacionVisitante), sistemaVisitante),
     visitante.titulares.length,
   );
 
@@ -435,6 +518,7 @@ export function simularPartido(opts: OpcionesPartido): Partido {
 
   const { ladoLocal, ladoVisitante } = construirLados(
     local, visitante, modificadores, flags, opts.sistemaLocal, opts.sistemaVisitante, 45,
+    opts.formacionLocal, opts.formacionVisitante,
   );
   const { golesLocal, golesVisitante, eventos } = jugarTramo(ladoLocal, ladoVisitante, rng, 1, 1, 90);
 
@@ -471,6 +555,7 @@ export function simularSegmento(opts: OpcionesSegmento): ResultadoTramo {
   const minutoMedio = Math.round((desde + hasta) / 2);
   const { ladoLocal, ladoVisitante } = construirLados(
     local, visitante, modificadores, flags, opts.sistemaLocal, opts.sistemaVisitante, minutoMedio,
+    opts.formacionLocal, opts.formacionVisitante,
   );
   const fraccion = (hasta - desde + 1) / 90;
   return jugarTramo(ladoLocal, ladoVisitante, rng, fraccion, desde, hasta);
