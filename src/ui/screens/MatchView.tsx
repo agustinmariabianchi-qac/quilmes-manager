@@ -106,6 +106,7 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
   const continuarPartido = useGameStore((s) => s.continuarPartido);
   const saltarAlFinal = useGameStore((s) => s.saltarAlFinal);
   const hacerCambios = useGameStore((s) => s.hacerCambios);
+  const setSistemaPartido = useGameStore((s) => s.setSistemaPartido);
   const cerrarSesionPartido = useGameStore((s) => s.cerrarSesionPartido);
   const irA = useUiStore((s) => s.irA);
 
@@ -231,10 +232,19 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
     setArr(arr.includes(id) ? arr.filter((x) => x !== id) : [...arr, id]);
   };
 
+  // Cada entrada consume un cambio. Con huecos por lesión pueden entrar más de
+  // los que salen; el hueco de un expulsado no se puede cubrir (capacidad < 11).
+  const expulsadosSet = new Set(sesion.expulsados ?? []);
+  const lesionadosSet = new Set(sesion.lesionadosPartido ?? []);
+  const capacidad = 11 - expulsadosSet.size;
+  const resultante = sesion.titularesIds.length - salidas.length + entradas.length;
   const cambioValido =
-    salidas.length > 0 &&
-    salidas.length === entradas.length &&
-    salidas.length <= sesion.cambiosRestantes;
+    entradas.length > 0 &&
+    entradas.length >= salidas.length &&
+    entradas.length <= sesion.cambiosRestantes &&
+    resultante <= capacidad;
+  const jugandoConMenos = sesion.titularesIds.length < capacidad || expulsadosSet.size > 0;
+  const sistemaActual = sesion.sistema ?? save.tacticaJugador.sistema;
 
   const aplicar = () => {
     if (!cambioValido) return;
@@ -281,7 +291,30 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
         <div className="cambios-panel">
           <div className="cambios-header">
             <span>VENTANA DE CAMBIOS</span>
-            <span className="detalle">Cambios restantes: {sesion.cambiosRestantes}</span>
+            <span className="detalle">
+              Cambios restantes: {sesion.cambiosRestantes}
+              {jugandoConMenos && (
+                <span style={{ color: '#e08080', marginLeft: 8 }}>
+                  ⚠ Quilmes juega con {sesion.titularesIds.length}
+                  {expulsadosSet.size > 0 ? ` (${expulsadosSet.size} expulsado${expulsadosSet.size > 1 ? 's' : ''})` : ''}
+                </span>
+              )}
+            </span>
+          </div>
+          <div className="cambios-header" style={{ borderTop: 'none' }}>
+            <span className="detalle">MENTALIDAD:</span>
+            <span style={{ display: 'flex', gap: 4 }}>
+              {(['defensivo', 'equilibrado', 'ofensivo'] as const).map((s) => (
+                <button
+                  key={s}
+                  className={sistemaActual === s ? 'tab-activo' : ''}
+                  style={{ fontSize: 10, padding: '2px 8px' }}
+                  onClick={() => setSistemaPartido(s)}
+                >
+                  {s.toUpperCase()}
+                </button>
+              ))}
+            </span>
           </div>
           <div className="cambios-columnas">
             <div className="cambios-col">
@@ -334,18 +367,25 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
                     </button>
                   );
                 })}
-                {bancaSustituida.map((j) => (
-                  <div
-                    key={j.id}
-                    className="cambio-item"
-                    style={{ opacity: 0.4, cursor: 'default' }}
-                    title="Ya fue sustituido, no puede volver"
-                  >
-                    <span className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</span>
-                    {j.nombre}
-                    <span className="cambio-stats" style={{ marginLeft: 'auto' }}>↩ fuera</span>
-                  </div>
-                ))}
+                {bancaSustituida.map((j) => {
+                  const etiqueta = expulsadosSet.has(j.id)
+                    ? '🔴 expulsado'
+                    : lesionadosSet.has(j.id)
+                      ? '🤕 lesionado'
+                      : '↩ fuera';
+                  return (
+                    <div
+                      key={j.id}
+                      className="cambio-item"
+                      style={{ opacity: 0.4, cursor: 'default' }}
+                      title="Fuera del partido, no puede volver"
+                    >
+                      <span className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</span>
+                      {j.nombre}
+                      <span className="cambio-stats" style={{ marginLeft: 'auto' }}>{etiqueta}</span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

@@ -849,6 +849,66 @@ function regenerarPlantelesExterior(
 }
 
 /**
+ * Repara competiciones que quedaron con menos equipos que su cupo (saves de
+ * versiones con el bug del rollover que "perdía" un equipo por temporada).
+ * Para cada competición corta, de mayor a menor nivel, promueve los mejores
+ * equipos (por media titular) de la categoría inmediata inferior marcándoles
+ * categoriaActual = id del año nuevo, de modo que el bloque de rotación los
+ * incorpore como recién ascendidos. El hueco que dejan en la categoría inferior
+ * lo rellena el pool de esa categoría (mecanismo existente).
+ *
+ * Muta `nuevosEquipos` en el lugar (copia ya clonada por el caller).
+ */
+function repararDeficitsCategorias(
+  save: SaveGame,
+  nuevaTemporada: number,
+  nuevosEquipos: Record<string, Equipo>,
+  nuevosJugadores: Record<string, Jugador>,
+): void {
+  // De arriba hacia abajo: si Primera roba equipos al Nacional, el déficit del
+  // Nacional lo resuelve su propio pool, no otra promoción en cadena.
+  const comps = Object.values(save.competiciones).sort((a, b) => a.nivel - b.nivel);
+
+  for (const comp of comps) {
+    const nuevoId = comp.id.replace(String(save.temporadaActual), String(nuevaTemporada));
+
+    // Miembros que tendrá la comp el año próximo: los que se quedan más los que
+    // ya fueron marcados como ascendidos por resolverFinTemporada.
+    const futuros = new Set<string>(
+      comp.equipos.filter((id) => nuevosEquipos[id]?.categoriaActual === comp.id),
+    );
+    for (const [id, eq] of Object.entries(nuevosEquipos)) {
+      if (eq.categoriaActual === nuevoId) futuros.add(id);
+    }
+
+    const deficit = comp.cantidadEquipos - futuros.size;
+    if (deficit <= 0) continue;
+
+    // Donante: la competición cuya ascenderA apunta al año nuevo de esta comp.
+    const donante = comps.find((c) => c.id !== comp.id && c.ascenderA === nuevoId);
+    if (!donante) continue;
+
+    // El club del jugador nunca sube por reestructuración: el ascenso se gana.
+    const candidatos = donante.equipos
+      .filter(
+        (id) =>
+          id !== save.clubJugador &&
+          nuevosEquipos[id]?.categoriaActual === donante.id &&
+          !futuros.has(id),
+      )
+      .sort(
+        (a, b) =>
+          mediaTitular(nuevosEquipos[b], nuevosJugadores) -
+          mediaTitular(nuevosEquipos[a], nuevosJugadores),
+      );
+
+    for (const id of candidatos.slice(0, deficit)) {
+      nuevosEquipos[id] = { ...nuevosEquipos[id], categoriaActual: nuevoId };
+    }
+  }
+}
+
+/**
  * Avanza la temporada: incrementa el año, envejece jugadores, vence contratos,
  * regenera el fixture de cada competición y resetea el estado transitorio.
  *
@@ -943,6 +1003,15 @@ export function avanzarTemporada(
   for (const jId of idsExteriorAntes) {
     if (!referenciados.has(jId)) delete nuevosJugadores[jId];
   }
+
+  // ── 2d. Reparar categorías con déficit de equipos ──────────────────────────
+  // Saves creados con versiones viejas del rollover pueden traer competiciones
+  // con menos equipos que su cantidadEquipos (ej. Primera con 28 en vez de 30:
+  // cada año descendían 2 pero subía 1). Antes de regenerar los fixtures se
+  // promueven equipos extra desde la categoría de abajo ("plazas por
+  // reestructuración") hasta completar el cupo; el faltante que eso deja en la
+  // categoría inferior lo cubre su mecanismo normal de pool (bloque 3).
+  repararDeficitsCategorias(save, nuevaTemporada, nuevosEquipos, nuevosJugadores);
 
   // ── 3. Regenerar fixture por competición ──────────────────────────────────
   // El id de la competición actualiza el año (ej: 2026 → 2027).

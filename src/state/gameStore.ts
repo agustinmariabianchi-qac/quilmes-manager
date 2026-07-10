@@ -15,6 +15,7 @@ import type {
   ReducidoInteractivoState,
   SaveGame,
   SesionPartido,
+  SistemaJuego,
   StatsTemporada,
   TacticaJugador,
   ValorFlag,
@@ -292,6 +293,39 @@ function aplicarPostJornada(
     nuevoSave = { ...nuevoSave, jugadores: jugadoresActualizados };
   }
 
+  // ── 1b. Moral del plantel según el resultado (GDD §8) ─────────────────────
+  // Ganar levanta, perder golpea; el empate apenas mueve. Los que jugaron lo
+  // sienten más que los que miraron desde afuera. Sin partido, la moral del
+  // plantel deriva 1 punto hacia su base (70).
+  {
+    const plantelQ = nuevoSave.equipos[quilmesId]?.jugadores ?? [];
+    let deltaTitular = 0;
+    let deltaResto = 0;
+    if (partidoQuilmes) {
+      const esLocal = partidoQuilmes.localId === quilmesId;
+      const golesFavor = esLocal ? partidoQuilmes.golesLocal : partidoQuilmes.golesVisitante;
+      const golesContra = esLocal ? partidoQuilmes.golesVisitante : partidoQuilmes.golesLocal;
+      if (golesFavor > golesContra) { deltaTitular = 5; deltaResto = 2; }
+      else if (golesFavor === golesContra) { deltaTitular = 1; deltaResto = 0; }
+      else { deltaTitular = -5; deltaResto = -2; }
+    }
+    const participo = new Set(titularesQuilmesEnPartido);
+    const jugadoresMoral = { ...nuevoSave.jugadores };
+    for (const id of plantelQ) {
+      const j = jugadoresMoral[id];
+      if (!j) continue;
+      const delta = partidoQuilmes
+        ? (participo.has(id) ? deltaTitular : deltaResto)
+        : Math.sign(70 - j.moral);
+      if (delta === 0) continue;
+      jugadoresMoral[id] = {
+        ...j,
+        moral: Math.min(100, Math.max(0, j.moral + delta)),
+      };
+    }
+    nuevoSave = { ...nuevoSave, jugadores: jugadoresMoral };
+  }
+
   // ── 2. Fatiga del plantel de Quilmes (según resistencia) ──────────────────
   const club = nuevoSave.equipos[quilmesId];
   const plantelIds = club?.jugadores ?? [];
@@ -403,12 +437,21 @@ function simularTramoDeSesion(save: SaveGame, sesion: SesionPartido, tramoIdx: n
   const quilmesTitulares = sesion.titularesIds
     .map((id) => save.jugadores[id])
     .filter((j): j is Jugador => Boolean(j));
-  const rivalTitulares = elegirOnce(getPlantel(save, sesion.rivalId));
+  // Bajas del rival en este partido: los lesionados los reemplaza la IA con su
+  // banco (se excluyen y elegirOnce completa); los expulsados achican el XI.
+  const bajasRival = new Set([
+    ...(sesion.rivalExpulsados ?? []),
+    ...(sesion.rivalLesionados ?? []),
+  ]);
+  const enCanchaRival = Math.max(7, 11 - (sesion.rivalExpulsados?.length ?? 0));
+  const rivalTitulares = elegirOnce(
+    getPlantel(save, sesion.rivalId).filter((j) => !bajasRival.has(j.id)),
+  ).slice(0, enCanchaRival);
 
   const quilmesAline: AlineacionEquipo = { equipo: quilmesEquipo, titulares: quilmesTitulares };
   const rivalAline: AlineacionEquipo = { equipo: rivalEquipo, titulares: rivalTitulares };
   const rng = crearRng(`${save.seed}:partido:${sesion.partidoId}:t${tramoIdx}`);
-  const sistemaQuilmes = save.tacticaJugador.sistema;
+  const sistemaQuilmes = sesion.sistema ?? save.tacticaJugador.sistema;
 
   const res = sesion.quilmesEsLocal
     ? simularSegmento({
@@ -423,6 +466,56 @@ function simularTramoDeSesion(save: SaveGame, sesion: SesionPartido, tramoIdx: n
   const golesQuilmes = sesion.quilmesEsLocal ? res.golesLocal : res.golesVisitante;
   const golesRival = sesion.quilmesEsLocal ? res.golesVisitante : res.golesLocal;
   return { golesQuilmes, golesRival, eventos: res.eventos };
+}
+
+/**
+ * Aplica a la sesión las bajas (rojas y lesiones) ocurridas en los eventos de un
+ * tramo recién jugado: los caídos de Quilmes dejan la cancha (el expulsado no se
+ * puede reemplazar; el lesionado deja un hueco que un cambio puede cubrir) y las
+ * bajas del rival se registran para el XI de los tramos siguientes.
+ */
+function aplicarBajasTramo(
+  sesion: SesionPartido,
+  eventosTramo: { tipo: string; equipoId: string; jugadorId: string }[],
+  quilmesId: string,
+): SesionPartido {
+  let titularesIds = sesion.titularesIds;
+  let bancaIds = sesion.bancaIds;
+  let sustituidos = sesion.sustituidos ?? [];
+  const expulsados = [...(sesion.expulsados ?? [])];
+  const lesionadosPartido = [...(sesion.lesionadosPartido ?? [])];
+  const rivalExpulsados = [...(sesion.rivalExpulsados ?? [])];
+  const rivalLesionados = [...(sesion.rivalLesionados ?? [])];
+
+  for (const ev of eventosTramo) {
+    if (ev.tipo !== 'roja' && ev.tipo !== 'lesion') continue;
+    if (ev.equipoId === quilmesId) {
+      if (!titularesIds.includes(ev.jugadorId)) continue; // ya salió antes
+      titularesIds = titularesIds.filter((id) => id !== ev.jugadorId);
+      // Va al banco como "fuera del partido": la UI lo muestra y no puede volver.
+      bancaIds = bancaIds.includes(ev.jugadorId) ? bancaIds : [...bancaIds, ev.jugadorId];
+      sustituidos = sustituidos.includes(ev.jugadorId) ? sustituidos : [...sustituidos, ev.jugadorId];
+      if (ev.tipo === 'roja') expulsados.push(ev.jugadorId);
+      else lesionadosPartido.push(ev.jugadorId);
+    } else {
+      if (ev.tipo === 'roja' && !rivalExpulsados.includes(ev.jugadorId)) {
+        rivalExpulsados.push(ev.jugadorId);
+      } else if (ev.tipo === 'lesion' && !rivalLesionados.includes(ev.jugadorId)) {
+        rivalLesionados.push(ev.jugadorId);
+      }
+    }
+  }
+
+  return {
+    ...sesion,
+    titularesIds,
+    bancaIds,
+    sustituidos,
+    expulsados,
+    lesionadosPartido,
+    rivalExpulsados,
+    rivalLesionados,
+  };
 }
 
 /** Construye el Partido final de Quilmes a partir de la sesión completada. */
@@ -749,8 +842,13 @@ interface GameState {
    * cae al avance simple. Devuelve true si abrió sesión interactiva.
    */
   iniciarPartidoInteractivo: (titularesQuilmesIds?: string[]) => boolean;
-  /** Aplica sustituciones en la ventana actual (salidas ↔ entradas, misma cantidad). */
+  /**
+   * Aplica sustituciones en la ventana actual. Cada entrada consume un cambio;
+   * puede haber más entradas que salidas para cubrir huecos de lesión.
+   */
   hacerCambios: (salidaIds: string[], entradaIds: string[]) => void;
+  /** Cambia la mentalidad (ofensivo/equilibrado/defensivo) para los tramos restantes. */
+  setSistemaPartido: (sistema: SistemaJuego) => void;
   /** Juega el siguiente tramo; al completar el último, finaliza el partido y la jornada. */
   continuarPartido: () => void;
   /** Simula todos los tramos restantes con el XI actual y finaliza. */
@@ -1030,17 +1128,26 @@ export const useGameStore = create<GameState>((set, get) => ({
       golesRival: 0,
       eventos: [],
       tramo: 0,
+      expulsados: [],
+      lesionadosPartido: [],
+      rivalExpulsados: [],
+      rivalLesionados: [],
+      sistema: save.tacticaJugador.sistema,
     };
 
     // Primer tramo (1-45').
     const res = simularTramoDeSesion(save, sesionBase, 0);
-    const sesion: SesionPartido = {
-      ...sesionBase,
-      golesQuilmes: res.golesQuilmes,
-      golesRival: res.golesRival,
-      eventos: res.eventos,
-      tramo: 1,
-    };
+    const sesion: SesionPartido = aplicarBajasTramo(
+      {
+        ...sesionBase,
+        golesQuilmes: res.golesQuilmes,
+        golesRival: res.golesRival,
+        eventos: res.eventos,
+        tramo: 1,
+      },
+      res.eventos,
+      quilmesId,
+    );
     set({ sesion });
     return true;
   },
@@ -1049,23 +1156,39 @@ export const useGameStore = create<GameState>((set, get) => ({
     set((state) => {
       const { sesion } = state;
       if (!sesion) return state;
-      const n = salidaIds.length;
-      if (n === 0 || n !== entradaIds.length || n > sesion.cambiosRestantes) return state;
+      // Cada jugador que ENTRA consume un cambio. Pueden entrar más de los que
+      // salen solo para cubrir huecos de lesión (nunca el hueco de un expulsado):
+      // la capacidad en cancha es 11 menos los expulsados propios.
+      const nEntradas = entradaIds.length;
+      const capacidad = 11 - (sesion.expulsados?.length ?? 0);
+      const resultante = sesion.titularesIds.length - salidaIds.length + nEntradas;
+      if (
+        nEntradas === 0 ||
+        nEntradas < salidaIds.length ||
+        nEntradas > sesion.cambiosRestantes ||
+        resultante > capacidad
+      ) {
+        return state;
+      }
       const titularesSet = new Set(sesion.titularesIds);
       const bancaSet = new Set(sesion.bancaIds);
       const sustituidos = sesion.sustituidos ?? [];
       const sustituIdosSet = new Set(sustituidos);
       if (!salidaIds.every((id) => titularesSet.has(id))) return state;
       if (!entradaIds.every((id) => bancaSet.has(id))) return state;
-      // Un jugador que ya fue sustituido no puede volver a entrar.
+      // Un jugador que ya fue sustituido (o quedó fuera por roja/lesión) no vuelve.
       if (entradaIds.some((id) => sustituIdosSet.has(id))) return state;
 
-      const salidaSet = new Set(salidaIds);
-      const entradaSet = new Set(entradaIds);
+      // El que entra ocupa el LUGAR del que sale (misma posición en la lista);
+      // las entradas extra (cubrir hueco de lesión) van al final.
+      const reemplazo = new Map<string, string>();
+      salidaIds.forEach((id, i) => reemplazo.set(id, entradaIds[i]));
+      const extras = entradaIds.slice(salidaIds.length);
       const titularesIds = [
-        ...sesion.titularesIds.filter((id) => !salidaSet.has(id)),
-        ...entradaIds,
+        ...sesion.titularesIds.map((id) => reemplazo.get(id) ?? id),
+        ...extras,
       ];
+      const entradaSet = new Set(entradaIds);
       const bancaIds = [
         ...sesion.bancaIds.filter((id) => !entradaSet.has(id)),
         ...salidaIds,
@@ -1077,9 +1200,15 @@ export const useGameStore = create<GameState>((set, get) => ({
           bancaIds,
           sustituidos: [...sustituidos, ...salidaIds],
           participaronIds: [...new Set([...sesion.participaronIds, ...entradaIds])],
-          cambiosRestantes: sesion.cambiosRestantes - n,
+          cambiosRestantes: sesion.cambiosRestantes - nEntradas,
         },
       };
+    }),
+
+  setSistemaPartido: (sistema) =>
+    set((state) => {
+      if (!state.sesion) return state;
+      return { sesion: { ...state.sesion, sistema } };
     }),
 
   continuarPartido: () =>
@@ -1087,13 +1216,17 @@ export const useGameStore = create<GameState>((set, get) => ({
       const { save, sesion } = state;
       if (!save || !sesion || sesion.tramo >= TRAMOS.length) return state;
       const res = simularTramoDeSesion(save, sesion, sesion.tramo);
-      const avanzada: SesionPartido = {
-        ...sesion,
-        golesQuilmes: sesion.golesQuilmes + res.golesQuilmes,
-        golesRival: sesion.golesRival + res.golesRival,
-        eventos: [...sesion.eventos, ...res.eventos],
-        tramo: sesion.tramo + 1,
-      };
+      const avanzada: SesionPartido = aplicarBajasTramo(
+        {
+          ...sesion,
+          golesQuilmes: sesion.golesQuilmes + res.golesQuilmes,
+          golesRival: sesion.golesRival + res.golesRival,
+          eventos: [...sesion.eventos, ...res.eventos],
+          tramo: sesion.tramo + 1,
+        },
+        res.eventos,
+        save.clubJugador,
+      );
       if (avanzada.tramo >= TRAMOS.length) {
         const rng = crearRng(`${save.seed}:${save.temporadaActual}:reducido:${avanzada.jornada}`);
         const saveFin = finalizarSesionPartido(save, avanzada);
@@ -1112,13 +1245,17 @@ export const useGameStore = create<GameState>((set, get) => ({
       let actual = sesion;
       while (actual.tramo < TRAMOS.length) {
         const res = simularTramoDeSesion(save, actual, actual.tramo);
-        actual = {
-          ...actual,
-          golesQuilmes: actual.golesQuilmes + res.golesQuilmes,
-          golesRival: actual.golesRival + res.golesRival,
-          eventos: [...actual.eventos, ...res.eventos],
-          tramo: actual.tramo + 1,
-        };
+        actual = aplicarBajasTramo(
+          {
+            ...actual,
+            golesQuilmes: actual.golesQuilmes + res.golesQuilmes,
+            golesRival: actual.golesRival + res.golesRival,
+            eventos: [...actual.eventos, ...res.eventos],
+            tramo: actual.tramo + 1,
+          },
+          res.eventos,
+          save.clubJugador,
+        );
       }
       const rng = crearRng(`${save.seed}:${save.temporadaActual}:reducido:${actual.jornada}`);
       const saveFin = finalizarSesionPartido(save, actual);

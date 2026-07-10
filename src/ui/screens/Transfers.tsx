@@ -22,8 +22,27 @@ import type { Jugador, Posicion } from '../../domain/types';
 type Seccion = 'vender' | 'comprar' | 'ofertas' | 'exterior';
 type FiltroPos = 'TODOS' | Posicion;
 type FuenteCompra = 'nacional' | 'primera';
+type OrdenLista = 'media' | 'valor-desc' | 'valor-asc';
 
 const FILTROS: FiltroPos[] = ['TODOS', 'ARQ', 'DEF', 'MED', 'DEL'];
+
+const ORDENES: { id: OrdenLista; etiqueta: string }[] = [
+  { id: 'media', etiqueta: 'MEDIA ↓' },
+  { id: 'valor-desc', etiqueta: 'VALOR ↓' },
+  { id: 'valor-asc', etiqueta: 'VALOR ↑' },
+];
+
+function ordenarLista(
+  lista: { jugador: Jugador; equipoActualId: string }[],
+  orden: OrdenLista,
+): { jugador: Jugador; equipoActualId: string }[] {
+  const media = (j: Jugador) => calcularMedia(j.posicion, j.atributos);
+  return [...lista].sort((a, b) => {
+    if (orden === 'media') return media(b.jugador) - media(a.jugador);
+    if (orden === 'valor-desc') return b.jugador.valorMercado - a.jugador.valorMercado;
+    return a.jugador.valorMercado - b.jugador.valorMercado;
+  });
+}
 
 /** Código de 3 letras por liga del exterior, a falta de país por club (bandera simplificada). */
 const CODIGO_LIGA: Record<string, string> = {
@@ -57,6 +76,8 @@ export default function Transfers() {
   const [fuenteCompra, setFuenteCompra] = useState<FuenteCompra>('nacional');
   const [filtroRegion, setFiltroRegion] = useState<string>('TODOS');
   const [filtroLiga, setFiltroLiga] = useState<string>('TODOS');
+  const [filtroClub, setFiltroClub] = useState<string>('TODOS');
+  const [orden, setOrden] = useState<OrdenLista>('media');
   const [mensaje, setMensaje] = useState('');
 
   if (!save) return null;
@@ -124,10 +145,12 @@ export default function Transfers() {
     fuenteCompra === 'primera'
       ? listarMercadoPrimera(save)
       : buscarJugadoresDisponibles(save, club.presupuesto);
-  const disponiblesFiltrados =
-    filtroPos === 'TODOS'
-      ? listaCompra
-      : listaCompra.filter((d) => d.jugador.posicion === filtroPos);
+  const disponiblesFiltrados = ordenarLista(
+    listaCompra
+      .filter((d) => filtroPos === 'TODOS' || d.jugador.posicion === filtroPos)
+      .filter((d) => filtroClub === 'TODOS' || d.equipoActualId === filtroClub),
+    orden,
+  );
 
   const ligasDisponibles = Array.from(
     new Set(
@@ -138,11 +161,32 @@ export default function Transfers() {
     ),
   ).sort();
 
-  const listaExterior = listarMercadoExterior(save, {
-    region: filtroRegion === 'TODOS' ? undefined : filtroRegion,
-    liga: filtroLiga === 'TODOS' ? undefined : filtroLiga,
-    posicion: filtroPos === 'TODOS' ? undefined : filtroPos,
-  });
+  const listaExterior = ordenarLista(
+    listarMercadoExterior(save, {
+      region: filtroRegion === 'TODOS' ? undefined : filtroRegion,
+      liga: filtroLiga === 'TODOS' ? undefined : filtroLiga,
+      posicion: filtroPos === 'TODOS' ? undefined : filtroPos,
+    }).filter((d) => filtroClub === 'TODOS' || d.equipoActualId === filtroClub),
+    orden,
+  );
+
+  // Clubes elegibles para el filtro CLUB según la sección/fuente activa.
+  const clubesFiltrables = (
+    seccion === 'exterior'
+      ? Object.values(save.equipos).filter(
+          (e) =>
+            Boolean(e.liga) &&
+            (filtroRegion === 'TODOS' || e.region === filtroRegion) &&
+            (filtroLiga === 'TODOS' || e.liga === filtroLiga),
+        )
+      : seccion === 'comprar' && fuenteCompra === 'primera'
+        ? Object.values(save.equipos).filter((e) =>
+            e.categoriaActual.startsWith('primera-division'),
+          )
+        : Object.values(save.equipos).filter(
+            (e) => e.categoriaActual.startsWith('primera-nacional') && e.id !== quilmesId,
+          )
+  ).sort((a, b) => (a.nombreCorto ?? a.nombre).localeCompare(b.nombreCorto ?? b.nombre));
 
   const nombreEquipo = (id: string) =>
     save.equipos[id]?.nombreCorto ?? save.equipos[id]?.nombre ?? id;
@@ -257,13 +301,19 @@ export default function Transfers() {
             <span className="filtro-label">MERCADO:</span>
             <button
               className={fuenteCompra === 'nacional' ? 'tab-activo' : ''}
-              onClick={() => setFuenteCompra('nacional')}
+              onClick={() => {
+                setFuenteCompra('nacional');
+                setFiltroClub('TODOS');
+              }}
             >
               NACIONAL
             </button>
             <button
               className={fuenteCompra === 'primera' ? 'tab-activo' : ''}
-              onClick={() => setFuenteCompra('primera')}
+              onClick={() => {
+                setFuenteCompra('primera');
+                setFiltroClub('TODOS');
+              }}
             >
               PRIMERA
             </button>
@@ -289,6 +339,27 @@ export default function Transfers() {
               {disponiblesFiltrados.length} disponibles
             </span>
           </div>
+          <div className="mercado-filtros">
+            <span className="filtro-label">ORDEN:</span>
+            {ORDENES.map((o) => (
+              <button
+                key={o.id}
+                className={orden === o.id ? 'tab-activo' : ''}
+                onClick={() => setOrden(o.id)}
+              >
+                {o.etiqueta}
+              </button>
+            ))}
+            <span className="filtro-label" style={{ marginLeft: 12 }}>CLUB:</span>
+            <select value={filtroClub} onChange={(e) => setFiltroClub(e.target.value)}>
+              <option value="TODOS">TODOS</option>
+              {clubesFiltrables.map((e) => (
+                <option key={e.id} value={e.id}>
+                  {e.nombreCorto ?? e.nombre}
+                </option>
+              ))}
+            </select>
+          </div>
           <div style={{ overflowY: 'auto', maxHeight: 'calc(100vh - 260px)' }}>
             <table className="tabla-plantel">
               <thead>
@@ -303,7 +374,7 @@ export default function Transfers() {
                 </tr>
               </thead>
               <tbody>
-                {disponiblesFiltrados.slice(0, 40).map(({ jugador: j, equipoActualId }) => (
+                {disponiblesFiltrados.slice(0, 60).map(({ jugador: j, equipoActualId }) => (
                   <tr key={j.id}>
                     <td className="nombre">{j.nombre}</td>
                     <td className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</td>
@@ -435,6 +506,7 @@ export default function Transfers() {
               onClick={() => {
                 setFiltroRegion('TODOS');
                 setFiltroLiga('TODOS');
+                setFiltroClub('TODOS');
               }}
             >
               TODAS
@@ -446,6 +518,7 @@ export default function Transfers() {
                 onClick={() => {
                   setFiltroRegion(r);
                   setFiltroLiga('TODOS');
+                  setFiltroClub('TODOS');
                 }}
               >
                 {r.toUpperCase()}
@@ -454,11 +527,26 @@ export default function Transfers() {
           </div>
           <div className="mercado-filtros">
             <span className="filtro-label">LIGA:</span>
-            <select value={filtroLiga} onChange={(e) => setFiltroLiga(e.target.value)}>
+            <select
+              value={filtroLiga}
+              onChange={(e) => {
+                setFiltroLiga(e.target.value);
+                setFiltroClub('TODOS');
+              }}
+            >
               <option value="TODOS">TODAS</option>
               {ligasDisponibles.map((liga) => (
                 <option key={liga} value={liga}>
                   {liga}
+                </option>
+              ))}
+            </select>
+            <span className="filtro-label" style={{ marginLeft: 12 }}>CLUB:</span>
+            <select value={filtroClub} onChange={(e) => setFiltroClub(e.target.value)}>
+              <option value="TODOS">TODOS</option>
+              {clubesFiltrables.map((e) => (
+                <option key={e.id} value={e.id}>
+                  {e.nombreCorto ?? e.nombre}
                 </option>
               ))}
             </select>
@@ -472,6 +560,16 @@ export default function Transfers() {
                 onClick={() => setFiltroPos(pos)}
               >
                 {pos}
+              </button>
+            ))}
+            <span className="filtro-label" style={{ marginLeft: 12 }}>ORDEN:</span>
+            {ORDENES.map((o) => (
+              <button
+                key={o.id}
+                className={orden === o.id ? 'tab-activo' : ''}
+                onClick={() => setOrden(o.id)}
+              >
+                {o.etiqueta}
               </button>
             ))}
             <span style={{ marginLeft: 'auto', opacity: 0.6, fontSize: 11 }}>
@@ -493,7 +591,7 @@ export default function Transfers() {
                 </tr>
               </thead>
               <tbody>
-                {listaExterior.slice(0, 40).map(({ jugador: j, equipoActualId }) => {
+                {listaExterior.slice(0, 60).map(({ jugador: j, equipoActualId }) => {
                   const equipo = save.equipos[equipoActualId];
                   const codigo = equipo?.liga ? CODIGO_LIGA[equipo.liga] ?? '???' : '???';
                   const prob = probabilidadAceptacion(j, club, save);

@@ -253,6 +253,16 @@ export interface SesionPartido {
   eventos: EventoPartido[];
   /** Tramos completados: 0 = nada, 1 = hasta 45', 2 = hasta 60', 3 = hasta 75', 4 = final. */
   tramo: number;
+  /** Expulsados de Quilmes: dejan la cancha y su lugar NO se puede reemplazar. */
+  expulsados?: string[];
+  /** Lesionados de Quilmes durante el partido: dejan la cancha; su hueco se puede cubrir con un cambio. */
+  lesionadosPartido?: string[];
+  /** Expulsados del rival: su XI queda reducido en los tramos siguientes. */
+  rivalExpulsados?: string[];
+  /** Lesionados del rival: la IA los reemplaza con su banco en el tramo siguiente. */
+  rivalLesionados?: string[];
+  /** Mentalidad vigente del partido (se puede cambiar en las ventanas). Default: la táctica guardada. */
+  sistema?: SistemaJuego;
 }
 
 export interface OpcionInbox {

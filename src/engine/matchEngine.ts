@@ -355,8 +355,20 @@ function construirLados(
   sistemaVisitante: SistemaJuego | undefined,
   minuto: number,
 ): { ladoLocal: LadoPartido; ladoVisitante: LadoPartido } {
-  const fuerzasLocal = aplicarSistema(calcularFuerzas(local.titulares, minuto), sistemaLocal);
-  const fuerzasVisitante = aplicarSistema(calcularFuerzas(visitante.titulares, minuto), sistemaVisitante);
+  // Jugar con menos de 11 (expulsión) achica las fuerzas proporcionalmente:
+  // el promedio ponderado por posición no distingue 10 de 11 por sí solo.
+  const escalar = (f: Fuerzas, n: number): Fuerzas => ({
+    ataque: f.ataque * (n / 11),
+    defensa: f.defensa * (n / 11),
+  });
+  const fuerzasLocal = escalar(
+    aplicarSistema(calcularFuerzas(local.titulares, minuto), sistemaLocal),
+    local.titulares.length,
+  );
+  const fuerzasVisitante = escalar(
+    aplicarSistema(calcularFuerzas(visitante.titulares, minuto), sistemaVisitante),
+    visitante.titulares.length,
+  );
 
   // Los sesgos de eventos solo operan en partidos parejos (GDD §9.2: "sesgo en
   // partidos ajustados"). La paridad se mide sin localía: calidad de planteles.
@@ -446,9 +458,14 @@ export function simularPartido(opts: OpcionesPartido): Partido {
  */
 export function simularSegmento(opts: OpcionesSegmento): ResultadoTramo {
   const { local, visitante, desde, hasta, rng, modificadores, flags } = opts;
-  if (local.titulares.length !== 11 || visitante.titulares.length !== 11) {
+  // Expulsiones y lesiones en vivo pueden dejar equipos con menos de 11 (hasta 7,
+  // como el reglamento: con menos el partido no continúa).
+  if (
+    local.titulares.length < 7 || local.titulares.length > 11 ||
+    visitante.titulares.length < 7 || visitante.titulares.length > 11
+  ) {
     throw new Error(
-      `simularSegmento necesita 11 titulares por equipo (local ${local.titulares.length}, visitante ${visitante.titulares.length})`,
+      `simularSegmento necesita 7-11 titulares por equipo (local ${local.titulares.length}, visitante ${visitante.titulares.length})`,
     );
   }
   const minutoMedio = Math.round((desde + hasta) / 2);
