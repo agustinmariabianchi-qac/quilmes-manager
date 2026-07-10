@@ -7,7 +7,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
-import { FORMACIONES, staminaEnPartido } from '../../engine/matchEngine';
+import { FORMACIONES, asignarLineas, factorFueraDePosicion, staminaEnPartido } from '../../engine/matchEngine';
 import { calcularMedia } from '../../data/proceduralGen';
 import type {
   EventoPartido,
@@ -22,6 +22,9 @@ const DELAY_EN_VIVO_MS = 900; // ms entre eventos (partido en vivo)
 
 /** Minuto jugado al abrirse cada ventana de cambios (final del tramo recién jugado). */
 const MINUTO_VENTANA = [0, 45, 60, 75, 90];
+
+/** Orden de líneas para listar el once en cancha: arquero, defensa, medio, ataque. */
+const ORDEN_POS: Record<string, number> = { ARQ: 0, DEF: 1, MED: 2, DEL: 3 };
 
 /** Energía efectiva 0-100 de un titular en cancha a esta altura del partido. */
 function energiaEnCancha(j: Jugador, minuto: number): number {
@@ -221,7 +224,8 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
   const bancaDisponible = sesion.bancaIds
     .filter((id) => !sustituidos.has(id))
     .map(jug)
-    .filter((j): j is Jugador => Boolean(j));
+    .filter((j): j is Jugador => Boolean(j))
+    .sort((a, b) => ORDEN_POS[a.posicion] - ORDEN_POS[b.posicion]);
   const bancaSustituida = sesion.bancaIds
     .filter((id) => sustituidos.has(id))
     .map(jug)
@@ -253,6 +257,21 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
   const jugandoConMenos = sesion.titularesIds.length < capacidad || expulsadosSet.size > 0;
   const sistemaActual = sesion.sistema ?? save.tacticaJugador.sistema;
   const formacionActual = sesion.formacion ?? save.tacticaJugador.formacion;
+
+  // Qué línea cubre cada titular en la formación actual (igual que el motor):
+  // se lista el once ordenado por línea en cancha y se marca a los que juegan
+  // fuera de su posición natural (rinden 85% en la línea vecina, 70% a dos).
+  const lineaAsignada = asignarLineas(titulares, formacionActual);
+  const enCancha = titulares
+    .map((j) => {
+      const linea = j.posicion === 'ARQ' ? 'ARQ' : (lineaAsignada.get(j.id) ?? j.posicion);
+      const factor = j.posicion === 'ARQ' || linea === 'ARQ'
+        ? 1
+        : factorFueraDePosicion(j.posicion, linea);
+      return { j, linea, factor };
+    })
+    .sort((a, b) => ORDEN_POS[a.linea] - ORDEN_POS[b.linea]);
+  const fueraDePosicion = enCancha.filter((e) => e.factor < 1).length;
 
   const aplicar = () => {
     if (!cambioValido) return;
@@ -339,11 +358,18 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
               ))}
             </span>
           </div>
+          {fueraDePosicion > 0 && (
+            <div className="cambios-aviso-pos">
+              ⚠ {fueraDePosicion} jugador{fueraDePosicion > 1 ? 'es' : ''} fuera de posición en el{' '}
+              {formacionActual}: rinde{fueraDePosicion > 1 ? 'n' : ''} menos (85% en la línea vecina,
+              70% a dos líneas).
+            </div>
+          )}
           <div className="cambios-columnas">
             <div className="cambios-col">
               <div className="col-titulo">SALE (cancha) — energía {minutoActual}′</div>
               <div className="cambios-lista">
-                {titulares.map((j) => {
+                {enCancha.map(({ j, linea, factor }) => {
                   const energia = energiaEnCancha(j, minutoActual);
                   const media = calcularMedia(j.posicion, j.atributos);
                   const statsLabel = j.posicion === 'ARQ'
@@ -356,6 +382,14 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
                       onClick={() => toggle(salidas, setSalidas, j.id)}
                     >
                       <span className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</span>
+                      {factor < 1 && (
+                        <span
+                          className={`pos pos-${linea.toLowerCase()} fuera-pos`}
+                          title={`${j.posicion} natural jugando de ${linea}: rinde al ${Math.round(factor * 100)}%`}
+                        >
+                          →{linea}⚠
+                        </span>
+                      )}
                       {j.nombre}
                       <span className="cambio-stats">{media} · {statsLabel}</span>
                       <span className={`cambio-cond ${claseEnergia(energia)}`}>

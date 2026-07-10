@@ -185,10 +185,11 @@ button:disabled {
 .fila-once { background: rgba(30, 100, 30, 0.25); }
 
 td.pos { font-weight: bold; font-size: 11px; }
-td.pos-arq { color: #f0c060; }
-td.pos-def { color: #60b0f0; }
-td.pos-med { color: #80d080; }
-td.pos-del { color: #f08080; }
+span.pos { font-weight: bold; font-size: 11px; min-width: 26px; }
+.pos-arq { color: #f0c060; }
+.pos-def { color: #60b0f0; }
+.pos-med { color: #80d080; }
+.pos-del { color: #f08080; }
 td.media { color: var(--celeste); }
 td.pts { font-weight: bold; color: var(--celeste); }
 
@@ -838,6 +839,25 @@ td.pts { font-weight: bold; color: var(--celeste); }
   margin-bottom: 6px;
 }
 .cambios-header span:first-child { color: var(--celeste); letter-spacing: 1px; font-weight: bold; }
+
+/* Botones de mentalidad/formación en vivo: el activo se pinta celeste. */
+.cambios-header button.tab-activo {
+  background: rgba(107, 184, 232, 0.25);
+  color: var(--celeste);
+  border-color: var(--celeste);
+}
+
+.cambios-aviso-pos {
+  padding: 3px 0 6px;
+  font-size: 11px;
+  color: #e0c060;
+}
+
+.cambio-item .fuera-pos {
+  font-size: 10px;
+  opacity: 0.9;
+  margin-left: -4px;
+}
 
 .cambios-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 

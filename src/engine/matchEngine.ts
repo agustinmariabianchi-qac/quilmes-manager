@@ -124,10 +124,19 @@ const ATAQUE_POR_DELANTERO = 0.04; // cada DEL por encima/debajo de 2
 const ATAQUE_POR_DEFENSOR = 0.02; // cada DEF de más resta empuje
 const DEFENSA_POR_DEFENSOR = 0.04;
 const DEFENSA_POR_DELANTERO = 0.02;
-/** Rendimiento de un jugador cubriendo una línea que no es la suya. */
-const PENALIZACION_FUERA_POSICION = 0.85;
-
 type Linea = 'DEF' | 'MED' | 'DEL';
+
+const ORDEN_LINEA: Record<Linea, number> = { DEF: 0, MED: 1, DEL: 2 };
+
+/**
+ * Rendimiento de un jugador cubriendo una línea que no es la suya: 85% en la
+ * línea adyacente (DEF↔MED, MED↔DEL) y 70% a dos líneas (un DEF de DEL o un
+ * DEL de DEF rinden mucho peor).
+ */
+export function factorFueraDePosicion(natural: Linea, asignada: Linea): number {
+  if (natural === asignada) return 1;
+  return Math.abs(ORDEN_LINEA[asignada] - ORDEN_LINEA[natural]) >= 2 ? 0.7 : 0.85;
+}
 
 /** A qué líneas puede ir cada posición natural, de la más cercana a la más lejana. */
 const PREFERENCIA_LINEA: Record<Linea, Linea[]> = {
@@ -142,7 +151,7 @@ const PREFERENCIA_LINEA: Record<Linea, Linea[]> = {
  * queden (fuera de posición). El ARQ nunca entra acá. Si no hay cupo libre
  * (equipo con menos de 11), el jugador queda en su línea natural.
  */
-function asignarLineas(titulares: Jugador[], formacion: NombreFormacion): Map<string, Linea> {
+export function asignarLineas(titulares: Jugador[], formacion: NombreFormacion): Map<string, Linea> {
   const cupos = { ...FORMACIONES[formacion] };
   const asignacion = new Map<string, Linea>();
   const sinCupo: Jugador[] = [];
@@ -230,8 +239,10 @@ export function calcularFuerzas(
   for (const j of titulares) {
     const posicion = j.posicion === 'ARQ' ? 'ARQ' : (asignacion?.get(j.id) ?? j.posicion);
     if (posicion !== 'ARQ') lineas[posicion]++;
-    const fueraDePosicion = posicion !== j.posicion;
-    const estado = factorEstado(j, minuto) * (fueraDePosicion ? PENALIZACION_FUERA_POSICION : 1);
+    const penalizacion = posicion === 'ARQ'
+      ? 1
+      : factorFueraDePosicion(j.posicion as Linea, posicion);
+    const estado = factorEstado(j, minuto) * penalizacion;
     const pa = PESO_ATAQUE[posicion];
     ataque += pa * (0.65 * j.atributos.ataque + 0.35 * j.atributos.pase) * estado;
     pesoAtaque += pa;
