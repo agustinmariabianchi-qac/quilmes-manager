@@ -8,13 +8,35 @@ import { calcularTabla, calcularTablaAnualLPF, calcularTablaPromedios } from '..
 import { calcularEstadisticasTorneo } from '../../engine/statsEngine';
 import { crearRng } from '../../engine/rng';
 import type { FilaTabla } from '../../engine/tournamentEngine';
+import type { Partido } from '../../domain/types';
 
-type SeccionTabla = 'tabla' | 'goleadores' | 'asistidores' | 'vallas';
+type SeccionTabla = 'tabla' | 'reducido' | 'goleadores' | 'asistidores' | 'vallas';
 type TabLPF = 'apertura' | 'clausura' | 'anual' | 'promedios';
+
+/** Ganador de un partido de eliminación directa ya jugado (goles o penales). */
+function ganadorDe(p: Partido): string | null {
+  if (!p.jugado) return null;
+  if (p.golesLocal > p.golesVisitante) return p.localId;
+  if (p.golesVisitante > p.golesLocal) return p.visitanteId;
+  if (p.penalesLocal !== undefined && p.penalesVisitante !== undefined) {
+    return p.penalesLocal > p.penalesVisitante ? p.localId : p.visitanteId;
+  }
+  return null;
+}
+
+/** Nombres de las rondas del Reducido, de la primera a la final. */
+const NOMBRES_RONDAS = [
+  'DIECISEISAVOS DE FINAL',
+  'OCTAVOS DE FINAL',
+  'CUARTOS DE FINAL',
+  'SEMIFINALES',
+  'FINAL DEL REDUCIDO',
+];
 
 export default function StandingsTable() {
   const save = useGameStore((s) => s.save);
   const irA = useUiStore((s) => s.irA);
+  const setPartidoActual = useUiStore((s) => s.setPartidoActual);
   const [seccion, setSeccion] = useState<SeccionTabla>('tabla');
 
   if (!save) return null;
@@ -196,7 +218,12 @@ export default function StandingsTable() {
             <button className={tabLPF === 'promedios' ? 'tab-activo' : ''} onClick={() => { setTabLPF('promedios'); setSeccion('tabla'); }}>PROMEDIOS</button>
           </>
         ) : (
-          <button className={seccion === 'tabla' ? 'tab-activo' : ''} onClick={() => setSeccion('tabla')}>TABLA</button>
+          <>
+            <button className={seccion === 'tabla' ? 'tab-activo' : ''} onClick={() => setSeccion('tabla')}>TABLA</button>
+            {tieneReducido && (
+              <button className={seccion === 'reducido' ? 'tab-activo' : ''} onClick={() => setSeccion('reducido')}>REDUCIDO</button>
+            )}
+          </>
         )}
         <button className={seccion === 'goleadores' ? 'tab-activo' : ''} onClick={() => setSeccion('goleadores')}>GOLEADORES</button>
         <button className={seccion === 'asistidores' ? 'tab-activo' : ''} onClick={() => setSeccion('asistidores')}>ASISTIDORES</button>
@@ -219,6 +246,117 @@ export default function StandingsTable() {
           )}
         </>
       )}
+
+      {/* REDUCIDO — llaves de la fase final (Gran Final + rondas del playoff) */}
+      {seccion === 'reducido' && !esLPF && (() => {
+        const granFinal = partidos.find((p) => p.subTorneo === 'gran-final');
+        const partidosReducido = partidos.filter(
+          (p) => p.subTorneo === 'reducido' && p.fecha >= 1001,
+        );
+
+        // Etiquetas de ronda: el Reducido arranca en la fecha 1001 y tiene
+        // log2(participantes) rondas (16 participantes → octavos ... final).
+        const reglaRed = comp.reglas.ascensos.find((r) => r.tipo === 'reducido');
+        const nParticipantes = reglaRed?.participantes ?? 16;
+        const totalRondas = Math.ceil(Math.log2(Math.max(2, nParticipantes)));
+        const nombresRondas = NOMBRES_RONDAS.slice(NOMBRES_RONDAS.length - totalRondas);
+        const nombreRonda = (fecha: number) =>
+          nombresRondas[fecha - 1001] ?? `RONDA ${fecha - 1000}`;
+
+        const fechas = [...new Set(partidosReducido.map((p) => p.fecha))].sort((a, b) => a - b);
+        const empezo = Boolean(granFinal) || partidosReducido.length > 0;
+
+        // Instancia actual de Quilmes / resultado final del Reducido.
+        const ri = save.reducidoInteractivo;
+        const final = partidosReducido.filter(
+          (p) => p.fecha === fechas[fechas.length - 1] && p.jugado,
+        )[0];
+        const esUltimaRonda = fechas.length === totalRondas;
+        const campeon = esUltimaRonda && final ? ganadorDe(final) : null;
+
+        let banner: string | null = null;
+        if (ri && ri.competicionId === comp.id) {
+          banner = `Quilmes está en: ${nombreRonda(ri.rondaNum)}`;
+        } else if (campeon) {
+          banner = `Campeón del Reducido: ${nombre(campeon)} — asciende a Primera División`;
+        }
+
+        const renderPartido = (p: Partido) => {
+          const ganador = ganadorDe(p);
+          const esDeQuilmes = p.localId === quilmesId || p.visitanteId === quilmesId;
+          const marcador = p.jugado
+            ? `${p.golesLocal} - ${p.golesVisitante}` +
+              (p.penalesLocal !== undefined && p.penalesVisitante !== undefined
+                ? ` (${p.penalesLocal}-${p.penalesVisitante} pen)`
+                : '')
+            : 'vs';
+          return (
+            <tr key={p.id} className={esDeQuilmes ? 'fila-quilmes' : ''}>
+              <td className="nombre" style={{ fontWeight: ganador === p.localId ? 'bold' : 'normal', textAlign: 'right' }}>
+                {nombre(p.localId)}
+              </td>
+              <td className="num" style={{ whiteSpace: 'nowrap' }}>{marcador}</td>
+              <td className="nombre" style={{ fontWeight: ganador === p.visitanteId ? 'bold' : 'normal' }}>
+                {nombre(p.visitanteId)}
+              </td>
+              <td>
+                {p.jugado && p.eventos.length > 0 && (
+                  <button
+                    className="btn-ver"
+                    onClick={() => { setPartidoActual(p.id); irA('partido'); }}
+                  >
+                    VER
+                  </button>
+                )}
+              </td>
+            </tr>
+          );
+        };
+
+        return (
+          <>
+            {banner && (
+              <div className="standings-leyenda">
+                <span className="leyenda-item zona-reducido-leyenda">{banner}</span>
+              </div>
+            )}
+            {!empezo && (
+              <div style={{ padding: 16, opacity: 0.6, fontSize: 12, lineHeight: 1.6 }}>
+                La fase final se juega al terminar la temporada regular.
+                <br />— GRAN FINAL: los primeros de cada zona; el ganador asciende directo.
+                <br />— REDUCIDO: los siguientes {nParticipantes / 2} de cada zona (franja
+                amarilla de la tabla) juegan una eliminatoria; el campeón logra el
+                segundo ascenso. Acá vas a ver las llaves ronda por ronda.
+              </div>
+            )}
+            {granFinal && (
+              <div className="standings-bloque">
+                <div className="standings-titulo">GRAN FINAL — 1° ZONA A vs 1° ZONA B (ganador asciende directo)</div>
+                <table className="tabla-posiciones">
+                  <tbody>{renderPartido(granFinal)}</tbody>
+                </table>
+              </div>
+            )}
+            {fechas.map((fecha) => (
+              <div key={fecha} className="standings-bloque">
+                <div className="standings-titulo">{nombreRonda(fecha)}</div>
+                <table className="tabla-posiciones">
+                  <tbody>
+                    {partidosReducido
+                      .filter((p) => p.fecha === fecha)
+                      .map(renderPartido)}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+            {empezo && campeon === null && !ri && fechas.length > 0 && (
+              <div style={{ padding: 12, opacity: 0.5, fontSize: 11 }}>
+                Las llaves se completan a medida que avanza la fase final.
+              </div>
+            )}
+          </>
+        );
+      })()}
 
       {/* LPF — APERTURA y CLAUSURA: tablas por zona con zona playoff verde */}
       {seccion === 'tabla' && esLPF && (tabLPF === 'apertura' || tabLPF === 'clausura') && (() => {
