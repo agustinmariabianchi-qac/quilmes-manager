@@ -9,9 +9,17 @@ import {
   aplicarEfecto,
   crearMensajeDesdeEvento,
   resolverElegirOpcion,
+  resolverOperativoPapelitos,
   type ContextoEvento,
 } from '../src/engine/eventEngine';
-import type { Competicion, Equipo, MensajeInbox, SaveGame, ValorFlag } from '../src/domain/types';
+import type {
+  Competicion,
+  Equipo,
+  MensajeInbox,
+  Partido,
+  SaveGame,
+  ValorFlag,
+} from '../src/domain/types';
 
 // ── Fábrica de datos sintéticos ───────────────────────────────────────────────
 
@@ -78,6 +86,48 @@ function crearSaveBase(flags: Record<string, ValorFlag> = {}): SaveGame {
 function rngForzado(seed = 'forzado'): Rng {
   const base = crearRng(seed);
   return { ...base, chance: () => true };
+}
+
+/** Partido sintético de la competición de test. */
+function crearPartido(sobre: Partial<Partido> = {}): Partido {
+  return {
+    id: 'p-test',
+    competicionId: 'test-comp-2026',
+    fecha: 2,
+    localId: 'quilmes',
+    visitanteId: 'banfield',
+    jugado: false,
+    golesLocal: 0,
+    golesVisitante: 0,
+    eventos: [],
+    ...sobre,
+  };
+}
+
+/** Save con un jugador en el plantel para verificar efectos sobre la moral. */
+function conJugador(save: SaveGame, moral = 70): SaveGame {
+  return {
+    ...save,
+    jugadores: {
+      j1: {
+        id: 'j1',
+        nombre: 'Tester',
+        posicion: 'DEL',
+        edad: 25,
+        dorsal: 9,
+        nacionalidad: 'ARG',
+        atributos: { ataque: 70, defensa: 40, pase: 60, fisico: 65, arquero: 1 },
+        moral,
+        condicionFisica: 100,
+        lesionado: { activa: false, semanasRestantes: 0 },
+        contrato: { salarioSemanal: 1000, expiraTemporada: 2028 },
+        valorMercado: 100000,
+        statsTemporada: { partidos: 0, goles: 0, asistencias: 0, amarillas: 0, rojas: 0 },
+        esStatGenerado: true,
+      },
+    },
+    equipos: { quilmes: { ...save.equipos.quilmes, jugadores: ['j1'] } },
+  };
 }
 
 /** Contexto fuera de la mitad de torneo (AFA no puede disparar). */
@@ -376,5 +426,148 @@ describe('resolverElegirOpcion', () => {
     const unaVez = resolverElegirOpcion(save, mensajeId, 0);
     const dosVeces = resolverElegirOpcion(unaVez, mensajeId, 0);
     expect(dosVeces.equipos.quilmes.presupuesto).toBe(unaVez.equipos.quilmes.presupuesto);
+  });
+});
+
+// ── La deuda de la bruja ────────────────────────────────────────────────────────
+
+describe('evaluarEventos — La deuda de la bruja', () => {
+  it('dispara con maldicionBruja activa y finalesPerdidas >= 3', () => {
+    const save = crearSaveBase({ maldicionBruja: true, finalesPerdidas: 3 });
+    const disparos = evaluarEventos(save, contextoNeutro());
+    expect(disparos.find((d) => d.eventoId === 'la-deuda-de-la-bruja')).toBeDefined();
+  });
+
+  it('NO dispara sin la maldición aunque haya finales perdidas (compuerta flagRequerida)', () => {
+    const save = crearSaveBase({ finalesPerdidas: 4 });
+    const disparos = evaluarEventos(save, contextoNeutro());
+    expect(disparos.find((d) => d.eventoId === 'la-deuda-de-la-bruja')).toBeUndefined();
+  });
+
+  it('pagar la deuda levanta la maldición y descuenta $400.000', () => {
+    const base = crearSaveBase({ maldicionBruja: true, temporadasMaldito: 2, finalesPerdidas: 3 });
+    const deuda = evaluarEventos(base, contextoNeutro()).find(
+      (d) => d.eventoId === 'la-deuda-de-la-bruja',
+    )!;
+    const mensaje = crearMensajeDesdeEvento(deuda, base);
+    const save = { ...base, bandejaEntrada: [mensaje] };
+
+    const nuevo = resolverElegirOpcion(save, mensaje.id, 0); // opción "Pagar la deuda"
+
+    expect(nuevo.flags.maldicionBruja).toBeFalsy();
+    expect(nuevo.flags.temporadasMaldito).toBe(0);
+    expect(nuevo.equipos.quilmes.presupuesto).toBe(100000); // 500000 - 400000
+  });
+
+  it('no pagar extiende la maldición a 5 temporadas', () => {
+    const base = crearSaveBase({ maldicionBruja: true, temporadasMaldito: 1, finalesPerdidas: 3 });
+    const deuda = evaluarEventos(base, contextoNeutro()).find(
+      (d) => d.eventoId === 'la-deuda-de-la-bruja',
+    )!;
+    const mensaje = crearMensajeDesdeEvento(deuda, base);
+    const save = { ...base, bandejaEntrada: [mensaje] };
+
+    const nuevo = resolverElegirOpcion(save, mensaje.id, 1); // opción "Ni un peso"
+
+    expect(nuevo.flags.maldicionBruja).toBe(true);
+    expect(nuevo.flags.temporadasMaldito).toBe(5);
+  });
+});
+
+// ── Operativo papelitos ─────────────────────────────────────────────────────────
+
+describe('evaluarEventos — Operativo papelitos (proximoRivalClasico)', () => {
+  it('dispara cuando el próximo partido es contra un clásico rival', () => {
+    const save = { ...crearSaveBase(), partidos: { 'p-test': crearPartido() } };
+    const ctx: ContextoEvento = { jornada: 1, jornadasTotales: 10, rng: rngForzado() };
+    const disparos = evaluarEventos(save, ctx);
+    expect(disparos.find((d) => d.eventoId === 'operativo-papelitos')).toBeDefined();
+  });
+
+  it('NO dispara si el próximo rival no es clásico', () => {
+    const save = {
+      ...crearSaveBase(),
+      partidos: { 'p-test': crearPartido({ visitanteId: 'ferro' }) },
+    };
+    const ctx: ContextoEvento = { jornada: 1, jornadasTotales: 10, rng: rngForzado() };
+    const disparos = evaluarEventos(save, ctx);
+    expect(disparos.find((d) => d.eventoId === 'operativo-papelitos')).toBeUndefined();
+  });
+
+  it('NO dispara si el clásico no es la próxima jornada o ya se jugó', () => {
+    const lejos = { ...crearSaveBase(), partidos: { 'p-test': crearPartido({ fecha: 5 }) } };
+    const jugado = { ...crearSaveBase(), partidos: { 'p-test': crearPartido({ jugado: true }) } };
+    const ctx = (): ContextoEvento => ({ jornada: 1, jornadasTotales: 10, rng: rngForzado() });
+    expect(evaluarEventos(lejos, ctx()).find((d) => d.eventoId === 'operativo-papelitos')).toBeUndefined();
+    expect(evaluarEventos(jugado, ctx()).find((d) => d.eventoId === 'operativo-papelitos')).toBeUndefined();
+  });
+});
+
+describe('resolverOperativoPapelitos', () => {
+  const clasicoJugado = (golesLocal: number, golesVisitante: number): Partido =>
+    crearPartido({ jugado: true, golesLocal, golesVisitante });
+
+  it('ganar el clásico con operativo sube la moral y limpia la flag', () => {
+    const save = conJugador(crearSaveBase({ operativoPapelitos: true }));
+    const nuevo = resolverOperativoPapelitos(save, clasicoJugado(2, 0));
+
+    expect(nuevo.flags.operativoPapelitos).toBeUndefined();
+    expect(nuevo.jugadores.j1.moral).toBe(78); // 70 + 8
+    expect(nuevo.bandejaEntrada.some((m) => m.remitente === 'Peña Cervecera')).toBe(true);
+  });
+
+  it('perder el clásico con operativo golpea la moral y la prensa se burla', () => {
+    const save = conJugador(crearSaveBase({ operativoPapelitos: true }));
+    // Quilmes es local y pierde 0-3
+    const nuevo = resolverOperativoPapelitos(save, clasicoJugado(0, 3));
+
+    expect(nuevo.flags.operativoPapelitos).toBeUndefined();
+    expect(nuevo.jugadores.j1.moral).toBe(65); // 70 - 5
+    expect(nuevo.bandejaEntrada.some((m) => m.remitente === 'Prensa')).toBe(true);
+  });
+
+  it('sin la flag no hace nada', () => {
+    const save = conJugador(crearSaveBase());
+    const nuevo = resolverOperativoPapelitos(save, clasicoJugado(2, 0));
+    expect(nuevo).toBe(save);
+  });
+});
+
+// ── Aniversario del Decano ──────────────────────────────────────────────────────
+
+describe('evaluarEventos — Aniversario del Decano (jornadaExacta)', () => {
+  it('dispara exactamente en la jornada 12 y no en otras', () => {
+    const save = crearSaveBase();
+    const en12 = evaluarEventos(save, { jornada: 12, jornadasTotales: 30, rng: crearRng('x') });
+    const en13 = evaluarEventos(save, { jornada: 13, jornadasTotales: 30, rng: crearRng('x') });
+
+    expect(en12.find((d) => d.eventoId === 'aniversario-decano')).toBeDefined();
+    expect(en13.find((d) => d.eventoId === 'aniversario-decano')).toBeUndefined();
+  });
+
+  it('es anual: sin flag de consumido puede volver a disparar (no es unaVezPorPartida)', () => {
+    const deco = evaluarEventos(crearSaveBase(), {
+      jornada: 12,
+      jornadasTotales: 30,
+      rng: crearRng('x'),
+    }).find((d) => d.eventoId === 'aniversario-decano')!;
+    // Un evento anual no debe marcar la flag evento:*:consumido
+    expect(deco.efectosInmediatos.some((e) => e.tipo === 'setFlag')).toBe(false);
+  });
+
+  it('la fiesta grande cuesta $120.000 y sube la moral', () => {
+    const base = conJugador(crearSaveBase());
+    const deco = evaluarEventos(base, {
+      jornada: 12,
+      jornadasTotales: 30,
+      rng: crearRng('x'),
+    }).find((d) => d.eventoId === 'aniversario-decano')!;
+    const mensaje = crearMensajeDesdeEvento(deco, base);
+    const save = { ...base, bandejaEntrada: [mensaje] };
+
+    const nuevo = resolverElegirOpcion(save, mensaje.id, 0); // fiesta grande
+
+    expect(nuevo.equipos.quilmes.presupuesto).toBe(380000); // 500000 - 120000
+    expect(nuevo.jugadores.j1.moral).toBe(76); // 70 + 6
   });
 });

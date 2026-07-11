@@ -11,6 +11,7 @@ import type {
   EfectoEvento,
   MensajeInbox,
   OpcionInbox,
+  Partido,
   ReglasCompeticion,
   SaveGame,
 } from '../domain/types';
@@ -44,13 +45,34 @@ function condicionSeCumple(
   save: SaveGame,
   contexto: ContextoEvento,
 ): boolean {
+  // flagRequerida es compuerta AND sobre cualquier tipo (para 'flag' es la condición misma).
+  if (c.flagRequerida && !save.flags[c.flagRequerida]) return false;
+
   switch (c.tipo) {
     case 'temporadasSinAscender':
       return Number(save.flags.temporadasSinAscender ?? 0) >= (c.valor ?? 0);
     case 'finalesPerdidas':
       return Number(save.flags.finalesPerdidas ?? 0) >= (c.valor ?? 0);
     case 'flag':
-      return !!(c.flagRequerida && save.flags[c.flagRequerida]);
+      return !!c.flagRequerida;
+    case 'jornadaExacta':
+      return contexto.jornada === c.valor;
+    case 'proximoRivalClasico': {
+      const clubId = save.clubJugador;
+      const compId = save.equipos[clubId]?.categoriaActual;
+      const proxima = contexto.jornada + 1;
+      const partido = Object.values(save.partidos).find(
+        (p) =>
+          p.competicionId === compId &&
+          p.fecha === proxima &&
+          !p.jugado &&
+          (p.localId === clubId || p.visitanteId === clubId),
+      );
+      if (!partido) return false;
+      const rivalId = partido.localId === clubId ? partido.visitanteId : partido.localId;
+      if (!(c.rivales ?? []).includes(rivalId)) return false;
+      return c.probabilidad === undefined ? true : contexto.rng.chance(c.probabilidad);
+    }
     case 'mitadDeTorneo': {
       const mitad = Math.floor(contexto.jornadasTotales / 2);
       if (contexto.jornada !== mitad) return false;
@@ -272,4 +294,60 @@ export function resolverElegirOpcion(
       m.id === mensajeId ? { ...m, resuelto: true, leido: true } : m,
     ),
   };
+}
+
+/**
+ * Resuelve el "operativo papelitos" (evento operativo-papelitos) con el resultado
+ * del partido recién jugado por el club del jugador: la flag se setea la jornada
+ * previa al clásico y acá se consume. Ganar con recibimiento levanta al plantel;
+ * perder después de semejante gasto lo paga la moral (y la prensa no perdona).
+ * Sin la flag, devuelve el save sin cambios.
+ */
+export function resolverOperativoPapelitos(save: SaveGame, partido: Partido): SaveGame {
+  if (!save.flags.operativoPapelitos) return save;
+
+  const clubId = save.clubJugador;
+  const esLocal = partido.localId === clubId;
+  const golesFavor = esLocal ? partido.golesLocal : partido.golesVisitante;
+  const golesContra = esLocal ? partido.golesVisitante : partido.golesLocal;
+
+  const flags = { ...save.flags };
+  delete flags.operativoPapelitos;
+  let nuevo: SaveGame = { ...save, flags };
+
+  if (golesFavor > golesContra) {
+    nuevo = aplicarEfecto(nuevo, { tipo: 'modMoralPlantel', delta: 8 });
+    nuevo = aplicarEfecto(nuevo, {
+      tipo: 'mostrarMensaje',
+      remitente: 'Peña Cervecera',
+      titulo: 'Una nube blanca sobre la cancha',
+      cuerpo:
+        'La salida del equipo fue una nube de papelitos que tapó el cielo, como aquella tarde del 61. ' +
+        'Y encima ganamos el clásico. Los más veteranos de la peña juran que se les piantó un lagrimón. ' +
+        'Valió cada peso, DT.',
+    });
+  } else if (golesFavor === golesContra) {
+    nuevo = aplicarEfecto(nuevo, { tipo: 'modMoralPlantel', delta: 2 });
+    nuevo = aplicarEfecto(nuevo, {
+      tipo: 'mostrarMensaje',
+      remitente: 'Peña Cervecera',
+      titulo: 'Papelitos y sabor a poco',
+      cuerpo:
+        'El recibimiento fue de Primera, el resultado apenas de mitad de tabla. ' +
+        'La fiesta en la tribuna la hicimos igual: eso no nos lo saca nadie.',
+    });
+  } else {
+    nuevo = aplicarEfecto(nuevo, { tipo: 'modMoralPlantel', delta: -5 });
+    nuevo = aplicarEfecto(nuevo, {
+      tipo: 'mostrarMensaje',
+      remitente: 'Prensa',
+      titulo: '¿Cuánto salió el papelito?',
+      cuerpo:
+        'En la radio se preguntan si el club está para financiar recibimientos históricos ' +
+        'cuando el equipo no puede ganar un clásico. "Mucho papel, poco fútbol", tituló un diario ' +
+        'de la zona sur. En el vestuario dolió.',
+    });
+  }
+
+  return nuevo;
 }

@@ -109,5 +109,128 @@
         ]
       }
     ]
+  },
+  {
+    "id": "la-deuda-de-la-bruja",
+    "titulo": "La señora de Chascomús",
+    "remitente": "Directivos",
+    "disparadores": [
+      { "tipo": "finalesPerdidas", "valor": 3, "flagRequerida": "maldicionBruja" },
+      { "tipo": "temporadasSinAscender", "valor": 5, "flagRequerida": "maldicionBruja" }
+    ],
+    "unaVezPorPartida": true,
+    "cuerpoMensaje": "DT, esto ya dejó de ser gracioso. Desde que echamos a aquella señora no ganamos nada importante y en el barrio no se habla de otra cosa. Un dirigente averiguó: vive en Chascomús, se llama Dora, y avisa que la deuda 'generó intereses'. Pide $400.000 para levantar el trabajo. La otra opción es seguir haciéndonos los racionales.",
+    "opciones": [
+      {
+        "etiqueta": "Pagar la deuda con intereses ($400.000)",
+        "efectos": [
+          { "tipo": "modPresupuesto", "delta": -400000 },
+          { "tipo": "setFlag", "flag": "maldicionBruja", "valor": false },
+          { "tipo": "setFlag", "flag": "temporadasMaldito", "valor": 0 },
+          { "tipo": "modMoralPlantel", "delta": 5 },
+          {
+            "tipo": "mostrarMensaje",
+            "remitente": "Doña Dora",
+            "titulo": "Sin rencores",
+            "cuerpo": "'Al fin apareció un dirigente serio en ese club', dijo la señora mientras contaba los billetes. Quemó unas hierbas, miró al cielo y sentenció: 'Listo, el trabajo está levantado. Ahora depende de los jugadores... y a esos no los arregla ni Gardel.' En el vestuario se respira otro aire."
+          }
+        ]
+      },
+      {
+        "etiqueta": "Ni un peso. Las maldiciones no existen",
+        "efectos": [
+          { "tipo": "setFlag", "flag": "temporadasMaldito", "valor": 5 },
+          { "tipo": "modMoralPlantel", "delta": -5 },
+          {
+            "tipo": "mostrarMensaje",
+            "remitente": "Doña Dora",
+            "titulo": "Ustedes se lo buscaron",
+            "cuerpo": "'¿Vieron la última final que perdieron? Eso fue de regalo', mandó a decir la señora. 'Lo que viene, también.' El utilero ya duerme con una ramita de ruda abajo de la almohada y dos juveniles pidieron ser citados solo de visitante."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "operativo-papelitos",
+    "titulo": "Operativo papelitos",
+    "remitente": "Peña Cervecera",
+    "disparadores": [
+      {
+        "tipo": "proximoRivalClasico",
+        "probabilidad": 0.6,
+        "rivales": [
+          "argentino-quilmes",
+          "banfield",
+          "lanus",
+          "temperley",
+          "los-andes",
+          "nueva-chicago",
+          "almirante-brown",
+          "chacarita"
+        ]
+      }
+    ],
+    "cuerpoMensaje": "DT, la fecha que viene es EL partido. La peña quiere un recibimiento histórico, como corresponde a la hinchada que inventó los papelitos: fue en el 61, en cancha de Banfield, y desde entonces el mundo nos copió. Ya hablamos con una imprenta de la zona, pero necesitamos que el club banque los $80.000 del papel. ¿Nos da una mano?",
+    "opciones": [
+      {
+        "etiqueta": "Bancar el operativo ($80.000)",
+        "efectos": [
+          { "tipo": "modPresupuesto", "delta": -80000 },
+          { "tipo": "setFlag", "flag": "operativoPapelitos", "valor": true },
+          {
+            "tipo": "mostrarMensaje",
+            "remitente": "Peña Cervecera",
+            "titulo": "La imprenta ya está trabajando",
+            "cuerpo": "Gracias, DT. Hay camiones, bolsas de consorcio y una logística que ya quisiera la AFA. El sábado, cuando salga el equipo, no se va a ver el cielo. Ahora falta lo más difícil: ganar."
+          }
+        ]
+      },
+      {
+        "etiqueta": "No hay presupuesto para papelitos",
+        "efectos": [
+          {
+            "tipo": "mostrarMensaje",
+            "remitente": "Peña Cervecera",
+            "titulo": "Lo hacemos a pulmón",
+            "cuerpo": "Entendemos, DT, la plata no sobra. Lo vamos a hacer igual, a pulmón, cortando diarios viejos en el quincho de la peña. Pero que conste en actas: cuando fuimos los primeros del mundo, el club estaba."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aniversario-decano",
+    "titulo": "Cumpleaños del Decano",
+    "remitente": "Comisión Directiva",
+    "disparadores": [{ "tipo": "jornadaExacta", "valor": 12 }],
+    "cuerpoMensaje": "DT: se viene el 27 de noviembre y el club más antiguo del fútbol argentino cumple años. Desde 1887 que estamos en esto: vimos nacer a casi todos los demás, ascendimos, descendimos (bastante más de lo que quisiéramos) y acá seguimos. La Comisión tiene que definir el festejo y, como siempre, hay dos posturas y ninguna mayoría. Decida usted.",
+    "opciones": [
+      {
+        "etiqueta": "Fiesta grande con las glorias del club ($120.000)",
+        "efectos": [
+          { "tipo": "modPresupuesto", "delta": -120000 },
+          { "tipo": "modMoralPlantel", "delta": 6 },
+          {
+            "tipo": "mostrarMensaje",
+            "remitente": "Comisión Directiva",
+            "titulo": "Noche de gala en el Centenario",
+            "cuerpo": "Las glorias del 78 dieron la vuelta olímpica simbólica y el plantel escuchó dos horas de anécdotas de cuando acá se ganaba. Un campeón le dijo al capitán: 'El escudo pesa, pibe, pero también empuja'. Salieron todos con el pecho inflado."
+          }
+        ]
+      },
+      {
+        "etiqueta": "Festejo austero: torta en el vestuario",
+        "efectos": [
+          { "tipo": "modMoralPlantel", "delta": 2 },
+          {
+            "tipo": "mostrarMensaje",
+            "remitente": "Comisión Directiva",
+            "titulo": "Cumpleaños de entrecasa",
+            "cuerpo": "Hubo torta, sidra y un discurso del utilero que hizo llorar a dos juveniles. Ciento y pico de años se festejan como se puede: lo importante es que la vela más vieja del fútbol argentino sigue prendida."
+          }
+        ]
+      }
+    ]
   }
 ]

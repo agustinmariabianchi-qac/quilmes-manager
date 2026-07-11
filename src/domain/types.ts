@@ -316,16 +316,23 @@ export type TipoDisparador =
   | 'finalesPerdidas'
   | 'probabilidadPorTemporada'
   | 'mitadDeTorneo'
+  | 'jornadaExacta'
+  | 'proximoRivalClasico'
   | 'flag';
 
 export interface CondicionDisparador {
   tipo: TipoDisparador;
-  /** Umbral (comparación >=) para disparadores sobre flags numéricas. */
+  /** Umbral (>=) para flags numéricas, o nº de jornada para 'jornadaExacta'. */
   valor?: number;
-  /** Probabilidad [0-1] para 'probabilidadPorTemporada' o gatillo de 'mitadDeTorneo'. */
+  /** Probabilidad [0-1] para 'probabilidadPorTemporada', 'mitadDeTorneo' o 'proximoRivalClasico'. */
   probabilidad?: number;
-  /** Para tipo='flag': nombre de la flag que debe ser truthy. */
+  /**
+   * Compuerta AND sobre cualquier tipo: la condición solo puede cumplirse si esta
+   * flag es truthy. Para tipo='flag' es la condición en sí.
+   */
   flagRequerida?: string;
+  /** Para 'proximoRivalClasico': ids de equipos considerados clásico rival. */
+  rivales?: string[];
 }
 
 export type TipoEfecto =

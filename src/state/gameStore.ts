@@ -63,6 +63,7 @@ import {
   aplicarEfecto,
   crearMensajeDesdeEvento,
   resolverElegirOpcion,
+  resolverOperativoPapelitos,
 } from '../engine/eventEngine';
 import { generarMensajeResultado } from '../engine/mensajesEngine';
 import { procesarMercadoIA, VENTANA_MITAD, estaEnVentana, esAperturaDeVentana } from '../engine/aiTransferEngine';
@@ -374,6 +375,11 @@ function aplicarPostJornada(
     let flags: Record<string, ValorFlag> = { ...nuevoSave.flags, favorBrujaPartidos: restantes };
     if (restantes <= 0) flags = sinFlags(flags, ['favorBruja', 'favorBrujaPartidos']);
     nuevoSave = { ...nuevoSave, flags };
+  }
+
+  // ── 7b. Operativo papelitos: se consume con el resultado del clásico ───────
+  if (partidoQuilmes) {
+    nuevoSave = resolverOperativoPapelitos(nuevoSave, partidoQuilmes);
   }
 
   // ── 8. Sistema de eventos (GDD §9) ────────────────────────────────────────
