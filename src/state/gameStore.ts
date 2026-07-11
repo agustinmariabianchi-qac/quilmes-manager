@@ -41,6 +41,7 @@ import {
   simularPartido,
   simularSegmento,
   elegirOnce,
+  staminaEnPartido,
   type AlineacionEquipo,
 } from '../engine/matchEngine';
 import { crearRng } from '../engine/rng';
@@ -548,6 +549,67 @@ function aplicarBajasTramo(
     lesionadosPartido,
     rivalExpulsados,
     rivalLesionados,
+  };
+}
+
+/** Umbral de energía bajo el cual conviene sacar a un titular cansado (GDD §8). */
+const UMBRAL_CANSANCIO = 0.8;
+
+/**
+ * Cambios automáticos por cansancio para "saltar al final": en cada ventana
+ * (45'/60'/75') saca a los titulares más cansados y los reemplaza por el
+ * suplente más fresco de su misma posición, dentro de los cambios que
+ * queden disponibles. Solo mueve jugadores, uno por uno — nunca toca
+ * sistema ni formación.
+ */
+function autoSustituirPorCansancio(
+  sesion: SesionPartido,
+  save: SaveGame,
+  minuto: number,
+): SesionPartido {
+  if (sesion.cambiosRestantes <= 0) return sesion;
+  const jugadores = save.jugadores;
+  const sustituidosSet = new Set(sesion.sustituidos ?? []);
+
+  const cansados = sesion.titularesIds
+    .map((id) => jugadores[id])
+    .filter((j): j is Jugador => Boolean(j))
+    .map((j) => ({ jugador: j, stamina: staminaEnPartido(j, minuto) }))
+    .filter((x) => x.stamina < UMBRAL_CANSANCIO)
+    .sort((a, b) => a.stamina - b.stamina);
+
+  const usados = new Set<string>();
+  const salidaIds: string[] = [];
+  const entradaIds: string[] = [];
+
+  for (const { jugador } of cansados) {
+    if (entradaIds.length >= sesion.cambiosRestantes) break;
+    const suplente = sesion.bancaIds
+      .filter((id) => !sustituidosSet.has(id) && !usados.has(id))
+      .map((id) => jugadores[id])
+      .filter((j): j is Jugador => Boolean(j) && j.posicion === jugador.posicion)
+      .sort((a, b) => staminaEnPartido(b, minuto) - staminaEnPartido(a, minuto))[0];
+    if (!suplente) continue;
+    salidaIds.push(jugador.id);
+    entradaIds.push(suplente.id);
+    usados.add(suplente.id);
+  }
+
+  if (salidaIds.length === 0) return sesion;
+
+  const reemplazo = new Map<string, string>();
+  salidaIds.forEach((id, i) => reemplazo.set(id, entradaIds[i]));
+  const titularesIds = sesion.titularesIds.map((id) => reemplazo.get(id) ?? id);
+  const entradaSet = new Set(entradaIds);
+  const bancaIds = [...sesion.bancaIds.filter((id) => !entradaSet.has(id)), ...salidaIds];
+
+  return {
+    ...sesion,
+    titularesIds,
+    bancaIds,
+    sustituidos: [...(sesion.sustituidos ?? []), ...salidaIds],
+    participaronIds: [...new Set([...sesion.participaronIds, ...entradaIds])],
+    cambiosRestantes: sesion.cambiosRestantes - entradaIds.length,
   };
 }
 
@@ -1412,6 +1474,12 @@ export const useGameStore = create<GameState>((set, get) => ({
           res.eventos,
           save.clubJugador,
         );
+        // Ventana de cambios (45'/60'/75'): al saltar al final nadie decide los
+        // cambios a mano, así que se resuelven solos por cansancio. No hay
+        // ventana al final del último tramo (el partido ya terminó).
+        if (actual.tramo < TRAMOS.length) {
+          actual = autoSustituirPorCansancio(actual, save, TRAMOS[actual.tramo - 1].hasta);
+        }
       }
       const rng = crearRng(`${save.seed}:${save.temporadaActual}:reducido:${actual.jornada}`);
       const saveFin = finalizarSesionPartido(save, actual);
