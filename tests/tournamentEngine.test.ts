@@ -594,7 +594,7 @@ describe('temporada completa Primera Nacional 2026', () => {
     expect(comp.equipos).toContain(perdedor);
     expect(ganador).not.toBe(perdedor);
     expect(resultado.ascendeDirecto).toContain(ganador);
-    // El perdedor de la Gran Final entra al Reducido como top seed
+    // El perdedor de la Gran Final no asciende directo: va al Reducido
     expect(resultado.ascendeDirecto).not.toContain(perdedor);
 
     // Reducido: 1 campeón
@@ -606,6 +606,24 @@ describe('temporada completa Primera Nacional 2026', () => {
     expect(resultado.ascendeDirecto).not.toContain(campeonReducido);
     // El Reducido jugó al menos 1 partido
     expect(resultado.asciendePorReducido!.partidos.length).toBeGreaterThan(0);
+
+    // El perdedor de la Gran Final entra recién cuando quedan 4 sobrevivientes
+    // (repechaje → semis): no juega las dos primeras rondas y disputa a lo
+    // sumo 2 partidos (semifinal y final; en el repechaje tiene bye por seed 1).
+    const partidosRed = resultado.asciendePorReducido!.partidos;
+    const fechasRed = [...new Set(partidosRed.map((p) => p.fecha))].sort((a, b) => a - b);
+    const primerasDosRondas = new Set(fechasRed.slice(0, 2));
+    const partidosPerdedor = partidosRed.filter(
+      (p) => p.localId === perdedor || p.visitanteId === perdedor,
+    );
+    expect(partidosPerdedor.length).toBeGreaterThan(0);
+    expect(partidosPerdedor.length).toBeLessThanOrEqual(2);
+    for (const p of partidosPerdedor) {
+      expect(primerasDosRondas.has(p.fecha), 'el perdedor de la GF no juega las primeras rondas').toBe(false);
+    }
+    // Bracket completo: 16 base (8 por zona, sin los finalistas) + repechaje
+    // del perdedor → 8 + 4 + 1 + 2 + 1 = 16 partidos
+    expect(partidosRed).toHaveLength(16);
 
     // Descenso simétrico: 2 por zona = 4 en total, repartidos en ambas zonas
     expect(resultado.desciende).toHaveLength(4);

@@ -394,6 +394,7 @@ function simularReducido(
   jugadores: Record<string, Jugador>,
   rng: Rng,
   flags?: Record<string, ValorFlag>,
+  entraEnSemis?: string,
 ): ResultadoReducido {
   const todosPartidos: Partido[] = [];
   let rondaActual = [...participantes];
@@ -405,8 +406,17 @@ function simularReducido(
   }
 
   let rondaNum = 1000; // offset de jornada para no solapar con el campeonato
+  let porInsertar = entraEnSemis;
 
   while (rondaActual.length > 1) {
+    // El perdedor de la Gran Final entra como semilla 1 cuando quedan 4
+    // sobrevivientes (misma estructura que el flujo interactivo de Quilmes).
+    if (porInsertar && rondaActual.filter((p) => p !== '__bye__').length <= 4) {
+      rondaActual = [porInsertar, ...rondaActual.filter((p) => p !== '__bye__')];
+      const pot = Math.pow(2, Math.ceil(Math.log2(Math.max(rondaActual.length, 2))));
+      while (rondaActual.length < pot) rondaActual.push('__bye__');
+      porInsertar = undefined;
+    }
     const sigRonda: string[] = [];
     for (let i = 0; i < rondaActual.length / 2; i++) {
       const semillaAlta = rondaActual[i];
@@ -519,7 +529,9 @@ function resolverFinalZonas(
     const gfJugada = partidos.find((p) => p.subTorneo === 'gran-final' && p.jugado);
     if (gfJugada) {
       let ganador: string;
-      if (gfJugada.golesLocal > gfJugada.golesVisitante) {
+      if (gfJugada.penalesLocal !== undefined && gfJugada.penalesVisitante !== undefined) {
+        ganador = gfJugada.penalesLocal > gfJugada.penalesVisitante ? gfJugada.localId : gfJugada.visitanteId;
+      } else if (gfJugada.golesLocal > gfJugada.golesVisitante) {
         ganador = gfJugada.localId;
       } else if (gfJugada.golesVisitante > gfJugada.golesLocal) {
         ganador = gfJugada.visitanteId;
@@ -533,7 +545,7 @@ function resolverFinalZonas(
 
   // Zona A es local por convención
   const [localId, visitanteId] = primerosPorZona;
-  const partido = simularPartidoReducido(localId, visitanteId, competicion.id, 999, equipos, jugadores, rng);
+  let partido = simularPartidoReducido(localId, visitanteId, competicion.id, 999, equipos, jugadores, rng, 'gran-final');
 
   let ganador: string;
   if (partido.golesLocal > partido.golesVisitante) {
@@ -541,7 +553,10 @@ function resolverFinalZonas(
   } else if (partido.golesVisitante > partido.golesLocal) {
     ganador = visitanteId;
   } else {
-    ganador = rng.next() < 0.5 ? localId : visitanteId;
+    // Empate: se define por penales (quedan en el partido para el historial)
+    const [penL, penV] = simularPenales(rng);
+    partido = { ...partido, penalesLocal: penL, penalesVisitante: penV };
+    ganador = penL > penV ? localId : visitanteId;
   }
   const perdedor = ganador === localId ? visitanteId : localId;
 
@@ -553,7 +568,8 @@ function resolverFinalZonas(
  * Lee SIEMPRE reglas.ascensos y reglas.descensos del objeto Competicion.
  *
  * Para 'final-zonas': los primeros de cada zona juegan entre sí; el ganador
- *   asciende directo y el perdedor entra al Reducido como primer cabeza de serie.
+ *   asciende directo y el perdedor entra al Reducido en semifinales (cuando
+ *   quedan 4 sobrevivientes), igual que en el flujo interactivo.
  * Para ascensos directos en formato 'zonas':
  *   - cantidad = total de ascensos directos → cantidad / nZonas por zona
  * Para el Reducido:
@@ -581,6 +597,8 @@ export function resolverFinTemporada(
   const desciende: string[] = [];
   const excluidos = new Set<string>(); // ya promovidos; no pueden descender ni entrar al Reducido
 
+  let perdedorGranFinal: string | undefined;
+
   for (const regla of competicion.reglas.ascensos) {
     if (regla.tipo === 'final-zonas') {
       const resultado = resolverFinalZonas(competicion, tabla, equipos, jugadores, rng, partidos);
@@ -588,7 +606,10 @@ export function resolverFinTemporada(
         finalZonas = resultado;
         excluidos.add(resultado.ganador);
         ascendeDirecto.push(resultado.ganador);
-        // El perdedor NO va a excluidos: entra al Reducido como mejor clasificado de su zona
+        // El perdedor no juega las primeras rondas del Reducido: se excluye del
+        // bracket inicial y entra directo cuando quedan 4 sobrevivientes.
+        excluidos.add(resultado.perdedor);
+        perdedorGranFinal = resultado.perdedor;
       }
     } else if (regla.tipo === 'directo') {
       const directos = resolverAscensoDirecto(competicion, tabla, regla, excluidos);
@@ -597,7 +618,7 @@ export function resolverFinTemporada(
     } else if (regla.tipo === 'reducido') {
       const resultado = resolverReducido(
         competicion, tabla, regla, excluidos, partidos, equipos, jugadores, rng,
-        competicion.flags,
+        competicion.flags, perdedorGranFinal,
       );
       if (resultado) {
         excluidos.add(resultado.campeon);
@@ -893,6 +914,7 @@ function resolverReducido(
   jugadores: Record<string, Jugador>,
   rng: Rng,
   flags?: Record<string, ValorFlag>,
+  entraEnSemis?: string,
 ): ResultadoReducido | null {
   // Si ya existen partidos del Reducido interactivo (fecha >= 1001, subTorneo='reducido'),
   // determinar el campeón a partir de ellos en lugar de re-simular.
@@ -946,7 +968,7 @@ function resolverReducido(
 
   if (participantes.length < 2) return null;
 
-  return simularReducido(participantes, competicion.id, equipos, jugadores, rng, flags);
+  return simularReducido(participantes, competicion.id, equipos, jugadores, rng, flags, entraEnSemis);
 }
 
 // ── Reducido interactivo ──────────────────────────────────────────────────────

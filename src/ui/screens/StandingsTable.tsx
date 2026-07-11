@@ -80,11 +80,16 @@ export default function StandingsTable() {
     ? calcularTablaPromedios(comp, partidos, save.historialPromedios, rng)
     : [];
 
-  // Cuántos ascienden directo por zona
+  // Primer bloque verde de la tabla: ascenso directo, o clasificación a la
+  // Gran Final cuando la regla es 'final-zonas' (el 1° de cada zona NO asciende
+  // directo: juega la Gran Final y el perdedor va al Reducido en semis).
+  const tieneFinalZonas = comp.reglas.ascensos.some((r) => r.tipo === 'final-zonas');
   const ascDirectoTotal =
     comp.reglas.ascensos.find((r) => r.tipo === 'directo')?.cantidad ?? 0;
   const nZonas = comp.zonaEquipos?.length ?? 1;
-  const ascDirectoPorZona = Math.max(1, Math.floor(ascDirectoTotal / nZonas));
+  const ascDirectoPorZona = tieneFinalZonas
+    ? 1
+    : Math.max(1, Math.floor(ascDirectoTotal / nZonas));
 
   // Reducido: siguiente bloque después del ascenso directo
   const tieneReducido = comp.reglas.ascensos.some((r) => r.tipo === 'reducido');
@@ -233,7 +238,9 @@ export default function StandingsTable() {
       {seccion === 'tabla' && !esLPF && (
         <>
           <div className="standings-leyenda">
-            <span className="leyenda-item zona-ascenso-leyenda">Ascenso directo</span>
+            <span className="leyenda-item zona-ascenso-leyenda">
+              {tieneFinalZonas ? 'Gran Final (1er ascenso)' : 'Ascenso directo'}
+            </span>
             {tieneReducido && <span className="leyenda-item zona-reducido-leyenda">Reducido</span>}
             {cantDescensos > 0 && <span className="leyenda-item zona-descenso-leyenda">Descenso</span>}
           </div>
@@ -256,10 +263,19 @@ export default function StandingsTable() {
 
         // Etiquetas de ronda: el Reducido arranca en la fecha 1001 y tiene
         // log2(participantes) rondas (16 participantes → octavos ... final).
+        // Con Gran Final hay una ronda extra de repechaje: el perdedor entra
+        // al bracket cuando quedan 4 sobrevivientes.
         const reglaRed = comp.reglas.ascensos.find((r) => r.tipo === 'reducido');
         const nParticipantes = reglaRed?.participantes ?? 16;
-        const totalRondas = Math.ceil(Math.log2(Math.max(2, nParticipantes)));
-        const nombresRondas = NOMBRES_RONDAS.slice(NOMBRES_RONDAS.length - totalRondas);
+        const rondasBase = Math.ceil(Math.log2(Math.max(2, nParticipantes)));
+        const nombresBase = NOMBRES_RONDAS.slice(NOMBRES_RONDAS.length - rondasBase);
+        const nombresRondas = tieneFinalZonas
+          ? [
+              ...nombresBase.slice(0, nombresBase.length - 2),
+              'REPECHAJE — ENTRA EL PERDEDOR DE LA GRAN FINAL',
+              ...nombresBase.slice(nombresBase.length - 2),
+            ]
+          : nombresBase;
         const nombreRonda = (fecha: number) =>
           nombresRondas[fecha - 1001] ?? `RONDA ${fecha - 1000}`;
 
@@ -268,11 +284,17 @@ export default function StandingsTable() {
 
         // Instancia actual de Quilmes / resultado final del Reducido.
         const ri = save.reducidoInteractivo;
-        const final = partidosReducido.filter(
-          (p) => p.fecha === fechas[fechas.length - 1] && p.jugado,
-        )[0];
-        const esUltimaRonda = fechas.length === totalRondas;
-        const campeon = esUltimaRonda && final ? ganadorDe(final) : null;
+        // La final es la última fecha con exactamente 1 partido jugado y sin
+        // Reducido interactivo pendiente (el bracket sin Quilmes se auto-simula
+        // completo, así que en estado estable la última fecha siempre es la final).
+        const partidosUltimaFecha = partidosReducido.filter(
+          (p) => p.fecha === fechas[fechas.length - 1],
+        );
+        const final =
+          partidosUltimaFecha.length === 1 && partidosUltimaFecha[0].jugado
+            ? partidosUltimaFecha[0]
+            : null;
+        const campeon = !save.reducidoInteractivo && final ? ganadorDe(final) : null;
 
         let banner: string | null = null;
         if (ri && ri.competicionId === comp.id) {

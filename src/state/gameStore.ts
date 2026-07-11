@@ -734,12 +734,26 @@ function procesarFinRondaReducido(
   const quilmesId = save.clubJugador;
   const quilmesGano = ganadores.includes(quilmesId);
 
+  // Inserta al perdedor de la Gran Final como semilla 1 cuando quedan 4
+  // sobrevivientes (repechaje previo a las semifinales).
+  const insertarPerdedorGF = (lista: string[], perdedor: string): string[] => {
+    const conPerdedor = [perdedor, ...lista.filter((p) => p !== '__bye__')];
+    const pot = Math.pow(2, Math.ceil(Math.log2(Math.max(conPerdedor.length, 2))));
+    while (conPerdedor.length < pot) conPerdedor.push('__bye__');
+    return conPerdedor;
+  };
+
   // ── Quilmes eliminado: auto-simular rondas restantes ────────────────────
   if (!quilmesGano) {
     let actuales = ganadores;
     let ronda = rondaNum + 1;
     let sActual = saveActual;
-    while (actuales.length > 1) {
+    let porInsertar = ri.entraEnSemis;
+    while (actuales.length > 1 || porInsertar) {
+      if (porInsertar && actuales.filter((p) => p !== '__bye__').length <= 4) {
+        actuales = insertarPerdedorGF(actuales, porInsertar);
+        porInsertar = undefined;
+      }
       const res = autoSimularRondaReducido(actuales, competicionId, ronda, sActual, rng);
       sActual = res.save;
       actuales = res.ganadores;
@@ -748,15 +762,23 @@ function procesarFinRondaReducido(
     return { ...sActual, reducidoInteractivo: undefined };
   }
 
+  // ── Quilmes ganó: si toca, entra el perdedor de la Gran Final ──────────
+  let siguientes = ganadores;
+  let entraEnSemis = ri.entraEnSemis;
+  if (entraEnSemis && siguientes.filter((p) => p !== '__bye__').length <= 4) {
+    siguientes = insertarPerdedorGF(siguientes, entraEnSemis);
+    entraEnSemis = undefined;
+  }
+
   // ── Quilmes ganó el final (solo queda 1 equipo) ────────────────────────
-  if (ganadores.length === 1) {
+  if (siguientes.length === 1) {
     return { ...saveActual, reducidoInteractivo: undefined };
   }
 
   // ── Más rondas por jugar: generar la siguiente ─────────────────────────
   const siguienteRonda = rondaNum + 1;
   const { partidos: nextPartidos } = generarPartidosRondaReducido(
-    ganadores, competicionId, siguienteRonda,
+    siguientes, competicionId, siguienteRonda,
   );
   return {
     ...saveActual,
@@ -766,8 +788,9 @@ function procesarFinRondaReducido(
     },
     reducidoInteractivo: {
       competicionId,
-      participantes: ganadores,
+      participantes: siguientes,
       rondaNum: siguienteRonda,
+      ...(entraEnSemis ? { entraEnSemis } : {}),
     },
   };
 }
@@ -1342,7 +1365,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   cerrarTemporada: () =>
     set((state) => {
       if (!state.save) return state;
-      const save = state.save;
+      let save = state.save;
       if (Object.keys(save.competiciones).length === 0) return state;
 
       // ── Pre-checks: Gran Final interactiva y Reducido ────────────────────────
@@ -1398,13 +1421,23 @@ export const useGameStore = create<GameState>((set, get) => ({
 
         // ── 0b: Gran Final YA jugada — ¿Quilmes perdió? → Reducido desde semi ─
         if (reglaFinalZonas && granFinalJugada) {
-          const gf = granFinalJugada;
+          let gf = granFinalJugada;
+          // Empate sin definición: se resuelve por penales y se persiste en el
+          // save, para que la resolución de fin de temporada lea el mismo ganador.
+          if (gf.golesLocal === gf.golesVisitante && gf.penalesLocal === undefined) {
+            const rngGFTie = crearRng(`${save.seed}:gf-tiebreak:${save.temporadaActual}`);
+            const [penL, penV] = simularPenales(rngGFTie);
+            gf = { ...gf, penalesLocal: penL, penalesVisitante: penV };
+            save = { ...save, partidos: { ...save.partidos, [gf.id]: gf } };
+          }
           const quilmesEnGF = gf.localId === quilmesIdCheck || gf.visitanteId === quilmesIdCheck;
           if (quilmesEnGF) {
             let ganadorGF: string;
             if (gf.golesLocal > gf.golesVisitante) ganadorGF = gf.localId;
             else if (gf.golesVisitante > gf.golesLocal) ganadorGF = gf.visitanteId;
-            else {
+            else if (gf.penalesLocal !== undefined && gf.penalesVisitante !== undefined) {
+              ganadorGF = gf.penalesLocal > gf.penalesVisitante ? gf.localId : gf.visitanteId;
+            } else {
               const rngGFTie = crearRng(`${save.seed}:gf-tiebreak:${save.temporadaActual}`);
               ganadorGF = rngGFTie.next() < 0.5 ? gf.localId : gf.visitanteId;
             }
@@ -1484,12 +1517,65 @@ export const useGameStore = create<GameState>((set, get) => ({
           );
           const tablaCheck = calcularTabla(compCheck, partidosComp, rngCheck);
           const excluidos = new Set<string>();
+          const primerosZona: string[] = [];
           for (let z = 0; z < (compCheck.zonaEquipos?.length ?? 0); z++) {
             const primerZona = tablaCheck.filter((f) => f.zona === z).sort((a, b) => a.posicion - b.posicion)[0];
-            if (primerZona) excluidos.add(primerZona.equipoId);
+            if (primerZona) {
+              excluidos.add(primerZona.equipoId);
+              primerosZona.push(primerZona.equipoId);
+            }
           }
           const participantes = obtenerParticipantesReducido(compCheck, tablaCheck, reglaReducido, excluidos);
           if (participantes.includes(quilmesIdCheck)) {
+            // La Gran Final (sin Quilmes) se juega ahora, CPU vs CPU: el ganador
+            // asciende directo y el perdedor entra al bracket del Reducido
+            // cuando queden 4 sobrevivientes (repechaje → semis).
+            let gfPartido: Partido | null = granFinalJugada ?? null;
+            if (!gfPartido && reglaFinalZonas && primerosZona.length >= 2) {
+              const rngGF = crearRng(`${save.seed}:gran-final-cpu:${save.temporadaActual}`);
+              const [gfLocalId, gfVisitanteId] = primerosZona;
+              const titLocal = elegirOnce(getPlantel(save, gfLocalId));
+              const titVisitante = elegirOnce(getPlantel(save, gfVisitanteId));
+              if (titLocal.length < 11 || titVisitante.length < 11) {
+                gfPartido = {
+                  id: `gran-final-${save.temporadaActual}`,
+                  competicionId: compCheck.id,
+                  fecha: 999,
+                  localId: gfLocalId,
+                  visitanteId: gfVisitanteId,
+                  jugado: true,
+                  golesLocal: titLocal.length < 11 ? 0 : 3,
+                  golesVisitante: titVisitante.length < 11 ? 0 : 3,
+                  eventos: [],
+                  subTorneo: 'gran-final',
+                };
+              } else {
+                const resGF = simularPartido({
+                  id: `gran-final-${save.temporadaActual}`,
+                  competicionId: compCheck.id,
+                  fecha: 999,
+                  local: { equipo: save.equipos[gfLocalId], titulares: titLocal },
+                  visitante: { equipo: save.equipos[gfVisitanteId], titulares: titVisitante },
+                  rng: rngGF,
+                });
+                gfPartido = { ...resGF, subTorneo: 'gran-final' };
+              }
+              if (gfPartido.golesLocal === gfPartido.golesVisitante) {
+                const [penL, penV] = simularPenales(rngGF);
+                gfPartido = { ...gfPartido, penalesLocal: penL, penalesVisitante: penV };
+              }
+              save = { ...save, partidos: { ...save.partidos, [gfPartido.id]: gfPartido } };
+            }
+            let entraEnSemis: string | undefined;
+            if (gfPartido) {
+              const gp = gfPartido;
+              const ganadorGF =
+                gp.golesLocal === gp.golesVisitante &&
+                gp.penalesLocal !== undefined && gp.penalesVisitante !== undefined
+                  ? (gp.penalesLocal > gp.penalesVisitante ? gp.localId : gp.visitanteId)
+                  : gp.golesLocal >= gp.golesVisitante ? gp.localId : gp.visitanteId;
+              entraEnSemis = ganadorGF === gp.localId ? gp.visitanteId : gp.localId;
+            }
             const { partidos: rondaPartidos } = generarPartidosRondaReducido(participantes, compCheck.id, 1001);
             const saveReducido: SaveGame = {
               ...save,
@@ -1498,7 +1584,12 @@ export const useGameStore = create<GameState>((set, get) => ({
                 ...save.partidos,
                 ...Object.fromEntries(rondaPartidos.map((p) => [p.id, p])),
               },
-              reducidoInteractivo: { competicionId: compCheck.id, participantes, rondaNum: 1001 },
+              reducidoInteractivo: {
+                competicionId: compCheck.id,
+                participantes,
+                rondaNum: 1001,
+                ...(entraEnSemis ? { entraEnSemis } : {}),
+              },
             };
             autosave(saveReducido);
             return { save: saveReducido };

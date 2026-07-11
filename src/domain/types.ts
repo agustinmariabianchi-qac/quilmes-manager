@@ -438,6 +438,8 @@ export interface ReducidoInteractivoState {
   participantes: string[];
   /** Número de jornada de la ronda actual (1001, 1002, …). */
   rondaNum: number;
+  /** Perdedor de la Gran Final: entra al bracket cuando quedan 4 sobrevivientes. */
+  entraEnSemis?: string;
 }
 
 // ── Copas internacionales (Libertadores / Sudamericana / Intercontinental) ───
