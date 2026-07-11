@@ -173,4 +173,45 @@ Cuando renovás contrato, el jugador pide un aumento del **12% sobre su sueldo a
 
 ---
 
+## 10. Eventos y folklore: lo que te puede pasar (y qué te conviene hacer)
+
+El juego tiene un sistema de eventos basado en el folklore REAL del club. Aparecen en la BANDEJA; algunos te piden una decisión y otros solo te cuentan algo (pero igual mueven moral, plata o flags invisibles). Los importantes:
+
+### La bruja (y su deuda)
+
+Si acumulás finales perdidas o temporadas sin ascender, una señora se ofrece a hacer "un trabajito" por $150.000. Basado en la historia real de 1994: los directivos le quedaron debiendo a una bruja y la deuda se pagó cara.
+
+- **Pagarle**: te da un buff real en los partidos parejos durante 6 fechas.
+- **No pagarle**: quedás maldito por 3 temporadas (debuff real en partidos chivos) y el plantel pierde moral. Si seguís perdiendo finales, la deuda vuelve **con intereses** ($400.000). Ascender rompe la maldición gratis.
+
+### Operativo papelitos
+
+En la previa de un clásico (Argentino de Quilmes, Banfield, Lanús, Temperley, Los Andes, Chicago, Almirante, Chacarita), la peña puede pedirte $80.000 para el recibimiento — homenaje a la hinchada que inventó los papelitos en el 61. Si pagás y ganás el clásico: **+8 de moral** para todo el plantel. Si pagás y perdés: **-5** y la prensa se burla. Es una apuesta: pagala cuando el partido te da confianza.
+
+### El cumpleaños del Decano
+
+Todas las temporadas, cerca del 27 de noviembre (jornada 12), la Comisión te hace elegir el festejo del club más antiguo del fútbol argentino: fiesta grande con las glorias ($120.000, **+6 de moral**) o torta en el vestuario (gratis, **+2**). En números fríos, la fiesta es cara para lo que da — pero si venís en racha negativa y con plata, esos 6 puntos de moral en todo el plantel llegan en un buen momento del calendario.
+
+### El clásico fantasma
+
+Quilmes vs **Argentino de Quilmes** no se juega oficialmente desde 1981. Si los dos clubes se cruzan en la misma categoría, se activa la previa del clásico de la ciudad — el club de los ingleses (1887) contra el primer club criollo (1899). La apuesta emocional es más fuerte que la de cualquier otro clásico: **moral ±12 según el resultado** (contra los ±5 de un partido normal). Si ves venir este partido en el fixture, llegá con el equipo descansado: perderlo te deja el vestuario en el piso justo cuando arranca la recta de la temporada.
+
+### El récord de los descensos
+
+Quilmes es el club con más descensos de la historia argentina: **12 reales**, y el juego lleva la cuenta. Si estás en zona de descenso en las últimas 4 fechas, la prensa te lo va a recordar (con cariño, pero te lo va a recordar). Y si descendés, el titular ya está escrito: "descenso N° 13". No tiene efecto en números — es puro folklore autoconsciente — pero consideralo tu recordatorio de que la sección 9 (premios por posición) también funciona al revés.
+
+### Noches de copa
+
+Si clasificás a la Libertadores (campañas reales: 1979 con Independiente, Deportivo Cali y Millonarios; 2005 cuando le ganamos a Colo-Colo con São Paulo en el grupo), un socio vitalicio te va a escribir. Y cada vez que ganes un partido de copa **de visitante**, también. Solo mensajes — pero si los estás recibiendo, ya ganaste algo que el club esperó 20 años.
+
+### La AFA
+
+A mitad de temporada, con ~15% de probabilidad, la AFA puede cambiar las reglas de la categoría **en caliente y sin consultarte**: suspender descensos, eliminar el Reducido, cambiar el criterio de desempate, hacer que los goles de visitante valgan doble. No hay decisión que tomar (es la AFA): leé el comunicado y adaptá la estrategia — si suspenden los descensos, por ejemplo, podés arriesgar mucho más en las fechas finales.
+
+### Las voces del barrio
+
+Además de la Comisión y La Hinchada, te van a escribir **Radio Kilme AM 890** (alarmista profesional: 3 derrotas seguidas son "una CRISIS TOTAL"), **Don Cholo el utilero** (30 años lavando camisetas; cuando te aconseja en una racha ganadora, hacele caso) y **el canillita del Centenario** (te chicanea y chicanea a los rivales según cómo venga la venta de diarios). No mueven números: te cuentan cómo se vive tu campaña en el barrio. La radio exagera siempre; el utilero, nunca.
+
+---
+
 *Esta guía se corresponde con el motor real del juego (`src/engine/`). Si en algún parche cambian los números de calibración, esta guía puede quedar desactualizada — ante la duda, el código manda.*
