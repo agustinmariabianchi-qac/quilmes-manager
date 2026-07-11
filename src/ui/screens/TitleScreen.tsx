@@ -5,8 +5,9 @@ import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
 import { NUM_RANURAS, type ResumenRanura } from '../../state/persistence';
 import { VERSION, buildBugReportUrl } from '../../version';
+import GuiaContenido from './GuiaContenido';
 
-type Vista = 'menu' | 'nueva' | 'continuar' | 'importar' | 'exportar' | 'creditos';
+type Vista = 'menu' | 'nueva' | 'continuar' | 'importar' | 'exportar' | 'creditos' | 'guia';
 
 const RANURAS_IDX = Array.from({ length: NUM_RANURAS }, (_, i) => i + 1);
 
@@ -116,6 +117,7 @@ export default function TitleScreen() {
             <button onClick={() => abrirVista('continuar')}>CONTINUAR</button>
             <button onClick={() => abrirVista('importar')}>IMPORTAR PARTIDA</button>
             <button onClick={() => abrirVista('exportar')}>EXPORTAR PARTIDA</button>
+            <button onClick={() => abrirVista('guia')}>GUÍA</button>
             <button onClick={() => abrirVista('creditos')}>CRÉDITOS</button>
             <button onClick={handleReportarBug}>REPORTAR UN ERROR</button>
           </nav>
@@ -243,6 +245,16 @@ export default function TitleScreen() {
               })}
             </div>
             {mensaje && <span className="titulo-mensaje-ok">{mensaje}</span>}
+            <button className="titulo-volver" onClick={volverAlMenu}>‹ VOLVER</button>
+          </div>
+        )}
+
+        {vista === 'guia' && (
+          <div className="titulo-sub titulo-guia">
+            <span className="titulo-sub-header">GUÍA DEL DT</span>
+            <div className="titulo-guia-scroll">
+              <GuiaContenido />
+            </div>
             <button className="titulo-volver" onClick={volverAlMenu}>‹ VOLVER</button>
           </div>
         )}

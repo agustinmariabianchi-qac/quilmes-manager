@@ -414,6 +414,7 @@ export default function Desktop() {
           {noLeidos > 0 && <span className="bandeja-badge">{noLeidos}</span>}
         </button>
         <button onClick={() => irA('campeones-historicos')}>HISTORIA</button>
+        <button onClick={() => irA('guia')}>GUÍA</button>
         <button onClick={() => irA('creditos')}>CRÉDITOS</button>
         <button className="btn-reportar-bug" onClick={handleReportarBug}>⚑ REPORTAR BUG</button>
         <button className="btn-reiniciar" onClick={handleReiniciar}>↺ NUEVA PARTIDA</button>

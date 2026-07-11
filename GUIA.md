@@ -1,0 +1,176 @@
+# Guía del DT — Quilmes Manager
+
+Esta guía explica cómo funciona el motor DE VERDAD, no en términos genéricos. Todo lo que sigue son los números y las reglas que realmente usa el juego (podés ir a buscarlos vos mismo en `src/engine/`). La idea es que cuando pierdas 0-3 sepas por qué, y cuando ganes sepas qué hiciste bien.
+
+---
+
+## 1. Mentalidad: ofensivo, equilibrado, defensivo
+
+Cuando elegís el sistema de juego en TÁCTICA, estás aplicando un multiplicador directo sobre el ataque y la defensa de todo el equipo:
+
+| Sistema | Ataque | Defensa |
+|---|---|---|
+| Ofensivo | ×1.12 | ×0.90 |
+| Equilibrado | ×1.00 | ×1.00 |
+| Defensivo | ×0.90 | ×1.12 |
+
+Es un intercambio de 12% por 10%, no es gratis. Ojo con la trampa: **estos porcentajes se aplican sobre TUS fuerzas, no directamente sobre el resultado**. Como los goles salen de una Poisson elevada a la potencia 1.8 sobre el ratio ataque/defensa, un +12% de ataque puede traducirse en bastante más de un 12% de ocasiones generadas cuando el partido está parejo, y bastante menos cuando ya le ganás de arriba a un equipo mucho más flojo (ahí el ratio ya es tan favorable que el margen extra no suma casi nada).
+
+**Cuándo conviene cada uno:**
+
+- **Ofensivo**: cuando necesitás el partido sí o sí (estás perdiendo, jugás la Gran Final, te estás por ir al descenso) o cuando enfrentás a un rival mucho más débil y querés liquidarlo rápido. El riesgo real es que tu defensa cae un 10%, así que contra un rival parejo o superior te vas a comer más contras de las que esperás.
+- **Defensivo**: cuando vas ganando y querés cerrar el partido, cuando el rival es netamente superior y jugar de igual a igual es un suicidio, o cuando te quedaste con 10 por una expulsión. Baja tu ataque un 10% pero sube tu defensa un 12%: es la mentalidad más "segura" en números netos.
+- **Equilibrado**: el default razonable para partidos parejos donde no tenés un motivo puntual para forzar el resultado.
+
+Importante: el sistema se puede **cambiar en vivo** en las ventanas de cambios (ver sección 3), así que no hace falta jugarte todo el partido a una carta. Arrancar equilibrado y pasar a ofensivo si vas perdiendo al minuto 60 es una jugada totalmente legítima.
+
+---
+
+## 2. Formación: cómo pega en ataque y defensa
+
+La formación (4-4-2, 4-3-3, 3-5-2, 5-3-2, 4-5-1, 3-4-3) no es solo estética: define cuántos jugadores cubren cada línea (DEF/MED/DEL), y el motor la usa para modular tus fuerzas alrededor del 4-4-2, que es la base neutral (factor 1.00 en ambos lados).
+
+La fórmula real (`matchEngine.ts`):
+
+- Por cada DELANTERO de más (o de menos) respecto del 4-4-2 (que tiene 2): **+4% de ataque**, pero también **-2% de defensa**.
+- Por cada DEFENSOR de más (o de menos): **+4% de defensa**, pero también **-2% de ataque**.
+
+Ejemplos concretos:
+- **3-4-3** (1 defensor menos, 1 delantero más que el 4-4-2): ataque ≈ +6%, defensa ≈ -6%. Formación de ir a buscar el partido.
+- **5-3-2** (1 defensor más, 0 delanteros extra): defensa ≈ +4%, ataque ≈ -2%. Formación para cerrar filas.
+- **4-5-1** (1 delantero menos): ataque ≈ -4%, defensa ≈ +2%. Útil quiando te sobran mediocampistas de buen nivel y te falta un 9 confiable.
+
+Estos efectos son **más chicos que la mentalidad** (tope ±6% contra ±12%), así que la mentalidad pesa más que la formación pura. Pero se **suman**: 3-4-3 + ofensivo es la combinación más desequilibrada que podés armar (mucho ataque, defensa muy floja); 5-3-2 + defensivo es la más cerrada.
+
+**Fuera de posición**: si en la formación elegida ponés a un jugador en una línea que no es la suya, rinde peor:
+- Línea adyacente (ej. un DEF jugando de MED, o un MED de DEL): rinde al **85%**.
+- Dos líneas de distancia (ej. un DEF jugando de DEL): rinde al **70%**.
+
+Por eso, si tenés pocos delanteros buenos, conviene más un 4-5-1 (tirar un MED de punta rinde 85%) que forzar un 3-4-3 con un DEF corriendo de 9 (70%).
+
+**Cómo elegir formación según tu plantel:**
+- Si tenés 3 o 4 delanteros de buena media y el mediocampo es tu punto flojo, andá a 4-3-3 o 3-4-3.
+- Si tu fuerte son los defensores centrales y te faltan delanteros de área, 5-3-2 o 4-5-1 te dejan un equipo sólido sin forzar a nadie fuera de posición.
+- El 4-4-2 es el punto de referencia: si dudás, arrancá ahí y ajustá según cómo viene el plantel.
+
+---
+
+## 3. Energía, edad y físico en los 90 minutos — cuándo hacer los cambios
+
+La energía **no se gasta de jornada a jornada** (eso es otra cosa, ver sección 5): se gasta **durante el partido**. Cada jugador arranca al 100% de su rendimiento en el minuto 1 y va cayendo, sobre todo en el tramo final. La fórmula (`staminaEnPartido` en `matchEngine.ts`) combina tres factores:
+
+1. **Edad**: hasta los 23 años el jugador aguanta pleno. A partir de ahí pierde fondo (-4.5% de "aguante" por cada año arriba de 23). Un pibe de 20 llega mucho mejor al final que un veterano de 35.
+2. **Físico** (atributo): entre 0.5 y 1.0 según el atributo `fisico` — a más físico, menos se vacía.
+3. **Condición física de arranque**: si el jugador entra ya cansado (condición baja), se le acaba antes.
+
+La caída **se acelera en el segundo tiempo** (no es lineal, es una curva con exponente 1.5 sobre el minuto): un jugador con mal aguante puede estar bien al minuto 60 y desplomarse entre el 75 y el 90. La pérdida máxima posible es del 50% de rendimiento para el peor caso (viejo, sin físico, cansado) al minuto 90.
+
+**Las ventanas de cambios son al 45' (entretiempo), 60' y 75'.** Esto es literal en el motor: el partido se juega en 4 tramos y solo podés tocar la alineación en esos cortes. Planificá así:
+
+- **Al 45'**: si tu XI titular tiene jugadores grandes (30+) o con físico bajo, es el momento de meter mano preventivamente si el partido está trabado, más que esperar a que se note el cansancio.
+- **Al 60'**: acá empieza a notarse la fatiga en los que menos aguantan. Es la ventana clásica para sacar al que ya rindió lo suyo y meter piernas frescas, sobre todo en mediocampistas y delanteros (cargan el peso ofensivo del equipo).
+- **Al 75'**: la ventana de "salvar el resultado". Si vas ganando, es el momento de meter un defensor extra o pasar a mentalidad defensiva (podés combinar ambas cosas). Si vas perdiendo, es tu última chance real de tirar todo arriba (mentalidad ofensiva + delantero fresco) antes de que se apague el partido.
+
+Un jugador de campo lesionado o expulsado deja al equipo con menos de 11: el motor **escala** el ataque y la defensa proporcionalmente (con 10 jugás al ~91% de tu fuerza, con 9 al ~82%), así que jugar en inferioridad numérica te pega directo en ambas puntas, no solo en un costado.
+
+---
+
+## 4. Moral y condición física: qué hacen realmente
+
+**Moral** (0-100): escala tu rendimiento en partido entre 0.92 y 1.00 — un jugador con 0 de moral rinde un 8% menos que uno con 100. No es enorme, pero en partidos parejos ese 8% puede ser la diferencia.
+
+Cómo se mueve la moral (`gameStore.ts`):
+- **Ganaste**: +5 para los que jugaron, +2 para el resto del plantel.
+- **Empataste**: +1 para los que jugaron, 0 para el resto.
+- **Perdiste**: -5 para los que jugaron, -2 para el resto.
+- Sin partido esa semana, la moral deriva 1 punto hacia su base (70) — ni sube ni baja mucho, tiende a normalizarse solo.
+- Playoffs/copas y logros grandes (clasificar, ser campeón) dan saltos fuertes de moral (+5 a +15) además del efecto en la tabla de resultado semanal.
+
+**Condición física** (0-100, la "frescura semanal"): es distinta de la energía intra-partido. Entre jornada y jornada casi no se mueve — se recupera solo:
+- Un **titular** recupera el 70% de lo que le faltaba para llegar a 100, y después se le resta un desgaste chico según su físico y edad (jugadores con `fisico` alto se desgastan menos; veteranos de 30+ se desgastan un poco más por cada año arriba de esa edad).
+- Un **suplente/no convocado** recupera el 85% de lo que le faltaba — casi se resetea.
+
+En la práctica, un titular fijo con buen físico se estabiliza alto (~90) semana a semana; no se va desplomando partido a partido. La condición física de arranque **sí** afecta cuánto aguanta ESE partido (entra en la fórmula de energía de la sección 3): si un jugador arrastra condición baja por jugar demasiado seguido, se te va a cansar antes en el segundo tiempo, aunque en la tabla de plantel se vea "recuperado".
+
+**Consejo práctico**: rotar no es solo para cuidar lesiones — un jugador que arranca el partido con condición alta te aguanta mejor los 90 minutos. Si tenés fixture cargado (dos partidos seguidos exigentes), pensá en descansar a los de peor físico/mayor edad, porque son los que más sufren la fórmula de la sección 3.
+
+---
+
+## 5. Lesiones: cómo aparecen y cuánto duran
+
+Cada equipo tiene ~4% de probabilidad por partido de sufrir una lesión (evento aleatorio, cualquier jugador del XI). Cuando pasa:
+- El jugador queda fuera **entre 2 y 6 semanas** (la duración exacta sale de un hash determinístico del ID del jugador, no es pura suerte reproducible entre partidas iguales).
+- Su condición física cae a 0 mientras está lesionado.
+- Al recuperarse, vuelve con condición física en 30 — **no** vuelve al 100% de un saque. Si lo metés de titular apenas vuelve, va a rendir peor y se va a cansar antes en ese partido.
+
+No hay forma de "prevenir" una lesión puntual (es aleatoria), pero tener plantel de fondo para no forzar a un jugador recién recuperado sí importa.
+
+---
+
+## 6. Amarillas, rojas y el peso de jugar con 10
+
+- Amarillas: ~1.1 esperadas por equipo por partido, repartidas según qué tan "de contacto" es la posición (los defensores son los que más cobran, los arqueros casi nunca).
+- Rojas: ~4.5% de probabilidad por equipo por partido, **nunca antes del minuto 30** (el motor lo fuerza así, no vas a ver una roja al minuto 5).
+- Como se explicó en la sección 3, jugar con menos de 11 te escala TODA la fuerza del equipo hacia abajo, no solo te saca un jugador. Con una roja temprana, cambiar a mentalidad defensiva de entrada es casi obligatorio.
+
+---
+
+## 7. Mercado de pases
+
+### Valor vs. media
+
+El valor de mercado de un jugador sale de una fórmula logarítmica calibrada sobre datos reales (no es un número inventado): a mayor media, el valor crece **exponencialmente**, no linealmente. Pasar de media 60 a 65 aumenta el valor bastante menos en términos absolutos que pasar de 80 a 85. Conclusión práctica: los jugadores de alta media son carísimos por naturaleza del mercado, no porque el juego "castigue" comprarlos — comparar precio/media tiene sentido sobre todo en el rango medio-bajo, donde el crecimiento es más suave.
+
+### Mercado doméstico (Nacional/Primera)
+
+- Rivales de tu categoría (o de Primera, que siempre mira hacia abajo a reforzarse) hacen ofertas por tus jugadores: ~15% de probabilidad por jugador propio, por cada vez que se generan ofertas. El monto ofrecido es entre 80% y 120% del valor de mercado — a veces te van a ofrecer de más, conviene revisar antes de rechazar por costumbre.
+- Podés comprar del Nacional a cualquier jugador cuyo valor esté dentro de tu presupuesto.
+- Primera es un mercado aparte, más caro: podés consultarlo siempre, pero la UI te deja ver que son caros a propósito — son fichajes de excepción, no la vía normal de refuerzos.
+
+### Mercado del exterior (disposición a venir)
+
+Fichar del exterior no es plata y ya: el jugador tiene que **querer** venir, y eso depende de una probabilidad de aceptación con varios factores reales:
+
+- **Techo de media** que tu club puede "atraer": depende de tu categoría actual y tu reputación. Cuanto más arriba juegues y más reputación tengas, más alto el techo.
+- **Brecha** entre la media del jugador y ese techo: cada punto de media por encima de tu techo te resta ~3.5 puntos de probabilidad. Ofertar por alguien muy por encima de tu nivel es tirar la plata.
+- **Edad**: jugadores de 33+ tienen +15 puntos de probabilidad extra (quieren cerrar carrera en algún lado tranquilo), de 30-32 +7. Apuntar a veteranos con nombre es más viable que apuntar a jóvenes promesa del exterior.
+- **Tier del club vendedor**: un club Tier 1 (los grandes de verdad) **directamente no te atiende** salvo que ya seas Primera con reputación 85+ (básicamente, campeón). Tier 2 te escucha, pero con la probabilidad reducida a un 40%.
+
+La UI no te muestra el número crudo, sino una etiqueta: "Ni te atiende" / "Difícil" / "Escucha ofertas" / "Interesado" — priorizá los "Interesado" y no pierdas tiempo tirando ofertas a los "Ni te atiende".
+
+**Ventanas de mercado**: el mercado (doméstico y exterior) solo está abierto en dos momentos de la temporada — al inicio (jornadas 0 a 5) y a mitad de temporada (jornadas 16 a 20). Fuera de esas ventanas no se puede operar. Si un jugador del exterior rechaza tu oferta, no podés volver a insistirle en la misma ventana — esperá a la siguiente.
+
+---
+
+## 8. Cantera y renovaciones
+
+### Cantera
+
+Cada temporada tu club (y todos los rivales) produce una camada de 3 juveniles de 16 a 18 años. La mayoría son flojos a propósito (media 47-57 al nacer) porque son apuestas a futuro, no refuerzos inmediatos. Con ~16% de probabilidad, un juvenil sale "joya": media inicial más alta (62-71) y sobre todo **potencial** mucho más alto (hasta 12-26 puntos de techo de crecimiento contra 5-16 del resto).
+
+El **potencial** es el techo real: el motor de progresión (`progressionEngine.ts`) no deja crecer a un jugador más allá de su potencial, sin importar cuánto juegue. Por eso conviene fijarse en el potencial de un juvenil antes de promoverlo, no solo en su media actual — un pibe de media 50 con potencial 78 vale mucho más a mediano plazo que uno de media 57 con potencial 62.
+
+Cómo crece un juvenil una vez que está en el plantel (temporada a temporada):
+- **Curva de edad**: hasta los 18 sube +3.2 de media por temporada, de ahí decrece gradualmente hasta estabilizarse (pico físico 24-27, con solo +0.2), y después de los 33 empieza a bajar (-3.0/temporada). Los pibes crecen solos con solo tenerlos en el plantel.
+- **Desempeño**: sumás hasta +0.8 extra por jugar seguido (rodaje, tope a los 25 partidos), más un aporte según su rol — para MED/DEL cuentan goles y asistencias, para ARQ/DEF cuentan vallas invictas (y algo de goles por pelota parada). **Un juvenil que juega progresa más rápido que uno que se pudre en el banco.**
+- Un poco de ruido aleatorio (±0.6) para que no sea 100% predecible.
+
+**Consejo práctico**: si tenés una joya con potencial alto, priorizá darle minutos por sobre un titular mayor de media similar — el desempeño acelera su crecimiento real, no solo la edad.
+
+### Renovaciones
+
+Cuando renovás contrato, el jugador pide un aumento del **12% sobre su sueldo actual** (fórmula fija, no es negociable en el sentido de regatear más bajo). Tené en cuenta el impacto en la planilla semanal de sueldos antes de salir a renovar a todo el plantel de una — la masa salarial pesa directo en las finanzas de cada semana.
+
+---
+
+## 9. Finanzas: lo esencial
+
+- Los **sueldos** se descuentan cada dos jornadas ("semana" = jornadas impares), sumando el sueldo semanal de todo tu plantel activo.
+- Los **ingresos de socios/sponsors/TV** también entran cada semana, y escalan con tu hinchada (0.30 a 1.30× según cuánta tenés).
+- La **taquilla** solo entra cuando jugás de LOCAL, y también escala con hinchada (0.40 a 1.40×) y con la asistencia estimada al partido.
+- Un club de hinchada media-alta está calibrado para quedar cerca del equilibrio en la temporada; clubes de poca hinchada pierden plata de forma estructural — no es un bug, es el diseño: hay que crecer la hinchada (rendimiento deportivo, títulos) para volverse rentable.
+- **Premios**: clasificar a playoffs, avanzar rondas y salir campeón dan montos grandes y acumulativos (hasta $3.000.000 por ser campeón del reducido/playoff). La posición en la tabla anual también paga (1° $2.000.000, top 4 $800.000, top 8 $400.000). Pelear arriba de la tabla no es solo prestigio, es la inyección de plata más grande de la temporada.
+
+---
+
+*Esta guía se corresponde con el motor real del juego (`src/engine/`). Si en algún parche cambian los números de calibración, esta guía puede quedar desactualizada — ante la duda, el código manda.*
