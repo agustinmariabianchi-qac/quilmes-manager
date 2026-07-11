@@ -659,39 +659,18 @@ function autoSimularRondaReducido(
 }
 
 /**
- * Después de que Quilmes termina un partido de Reducido:
- * - Si fue empate: asigna penales al partido y determina el ganador.
- * - Determina ganadores de todos los partidos de la ronda.
- * - Si Quilmes ganó y hay más rondas: genera la siguiente.
- * - Si Quilmes ganó el final / fue eliminado: limpia reducidoInteractivo
- *   (los resultados quedan en save.partidos; cerrarTemporada los usará).
+ * Determina los ganadores de la ronda actual del Reducido en orden de semilla.
+ * Los empates IA vs IA sin definición se resuelven por penales (persistidos).
  */
-function procesarFinRondaReducido(
+function determinarGanadoresRonda(
   save: SaveGame,
-  sesion: SesionPartido,
+  ri: ReducidoInteractivoState,
   rng: ReturnType<typeof crearRng>,
-): SaveGame {
-  const ri: ReducidoInteractivoState | undefined = save.reducidoInteractivo;
-  if (!ri || sesion.jornada < 1001) return save;
-
+): { save: SaveGame; ganadores: string[] } {
   const { participantes, rondaNum, competicionId } = ri;
   const n = participantes.length;
   let saveActual = save;
 
-  // ── Aplicar penales al partido de Quilmes si fue empate ──────────────────
-  const partidoQuilmes = saveActual.partidos[sesion.partidoId];
-  if (partidoQuilmes && partidoQuilmes.golesLocal === partidoQuilmes.golesVisitante) {
-    const [penL, penV] = simularPenales(rng);
-    saveActual = {
-      ...saveActual,
-      partidos: {
-        ...saveActual.partidos,
-        [sesion.partidoId]: { ...partidoQuilmes, penalesLocal: penL, penalesVisitante: penV },
-      },
-    };
-  }
-
-  // ── Determinar ganadores de toda la ronda (orden de semilla) ─────────────
   const matchesRonda = Object.values(saveActual.partidos).filter(
     (p) => p.competicionId === competicionId && p.fecha === rondaNum,
   );
@@ -731,23 +710,39 @@ function procesarFinRondaReducido(
     ganadores.push(ganador);
   }
 
-  const quilmesId = save.clubJugador;
-  const quilmesGano = ganadores.includes(quilmesId);
+  return { save: saveActual, ganadores };
+}
 
-  // Inserta al perdedor de la Gran Final como semilla 1 cuando quedan 4
-  // sobrevivientes (repechaje previo a las semifinales).
-  const insertarPerdedorGF = (lista: string[], perdedor: string): string[] => {
-    const conPerdedor = [perdedor, ...lista.filter((p) => p !== '__bye__')];
-    const pot = Math.pow(2, Math.ceil(Math.log2(Math.max(conPerdedor.length, 2))));
-    while (conPerdedor.length < pot) conPerdedor.push('__bye__');
-    return conPerdedor;
-  };
+/** Inserta al perdedor de la Gran Final como semilla 1 (repechaje → semis). */
+function insertarPerdedorGF(lista: string[], perdedor: string): string[] {
+  const conPerdedor = [perdedor, ...lista.filter((p) => p !== '__bye__')];
+  const pot = Math.pow(2, Math.ceil(Math.log2(Math.max(conPerdedor.length, 2))));
+  while (conPerdedor.length < pot) conPerdedor.push('__bye__');
+  return conPerdedor;
+}
+
+/**
+ * Avanza el bracket del Reducido a partir de los ganadores de la ronda actual:
+ * - Inserta al perdedor de la Gran Final cuando quedan 4 sobrevivientes.
+ * - Si Quilmes fue eliminado: auto-simula las rondas restantes y limpia el estado.
+ * - Si Quilmes ganó el final: limpia el estado (cerrarTemporada resuelve).
+ * - Si quedan rondas: genera los partidos de la siguiente.
+ */
+function avanzarBracketReducido(
+  save: SaveGame,
+  ri: ReducidoInteractivoState,
+  ganadores: string[],
+  rng: ReturnType<typeof crearRng>,
+): SaveGame {
+  const { rondaNum, competicionId } = ri;
+  const quilmesId = save.clubJugador;
+  const quilmesSigue = ganadores.includes(quilmesId);
 
   // ── Quilmes eliminado: auto-simular rondas restantes ────────────────────
-  if (!quilmesGano) {
+  if (!quilmesSigue) {
     let actuales = ganadores;
     let ronda = rondaNum + 1;
-    let sActual = saveActual;
+    let sActual = save;
     let porInsertar = ri.entraEnSemis;
     while (actuales.length > 1 || porInsertar) {
       if (porInsertar && actuales.filter((p) => p !== '__bye__').length <= 4) {
@@ -762,7 +757,7 @@ function procesarFinRondaReducido(
     return { ...sActual, reducidoInteractivo: undefined };
   }
 
-  // ── Quilmes ganó: si toca, entra el perdedor de la Gran Final ──────────
+  // ── Quilmes sigue: si toca, entra el perdedor de la Gran Final ──────────
   let siguientes = ganadores;
   let entraEnSemis = ri.entraEnSemis;
   if (entraEnSemis && siguientes.filter((p) => p !== '__bye__').length <= 4) {
@@ -772,7 +767,7 @@ function procesarFinRondaReducido(
 
   // ── Quilmes ganó el final (solo queda 1 equipo) ────────────────────────
   if (siguientes.length === 1) {
-    return { ...saveActual, reducidoInteractivo: undefined };
+    return { ...save, reducidoInteractivo: undefined };
   }
 
   // ── Más rondas por jugar: generar la siguiente ─────────────────────────
@@ -781,9 +776,9 @@ function procesarFinRondaReducido(
     siguientes, competicionId, siguienteRonda,
   );
   return {
-    ...saveActual,
+    ...save,
     partidos: {
-      ...saveActual.partidos,
+      ...save.partidos,
       ...Object.fromEntries(nextPartidos.map((p) => [p.id, p])),
     },
     reducidoInteractivo: {
@@ -793,6 +788,90 @@ function procesarFinRondaReducido(
       ...(entraEnSemis ? { entraEnSemis } : {}),
     },
   };
+}
+
+/**
+ * Avanza una ronda del Reducido en la que Quilmes NO tiene partido (bye, p.ej.
+ * el repechaje tras perder la Gran Final): simula los cruces IA pendientes de
+ * la ronda actual y genera la siguiente. Sin esto, el flujo genérico de
+ * jornada simulaba el partido IA pero dejaba el bracket colgado, y al cerrar
+ * la temporada se coronaba campeón al ganador del último partido jugado
+ * — Quilmes quedaba eliminado sin jugar.
+ */
+function avanzarRondaReducidoConBye(save: SaveGame, ri: ReducidoInteractivoState): SaveGame {
+  const rng = crearRng(`${save.seed}:reducido-bye:${save.temporadaActual}:${ri.rondaNum}`);
+  let sActual: SaveGame = { ...save, jornadaActual: ri.rondaNum };
+
+  // Simular los partidos pendientes de la ronda (IA vs IA, penales si empatan)
+  const pendientes = Object.values(sActual.partidos).filter(
+    (p) => p.competicionId === ri.competicionId && p.fecha === ri.rondaNum && !p.jugado,
+  );
+  const simulados: Record<string, Partido> = {};
+  for (const p of pendientes) {
+    const titLocal = elegirOnce(getPlantel(sActual, p.localId));
+    const titVisitante = elegirOnce(getPlantel(sActual, p.visitanteId));
+    let sim: Partido;
+    if (titLocal.length < 11 || titVisitante.length < 11) {
+      sim = {
+        ...p, jugado: true,
+        golesLocal: titLocal.length < 11 ? 0 : 3,
+        golesVisitante: titVisitante.length < 11 ? 0 : 3,
+        eventos: [],
+      };
+    } else {
+      const res = simularPartido({
+        id: p.id, competicionId: p.competicionId, fecha: p.fecha,
+        local: { equipo: sActual.equipos[p.localId], titulares: titLocal },
+        visitante: { equipo: sActual.equipos[p.visitanteId], titulares: titVisitante },
+        rng,
+      });
+      sim = { ...res, subTorneo: 'reducido' };
+    }
+    if (sim.golesLocal === sim.golesVisitante) {
+      const [penL, penV] = simularPenales(rng);
+      sim = { ...sim, penalesLocal: penL, penalesVisitante: penV };
+    }
+    simulados[p.id] = sim;
+  }
+  sActual = { ...sActual, partidos: { ...sActual.partidos, ...simulados } };
+
+  const { save: sGanadores, ganadores } = determinarGanadoresRonda(sActual, ri, rng);
+  return avanzarBracketReducido(sGanadores, ri, ganadores, rng);
+}
+
+/**
+ * Después de que Quilmes termina un partido de Reducido:
+ * - Si fue empate: asigna penales al partido y determina el ganador.
+ * - Determina ganadores de todos los partidos de la ronda.
+ * - Si Quilmes ganó y hay más rondas: genera la siguiente.
+ * - Si Quilmes ganó el final / fue eliminado: limpia reducidoInteractivo
+ *   (los resultados quedan en save.partidos; cerrarTemporada los usará).
+ */
+function procesarFinRondaReducido(
+  save: SaveGame,
+  sesion: SesionPartido,
+  rng: ReturnType<typeof crearRng>,
+): SaveGame {
+  const ri: ReducidoInteractivoState | undefined = save.reducidoInteractivo;
+  if (!ri || sesion.jornada < 1001) return save;
+
+  let saveActual = save;
+
+  // ── Aplicar penales al partido de Quilmes si fue empate ──────────────────
+  const partidoQuilmes = saveActual.partidos[sesion.partidoId];
+  if (partidoQuilmes && partidoQuilmes.golesLocal === partidoQuilmes.golesVisitante) {
+    const [penL, penV] = simularPenales(rng);
+    saveActual = {
+      ...saveActual,
+      partidos: {
+        ...saveActual.partidos,
+        [sesion.partidoId]: { ...partidoQuilmes, penalesLocal: penL, penalesVisitante: penV },
+      },
+    };
+  }
+
+  const { save: sGanadores, ganadores } = determinarGanadoresRonda(saveActual, ri, rng);
+  return avanzarBracketReducido(sGanadores, ri, ganadores, rng);
 }
 
 /**
@@ -1033,6 +1112,16 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (!state.save) return state;
       const save = state.save;
       const jornada = save.jornadaActual + 1;
+
+      // Ronda del Reducido en la que Quilmes tiene bye (p.ej. el repechaje
+      // tras la Gran Final): avanzar el bracket, no la jornada genérica.
+      const riBye = save.reducidoInteractivo;
+      if (riBye && jornada >= riBye.rondaNum) {
+        const saveBracket = avanzarRondaReducidoConBye(save, riBye);
+        autosave(saveBracket);
+        return { save: saveBracket };
+      }
+
       const rng = crearRng(`${save.seed}:${save.temporadaActual}:${jornada}`);
       const quilmesId = save.clubJugador;
       const formacion = save.tacticaJugador.formacion;
@@ -1367,6 +1456,26 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (!state.save) return state;
       let save = state.save;
       if (Object.keys(save.competiciones).length === 0) return state;
+
+      // Reducido interactivo pendiente: la temporada NO puede resolverse con el
+      // bracket incompleto (coronaría al ganador del último partido jugado).
+      // Si Quilmes tiene partido pendiente, se bloquea el cierre; si la ronda
+      // es de byes/IA, se avanza el bracket — esto además repara saves que
+      // quedaron colgados en una ronda con bye de Quilmes (bug de v0.1.1).
+      if (save.reducidoInteractivo) {
+        const riPend = save.reducidoInteractivo;
+        const quilmesPendiente = Object.values(save.partidos).some(
+          (p) =>
+            p.competicionId === riPend.competicionId &&
+            p.fecha === riPend.rondaNum &&
+            !p.jugado &&
+            (p.localId === save.clubJugador || p.visitanteId === save.clubJugador),
+        );
+        if (quilmesPendiente) return state;
+        const saveBracket = avanzarRondaReducidoConBye(save, riPend);
+        autosave(saveBracket);
+        return { save: saveBracket };
+      }
 
       // ── Pre-checks: Gran Final interactiva y Reducido ────────────────────────
       const quilmesIdCheck = save.clubJugador;

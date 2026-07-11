@@ -263,6 +263,69 @@ describe('simulación larga (5 temporadas, flujo real de UI)', () => {
     expect(seJugoFechaCopa).toBe(true);
   });
 
+  it('Gran Final perdida: Quilmes entra al Reducido con bye y el bracket avanza (bug v0.1.1)', () => {
+    useGameStore.getState().nuevaPartida('gf-perdida-regresion');
+    potenciarQuilmes();
+
+    // Temporada regular completa (34 fechas, sin cerrar)
+    while (getSave().jornadaActual < 34) jugarProximaJornada();
+
+    // Cierre 1: Quilmes potenciado termina 1° de su zona → se genera la Gran Final
+    useGameStore.getState().cerrarTemporada();
+    let save = getSave();
+    const quilmesId = save.clubJugador;
+    const gf = Object.values(save.partidos).find((p) => p.subTorneo === 'gran-final');
+    expect(gf, 'Quilmes potenciado debe llegar a la Gran Final').toBeDefined();
+    expect([gf!.localId, gf!.visitanteId]).toContain(quilmesId);
+
+    // Forzar la derrota de Quilmes en la Gran Final (como la jugó el usuario)
+    const esLocal = gf!.localId === quilmesId;
+    const gfPerdida = {
+      ...gf!,
+      jugado: true,
+      golesLocal: esLocal ? 0 : 3,
+      golesVisitante: esLocal ? 3 : 0,
+    };
+    useGameStore.setState({
+      save: { ...save, jornadaActual: 999, partidos: { ...save.partidos, [gf!.id]: gfPerdida } },
+    });
+
+    // Cierre 2: entra al Reducido — repechaje (ronda 1003) donde Quilmes tiene bye
+    useGameStore.getState().cerrarTemporada();
+    save = getSave();
+    expect(save.temporadaActual).toBe(2026);
+    expect(save.reducidoInteractivo?.rondaNum).toBe(1003);
+    const partidoQuilmes1003 = Object.values(save.partidos).find(
+      (p) => p.fecha === 1003 && (p.localId === quilmesId || p.visitanteId === quilmesId),
+    );
+    expect(partidoQuilmes1003, 'Quilmes tiene bye en el repechaje').toBeUndefined();
+
+    // Cierre 3 — el click que en v0.1.1 resolvía la temporada con el bracket
+    // incompleto y dejaba a Quilmes afuera sin jugar. Ahora debe avanzar el
+    // bracket: simular el repechaje IA y generar las semis con Quilmes.
+    useGameStore.getState().cerrarTemporada();
+    save = getSave();
+    expect(save.temporadaActual, 'la temporada NO debe resolverse con el bracket incompleto').toBe(2026);
+    expect(save.reducidoInteractivo?.rondaNum).toBe(1004);
+    const semiQuilmes = Object.values(save.partidos).find(
+      (p) => p.fecha === 1004 && !p.jugado && (p.localId === quilmesId || p.visitanteId === quilmesId),
+    );
+    expect(semiQuilmes, 'Quilmes debe tener su semifinal por jugar').toBeDefined();
+
+    // Jugar la semifinal por el flujo normal de la UI
+    jugarProximaJornada();
+    save = getSave();
+    expect(save.partidos[semiQuilmes!.id].jugado).toBe(true);
+    // Si ganó, queda la final (ronda 1005); si perdió, el bracket se auto-completó
+    expect(
+      save.reducidoInteractivo === undefined || save.reducidoInteractivo.rondaNum === 1005,
+    ).toBe(true);
+
+    // Terminar el año por el flujo normal: debe converger sin colgarse
+    jugarTemporadaCompleta();
+    expect(getSave().temporadaActual).toBe(2027);
+  }, 60_000);
+
   it('mundo estable con Quilmes sin potenciar (2 seeds × 5 temporadas)', () => {
     for (const seed of ['beta-seed-1', 'beta-seed-2']) {
       useGameStore.setState({ save: null, sesion: null });

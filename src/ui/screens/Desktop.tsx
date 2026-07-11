@@ -296,7 +296,9 @@ export default function Desktop() {
       {!temporadaTerminada && !proximoQuilmes && jornadasTotales > 0 && (
         <div className="desktop-proximo">
           <span className="label" style={{ color: 'var(--celeste)' }}>
-            Temporada en curso — sin próximos partidos
+            {ri
+              ? `REDUCIDO — Quilmes tiene bye en la ronda ${ri.rondaNum - 1000}: avanzá para simular los otros cruces y pasar a la siguiente ronda`
+              : 'Temporada en curso — sin próximos partidos'}
           </span>
         </div>
       )}
@@ -448,7 +450,9 @@ export default function Desktop() {
         {!temporadaTerminada && proximaJornada <= jornadasTotales && (
           <button className="btn-jugar" onClick={handleJugar}>
             {ri
-              ? `▶ JUGAR REDUCIDO — RONDA ${ri.rondaNum - 1000}`
+              ? partidoProxima
+                ? `▶ JUGAR REDUCIDO — RONDA ${ri.rondaNum - 1000}`
+                : `▶ AVANZAR REDUCIDO — QUILMES TIENE BYE EN LA RONDA ${ri.rondaNum - 1000}`
               : granFinalPendiente
                 ? '▶ JUGAR GRAN FINAL'
                 : save.jornadaActual === 0
