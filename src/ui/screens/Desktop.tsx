@@ -266,7 +266,7 @@ export default function Desktop() {
                   ? '★ GRAN FINAL — ASCENSO DIRECTO A PRIMERA DIVISIÓN'
                   : partidoProxima
                     ? `PRÓXIMO PARTIDO — JORNADA ${proximoQuilmes.fecha}`
-                    : `PRÓXIMO PARTIDO — JORNADA ${proximoQuilmes.fecha} (después del bye en J${proximaJornada})`}
+                    : `PRÓXIMO PARTIDO — JORNADA ${proximoQuilmes.fecha} (fecha libre en J${proximaJornada})`}
           </span>
           <span className="matchup">
             {proximoQuilmes.localId === quilmesId ? (
@@ -297,7 +297,7 @@ export default function Desktop() {
         <div className="desktop-proximo">
           <span className="label" style={{ color: 'var(--celeste)' }}>
             {ri
-              ? `REDUCIDO — Quilmes tiene bye en la ronda ${ri.rondaNum - 1000}: avanzá para simular los otros cruces y pasar a la siguiente ronda`
+              ? `REDUCIDO — Quilmes pasó de ronda sin jugar (ronda ${ri.rondaNum - 1000}): avanzá para simular los otros cruces y pasar a la siguiente ronda`
               : 'Temporada en curso — sin próximos partidos'}
           </span>
         </div>
@@ -452,7 +452,7 @@ export default function Desktop() {
             {ri
               ? partidoProxima
                 ? `▶ JUGAR REDUCIDO — RONDA ${ri.rondaNum - 1000}`
-                : `▶ AVANZAR REDUCIDO — QUILMES TIENE BYE EN LA RONDA ${ri.rondaNum - 1000}`
+                : `▶ AVANZAR REDUCIDO — QUILMES YA PASÓ DE RONDA (${ri.rondaNum - 1000})`
               : granFinalPendiente
                 ? '▶ JUGAR GRAN FINAL'
                 : save.jornadaActual === 0
