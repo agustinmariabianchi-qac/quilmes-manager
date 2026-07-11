@@ -16,6 +16,7 @@ import type {
   SaveGame,
 } from '../domain/types';
 import type { Rng } from './rng';
+import { calcularTabla } from './tournamentEngine';
 import eventosJson from '../../data/events/events.json';
 
 /** Catálogo de eventos cargado del JSON (viaja en el bundle, igual que los datos). */
@@ -37,6 +38,14 @@ function clamp(v: number, min: number, max: number): number {
 /** Clave de flag que marca un evento `unaVezPorPartida` como ya consumido. */
 function claveConsumido(eventoId: string): string {
   return `evento:${eventoId}:consumido`;
+}
+
+/**
+ * Descensos históricos del club: Quilmes arranca toda partida con 12 (récord
+ * real del fútbol argentino). La flag solo existe si el jugador sumó el 13°.
+ */
+export function descensosHistoricos(save: SaveGame): number {
+  return Number(save.flags.descensosHistoricos ?? 12);
 }
 
 /** Evalúa una condición de disparo contra el estado del save y el contexto. */
@@ -73,6 +82,35 @@ function condicionSeCumple(
       if (!(c.rivales ?? []).includes(rivalId)) return false;
       return c.probabilidad === undefined ? true : contexto.rng.chance(c.probabilidad);
     }
+    case 'zonaDescenso': {
+      // Recta final del torneo (últimas `valor` jornadas, fuera de fechas
+      // especiales 999+) con el club del jugador metido en la zona roja de su
+      // tabla. Aproximación honesta para promedios/zonas: bottom-N de la tabla
+      // del grupo del jugador, con N = total de descensos de las reglas.
+      const margen = c.valor ?? 4;
+      if (
+        contexto.jornadasTotales <= 0 ||
+        contexto.jornada > contexto.jornadasTotales ||
+        contexto.jornada < contexto.jornadasTotales - margen
+      ) {
+        return false;
+      }
+      const clubId = save.clubJugador;
+      const comp = save.competiciones[save.equipos[clubId]?.categoriaActual ?? ''];
+      if (!comp) return false;
+      const nDescienden = comp.reglas.descensos.reduce((s, r) => s + r.cantidad, 0);
+      if (nDescienden <= 0) return false;
+      const partidosLiga = Object.values(save.partidos).filter(
+        (p) => p.competicionId === comp.id && p.jugado && p.fecha < 999,
+      );
+      const tabla = calcularTabla(comp, partidosLiga, contexto.rng);
+      const filaJugador = tabla.find((f) => f.equipoId === clubId);
+      if (!filaJugador) return false;
+      const grupo = tabla.filter((f) => f.zona === filaJugador.zona);
+      const pos = grupo.findIndex((f) => f.equipoId === clubId);
+      if (pos < grupo.length - nDescienden) return false;
+      return c.probabilidad === undefined ? true : contexto.rng.chance(c.probabilidad);
+    }
     case 'mitadDeTorneo': {
       const mitad = Math.floor(contexto.jornadasTotales / 2);
       if (contexto.jornada !== mitad) return false;
@@ -100,7 +138,7 @@ export function evaluarEventos(save: SaveGame, contexto: ContextoEvento): Dispar
     const dispara = evento.disparadores.some((c) => condicionSeCumple(c, save, contexto));
     if (!dispara) continue;
 
-    const efectosInmediatos: EfectoEvento[] = [];
+    const efectosInmediatos: EfectoEvento[] = [...(evento.efectosAlDisparar ?? [])];
     let cuerpoMensaje = evento.cuerpoMensaje;
 
     // Evento-impuesto (sin opciones): se elige una variante al azar y se aplica ya.
@@ -109,6 +147,12 @@ export function evaluarEventos(save: SaveGame, contexto: ContextoEvento): Dispar
       cuerpoMensaje = variante.cuerpoMensaje;
       efectosInmediatos.push(...variante.efectos);
     }
+
+    // Único token dinámico del catálogo: el contador de descensos históricos.
+    cuerpoMensaje = cuerpoMensaje.replaceAll(
+      '{descensosHistoricos}',
+      String(descensosHistoricos(save)),
+    );
 
     if (evento.unaVezPorPartida) {
       efectosInmediatos.push({ tipo: 'setFlag', flag: claveConsumido(evento.id), valor: true });
@@ -303,6 +347,69 @@ export function resolverElegirOpcion(
  * perder después de semejante gasto lo paga la moral (y la prensa no perdona).
  * Sin la flag, devuelve el save sin cambios.
  */
+/** Id del clásico rival de la ciudad (Argentino de Quilmes, el "Mate"). */
+const ARGENTINO_DE_QUILMES = 'argentino-quilmes';
+
+/**
+ * Resuelve el "clásico fantasma" (evento el-clasico-fantasma): la flag se setea
+ * en la previa del primer Quilmes–Argentino de Quilmes desde 1981 y acá se
+ * consume con el resultado. La apuesta emocional es más fuerte que la de un
+ * clásico normal: moral ±12. Solo se consume si el partido jugado es realmente
+ * contra Argentino (si se cruzó otra fecha en el medio, la flag espera).
+ */
+export function resolverClasicoFantasma(save: SaveGame, partido: Partido): SaveGame {
+  if (!save.flags.clasicoFantasma) return save;
+
+  const clubId = save.clubJugador;
+  const rivalId = partido.localId === clubId ? partido.visitanteId : partido.localId;
+  if (rivalId !== ARGENTINO_DE_QUILMES) return save;
+
+  const esLocal = partido.localId === clubId;
+  const golesFavor = esLocal ? partido.golesLocal : partido.golesVisitante;
+  const golesContra = esLocal ? partido.golesVisitante : partido.golesLocal;
+
+  const flags = { ...save.flags };
+  delete flags.clasicoFantasma;
+  let nuevo: SaveGame = { ...save, flags };
+
+  if (golesFavor > golesContra) {
+    nuevo = aplicarEfecto(nuevo, { tipo: 'modMoralPlantel', delta: 12 });
+    nuevo = aplicarEfecto(nuevo, {
+      tipo: 'mostrarMensaje',
+      remitente: 'La Hinchada',
+      titulo: 'La ciudad volvió a ser nuestra',
+      cuerpo:
+        '45 años esperamos este partido y lo ganamos. El club que fundaron los ingleses en 1887 ' +
+        'le volvió a ganar al primer club criollo, como en los tiempos en que la ciudad entera se ' +
+        'paraba para verlo. Los que estuvieron en el 81 lloraban; los que nacieron después, también. ' +
+        'Hay clásicos que valen una temporada, DT. Este valía una vida.',
+    });
+  } else if (golesFavor === golesContra) {
+    nuevo = aplicarEfecto(nuevo, {
+      tipo: 'mostrarMensaje',
+      remitente: 'Prensa',
+      titulo: 'El clásico volvió y quedó sin dueño',
+      cuerpo:
+        'Después de 45 años, el clásico de la ciudad terminó en tablas. El decano de los ingleses y ' +
+        'el decano de los criollos se repartieron los puntos y la vereda: nadie quiso perder lo que ' +
+        'esperó toda una vida. La ciudad ya cuenta los días para la revancha.',
+    });
+  } else {
+    nuevo = aplicarEfecto(nuevo, { tipo: 'modMoralPlantel', delta: -12 });
+    nuevo = aplicarEfecto(nuevo, {
+      tipo: 'mostrarMensaje',
+      remitente: 'Prensa',
+      titulo: 'El Mate se quedó con la ciudad',
+      cuerpo:
+        'Dolor histórico: el primer clásico de la ciudad en 45 años quedó para Argentino de Quilmes, ' +
+        'el club criollo que nació en 1899 para jugarle de igual a igual a los ingleses. En la mitad ' +
+        'celeste del partido no se habla. Esta herida no la cura la próxima fecha, DT: la cura la revancha.',
+    });
+  }
+
+  return nuevo;
+}
+
 export function resolverOperativoPapelitos(save: SaveGame, partido: Partido): SaveGame {
   if (!save.flags.operativoPapelitos) return save;
 

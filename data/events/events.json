@@ -200,6 +200,30 @@
     ]
   },
   {
+    "id": "el-clasico-fantasma",
+    "titulo": "Después de 45 años, vuelve el clásico de la ciudad",
+    "remitente": "Prensa",
+    "disparadores": [
+      { "tipo": "proximoRivalClasico", "rivales": ["argentino-quilmes"] }
+    ],
+    "unaVezPorPartida": true,
+    "efectosAlDisparar": [
+      { "tipo": "setFlag", "flag": "clasicoFantasma", "valor": true }
+    ],
+    "cuerpoMensaje": "EDICIÓN ESPECIAL: la fecha que viene se juega el partido que la ciudad esperó desde 1981. Quilmes contra Argentino de Quilmes, el clásico quilmeño, vuelve a disputarse de manera oficial después de 45 años. De un lado, el club que fundaron los ingleses en 1887, el más antiguo del fútbol argentino. Del otro, el Mate: el primer club criollo, nacido en 1899 para demostrar que este juego también era nuestro. Dos decanos, una sola ciudad. Los que vieron el último se lo contaron a sus hijos; sus hijos van a poder contarlo con la voz propia. No es una fecha más, DT: es EL partido.",
+    "opciones": []
+  },
+  {
+    "id": "la-zona-roja",
+    "titulo": "El otro récord asoma",
+    "remitente": "Prensa",
+    "disparadores": [
+      { "tipo": "zonaDescenso", "valor": 4, "probabilidad": 0.4 }
+    ],
+    "cuerpoMensaje": "DT, no queríamos ser nosotros los que lo dijeran, pero alguien tiene que hacerlo: Quilmes es el club que más veces descendió en la historia del fútbol argentino ({descensosHistoricos} veces, un récord que nadie viene a disputarnos) y la tabla dice que estamos coqueteando con agrandar la marca. En la redacción ya está escrito el título, en tamaño catástrofe, y la verdad es que nadie quiere publicarlo: acá también somos hinchas. Quedan pocas fechas. El Decano sabe caerse como nadie, cierto, pero también sabe levantarse como nadie. Elija usted qué página escribimos.",
+    "opciones": []
+  },
+  {
     "id": "aniversario-decano",
     "titulo": "Cumpleaños del Decano",
     "remitente": "Comisión Directiva",

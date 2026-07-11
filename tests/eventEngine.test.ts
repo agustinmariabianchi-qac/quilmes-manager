@@ -10,6 +10,8 @@ import {
   crearMensajeDesdeEvento,
   resolverElegirOpcion,
   resolverOperativoPapelitos,
+  resolverClasicoFantasma,
+  descensosHistoricos,
   type ContextoEvento,
 } from '../src/engine/eventEngine';
 import type {
@@ -569,5 +571,150 @@ describe('evaluarEventos — Aniversario del Decano (jornadaExacta)', () => {
 
     expect(nuevo.equipos.quilmes.presupuesto).toBe(380000); // 500000 - 120000
     expect(nuevo.jugadores.j1.moral).toBe(76); // 70 + 6
+  });
+});
+
+// ── El clásico fantasma ─────────────────────────────────────────────────────────
+
+describe('evaluarEventos — El clásico fantasma (Quilmes vs Argentino de Quilmes)', () => {
+  const previaFantasma = (save: SaveGame) =>
+    evaluarEventos(save, { jornada: 1, jornadasTotales: 10, rng: rngForzado() }).find(
+      (d) => d.eventoId === 'el-clasico-fantasma',
+    );
+
+  it('dispara la previa cuando el próximo partido es contra argentino-quilmes', () => {
+    const save = {
+      ...crearSaveBase(),
+      partidos: { 'p-test': crearPartido({ visitanteId: 'argentino-quilmes' }) },
+    };
+    const disparo = previaFantasma(save);
+    expect(disparo).toBeDefined();
+    // La previa arma la flag para la resolución post-partido...
+    expect(
+      disparo!.efectosInmediatos.some((e) => e.tipo === 'setFlag' && e.flag === 'clasicoFantasma'),
+    ).toBe(true);
+    // ...y se consume para toda la partida (después de 45 años, solo hay una primera vez).
+    expect(
+      disparo!.efectosInmediatos.some(
+        (e) => e.tipo === 'setFlag' && e.flag === 'evento:el-clasico-fantasma:consumido',
+      ),
+    ).toBe(true);
+  });
+
+  it('NO dispara contra otros clásicos ni si ya se consumió', () => {
+    const otroClasico = {
+      ...crearSaveBase(),
+      partidos: { 'p-test': crearPartido({ visitanteId: 'banfield' }) },
+    };
+    expect(previaFantasma(otroClasico)).toBeUndefined();
+
+    const consumido = {
+      ...crearSaveBase({ 'evento:el-clasico-fantasma:consumido': true }),
+      partidos: { 'p-test': crearPartido({ visitanteId: 'argentino-quilmes' }) },
+    };
+    expect(previaFantasma(consumido)).toBeUndefined();
+  });
+});
+
+describe('resolverClasicoFantasma', () => {
+  const clasico = (golesLocal: number, golesVisitante: number): Partido =>
+    crearPartido({ visitanteId: 'argentino-quilmes', jugado: true, golesLocal, golesVisitante });
+
+  it('ganar el clásico fantasma sube la moral +12 y consume la flag', () => {
+    const save = conJugador(crearSaveBase({ clasicoFantasma: true }));
+    const nuevo = resolverClasicoFantasma(save, clasico(2, 1));
+
+    expect(nuevo.flags.clasicoFantasma).toBeUndefined();
+    expect(nuevo.jugadores.j1.moral).toBe(82); // 70 + 12
+    expect(nuevo.bandejaEntrada.some((m) => m.remitente === 'La Hinchada')).toBe(true);
+  });
+
+  it('perderlo golpea la moral -12 (apuesta más fuerte que un clásico normal)', () => {
+    const save = conJugador(crearSaveBase({ clasicoFantasma: true }));
+    const nuevo = resolverClasicoFantasma(save, clasico(0, 1));
+
+    expect(nuevo.flags.clasicoFantasma).toBeUndefined();
+    expect(nuevo.jugadores.j1.moral).toBe(58); // 70 - 12
+    expect(nuevo.bandejaEntrada.some((m) => m.remitente === 'Prensa')).toBe(true);
+  });
+
+  it('el empate no mueve la moral pero deja mensaje, y la flag se consume', () => {
+    const save = conJugador(crearSaveBase({ clasicoFantasma: true }));
+    const nuevo = resolverClasicoFantasma(save, clasico(1, 1));
+
+    expect(nuevo.flags.clasicoFantasma).toBeUndefined();
+    expect(nuevo.jugadores.j1.moral).toBe(70);
+    expect(nuevo.bandejaEntrada).toHaveLength(1);
+  });
+
+  it('no consume la flag si el partido jugado no fue contra Argentino', () => {
+    const save = conJugador(crearSaveBase({ clasicoFantasma: true }));
+    const otroPartido = crearPartido({
+      visitanteId: 'banfield', jugado: true, golesLocal: 2, golesVisitante: 0,
+    });
+    const nuevo = resolverClasicoFantasma(save, otroPartido);
+    expect(nuevo).toBe(save);
+  });
+
+  it('sin la flag no hace nada', () => {
+    const save = conJugador(crearSaveBase());
+    expect(resolverClasicoFantasma(save, clasico(2, 0))).toBe(save);
+  });
+});
+
+// ── La zona roja (récord de descensos) ─────────────────────────────────────────
+
+describe('evaluarEventos — La zona roja (zonaDescenso)', () => {
+  /** Liga de 4 con un descenso: partidos que dejan a Quilmes último. */
+  function saveEnZonaRoja(quilmesUltimo = true): SaveGame {
+    const base = crearSaveBase();
+    const comp: Competicion = {
+      ...crearCompeticion(),
+      equipos: ['quilmes', 'r1', 'r2', 'r3'],
+      reglas: {
+        ...crearCompeticion().reglas,
+        descensos: [{ tipo: 'tabla-anual', cantidad: 1, descripcion: 'Desciende el último' }],
+      },
+    };
+    const p = (id: string, localId: string, visitanteId: string, gl: number, gv: number, fecha: number) =>
+      crearPartido({ id, localId, visitanteId, golesLocal: gl, golesVisitante: gv, fecha, jugado: true });
+    const partidos = quilmesUltimo
+      ? [p('a', 'quilmes', 'r1', 0, 3, 1), p('b', 'r2', 'quilmes', 2, 0, 2)]
+      : [p('a', 'quilmes', 'r3', 4, 0, 1), p('b', 'r1', 'r3', 3, 0, 2)];
+    return {
+      ...base,
+      competiciones: { [comp.id]: comp },
+      partidos: Object.fromEntries(partidos.map((x) => [x.id, x])),
+    };
+  }
+
+  const zonaRoja = (save: SaveGame, jornada: number, jornadasTotales = 6) =>
+    evaluarEventos(save, { jornada, jornadasTotales, rng: rngForzado() }).find(
+      (d) => d.eventoId === 'la-zona-roja',
+    );
+
+  it('dispara en la recta final con Quilmes en zona de descenso', () => {
+    const disparo = zonaRoja(saveEnZonaRoja(), 5);
+    expect(disparo).toBeDefined();
+    // El contador de descensos históricos arranca en 12 (récord real del club).
+    expect(disparo!.cuerpoMensaje).toContain('12 veces');
+  });
+
+  it('interpola {descensosHistoricos} con la flag si el jugador ya sumó descensos', () => {
+    const save = { ...saveEnZonaRoja(), flags: { descensosHistoricos: 14 } };
+    expect(zonaRoja(save, 5)!.cuerpoMensaje).toContain('14 veces');
+  });
+
+  it('NO dispara lejos del final, fuera de zona, ni en fechas especiales (999+)', () => {
+    expect(zonaRoja(saveEnZonaRoja(), 1)).toBeUndefined(); // temprano
+    expect(zonaRoja(saveEnZonaRoja(false), 5)).toBeUndefined(); // Quilmes puntero
+    expect(zonaRoja(saveEnZonaRoja(), 3001)).toBeUndefined(); // jornada de copa
+  });
+});
+
+describe('descensosHistoricos', () => {
+  it('arranca en 12 sin flag y lee la flag cuando existe', () => {
+    expect(descensosHistoricos(crearSaveBase())).toBe(12);
+    expect(descensosHistoricos(crearSaveBase({ descensosHistoricos: 13 }))).toBe(13);
   });
 });

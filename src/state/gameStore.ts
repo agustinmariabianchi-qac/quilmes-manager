@@ -64,8 +64,15 @@ import {
   crearMensajeDesdeEvento,
   resolverElegirOpcion,
   resolverOperativoPapelitos,
+  resolverClasicoFantasma,
+  descensosHistoricos,
 } from '../engine/eventEngine';
-import { generarMensajeResultado } from '../engine/mensajesEngine';
+import {
+  generarMensajeResultado,
+  mensajeCopaVisitante,
+  mensajeRecordDescenso,
+  mensajeVeteranoLibertadores,
+} from '../engine/mensajesEngine';
 import { procesarMercadoIA, VENTANA_MITAD, estaEnVentana, esAperturaDeVentana } from '../engine/aiTransferEngine';
 import {
   TACTICA_DEFAULT,
@@ -382,6 +389,11 @@ function aplicarPostJornada(
     nuevoSave = resolverOperativoPapelitos(nuevoSave, partidoQuilmes);
   }
 
+  // ── 7c. Clásico fantasma: el primer Quilmes–Argentino desde 1981 (GDD §9) ──
+  if (partidoQuilmes) {
+    nuevoSave = resolverClasicoFantasma(nuevoSave, partidoQuilmes);
+  }
+
   // ── 8. Sistema de eventos (GDD §9) ────────────────────────────────────────
   const compJugador =
     nuevoSave.competiciones[club?.categoriaActual ?? ''] ??
@@ -429,6 +441,17 @@ function aplicarPostJornada(
       nuevoSave = {
         ...nuevoSave,
         bandejaEntrada: [...nuevoSave.bandejaEntrada, mensajeAmbiente],
+      };
+    }
+  }
+
+  // ── 9b. Noches de copa: ganar de visitante en copa internacional (3001+) ──
+  if (partidoQuilmes && jornada >= 3001) {
+    const mensajeCopa = mensajeCopaVisitante(nuevoSave, partidoQuilmes);
+    if (mensajeCopa) {
+      nuevoSave = {
+        ...nuevoSave,
+        bandejaEntrada: [...nuevoSave.bandejaEntrada, mensajeCopa],
       };
     }
   }
@@ -1519,6 +1542,17 @@ export const useGameStore = create<GameState>((set, get) => ({
       let saveEventos = saveResuelto;
       let flags: Record<string, ValorFlag> = { ...saveEventos.flags };
 
+      // ── El récord de los descensos (GDD §9, folklore real: 12 históricos) ──
+      // Si el jugador desciende, el contador suma y la prensa lo cuenta con
+      // humor negro autoconsciente. El mensaje va a la bandeja nueva (la vieja
+      // se resetea más abajo).
+      let msgRecordDescenso: MensajeInbox | null = null;
+      if (desciendio) {
+        const numeroDescenso = descensosHistoricos(saveEventos) + 1;
+        flags.descensosHistoricos = numeroDescenso;
+        msgRecordDescenso = mensajeRecordDescenso(save, numeroDescenso);
+      }
+
       // ── Mensaje de Gran Final entre primeros de zona ────────────────────────
       if (finalZonas) {
         const eq = (id: string) =>
@@ -1740,7 +1774,13 @@ export const useGameStore = create<GameState>((set, get) => ({
 
       const bandejaNueva: MensajeInbox[] = [msgFinTemporada, msgInicioTemporada];
       if (msgMundo) bandejaNueva.push(msgMundo);
+      if (msgRecordDescenso) bandejaNueva.push(msgRecordDescenso);
       if (msgCopaClasif) bandejaNueva.push(msgCopaClasif);
+      // Noches de copa: si la clasificación es a la Libertadores, el hincha
+      // veterano recuerda las campañas reales del 79 y 2005.
+      if (msgCopaClasif && copaNueva?.tipo === 'libertadores') {
+        bandejaNueva.push(mensajeVeteranoLibertadores(save, copaNueva.temporada));
+      }
       const nuevoSaveConMensajes: SaveGame = {
         ...nuevoSave,
         bandejaEntrada: bandejaNueva,

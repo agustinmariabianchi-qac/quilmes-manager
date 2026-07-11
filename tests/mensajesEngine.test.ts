@@ -1,7 +1,16 @@
 // Tests del motor de mensajes de ambiente (comisión / hinchada).
 
 import { describe, expect, it } from 'vitest';
-import { generarMensajeResultado } from '../src/engine/mensajesEngine';
+import {
+  generarMensajeResultado,
+  mensajeRecordDescenso,
+  mensajeVeteranoLibertadores,
+  mensajeCopaVisitante,
+  RADIO_BARRIO,
+  UTILERO,
+  CANILLITA,
+  HINCHA_VETERANO,
+} from '../src/engine/mensajesEngine';
 import type { Partido, SaveGame } from '../src/domain/types';
 import type { Rng } from '../src/engine/rng';
 
@@ -101,5 +110,85 @@ describe('generarMensajeResultado', () => {
     const partidos = [matchQ('p1', 1, 1, 1)];
     const save = saveCon(partidos);
     expect(generarMensajeResultado(save, partidos[0], fakeRng(true))).toBeNull();
+  });
+});
+
+// ── Voces del barrio: la radio alarmista, el utilero sabio, el canillita ──────
+
+describe('generarMensajeResultado — voces del barrio', () => {
+  it('racha de derrotas: con el dado a favor habla la radio alarmista', () => {
+    const partidos = [matchQ('p1', 1, 0, 1), matchQ('p2', 2, 0, 2), matchQ('p3', 3, 1, 2)];
+    const save = saveCon(partidos);
+    const msg = generarMensajeResultado(save, partidos[2], fakeRng(true));
+    expect(msg!.remitente).toBe(RADIO_BARRIO);
+    expect(msg!.cuerpo).toContain('3');
+  });
+
+  it('racha de victorias: con el dado a favor aconseja el utilero', () => {
+    const partidos = [matchQ('p1', 1, 2, 0), matchQ('p2', 2, 1, 0), matchQ('p3', 3, 3, 1)];
+    const save = saveCon(partidos);
+    const msg = generarMensajeResultado(save, partidos[2], fakeRng(true));
+    expect(msg!.remitente).toBe(UTILERO);
+  });
+
+  it('goleada a favor: con el dado a favor chicanea el canillita', () => {
+    const partidos = [matchQ('p1', 1, 4, 0)];
+    const save = saveCon(partidos);
+    const msg = generarMensajeResultado(save, partidos[0], fakeRng(true));
+    expect(msg!.remitente).toBe(CANILLITA);
+  });
+
+  it('goleada en contra: con el dado a favor la radio declara la crisis', () => {
+    const partidos = [matchQ('p1', 1, 0, 4)];
+    const save = saveCon(partidos);
+    const msg = generarMensajeResultado(save, partidos[0], fakeRng(true));
+    expect(msg!.remitente).toBe(RADIO_BARRIO);
+  });
+});
+
+// ── Récord de descensos y noches de copa ──────────────────────────────────────
+
+describe('mensajeRecordDescenso', () => {
+  it('anuncia el descenso N° 13 con humor negro autoconsciente', () => {
+    const msg = mensajeRecordDescenso(saveCon([]), 13);
+    expect(msg.remitente).toBe('Prensa');
+    expect(msg.titulo).toContain('descenso N° 13');
+    expect(msg.cuerpo).toContain('se levantó');
+  });
+});
+
+describe('mensajeVeteranoLibertadores', () => {
+  it('recuerda las campañas reales del 79 y 2005', () => {
+    const msg = mensajeVeteranoLibertadores(saveCon([]), 2028);
+    expect(msg.remitente).toBe(HINCHA_VETERANO);
+    expect(msg.cuerpo).toContain('Millonarios');
+    expect(msg.cuerpo).toContain('Colo-Colo');
+    expect(msg.cuerpo).toContain('São Paulo');
+  });
+});
+
+describe('mensajeCopaVisitante', () => {
+  const partidoCopa = (local: boolean, gf: number, gc: number): Partido => ({
+    id: 'copa-1',
+    competicionId: 'copa-libertadores-2028',
+    fecha: 3001,
+    localId: local ? 'quilmes' : 'rival',
+    visitanteId: local ? 'rival' : 'quilmes',
+    jugado: true,
+    golesLocal: local ? gf : gc,
+    golesVisitante: local ? gc : gf,
+    eventos: [],
+  });
+
+  it('celebra la victoria de visitante en copa', () => {
+    const msg = mensajeCopaVisitante(saveCon([]), partidoCopa(false, 2, 1));
+    expect(msg).not.toBeNull();
+    expect(msg!.remitente).toBe(HINCHA_VETERANO);
+  });
+
+  it('no dice nada si Quilmes fue local, empató o perdió afuera', () => {
+    expect(mensajeCopaVisitante(saveCon([]), partidoCopa(true, 3, 0))).toBeNull();
+    expect(mensajeCopaVisitante(saveCon([]), partidoCopa(false, 1, 1))).toBeNull();
+    expect(mensajeCopaVisitante(saveCon([]), partidoCopa(false, 0, 2))).toBeNull();
   });
 });

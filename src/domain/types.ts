@@ -318,13 +318,17 @@ export type TipoDisparador =
   | 'mitadDeTorneo'
   | 'jornadaExacta'
   | 'proximoRivalClasico'
+  | 'zonaDescenso'
   | 'flag';
 
 export interface CondicionDisparador {
   tipo: TipoDisparador;
-  /** Umbral (>=) para flags numéricas, o nº de jornada para 'jornadaExacta'. */
+  /**
+   * Umbral (>=) para flags numéricas, nº de jornada para 'jornadaExacta', o
+   * jornadas restantes de la recta final para 'zonaDescenso'.
+   */
   valor?: number;
-  /** Probabilidad [0-1] para 'probabilidadPorTemporada', 'mitadDeTorneo' o 'proximoRivalClasico'. */
+  /** Probabilidad [0-1] para 'probabilidadPorTemporada', 'mitadDeTorneo', 'proximoRivalClasico' o 'zonaDescenso'. */
   probabilidad?: number;
   /**
    * Compuerta AND sobre cualquier tipo: la condición solo puede cumplirse si esta
@@ -394,6 +398,8 @@ export interface DefinicionEvento {
   disparadores: CondicionDisparador[];
   /** Si true, una vez disparado no vuelve a dispararse en toda la partida. */
   unaVezPorPartida?: boolean;
+  /** Efectos que se aplican de inmediato al disparar, sin esperar decisión (ej. armar una flag de previa). */
+  efectosAlDisparar?: EfectoEvento[];
   cuerpoMensaje: string;
   /** Opciones de decisión (eventos con elección, ej. la bruja). */
   opciones: OpcionEvento[];
