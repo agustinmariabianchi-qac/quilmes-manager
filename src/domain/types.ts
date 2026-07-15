@@ -442,6 +442,23 @@ export interface ReducidoInteractivoState {
   entraEnSemis?: string;
 }
 
+/**
+ * Estado del playoff LPF interactivo (Apertura/Clausura). Presente mientras
+ * Quilmes disputa el playoff de un torneo ronda a ronda, igual que el Reducido.
+ * Se limpia al coronar campeón (victoria o eliminación de Quilmes).
+ */
+export interface PlayoffLpfState {
+  competicionId: string;
+  /** Torneo que define este playoff. */
+  subTorneo: 'playoff-apertura' | 'playoff-clausura';
+  /** Participantes en orden de semilla (mejor [0]). Relleno a potencia de 2 con '__bye__'. */
+  participantes: string[];
+  /** Número de jornada de la ronda actual (1001+ Apertura, 2001+ Clausura). */
+  rondaNum: number;
+  /** Jornada local a restaurar al coronar (última fecha de zonas del torneo). */
+  jornadaReanudar: number;
+}
+
 // ── Copas internacionales (Libertadores / Sudamericana / Intercontinental) ───
 // Se juegan FUERA del sistema de Competicion (regla de oro del exterior): los
 // partidos viven en save.partidos con competicionId "copa-…" (que nunca
@@ -478,6 +495,12 @@ export interface CopaInternacionalState {
   campeonCopa?: boolean;
   /** true si Quilmes ganó además la final intercontinental. */
   campeonMundo?: boolean;
+  /**
+   * Jornada local del torneo doméstico a restaurar tras jugar la fecha de copa
+   * intercalada en curso. Presente solo durante el "desvío" a una fecha 3001+;
+   * se limpia al reanudar el calendario local.
+   */
+  jornadaReanudar?: number;
 }
 
 export interface SaveGame {
@@ -522,9 +545,17 @@ export interface SaveGame {
    */
   reducidoInteractivo?: ReducidoInteractivoState;
   /**
+   * Estado del playoff LPF interactivo (Apertura o Clausura). Presente cuando
+   * Quilmes está en Primera y disputa el playoff ronda a ronda al cierre de la
+   * fase de zonas de cada torneo. Se limpia al coronar campeón.
+   */
+  playoffLpf?: PlayoffLpfState;
+  /**
    * Copa internacional de Quilmes (Libertadores / Sudamericana). Se setea
-   * 'pendiente' al clasificar (cierre de temporada en Primera) y se juega al
-   * cierre de la temporada siguiente. undefined si no hay clasificación.
+   * 'pendiente' al clasificar (cierre de temporada en Primera) y se juega
+   * INTERCALADA con el calendario local de la temporada siguiente (fechas de
+   * copa 3001+ que se disparan al alcanzar jornadas locales predefinidas).
+   * undefined si no hay clasificación.
    */
   copaInternacional?: CopaInternacionalState;
 }

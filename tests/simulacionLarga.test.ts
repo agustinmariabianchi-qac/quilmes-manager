@@ -27,12 +27,33 @@ function compDeQuilmes(save: SaveGame) {
 function jornadasTotales(save: SaveGame): number {
   const comp = compDeQuilmes(save);
   if (!comp) return 0;
+  // LPF: las jornadas son solo la fase de zonas; las fechas 1001+/2001+ son
+  // los playoffs, que se juegan intercalados (misma lógica que Desktop.tsx).
+  const esLPF = comp.formato === 'apertura-clausura';
   return Math.max(
     ...Object.values(save.partidos)
-      .filter((p) => p.competicionId === comp.id)
+      .filter((p) => p.competicionId === comp.id && (!esLPF || p.fecha < 999))
       .map((p) => p.fecha),
     0,
   );
+}
+
+/**
+ * LPF: true si ambos playoffs (Apertura y Clausura) ya se jugaron completos.
+ * Solo aplica cuando Quilmes JUEGA la LPF (categoriaActual = comp.id): si está
+ * en un pool sin competición, los playoffs de las demás ligas se resuelven
+ * invisibles al cierre y no deben frenar el avance (igual que triggerPlayoffLpf).
+ */
+function playoffsLpfListos(save: SaveGame): boolean {
+  const club = save.equipos[save.clubJugador];
+  const comp = club ? save.competiciones[club.categoriaActual] : undefined;
+  if (!comp || comp.formato !== 'apertura-clausura') return true;
+  if (save.playoffLpf) return false;
+  const partidos = Object.values(save.partidos).filter((p) => p.competicionId === comp.id);
+  return (['playoff-apertura', 'playoff-clausura'] as const).every((st) => {
+    const ps = partidos.filter((p) => p.subTorneo === st);
+    return ps.length > 0 && ps.every((p) => p.jugado);
+  });
 }
 
 /** Flag global de test: se jugó al menos una fecha de copa internacional (3001+). */
@@ -72,7 +93,15 @@ function jugarTemporadaCompleta(): void {
   const temporadaInicio = getSave().temporadaActual;
   let guard = 0;
   while (getSave().temporadaActual === temporadaInicio) {
-    if (++guard > 300) throw new Error('la temporada no converge (loop infinito)');
+    if (++guard > 300) {
+      const s = getSave();
+      const comp = compDeQuilmes(s);
+      const cat = s.equipos[s.clubJugador]?.categoriaActual;
+      const ps = Object.values(s.partidos).filter((p) => p.competicionId === comp?.id);
+      const ap = ps.filter((p) => p.subTorneo === 'apertura');
+      const st = `j=${s.jornadaActual} t=${s.temporadaActual} comp=${comp?.id}/${comp?.formato} cat=${cat} partidos=${ps.length} apertura=${ap.length}(jug ${ap.filter((p)=>p.jugado).length}) playoffAp=${ps.filter((p)=>p.subTorneo==='playoff-apertura').length} pl=${JSON.stringify(s.playoffLpf ?? null)} copa=${s.copaInternacional?.fase}`;
+      throw new Error('la temporada no converge (loop infinito): ' + st);
+    }
     const save = getSave();
     const copa = save.copaInternacional;
     const copaEnCurso =
@@ -81,10 +110,10 @@ function jugarTemporadaCompleta(): void {
       copa.fase !== 'pendiente' &&
       copa.fase !== 'terminada';
     const totales = jornadasTotales(save);
-    if (copaEnCurso) {
-      // Como en la UI: mientras la copa está activa se juegan sus fechas.
+    if (copaEnCurso && save.jornadaActual >= 3000) {
+      // Desvío de copa en curso: se juega la fecha internacional.
       jugarProximaJornada();
-    } else if (totales > 0 && save.jornadaActual >= totales) {
+    } else if (totales > 0 && save.jornadaActual >= totales && playoffsLpfListos(save)) {
       useGameStore.getState().cerrarTemporada();
     } else {
       jugarProximaJornada();

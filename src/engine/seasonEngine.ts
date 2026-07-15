@@ -76,16 +76,17 @@ export function avanzarJornada(
       titulares: titularesVisitante,
     };
 
-    jugados.push(
-      simularPartido({
-        id: partido.id,
-        competicionId: partido.competicionId,
-        fecha: partido.fecha,
-        local: alineLocal,
-        visitante: alineVisitante,
-        rng,
-      }),
-    );
+    const simulado = simularPartido({
+      id: partido.id,
+      competicionId: partido.competicionId,
+      fecha: partido.fecha,
+      local: alineLocal,
+      visitante: alineVisitante,
+      rng,
+    });
+    // simularPartido arma el Partido desde cero: preservar el subTorneo del
+    // fixture (apertura/clausura/etc.) o las tablas por torneo quedan vacías.
+    jugados.push(partido.subTorneo ? { ...simulado, subTorneo: partido.subTorneo } : simulado);
   }
 
   return { partidosJugados: jugados };
@@ -207,17 +208,23 @@ export function resolverFinTemporadaLPF(
 
   const todos = Object.values(save.partidos).filter((p) => p.competicionId === competicionId);
 
-  // a. Playoff Apertura
-  const partidosApertura = todos.filter((p) => p.subTorneo === 'apertura');
+  // ¿Los playoffs ya se jugaron durante la temporada (flujo interactivo)?
+  // En ese caso resolverPlayoffLPF los LEE en lugar de re-simular, y los
+  // mensajes de etapa ya se vivieron en vivo (no se duplican al cierre).
+  const playoffsPrejugados = todos.some(
+    (p) => (p.subTorneo === 'playoff-apertura' || p.subTorneo === 'playoff-clausura') && p.jugado,
+  );
+
+  // a. Playoff Apertura (se pasa el listado completo: resolverPlayoffLPF filtra
+  //    la fase de zonas para la tabla y detecta playoffs ya jugados)
   const playoffApertura = resolverPlayoffLPF(
-    comp, partidosApertura, save.equipos, save.jugadores, rng, 'playoff-apertura',
+    comp, todos, save.equipos, save.jugadores, rng, 'playoff-apertura',
   );
   const campeonApertura = playoffApertura.campeon;
 
   // b. Playoff Clausura
-  const partidosClausura = todos.filter((p) => p.subTorneo === 'clausura');
   const playoffClausura = resolverPlayoffLPF(
-    comp, partidosClausura, save.equipos, save.jugadores, rng, 'playoff-clausura',
+    comp, todos, save.equipos, save.jugadores, rng, 'playoff-clausura',
   );
   const campeonClausura = playoffClausura.campeon;
 
@@ -366,15 +373,19 @@ export function resolverFinTemporadaLPF(
       }
     }
 
-    // Mensajes para la bandeja
+    // Mensajes para la bandeja. Si los playoffs se jugaron en vivo durante la
+    // temporada, las etapas ya se contaron partido a partido: no se repiten acá
+    // (los premios/reputación/moral sí se liquidan al cierre, una sola vez).
     const msgs: MensajeInbox[] = [];
-    for (const etapa of etapasA) {
-      const m = mensajePlayoffEtapa(save, etapa, true, 'apertura');
-      if (m) msgs.push(m);
-    }
-    for (const etapa of etapasC) {
-      const m = mensajePlayoffEtapa(save, etapa, true, 'clausura');
-      if (m) msgs.push(m);
+    if (!playoffsPrejugados) {
+      for (const etapa of etapasA) {
+        const m = mensajePlayoffEtapa(save, etapa, true, 'apertura');
+        if (m) msgs.push(m);
+      }
+      for (const etapa of etapasC) {
+        const m = mensajePlayoffEtapa(save, etapa, true, 'clausura');
+        if (m) msgs.push(m);
+      }
     }
     if (quilmesDescendio) {
       const m = mensajePlayoffEtapa(save, 'descenso', true);
@@ -607,6 +618,49 @@ function generarPlantelBNacional(
   }
 
   return jugadores;
+}
+
+/**
+ * Repara planteles domésticos vacíos o cortos: todo equipo que sea miembro de
+ * una competición (comp.equipos) y tenga menos de 11 jugadores recibe un plantel
+ * procedural. Es la red de seguridad contra los forfaits automáticos (0-3): un
+ * equipo del pool B/Federal que llegó a una categoría sin plantel (bug de saves
+ * viejos, o promociones por reestructuración que no generaban jugadores) hacía
+ * que su rival —incluido Quilmes— "tirara el resultado directo" sin jugar.
+ *
+ * Solo toca equipos que EFECTIVAMENTE juegan una competición; los equipos del
+ * pool (que no están en ninguna comp.equipos) siguen con plantel vacío hasta que
+ * asciendan, como es esperado. El exterior se regenera aparte y se ignora acá.
+ *
+ * Muta `equipos` y `jugadores` en el lugar (copias ya clonadas por el caller).
+ * Devuelve los ids de equipos reparados.
+ */
+export function repararPlantelesVacios(
+  equipos: Record<string, Equipo>,
+  jugadores: Record<string, Jugador>,
+  competiciones: Record<string, Competicion>,
+  temporada: number,
+  rng: Rng,
+): string[] {
+  const reparados: string[] = [];
+  const miembros = new Set<string>();
+  for (const comp of Object.values(competiciones)) {
+    for (const id of comp.equipos) miembros.add(id);
+  }
+
+  for (const id of miembros) {
+    const eq = equipos[id];
+    if (!eq || esEquipoExterior(eq.categoriaActual)) continue;
+    const conJugadores = eq.jugadores.filter((jId) => jugadores[jId]).length;
+    if (conJugadores >= 11) continue;
+
+    const plantel = generarPlantelBNacional(id, temporada, rng);
+    for (const j of plantel) jugadores[j.id] = j;
+    equipos[id] = { ...eq, jugadores: [...eq.jugadores.filter((jId) => jugadores[jId]), ...plantel.map((j) => j.id)] };
+    reparados.push(id);
+  }
+
+  return reparados;
 }
 
 // ── Mundo exterior: campeones y regeneración de planteles (Sesión 6) ─────────
@@ -1155,6 +1209,12 @@ export function avanzarTemporada(
     nuevasCompeticiones[nuevoId] = nuevaComp;
   }
 
+  // ── 3b. Reparar planteles domésticos vacíos/cortos ────────────────────────
+  // Cualquier equipo que quede como miembro de una competición con menos de 11
+  // jugadores recibe un plantel procedural, para que nunca se resuelva un
+  // partido por forfait automático (0-3) contra un rival "fantasma".
+  repararPlantelesVacios(nuevosEquipos, nuevosJugadores, nuevasCompeticiones, nuevaTemporada, rng);
+
   // ── 4. Cantera: nueva camada de juveniles por club ────────────────────────
   const nuevaCantera = generarCanteraTemporada(
     save, nuevaTemporada, nuevosEquipos, nuevosJugadores, rng,
@@ -1171,9 +1231,11 @@ export function avanzarTemporada(
     cantera: nuevaCantera,
     campeonesHistoricos: [...(save.campeonesHistoricos ?? []), ...campeonesExterior],
     // Estado interactivo que no debe sobrevivir al cambio de año: el Reducido
-    // siempre se limpia; la copa solo sigue si quedó "pendiente" para jugarse
-    // en la temporada que arranca (clasificación obtenida al cierre).
+    // y el playoff LPF siempre se limpian; la copa solo sigue si quedó
+    // "pendiente" para jugarse en la temporada que arranca (clasificación
+    // obtenida al cierre).
     reducidoInteractivo: undefined,
+    playoffLpf: undefined,
     copaInternacional:
       save.copaInternacional?.fase === 'pendiente' &&
       save.copaInternacional.temporada === nuevaTemporada

@@ -40,31 +40,50 @@ function clamp(v: number, min: number, max: number): number {
  * la liga aunque no haya stats individuales.
  */
 export function deltaEdad(edad: number): number {
-  if (edad <= 18) return 3.2;
-  if (edad <= 20) return 2.4;
-  if (edad <= 23) return 1.3;
+  if (edad <= 18) return 2.6;
+  if (edad <= 20) return 2.0;
+  if (edad <= 23) return 1.1;
   if (edad <= 27) return 0.2;
-  if (edad <= 30) return -0.8;
-  if (edad <= 33) return -1.8;
-  return -3.0;
+  if (edad <= 30) return -0.7;
+  if (edad <= 33) return -1.6;
+  return -2.6;
 }
 
 /**
  * Delta de media por desempeño de la temporada. Ofensivo (goles + asistencias)
  * para MED/DEL; defensivo (vallas invictas) para ARQ/DEF; los partidos jugados
- * suman para todos (rodaje). Devuelve 0 si no jugó. Tope ~+3.
+ * suman para todos (rodaje). Devuelve 0 si no jugó. Tope ~+1.5.
+ *
+ * IMPORTANTE: solo el club del jugador acumula stats individuales, así que este
+ * término solo mueve al plantel propio. Si pesa demasiado, Quilmes se dispara
+ * por encima de toda la liga (que solo evoluciona por edad) y termina con un
+ * plantel irreal. Por eso el aporte es moderado y con tope bajo.
  */
 export function deltaDesempeno(j: Jugador): number {
   const s = j.statsTemporada;
   if (s.partidos <= 0) return 0;
 
-  const rodaje = Math.min(1, s.partidos / 25) * 0.8; // hasta +0.8 por jugar seguido
+  const rodaje = Math.min(1, s.partidos / 25) * 0.4; // hasta +0.4 por jugar seguido
   const aporte =
     j.posicion === 'DEL' || j.posicion === 'MED'
-      ? s.goles * 0.18 + s.asistencias * 0.14
+      ? s.goles * 0.10 + s.asistencias * 0.07
       : // ARQ / DEF: vallas invictas y, en menor medida, goles (pelota parada)
-        (s.vallasInvictas ?? 0) * 0.16 + s.goles * 0.12;
-  return Math.min(3, rodaje + aporte);
+        (s.vallasInvictas ?? 0) * 0.10 + s.goles * 0.08;
+  return Math.min(1.5, rodaje + aporte);
+}
+
+// Techo blando de progresión. Por encima de UMBRAL_FRENO el crecimiento se frena
+// proporcionalmente y se anula del todo en TECHO_DURO. Ancla a los jugadores que
+// no traen `potencial` explícito (planteles reales cargados de JSON, que NO tienen
+// techo): sin esto un plantel entero escala a 90+ tras varias temporadas —irreal
+// para un club que recién llega a Primera—. El declive por edad no se frena.
+const UMBRAL_FRENO = 78;
+const TECHO_DURO = 90;
+
+function factorTechoBlando(media: number): number {
+  if (media <= UMBRAL_FRENO) return 1;
+  if (media >= TECHO_DURO) return 0;
+  return (TECHO_DURO - media) / (TECHO_DURO - UMBRAL_FRENO);
 }
 
 /**
@@ -74,14 +93,18 @@ export function deltaDesempeno(j: Jugador): number {
  */
 export function progresarJugador(j: Jugador, rng: Rng): Jugador {
   const mediaActual = calcularMedia(j.posicion, j.atributos);
-  const ruido = (rng.next() - 0.5) * 1.2; // ±0.6
+  const ruido = (rng.next() - 0.5) * 0.8; // ±0.4
   let delta = deltaEdad(j.edad) + deltaDesempeno(j) + ruido;
 
   // El crecimiento se frena al acercarse al potencial; el declive no.
-  if (delta > 0 && j.potencial !== undefined) {
-    const margen = j.potencial - mediaActual;
-    if (margen <= 0) delta = 0;
-    else delta = Math.min(delta, margen);
+  if (delta > 0) {
+    if (j.potencial !== undefined) {
+      const margen = j.potencial - mediaActual;
+      delta = margen <= 0 ? 0 : Math.min(delta, margen);
+    }
+    // Freno blando global: aplica también a jugadores sin `potencial` para que
+    // nadie se dispare a 90+ acumulando temporadas buenas.
+    delta *= factorTechoBlando(mediaActual);
   }
 
   if (Math.abs(delta) < 0.01) return j;

@@ -13,6 +13,7 @@ import type {
   MensajeInbox,
   NombreFormacion,
   Partido,
+  PlayoffLpfState,
   ReducidoInteractivoState,
   SaveGame,
   SesionPartido,
@@ -28,6 +29,7 @@ import {
   calcularTablaAnualLPF,
   obtenerParticipantesReducido,
   generarPartidosRondaReducido,
+  nombreRondaPlayoff,
   simularPenales,
 } from '../engine/tournamentEngine';
 import {
@@ -35,6 +37,8 @@ import {
   iniciarFaseGrupos,
   procesarFaseCopa,
   nombreCopa,
+  proximaFechaCopa,
+  JORNADA_LOCAL_COPA,
 } from '../engine/copaEngine';
 import { generarCantera } from '../engine/youthEngine';
 import {
@@ -635,18 +639,30 @@ function partidoDesdeSesion(sesion: SesionPartido, quilmesId: string): Partido {
 /**
  * Avanza la máquina de estados de la copa internacional si la jornada recién
  * jugada fue una fecha de copa (3001+). No-op en jornadas de liga.
+ * Si la fecha era un desvío intercalado (jornadaReanudar presente), restaura
+ * la jornada local para que el torneo doméstico continúe donde estaba.
  */
 function procesarCopaTrasJornada(save: SaveGame, jornada: number): SaveGame {
   if (jornada < 3001 || !save.copaInternacional) return save;
   const rng = crearRng(`${save.seed}:copa-fase:${save.temporadaActual}:${jornada}`);
-  return procesarFaseCopa(save, rng);
+  let s = procesarFaseCopa(save, rng);
+  const copa = s.copaInternacional;
+  if (copa?.jornadaReanudar !== undefined) {
+    s = {
+      ...s,
+      jornadaActual: copa.jornadaReanudar,
+      copaInternacional: { ...copa, jornadaReanudar: undefined },
+    };
+  }
+  return s;
 }
 
 // ── Reducido interactivo ──────────────────────────────────────────────────────
 
 /**
- * Simula automáticamente una ronda completa del Reducido (IA vs IA).
- * Añade los partidos a save.partidos con subTorneo='reducido'.
+ * Simula automáticamente una ronda completa de bracket (IA vs IA): Reducido
+ * por defecto, o playoff LPF pasando el subTorneo correspondiente.
+ * Añade los partidos a save.partidos con el subTorneo indicado.
  * Devuelve la lista de ganadores en orden de semilla para la siguiente ronda.
  */
 function autoSimularRondaReducido(
@@ -655,9 +671,10 @@ function autoSimularRondaReducido(
   rondaNum: number,
   save: SaveGame,
   rng: ReturnType<typeof crearRng>,
+  subTorneo = 'reducido',
 ): { save: SaveGame; ganadores: string[] } {
   const { partidos: nuevosPartidosBase } = generarPartidosRondaReducido(
-    participantes, competicionId, rondaNum,
+    participantes, competicionId, rondaNum, subTorneo,
   );
   const n = participantes.length;
   const ganadores: string[] = new Array(n / 2);
@@ -691,7 +708,7 @@ function autoSimularRondaReducido(
         visitante: { equipo: save.equipos[p.visitanteId], titulares: titularesVisitante },
         rng,
       });
-      simulado = { ...res, subTorneo: 'reducido' };
+      simulado = { ...res, subTorneo };
     }
     // Resolver empate con penales
     if (simulado.golesLocal === simulado.golesVisitante) {
@@ -720,13 +737,20 @@ function autoSimularRondaReducido(
   return { save: { ...save, partidos }, ganadores };
 }
 
+/** Estado mínimo compartido entre los brackets interactivos (Reducido / playoff LPF). */
+interface EstadoBracket {
+  competicionId: string;
+  participantes: string[];
+  rondaNum: number;
+}
+
 /**
- * Determina los ganadores de la ronda actual del Reducido en orden de semilla.
+ * Determina los ganadores de la ronda actual de un bracket en orden de semilla.
  * Los empates IA vs IA sin definición se resuelven por penales (persistidos).
  */
 function determinarGanadoresRonda(
   save: SaveGame,
-  ri: ReducidoInteractivoState,
+  ri: EstadoBracket,
   rng: ReturnType<typeof crearRng>,
 ): { save: SaveGame; ganadores: string[] } {
   const { participantes, rondaNum, competicionId } = ri;
@@ -934,6 +958,355 @@ function procesarFinRondaReducido(
 
   const { save: sGanadores, ganadores } = determinarGanadoresRonda(saveActual, ri, rng);
   return avanzarBracketReducido(sGanadores, ri, ganadores, rng);
+}
+
+// ── Playoff LPF interactivo (Apertura / Clausura) ─────────────────────────────
+// Mismo patrón que el Reducido: al cerrar la fase de zonas de cada torneo se
+// arma el bracket (top playoffPorZona de cada zona, cruce cruzado); si Quilmes
+// clasificó lo juega ronda a ronda, si no se auto-simula. Los partidos quedan
+// en save.partidos con subTorneo 'playoff-apertura'/'playoff-clausura' y el
+// cierre de temporada (resolverFinTemporadaLPF) los LEE en vez de re-simular.
+
+function subTorneoZonas(subTorneo: 'playoff-apertura' | 'playoff-clausura'): 'apertura' | 'clausura' {
+  return subTorneo === 'playoff-apertura' ? 'apertura' : 'clausura';
+}
+
+function nombreTorneoLpf(subTorneo: 'playoff-apertura' | 'playoff-clausura'): string {
+  return subTorneo === 'playoff-apertura' ? 'Torneo Apertura' : 'Torneo Clausura';
+}
+
+/**
+ * Corona al campeón del torneo: mensaje a la bandeja, limpia el estado del
+ * playoff y restaura la jornada local para que el calendario siga (Clausura
+ * tras el Apertura; cierre de temporada tras el Clausura).
+ */
+function coronarPlayoffLpf(save: SaveGame, st: PlayoffLpfState, campeon: string): SaveGame {
+  const quilmesId = save.clubJugador;
+  const torneo = nombreTorneoLpf(st.subTorneo);
+  const nombre = (id: string) => save.equipos[id]?.nombreCorto ?? save.equipos[id]?.nombre ?? id;
+  const esQuilmes = campeon === quilmesId;
+  const msg: MensajeInbox = {
+    id: `playoff-campeon-${st.subTorneo}-${save.temporadaActual}`,
+    temporada: save.temporadaActual,
+    jornada: st.jornadaReanudar,
+    remitente: 'AFA',
+    titulo: esQuilmes
+      ? `¡QUILMES CAMPEÓN DEL ${torneo.toUpperCase()}!`
+      : `${nombre(campeon)} es el campeón del ${torneo}`,
+    cuerpo: esQuilmes
+      ? `El Cervecero ganó la final del playoff y es el flamante campeón del ` +
+        `${torneo} ${save.temporadaActual}. El título queda en la vitrina y los ` +
+        `premios se liquidan al cierre de la temporada.` +
+        (st.subTorneo === 'playoff-apertura' ? ' Ahora arranca el Clausura.' : '')
+      : `${nombre(campeon)} se quedó con el playoff y se consagró campeón del ` +
+        `${torneo} ${save.temporadaActual}.` +
+        (st.subTorneo === 'playoff-apertura' ? ' Ahora arranca el Clausura.' : ''),
+    leido: false,
+    resuelto: true,
+    opciones: [],
+  };
+  return {
+    ...save,
+    jornadaActual: st.jornadaReanudar,
+    playoffLpf: undefined,
+    bandejaEntrada: [...save.bandejaEntrada, msg],
+  };
+}
+
+/**
+ * Avanza el bracket del playoff a partir de los ganadores de la ronda:
+ * - Si quedó 1: corona campeón.
+ * - Si Quilmes fue eliminado: auto-simula las rondas restantes y corona.
+ * - Si quedan rondas con Quilmes vivo: genera la siguiente.
+ */
+function avanzarBracketPlayoffLpf(
+  save: SaveGame,
+  st: PlayoffLpfState,
+  ganadores: string[],
+  rng: ReturnType<typeof crearRng>,
+): SaveGame {
+  const quilmesId = save.clubJugador;
+  const vivos = ganadores.filter((g) => g !== '__bye__');
+
+  if (vivos.length === 1) {
+    return coronarPlayoffLpf(save, st, vivos[0]);
+  }
+
+  if (!ganadores.includes(quilmesId)) {
+    // Quilmes eliminado: el resto del playoff se resuelve solo.
+    let actuales = ganadores;
+    let ronda = st.rondaNum + 1;
+    let sActual = save;
+    while (actuales.filter((g) => g !== '__bye__').length > 1) {
+      const res = autoSimularRondaReducido(
+        actuales, st.competicionId, ronda, sActual, rng, st.subTorneo,
+      );
+      sActual = res.save;
+      actuales = res.ganadores;
+      ronda++;
+    }
+    const campeon = actuales.filter((g) => g !== '__bye__')[0];
+    const rondaQ = nombreRondaPlayoff(vivos.length * 2);
+    const msgOut: MensajeInbox = {
+      id: `playoff-out-${st.subTorneo}-${save.temporadaActual}`,
+      temporada: save.temporadaActual,
+      jornada: st.jornadaReanudar,
+      remitente: 'AFA',
+      titulo: `Quilmes eliminado del playoff del ${nombreTorneoLpf(st.subTorneo)}`,
+      cuerpo:
+        `El Cervecero quedó afuera en ${rondaQ.toLowerCase()} del playoff. ` +
+        `El torneo siguió sin él.`,
+      leido: false,
+      resuelto: true,
+      opciones: [],
+    };
+    sActual = { ...sActual, bandejaEntrada: [...sActual.bandejaEntrada, msgOut] };
+    return coronarPlayoffLpf(sActual, st, campeon);
+  }
+
+  // Quilmes sigue: generar la próxima ronda (sin byes: 2^k participantes).
+  const siguienteRonda = st.rondaNum + 1;
+  const { partidos: nextPartidos } = generarPartidosRondaReducido(
+    ganadores, st.competicionId, siguienteRonda, st.subTorneo,
+  );
+  return {
+    ...save,
+    jornadaActual: st.rondaNum,
+    partidos: {
+      ...save.partidos,
+      ...Object.fromEntries(nextPartidos.map((p) => [p.id, p])),
+    },
+    playoffLpf: { ...st, participantes: ganadores, rondaNum: siguienteRonda },
+  };
+}
+
+/**
+ * Arma y dispara el playoff de un torneo LPF al cerrar su fase de zonas.
+ * Si Quilmes clasificó: genera la primera ronda y deja el estado interactivo.
+ * Si no: simula el playoff completo y corona (la temporada sigue de inmediato).
+ */
+function iniciarPlayoffLpf(
+  save: SaveGame,
+  subTorneo: 'playoff-apertura' | 'playoff-clausura',
+): SaveGame {
+  const quilmesId = save.clubJugador;
+  const club = save.equipos[quilmesId];
+  const comp = club ? save.competiciones[club.categoriaActual] : undefined;
+  if (!comp || comp.formato !== 'apertura-clausura') return save;
+
+  const rng = crearRng(`${save.seed}:playoff-lpf:${save.temporadaActual}:${subTorneo}`);
+  const partidosZonas = Object.values(save.partidos).filter(
+    (p) => p.competicionId === comp.id && p.subTorneo === subTorneoZonas(subTorneo),
+  );
+  const tabla = calcularTabla(comp, partidosZonas, rng);
+  const N = comp.configAperturaClausura?.playoffPorZona ?? 8;
+  const participantes = obtenerParticipantesReducido(
+    comp, tabla, { tipo: 'reducido', cantidad: 1, participantes: N * 2 }, new Set(),
+  );
+  const rondaBase = subTorneo === 'playoff-apertura' ? 1001 : 2001;
+  const st: PlayoffLpfState = {
+    competicionId: comp.id,
+    subTorneo,
+    participantes,
+    rondaNum: rondaBase,
+    jornadaReanudar: save.jornadaActual,
+  };
+
+  if (!participantes.includes(quilmesId)) {
+    // Quilmes no clasificó al playoff: se resuelve solo y se informa.
+    let actuales = [...participantes];
+    let ronda = rondaBase;
+    let sActual = save;
+    while (actuales.filter((g) => g !== '__bye__').length > 1) {
+      const res = autoSimularRondaReducido(actuales, comp.id, ronda, sActual, rng, subTorneo);
+      sActual = res.save;
+      actuales = res.ganadores;
+      ronda++;
+    }
+    const campeon = actuales.filter((g) => g !== '__bye__')[0];
+    return coronarPlayoffLpf(sActual, st, campeon);
+  }
+
+  const { partidos: partidosRonda } = generarPartidosRondaReducido(
+    participantes, comp.id, rondaBase, subTorneo,
+  );
+  const nombre = (id: string) => save.equipos[id]?.nombreCorto ?? save.equipos[id]?.nombre ?? id;
+  const partidoQ = partidosRonda.find(
+    (p) => p.localId === quilmesId || p.visitanteId === quilmesId,
+  );
+  const rivalId = partidoQ
+    ? (partidoQ.localId === quilmesId ? partidoQ.visitanteId : partidoQ.localId)
+    : '';
+  const nVivos = participantes.filter((p) => p !== '__bye__').length;
+  const msg: MensajeInbox = {
+    id: `playoff-clasificado-${subTorneo}-${save.temporadaActual}`,
+    temporada: save.temporadaActual,
+    jornada: save.jornadaActual,
+    remitente: 'AFA',
+    titulo: `¡Quilmes al playoff del ${nombreTorneoLpf(subTorneo)}!`,
+    cuerpo:
+      `Terminó la fase de zonas y el Cervecero está entre los ${nVivos} clasificados ` +
+      `al playoff que define al campeón. ${nombreRondaPlayoff(nVivos)}: ` +
+      `${rivalId ? `vs ${nombre(rivalId)} (partido único).` : 'partido único.'}`,
+    leido: false,
+    resuelto: true,
+    opciones: [],
+  };
+
+  return {
+    ...save,
+    jornadaActual: rondaBase - 1,
+    partidos: {
+      ...save.partidos,
+      ...Object.fromEntries(partidosRonda.map((p) => [p.id, p])),
+    },
+    playoffLpf: st,
+    bandejaEntrada: [...save.bandejaEntrada, msg],
+  };
+}
+
+/**
+ * Dispara el playoff que corresponda si la fase de zonas de un torneo LPF
+ * quedó completa y su playoff todavía no existe. Devuelve null si no hay nada
+ * que disparar. Solo aplica cuando el club del jugador está en la LPF (para
+ * las demás ligas los playoffs se resuelven invisibles al cierre, como antes).
+ */
+function triggerPlayoffLpf(save: SaveGame): SaveGame | null {
+  if (save.playoffLpf || save.reducidoInteractivo) return null;
+  if (save.jornadaActual >= 999) return null;
+  const club = save.equipos[save.clubJugador];
+  const comp = club ? save.competiciones[club.categoriaActual] : undefined;
+  if (!comp || comp.formato !== 'apertura-clausura') return null;
+
+  const partidos = Object.values(save.partidos).filter((p) => p.competicionId === comp.id);
+  for (const subTorneo of ['playoff-apertura', 'playoff-clausura'] as const) {
+    const zonas = partidos.filter((p) => p.subTorneo === subTorneoZonas(subTorneo));
+    // Fase de zonas incompleta: nada que disparar (y el Clausura nunca se
+    // adelanta al Apertura porque sus fechas van después).
+    if (zonas.length === 0 || !zonas.every((p) => p.jugado)) return null;
+    const yaExiste = partidos.some((p) => p.subTorneo === subTorneo);
+    if (!yaExiste) return iniciarPlayoffLpf(save, subTorneo);
+  }
+  return null;
+}
+
+/**
+ * Avanza una ronda del playoff vía "simular jornada": juega los cruces
+ * pendientes (incluido el de Quilmes si el usuario no lo jugó en vivo) y
+ * avanza el bracket. Espejo de avanzarRondaReducidoConBye.
+ */
+function avanzarRondaPlayoffLpfConIA(save: SaveGame, st: PlayoffLpfState): SaveGame {
+  const rng = crearRng(
+    `${save.seed}:playoff-ia:${save.temporadaActual}:${st.subTorneo}:${st.rondaNum}`,
+  );
+  let sActual: SaveGame = { ...save, jornadaActual: st.rondaNum };
+
+  const pendientes = Object.values(sActual.partidos).filter(
+    (p) => p.competicionId === st.competicionId && p.fecha === st.rondaNum && !p.jugado,
+  );
+  const simulados: Record<string, Partido> = {};
+  for (const p of pendientes) {
+    const titLocal = elegirOnce(getPlantel(sActual, p.localId));
+    const titVisitante = elegirOnce(getPlantel(sActual, p.visitanteId));
+    let sim: Partido;
+    if (titLocal.length < 11 || titVisitante.length < 11) {
+      sim = {
+        ...p, jugado: true,
+        golesLocal: titLocal.length < 11 ? 0 : 3,
+        golesVisitante: titVisitante.length < 11 ? 0 : 3,
+        eventos: [],
+      };
+    } else {
+      const res = simularPartido({
+        id: p.id, competicionId: p.competicionId, fecha: p.fecha,
+        local: { equipo: sActual.equipos[p.localId], titulares: titLocal },
+        visitante: { equipo: sActual.equipos[p.visitanteId], titulares: titVisitante },
+        rng,
+      });
+      sim = { ...res, subTorneo: st.subTorneo };
+    }
+    if (sim.golesLocal === sim.golesVisitante) {
+      const [penL, penV] = simularPenales(rng);
+      sim = { ...sim, penalesLocal: penL, penalesVisitante: penV };
+    }
+    simulados[p.id] = sim;
+  }
+  sActual = { ...sActual, partidos: { ...sActual.partidos, ...simulados } };
+
+  const { save: sGanadores, ganadores } = determinarGanadoresRonda(sActual, st, rng);
+  return avanzarBracketPlayoffLpf(sGanadores, st, ganadores, rng);
+}
+
+/**
+ * Tras la sesión interactiva de un partido de playoff LPF: penales si empató,
+ * ganadores de la ronda y avance del bracket. No-op fuera del playoff.
+ */
+function procesarFinRondaPlayoffLpf(
+  save: SaveGame,
+  sesion: SesionPartido,
+  rng: ReturnType<typeof crearRng>,
+): SaveGame {
+  const st = save.playoffLpf;
+  if (!st || sesion.jornada !== st.rondaNum) return save;
+
+  let saveActual = save;
+  const partidoQuilmes = saveActual.partidos[sesion.partidoId];
+  if (
+    partidoQuilmes &&
+    partidoQuilmes.golesLocal === partidoQuilmes.golesVisitante &&
+    partidoQuilmes.penalesLocal === undefined
+  ) {
+    const [penL, penV] = simularPenales(rng);
+    saveActual = {
+      ...saveActual,
+      partidos: {
+        ...saveActual.partidos,
+        [sesion.partidoId]: { ...partidoQuilmes, penalesLocal: penL, penalesVisitante: penV },
+      },
+    };
+  }
+
+  const { save: sGanadores, ganadores } = determinarGanadoresRonda(saveActual, st, rng);
+  return avanzarBracketPlayoffLpf(sGanadores, st, ganadores, rng);
+}
+
+// ── Próximo compromiso: playoffs LPF y copa intercalada ───────────────────────
+
+/**
+ * Resuelve el "próximo compromiso" del calendario tras cada jornada:
+ *  1. Si cerró la fase de zonas de un torneo LPF → dispara su playoff.
+ *  2. Si hay una fecha de copa internacional vencida según el calendario
+ *     intercalado (JORNADA_LOCAL_COPA) → desvía la jornada a la copa,
+ *     recordando dónde reanudar el torneo local.
+ * Devuelve el mismo save (misma referencia) si no hay nada pendiente.
+ */
+function aplicarProximoCompromiso(save: SaveGame): SaveGame {
+  // 1) Playoffs LPF al cierre de cada fase de zonas
+  const conPlayoff = triggerPlayoffLpf(save);
+  let s = conPlayoff ?? save;
+
+  // 2) Copa internacional intercalada (solo en calendario local y sin brackets activos)
+  if (s.playoffLpf || s.reducidoInteractivo || s.jornadaActual >= 999) return s;
+  const fechaCopa = proximaFechaCopa(s);
+  if (fechaCopa === null) return s;
+  const due = JORNADA_LOCAL_COPA[fechaCopa] ?? 0;
+  if (s.jornadaActual < due) return s;
+
+  const jornadaLocal = s.jornadaActual;
+  if (s.copaInternacional!.fase === 'pendiente') {
+    // Sorteo + fixture de grupos (deja jornadaActual en 3000) y marcar reanudación.
+    const rngCopa = crearRng(`${s.seed}:copa-sorteo:${s.temporadaActual}`);
+    s = iniciarFaseGrupos(s, rngCopa);
+    if (s.copaInternacional) {
+      s = { ...s, copaInternacional: { ...s.copaInternacional, jornadaReanudar: jornadaLocal } };
+    }
+    return s;
+  }
+  return {
+    ...s,
+    jornadaActual: fechaCopa - 1,
+    copaInternacional: { ...s.copaInternacional!, jornadaReanudar: jornadaLocal },
+  };
 }
 
 /**
@@ -1173,6 +1546,17 @@ export const useGameStore = create<GameState>((set, get) => ({
     set((state) => {
       if (!state.save) return state;
       const save = state.save;
+
+      // Compromisos pendientes (playoff LPF por disparar, fecha de copa
+      // intercalada vencida): si algo cambió se aplica y se devuelve sin
+      // avanzar jornada, para que la UI muestre el próximo compromiso real.
+      // También repara saves viejos que quedaron en un estado colgado.
+      const conCompromiso = aplicarProximoCompromiso(save);
+      if (conCompromiso !== save) {
+        autosave(conCompromiso);
+        return { save: conCompromiso };
+      }
+
       const jornada = save.jornadaActual + 1;
 
       // Ronda del Reducido en la que Quilmes tiene bye (p.ej. el repechaje
@@ -1182,6 +1566,16 @@ export const useGameStore = create<GameState>((set, get) => ({
         const saveBracket = avanzarRondaReducidoConBye(save, riBye);
         autosave(saveBracket);
         return { save: saveBracket };
+      }
+
+      // Ronda del playoff LPF: simular los cruces (incluido el de Quilmes si
+      // el usuario eligió no jugarlo en vivo) y avanzar el bracket.
+      const plActivo = save.playoffLpf;
+      if (plActivo && jornada >= plActivo.rondaNum) {
+        let savePlayoff = avanzarRondaPlayoffLpfConIA(save, plActivo);
+        savePlayoff = aplicarProximoCompromiso(savePlayoff);
+        autosave(savePlayoff);
+        return { save: savePlayoff };
       }
 
       const rng = crearRng(`${save.seed}:${save.temporadaActual}:${jornada}`);
@@ -1240,7 +1634,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         const sistemaVisitante =
           partido.visitanteId === quilmesId ? save.tacticaJugador.sistema : undefined;
 
-        actualizados[partido.id] = simularPartido({
+        const simResult = simularPartido({
           id: partido.id,
           competicionId: partido.competicionId,
           fecha: partido.fecha,
@@ -1253,6 +1647,11 @@ export const useGameStore = create<GameState>((set, get) => ({
           formacionLocal: partido.localId === quilmesId ? formacion : undefined,
           formacionVisitante: partido.visitanteId === quilmesId ? formacion : undefined,
         });
+        // simularPartido arma el Partido desde cero: preservar el subTorneo del
+        // fixture (apertura/clausura/etc.) o las tablas por torneo quedan vacías.
+        actualizados[partido.id] = partido.subTorneo
+          ? { ...simResult, subTorneo: partido.subTorneo }
+          : simResult;
       }
 
       let conPartidos: SaveGame = {
@@ -1274,6 +1673,8 @@ export const useGameStore = create<GameState>((set, get) => ({
         conPartidos, jornada, partidoQuilmes, titularesQuilmesEnPartido,
       );
       nuevoSave = procesarCopaTrasJornada(nuevoSave, jornada);
+      // Próximo compromiso: playoff LPF al cerrar zonas / fecha de copa vencida.
+      nuevoSave = aplicarProximoCompromiso(nuevoSave);
 
       autosave(nuevoSave);
       return { save: nuevoSave };
@@ -1449,7 +1850,9 @@ export const useGameStore = create<GameState>((set, get) => ({
         const rng = crearRng(`${save.seed}:${save.temporadaActual}:reducido:${avanzada.jornada}`);
         const saveFin = finalizarSesionPartido(save, avanzada);
         let nuevoSave = procesarFinRondaReducido(saveFin, avanzada, rng);
+        nuevoSave = procesarFinRondaPlayoffLpf(nuevoSave, avanzada, rng);
         nuevoSave = procesarCopaTrasJornada(nuevoSave, avanzada.jornada);
+        nuevoSave = aplicarProximoCompromiso(nuevoSave);
         autosave(nuevoSave);
         return { save: nuevoSave, sesion: avanzada };
       }
@@ -1484,7 +1887,9 @@ export const useGameStore = create<GameState>((set, get) => ({
       const rng = crearRng(`${save.seed}:${save.temporadaActual}:reducido:${actual.jornada}`);
       const saveFin = finalizarSesionPartido(save, actual);
       let nuevoSave = procesarFinRondaReducido(saveFin, actual, rng);
+      nuevoSave = procesarFinRondaPlayoffLpf(nuevoSave, actual, rng);
       nuevoSave = procesarCopaTrasJornada(nuevoSave, actual.jornada);
+      nuevoSave = aplicarProximoCompromiso(nuevoSave);
       autosave(nuevoSave);
       return { save: nuevoSave, sesion: actual };
     }),
@@ -1543,6 +1948,34 @@ export const useGameStore = create<GameState>((set, get) => ({
         const saveBracket = avanzarRondaReducidoConBye(save, riPend);
         autosave(saveBracket);
         return { save: saveBracket };
+      }
+
+      // Playoff LPF interactivo pendiente: bloquear si Quilmes tiene partido
+      // por jugar; si la ronda quedó lista, avanzar el bracket.
+      if (save.playoffLpf) {
+        const stPend = save.playoffLpf;
+        const quilmesPendientePl = Object.values(save.partidos).some(
+          (p) =>
+            p.competicionId === stPend.competicionId &&
+            p.fecha === stPend.rondaNum &&
+            !p.jugado &&
+            (p.localId === save.clubJugador || p.visitanteId === save.clubJugador),
+        );
+        if (quilmesPendientePl) return state;
+        const savePlayoff = avanzarRondaPlayoffLpfConIA(save, stPend);
+        autosave(savePlayoff);
+        return { save: savePlayoff };
+      }
+
+      // Comp LPF con playoffs sin disputar (save viejo o cierre directo):
+      // dispararlos antes de resolver la temporada, para que el campeón salga
+      // de partidos jugados y no de una simulación invisible.
+      {
+        const trigPlayoff = triggerPlayoffLpf(save);
+        if (trigPlayoff) {
+          autosave(trigPlayoff);
+          return { save: trigPlayoff };
+        }
       }
 
       // ── Pre-checks: Gran Final interactiva y Reducido ────────────────────────
@@ -1786,7 +2219,16 @@ export const useGameStore = create<GameState>((set, get) => ({
           return { save: saveCopa };
         }
         // Copa en curso: la temporada no puede cerrarse hasta que termine.
-        if (copaPend.fase !== 'terminada') return state;
+        // Si quedó una fecha vencida sin desvío aplicado (save colgado), el
+        // compromiso la destraba antes de bloquear.
+        if (copaPend.fase !== 'terminada') {
+          const conDetour = aplicarProximoCompromiso(save);
+          if (conDetour !== save) {
+            autosave(conDetour);
+            return { save: conDetour };
+          }
+          return state;
+        }
       }
 
       const rngCerrar = crearRng(`${save.seed}:cerrar:${save.temporadaActual}`);

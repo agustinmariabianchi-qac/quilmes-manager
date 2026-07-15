@@ -63,20 +63,58 @@ export default function Desktop() {
   const noLeidos = save.bandejaEntrada.filter((m) => !m.leido).length;
 
   const ri = save.reducidoInteractivo;
+  const pl = save.playoffLpf;
+  // La lógica LPF (playoffs intercalados) solo aplica si Quilmes JUEGA la LPF.
+  // Si está en un pool sin competición, `comp` viene del fallback y los
+  // playoffs de esa liga se resuelven invisibles al cierre (no frenan nada).
+  const esLPF = comp?.formato === 'apertura-clausura' && club?.categoriaActual === comp?.id;
 
+  const partidosComp = comp
+    ? Object.values(save.partidos).filter((p) => p.competicionId === comp.id)
+    : [];
+
+  // Para la LPF las "jornadas" son solo la fase de zonas (las fechas 1001+/2001+
+  // son playoffs); para el resto se mantiene el máximo total (el Reducido usa
+  // sus fechas 1001+ para extender la temporada hasta jugarse entero).
   const jornadasTotales = comp
     ? Math.max(
-        ...Object.values(save.partidos)
-          .filter((p) => p.competicionId === comp.id)
-          .map((p) => p.fecha),
+        ...partidosComp.filter((p) => !esLPF || p.fecha < 999).map((p) => p.fecha),
         0,
       )
     : 0;
 
+  // LPF: la temporada termina cuando las zonas Y ambos playoffs están jugados.
+  const playoffsLpfCompletos =
+    !esLPF ||
+    (['playoff-apertura', 'playoff-clausura'].every((st) => {
+      const ps = partidosComp.filter((p) => p.subTorneo === st);
+      return ps.length > 0 && ps.every((p) => p.jugado);
+    }) && !pl);
+  // Playoffs pendientes con las zonas ya jugadas (estado transitorio o save viejo).
+  const playoffLpfPendiente =
+    esLPF && !playoffsLpfCompletos &&
+    partidosComp.filter((p) => p.subTorneo === 'apertura' || p.subTorneo === 'clausura').every((p) => p.jugado);
+
   // Durante el reducido interactivo, la temporada no se considera "terminada"
   // hasta que se hayan jugado todas las rondas (jornadaActual >= jornadasTotales).
-  const temporadaTerminada = jornadasTotales > 0 && save.jornadaActual >= jornadasTotales;
+  const temporadaTerminada =
+    jornadasTotales > 0 && save.jornadaActual >= jornadasTotales && playoffsLpfCompletos;
   const proximaJornada = save.jornadaActual + 1;
+
+  // Ronda actual del playoff LPF (para labels). `participantes` se actualiza a
+  // los ganadores en cada ronda, así que su largo ES el tamaño de la ronda actual.
+  const plRondaNombre = pl
+    ? (() => {
+        const enRonda = pl.participantes.filter((p) => p !== '__bye__').length;
+        if (enRonda <= 2) return 'FINAL';
+        if (enRonda <= 4) return 'SEMIFINALES';
+        if (enRonda <= 8) return 'CUARTOS DE FINAL';
+        return 'OCTAVOS DE FINAL';
+      })()
+    : '';
+  const plTorneo = pl
+    ? (pl.subTorneo === 'playoff-apertura' ? 'APERTURA' : 'CLAUSURA')
+    : '';
 
   // ── Copa internacional (Libertadores / Sudamericana / Intercontinental) ─────
   const copa = save.copaInternacional;
@@ -230,13 +268,15 @@ export default function Desktop() {
       </div>
 
       <div className="desktop-stats">
-        {copaActiva && copa
+        {copaActiva && copa && save.jornadaActual >= 3000
           ? <span>{nombreCopa(copa.tipo).toUpperCase()} — {etiquetaFaseCopa(copa.fase).toUpperCase()}</span>
-          : ri
-            ? <span>REDUCIDO — RONDA {ri.rondaNum - 1000}</span>
-            : granFinalPendiente
-              ? <span>GRAN FINAL — {save.temporadaActual}</span>
-              : <span>JORNADA {save.jornadaActual} / {jornadasTotales}</span>}
+          : pl
+            ? <span>PLAYOFF {plTorneo} — {plRondaNombre}</span>
+            : ri
+              ? <span>REDUCIDO — RONDA {ri.rondaNum - 1000}</span>
+              : granFinalPendiente
+                ? <span>GRAN FINAL — {save.temporadaActual}</span>
+                : <span>JORNADA {save.jornadaActual} / {jornadasTotales}</span>}
         <span>PRESUPUESTO ${club?.presupuesto?.toLocaleString('es-AR') ?? '—'}</span>
         <span>REP {club?.reputacion ?? '—'}/100</span>
       </div>
@@ -260,13 +300,15 @@ export default function Desktop() {
               ? copa.fase === 'grupos'
                 ? `★ ${nombreCopa(copa.tipo).toUpperCase()} — FASE DE GRUPOS, FECHA ${proximoQuilmes.fecha - 3000} de 6`
                 : `★ ${nombreCopa(copa.tipo).toUpperCase()} — ${etiquetaFaseCopa(copa.fase).toUpperCase()}`
-              : ri
-                ? `REDUCIDO — RONDA ${ri.rondaNum - 1000} de ${Math.ceil(Math.log2(ri.participantes.filter(p => p !== '__bye__').length))}`
-                : proximoQuilmes.subTorneo === 'gran-final'
-                  ? '★ GRAN FINAL — ASCENSO DIRECTO A PRIMERA DIVISIÓN'
-                  : partidoProxima
-                    ? `PRÓXIMO PARTIDO — JORNADA ${proximoQuilmes.fecha}`
-                    : `PRÓXIMO PARTIDO — JORNADA ${proximoQuilmes.fecha} (fecha libre en J${proximaJornada})`}
+              : pl && proximoQuilmes.fecha >= 1001
+                ? `★ PLAYOFF DEL ${plTorneo} — ${plRondaNombre} (partido único)`
+                : ri
+                  ? `REDUCIDO — RONDA ${ri.rondaNum - 1000} de ${Math.ceil(Math.log2(ri.participantes.filter(p => p !== '__bye__').length))}`
+                  : proximoQuilmes.subTorneo === 'gran-final'
+                    ? '★ GRAN FINAL — ASCENSO DIRECTO A PRIMERA DIVISIÓN'
+                    : partidoProxima
+                      ? `PRÓXIMO PARTIDO — JORNADA ${proximoQuilmes.fecha}`
+                      : `PRÓXIMO PARTIDO — JORNADA ${proximoQuilmes.fecha} (fecha libre en J${proximaJornada})`}
           </span>
           <span className="matchup">
             {proximoQuilmes.localId === quilmesId ? (
@@ -356,7 +398,7 @@ export default function Desktop() {
           )}
           {copaPendiente && copa && (
             <span className="label" style={{ color: 'var(--celeste)' }}>
-              ★ Quilmes clasificado a la {nombreCopa(copa.tipo)} {copa.temporada} — se juega al cerrar la temporada ★
+              ★ Quilmes clasificado a la {nombreCopa(copa.tipo)} {copa.temporada} — se juega intercalada con el torneo local ★
             </span>
           )}
           {reducidoJugado && (
@@ -440,11 +482,25 @@ export default function Desktop() {
             SCOUT RIVAL
           </button>
         )}
-        {copaActiva && copa && partidoProxima && (
+        {copaActiva && copa && partidoProxima && proximaJornada >= 3001 && (
           <button className="btn-jugar" onClick={handleJugar}>
             {copa.fase === 'grupos'
               ? `▶ JUGAR COPA — FECHA ${proximaJornada - 3000} DEL GRUPO`
               : `▶ JUGAR ${etiquetaFaseCopa(copa.fase).toUpperCase()}`}
+          </button>
+        )}
+        {/* Playoff LPF en curso: Quilmes juega su cruce en vivo */}
+        {pl && partidoProxima && (
+          <button className="btn-jugar" onClick={handleJugar}>
+            ▶ JUGAR PLAYOFF {plTorneo} — {plRondaNombre}
+          </button>
+        )}
+        {/* Zonas terminadas con playoff sin disputar (save viejo): dispararlo */}
+        {!pl && playoffLpfPendiente && proximaJornada > jornadasTotales && proximaJornada < 999 && (
+          <button className="btn-jugar" onClick={() => avanzarJornada()}>
+            ▶ DEFINICIÓN DEL{' '}
+            {partidosComp.some((p) => p.subTorneo === 'playoff-apertura') ? 'CLAUSURA' : 'APERTURA'}
+            {' '}— JUGAR PLAYOFF
           </button>
         )}
         {!temporadaTerminada && proximaJornada <= jornadasTotales && (

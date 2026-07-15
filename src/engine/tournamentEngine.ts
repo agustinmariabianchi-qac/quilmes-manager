@@ -711,11 +711,19 @@ export function resolverAscensoDirecto(
 
 // ── Playoff LPF ──────────────────────────────────────────────────────────────
 
-function nombreRondaPlayoff(totalEquipos: number): string {
+export function nombreRondaPlayoff(totalEquipos: number): string {
   if (totalEquipos <= 2) return 'Final';
   if (totalEquipos <= 4) return 'Semifinales';
   if (totalEquipos <= 8) return 'Cuartos de final';
   return 'Octavos de final';
+}
+
+/** Ganador de un partido único (penales incluidos; empate sin penales → local). */
+function ganadorPartidoUnico(p: Partido): string {
+  if (p.penalesLocal !== undefined && p.penalesVisitante !== undefined) {
+    return p.penalesLocal > p.penalesVisitante ? p.localId : p.visitanteId;
+  }
+  return p.golesVisitante > p.golesLocal ? p.visitanteId : p.localId;
 }
 
 function simularPartidoPlayoff(
@@ -751,8 +759,64 @@ export function resolverPlayoffLPF(
   rng: Rng,
   subTorneo: 'playoff-apertura' | 'playoff-clausura',
 ): ResultadoPlayoff {
+  // ── Playoff ya jugado (flujo interactivo en temporada): leerlo, no re-simular ─
+  // Los partidos con este subTorneo persisten en el save cuando el playoff se
+  // disputó al cierre de la fase de zonas (gameStore). Se reconstruyen las
+  // rondas por fecha para que campeón, etapas y premios salgan de lo jugado.
+  const yaJugados = partidos
+    .filter((p) => p.subTorneo === subTorneo && p.jugado)
+    .sort((a, b) => a.fecha - b.fecha);
+  if (yaJugados.length > 0) {
+    const fechas = [...new Set(yaJugados.map((p) => p.fecha))].sort((a, b) => a - b);
+    const rondas: PlayoffRonda[] = fechas.map((f) => {
+      const ps = yaJugados.filter((p) => p.fecha === f);
+      return {
+        nombre: nombreRondaPlayoff(ps.length * 2),
+        partidos: ps,
+        ganadores: ps.map(ganadorPartidoUnico),
+      };
+    });
+    let ultima = rondas[rondas.length - 1];
+    // Defensa ante brackets incompletos (no debería pasar: cerrarTemporada exige
+    // el playoff completo): si la última ronda no es la final, se continúa la
+    // eliminatoria simulando desde los ganadores.
+    while (ultima.ganadores.length > 1) {
+      const pares: [string, string][] = [];
+      for (let i = 0; i + 1 < ultima.ganadores.length; i += 2) {
+        pares.push([ultima.ganadores[i], ultima.ganadores[i + 1]]);
+      }
+      const fechaSig = ultima.partidos[0].fecha + 1;
+      const partidosRonda: Partido[] = [];
+      const ganadores: string[] = [];
+      for (const [localId, visitanteId] of pares) {
+        const partido = simularPartidoPlayoff(
+          localId, visitanteId, competicion.id, fechaSig, equipos, jugadores, rng, subTorneo,
+        );
+        partidosRonda.push(partido);
+        yaJugados.push(partido);
+        ganadores.push(
+          partido.golesLocal > partido.golesVisitante ? localId :
+          partido.golesVisitante > partido.golesLocal ? visitanteId :
+          rng.next() < 0.5 ? localId : visitanteId,
+        );
+      }
+      ultima = { nombre: nombreRondaPlayoff(pares.length * 2), partidos: partidosRonda, ganadores };
+      rondas.push(ultima);
+    }
+    const campeon = ultima.ganadores[0];
+    const finalPartido = ultima.partidos[0];
+    const subcampeon = finalPartido.localId === campeon
+      ? finalPartido.visitanteId
+      : finalPartido.localId;
+    return { campeon, subcampeon, partidos: yaJugados, rondas };
+  }
+
   const N = competicion.configAperturaClausura?.playoffPorZona ?? 8;
-  const tabla = calcularTabla(competicion, partidos, rng);
+  // Para la tabla de posiciones solo cuentan los partidos de fase de zonas del
+  // torneo correspondiente (el caller puede pasar el listado completo).
+  const subZonas = subTorneo === 'playoff-apertura' ? 'apertura' : 'clausura';
+  const partidosZonas = partidos.filter((p) => p.subTorneo === subZonas);
+  const tabla = calcularTabla(competicion, partidosZonas, rng);
 
   const zonaA = tabla
     .filter((f) => f.zona === 0)
@@ -1017,14 +1081,16 @@ export function obtenerParticipantesReducido(
 }
 
 /**
- * Genera los Partido (no jugados) para una ronda del Reducido.
- * Los byes se resuelven sin generar partido; se devuelven en `avancesDirectos`.
- * Los partidos generados tienen subTorneo='reducido'.
+ * Genera los Partido (no jugados) para una ronda de bracket (Reducido o
+ * playoff LPF). Los byes se resuelven sin generar partido; se devuelven en
+ * `avancesDirectos`. Los partidos llevan el `subTorneo` indicado
+ * ('reducido' por defecto).
  */
 export function generarPartidosRondaReducido(
   participantes: string[],
   compId: string,
   rondaNum: number,
+  subTorneo = 'reducido',
 ): { partidos: Partido[]; avancesDirectos: string[] } {
   const n = participantes.length;
   const partidos: Partido[] = [];
@@ -1048,7 +1114,7 @@ export function generarPartidosRondaReducido(
         golesLocal: 0,
         golesVisitante: 0,
         eventos: [],
-        subTorneo: 'reducido',
+        subTorneo,
       });
     }
   }

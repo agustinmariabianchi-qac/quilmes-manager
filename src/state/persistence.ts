@@ -3,6 +3,8 @@
 // un localStorage en memoria vía globalThis).
 
 import type { SaveGame, TacticaJugador } from '../domain/types';
+import { repararPlantelesVacios } from '../engine/seasonEngine';
+import { crearRng } from '../engine/rng';
 
 export const NUM_RANURAS = 3;
 
@@ -123,6 +125,45 @@ export function migrarSave(save: SaveGame): SaveGame {
       }
     }
   }
+
+  // Reparar equipos "fantasma": miembros de una competición sin plantel jugable
+  // (bug de saves viejos que promovían equipos del pool sin generarles jugadores).
+  // Sin esto, el partido contra ellos se resolvía por forfait automático (0-3) en
+  // vez de jugarse. Determinista por la seed del save.
+  const rngReparo = crearRng(`${save.seed}:reparo-planteles:${save.temporadaActual}`);
+  repararPlantelesVacios(
+    save.equipos, save.jugadores, save.competiciones, save.temporadaActual, rngReparo,
+  );
+
+  // Reparar partidos que perdieron el subTorneo al simularse (simularPartido
+  // armaba el Partido desde cero): sin el tag, las tablas del Apertura/Clausura
+  // y del grupo de copa contaban 0 partidos jugados. Se re-deriva por la fecha.
+  for (const comp of Object.values(save.competiciones)) {
+    if (comp.formato !== 'apertura-clausura') continue;
+    const deLiga = Object.values(save.partidos).filter(
+      (p) => p.competicionId === comp.id && p.fecha < 999,
+    );
+    const maxFecha = Math.max(...deLiga.map((p) => p.fecha), 0);
+    const mitad = Math.ceil(maxFecha / 2); // 34 fechas → Apertura 1-17, Clausura 18-34
+    for (const p of deLiga) {
+      if (!p.subTorneo) {
+        save.partidos[p.id] = { ...p, subTorneo: p.fecha <= mitad ? 'apertura' : 'clausura' };
+      }
+    }
+  }
+  const FASE_COPA_POR_FECHA: Record<number, string> = {
+    3007: 'copa-octavos', 3008: 'copa-cuartos', 3009: 'copa-semifinal',
+    3010: 'copa-final', 3011: 'copa-inter-semifinal', 3012: 'copa-inter-final',
+  };
+  for (const p of Object.values(save.partidos)) {
+    if (!p.subTorneo && p.fecha >= 3001 && p.competicionId.startsWith('copa-')) {
+      save.partidos[p.id] = {
+        ...p,
+        subTorneo: p.fecha <= 3006 ? 'copa-grupo' : FASE_COPA_POR_FECHA[p.fecha] ?? 'copa-grupo',
+      };
+    }
+  }
+
   return save;
 }
 

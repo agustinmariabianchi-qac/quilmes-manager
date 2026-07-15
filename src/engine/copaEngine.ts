@@ -49,6 +49,43 @@ export const FECHA_POR_FASE: Partial<Record<FaseCopa, number>> = {
 /** Orden de fases eliminatorias de la copa (sin intercontinental). */
 const FASES_ELIMINATORIA: FaseCopa[] = ['octavos', 'cuartos', 'semifinal', 'final'];
 
+/**
+ * Calendario intercalado de la copa: jornada LOCAL a partir de la cual se juega
+ * cada fecha de copa, como en la realidad (los dos torneos conviven y las
+ * fechas de copa se meten entre las del campeonato). La fase de grupos corre
+ * durante el Apertura; las eliminatorias, durante el Clausura; el tramo
+ * intercontinental, sobre el final del año.
+ */
+export const JORNADA_LOCAL_COPA: Record<number, number> = {
+  3001: 3,
+  3002: 5,
+  3003: 7,
+  3004: 9,
+  3005: 11,
+  3006: 13,
+  3007: 20, // octavos
+  3008: 24, // cuartos
+  3009: 28, // semifinal
+  3010: 31, // final
+  3011: 33, // intercontinental — semifinal
+  3012: 34, // intercontinental — final
+};
+
+/**
+ * Próxima fecha de copa por jugar (3001+), o null si no hay copa activa esta
+ * temporada. Con fase 'pendiente' devuelve la primera fecha de grupos (el
+ * fixture se sortea recién al dispararse el desvío).
+ */
+export function proximaFechaCopa(save: SaveGame): number | null {
+  const copa = save.copaInternacional;
+  if (!copa || copa.temporada !== save.temporadaActual || copa.fase === 'terminada') return null;
+  if (copa.fase === 'pendiente') return FECHA_GRUPO_INICIO;
+  const pendientes = Object.values(save.partidos)
+    .filter((p) => p.competicionId === copa.competicionId && !p.jugado && p.fecha >= FECHA_GRUPO_INICIO)
+    .map((p) => p.fecha);
+  return pendientes.length > 0 ? Math.min(...pendientes) : null;
+}
+
 // ── Nombres y premios ─────────────────────────────────────────────────────────
 
 export function nombreCopa(tipo: TipoCopa): string {
