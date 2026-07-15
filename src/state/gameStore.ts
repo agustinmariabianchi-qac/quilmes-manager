@@ -1101,7 +1101,10 @@ function iniciarPlayoffLpf(
   const tabla = calcularTabla(comp, partidosZonas, rng);
   const N = comp.configAperturaClausura?.playoffPorZona ?? 8;
   const participantes = obtenerParticipantesReducido(
-    comp, tabla, { tipo: 'reducido', cantidad: 1, participantes: N * 2 }, new Set(),
+    comp,
+    tabla,
+    { tipo: 'reducido', cantidad: 1, participantes: N * 2, descripcion: 'Playoff LPF' },
+    new Set(),
   );
   const rondaBase = subTorneo === 'playoff-apertura' ? 1001 : 2001;
   const st: PlayoffLpfState = {
