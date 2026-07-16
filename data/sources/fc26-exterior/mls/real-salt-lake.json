@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Real Salt Lake",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "United States",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Diogo Gonçalves",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 29,
+      "nacionalidad": "POR",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 71,
+        "pase": 78,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Victor Olatunji",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "NGA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 52,
+        "pase": 65,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Diego Luna",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 22,
+      "nacionalidad": "USA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 60,
+        "pase": 73,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Johnny Russell",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 35,
+      "nacionalidad": "SCO",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 66,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pablo Ruiz",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Braian Ojeda",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 25,
+      "nacionalidad": "PAR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 71,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emeka Eneli",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 26,
+      "nacionalidad": "USA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 73,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Justen Glad",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "USA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 77,
+        "pase": 60,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brayan Vera",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "COL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 76,
+        "pase": 61,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rafael",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "BRA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 75,
+        "pase": 64,
+        "fisico": 73,
+        "arquero": 73
+      }
+    },
+    {
+      "nombreFC26": "Tyler Wolff",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "USA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 58,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Javain Brown",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "JAM",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 57,
+        "defensa": 75,
+        "pase": 64,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexandros Katranis",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "GRE",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 70,
+        "pase": 68,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "William Agada",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "NGA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 47,
+        "pase": 58,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zac MacMath",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 34,
+      "nacionalidad": "USA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 71,
+        "pase": 71,
+        "fisico": 64,
+        "arquero": 71
+      }
+    },
+    {
+      "nombreFC26": "Sam Junqua",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "USA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 73,
+        "pase": 60,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Philip Quinton",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "USA",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 42,
+        "defensa": 71,
+        "pase": 50,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kobi Henry",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 21,
+      "nacionalidad": "USA",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 69,
+        "pase": 56,
+        "fisico": 69,
+        "arquero": 1
+      }
+    }
+  ]
+}

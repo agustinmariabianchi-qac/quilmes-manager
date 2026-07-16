@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Inter Miami CF",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "United States",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Lionel Messi",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 38,
+      "nacionalidad": "ARG",
+      "ovrFC26": 86,
+      "atributos": {
+        "ataque": 90,
+        "defensa": 53,
+        "pase": 89,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rodrigo De Paul",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 31,
+      "nacionalidad": "ARG",
+      "ovrFC26": 84,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 83,
+        "pase": 87,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sergio Busquets",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 37,
+      "nacionalidad": "ESP",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 81,
+        "pase": 81,
+        "fisico": 63,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Suárez",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 39,
+      "nacionalidad": "URU",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 60,
+        "pase": 79,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jordi Alba",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 37,
+      "nacionalidad": "ESP",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 75,
+        "pase": 83,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tadeo Allende",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "ARG",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 57,
+        "pase": 72,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maximiliano Falcón",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "URU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 79,
+        "pase": 46,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Baltasar Rodríguez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "ARG",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 61,
+        "pase": 76,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Oscar Ustari",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 39,
+      "nacionalidad": "ARG",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 75,
+        "pase": 74,
+        "fisico": 75,
+        "arquero": 75
+      }
+    },
+    {
+      "nombreFC26": "Fafà Picault",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 35,
+      "nacionalidad": "HAI",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 52,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcelo Weigandt",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 26,
+      "nacionalidad": "ARG",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 74,
+        "pase": 65,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Telasco Segovia",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "VEN",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 68,
+        "pase": 72,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gonzalo Luján",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "ARG",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 77,
+        "pase": 64,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tomás Avilés",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "ARG",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 74,
+        "pase": 69,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yannick Bright",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "ITA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 72,
+        "pase": 69,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "William Yarbrough",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 37,
+      "nacionalidad": "USA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 73,
+        "fisico": 80,
+        "arquero": 72
+      }
+    },
+    {
+      "nombreFC26": "Noah Allen",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 21,
+      "nacionalidad": "GRE",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 72,
+        "pase": 67,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ian Fray",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 23,
+      "nacionalidad": "USA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 71,
+        "pase": 63,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

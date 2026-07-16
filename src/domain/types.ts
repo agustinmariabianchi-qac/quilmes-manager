@@ -59,6 +59,11 @@ export interface Jugador {
   potencial?: number;
   /** true si es un juvenil de cantera (16-18) generado al inicio de temporada. */
   esJuvenil?: boolean;
+  /**
+   * Leyenda del fútbol (hoy: solo Messi). No declina ni se retira hasta los 45
+   * y su presencia en cancha potencia a todo su equipo (aura en calcularFuerzas).
+   */
+  leyenda?: boolean;
 }
 
 export interface Equipo {
@@ -190,6 +195,8 @@ export interface EventoPartido {
   equipoId: string;
   jugadorId: string;
   relato: string; // "¡GOOOL de Quilmes! Definió...".
+  /** Autor de la asistencia (solo en tipo 'gol'; ausente = jugada individual). */
+  asistenteId?: string;
 }
 
 export interface Partido {
@@ -212,6 +219,13 @@ export interface Partido {
   /** Resultado de la tanda de penales (solo en empates de partidos de eliminación directa). */
   penalesLocal?: number;
   penalesVisitante?: number;
+  /**
+   * Arquero que realmente disputó el partido por cada lado. Las estadísticas de
+   * vallas invictas se acreditan a estos ids; los partidos de saves viejos no
+   * los traen y caen a una heurística (mejor arquero del plantel).
+   */
+  arqueroLocalId?: string;
+  arqueroVisitanteId?: string;
 }
 
 // ── Táctica del club del jugador — GDD §8 ─────────────────────────────────────

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "D.C. United",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "United States",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Christian Benteke",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 35,
+      "nacionalidad": "BEL",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 56,
+        "pase": 69,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kye Rowles",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "AUS",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 45,
+        "defensa": 79,
+        "pase": 56,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aarón Herrera",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "INT",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 75,
+        "pase": 75,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David Schnegg",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "AUT",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 77,
+        "pase": 71,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kim Joon Hong",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 22,
+      "nacionalidad": "KOR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 75,
+        "pase": 69,
+        "fisico": 64,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Randall Leal",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 29,
+      "nacionalidad": "CRC",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 58,
+        "pase": 72,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gabriel Pirani",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "BRA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 55,
+        "pase": 74,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jared Stroud",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 29,
+      "nacionalidad": "USA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 67,
+        "pase": 71,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lucas Bartlett",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "USA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 45,
+        "defensa": 76,
+        "pase": 50,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matti Peltola",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "FIN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 75,
+        "pase": 64,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Caden Clark",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "USA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 60,
+        "pase": 70,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dominique Badji",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "SEN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 58,
+        "pase": 62,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brandon Servania",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "USA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 69,
+        "pase": 68,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luis Barraza",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "USA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 71,
+        "pase": 77,
+        "fisico": 75,
+        "arquero": 72
+      }
+    },
+    {
+      "nombreFC26": "João Peglow",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "BRA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 45,
+        "pase": 67,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Boris Enow",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "CMR",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 69,
+        "pase": 67,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lukas MacNaughton",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "CAN",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 71,
+        "pase": 51,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Garrison Tubbs",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 41,
+        "defensa": 71,
+        "pase": 44,
+        "fisico": 68,
+        "arquero": 1
+      }
+    }
+  ]
+}

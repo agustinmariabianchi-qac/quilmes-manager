@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Colorado Rapids",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "United States",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Zack Steffen",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 31,
+      "nacionalidad": "USA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 77,
+        "fisico": 75,
+        "arquero": 78
+      }
+    },
+    {
+      "nombreFC26": "Rob Holding",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "ENG",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 77,
+        "pase": 66,
+        "fisico": 62,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alexis Manyoma",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 23,
+      "nacionalidad": "COL",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 62,
+        "pase": 75,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Reggie Cannon",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "USA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 78,
+        "pase": 65,
+        "fisico": 88,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Keegan Rosenberry",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 32,
+      "nacionalidad": "USA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 76,
+        "pase": 69,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cole Bassett",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 69,
+        "pase": 74,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andreas Maxsø",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "DEN",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 78,
+        "pase": 63,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Connor Ronan",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "IRL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 70,
+        "pase": 76,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sam Vines",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "USA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 74,
+        "pase": 65,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rafael Navarro",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "BRA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 55,
+        "pase": 61,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ian Murphy",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "USA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 75,
+        "pase": 58,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Theodore Ku-DiPietro",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 54,
+        "pase": 64,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rafael Santos",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "BRA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 69,
+        "pase": 63,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Josh Atencio",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 75,
+        "pase": 61,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Oliver Larraz",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 67,
+        "pase": 64,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Noah Cobb",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 20,
+      "nacionalidad": "USA",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 46,
+        "defensa": 70,
+        "pase": 54,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Darren Yapi",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 21,
+      "nacionalidad": "USA",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 45,
+        "pase": 55,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ali Fadal",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "GHA",
+      "ovrFC26": 59,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 63,
+        "pase": 66,
+        "fisico": 64,
+        "arquero": 1
+      }
+    }
+  ]
+}

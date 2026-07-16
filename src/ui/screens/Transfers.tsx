@@ -59,9 +59,10 @@ const CODIGO_LIGA: Record<string, string> = {
   libertadores: 'CONM',
   sudamericana: 'CONM',
   'libertadores-brasil': 'BRA',
+  mls: 'USA',
 };
 
-const REGIONES = ['sudamerica', 'europa', 'asia'] as const;
+const REGIONES = ['sudamerica', 'europa', 'norteamerica', 'asia'] as const;
 
 export default function Transfers() {
   const save = useGameStore((s) => s.save);
@@ -598,7 +599,9 @@ export default function Transfers() {
                   const disposicion = disposicionCualitativa(prob);
                   return (
                     <tr key={j.id}>
-                      <td className="nombre">{j.nombre}</td>
+                      <td className="nombre">
+                        {j.leyenda ? '⭐ ' : ''}{j.nombre}
+                      </td>
                       <td className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</td>
                       <td className="num">{j.edad}</td>
                       <td className="num media">{calcularMedia(j.posicion, j.atributos)}</td>

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "FC Dallas",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "United States",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Petar Musa",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 28,
+      "nacionalidad": "CRO",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 62,
+        "pase": 69,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maarten Paes",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 27,
+      "nacionalidad": "IDN",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 76,
+        "fisico": 68,
+        "arquero": 77
+      }
+    },
+    {
+      "nombreFC26": "Ramiro",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 32,
+      "nacionalidad": "BRA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 74,
+        "pase": 71,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Shaq Moore",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 29,
+      "nacionalidad": "USA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 73,
+        "pase": 68,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Osaze Urhoghide",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "ENG",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 76,
+        "pase": 55,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Anderson Julio",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "ECU",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 53,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sebastian Lletget",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "USA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 70,
+        "pase": 74,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sebastien Ibeagha",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "USA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 46,
+        "defensa": 74,
+        "pase": 56,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Christian Cappis",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "USA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 71,
+        "pase": 70,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lalas Abubakar",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "GHA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 74,
+        "pase": 58,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Paxton Pomykal",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "USA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 68,
+        "pase": 74,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Don Deedson Louicius",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 25,
+      "nacionalidad": "HAI",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 45,
+        "pase": 63,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Patrickson Delgado",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "ECU",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 68,
+        "pase": 65,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bernard Kamungo",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 57,
+        "pase": 64,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Enes Sali",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 20,
+      "nacionalidad": "ROU",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 40,
+        "pase": 63,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Logan Farrington",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 48,
+        "pase": 53,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pedrinho",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "BRA",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 51,
+        "pase": 65,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jacob Jackson",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 25,
+      "nacionalidad": "USA",
+      "ovrFC26": 60,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 68,
+        "pase": 64,
+        "fisico": 64,
+        "arquero": 68
+      }
+    }
+  ]
+}

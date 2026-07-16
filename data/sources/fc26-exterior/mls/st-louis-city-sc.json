@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "St. Louis CITY SC",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "United States",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Roman Bürki",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "SUI",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 82,
+        "pase": 68,
+        "fisico": 83,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Marcel Hartel",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "GER",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 58,
+        "pase": 79,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Eduard Löwen",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 29,
+      "nacionalidad": "GER",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 79,
+        "pase": 79,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Klauss",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "BRA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 60,
+        "pase": 69,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Henry Kessler",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "USA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 51,
+        "defensa": 78,
+        "pase": 58,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Conrad Wallem",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 25,
+      "nacionalidad": "NOR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 65,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Timo Baumgartl",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "GER",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 75,
+        "pase": 61,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cedric Teuchert",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 29,
+      "nacionalidad": "GER",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 51,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Rasmus Alm",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 30,
+      "nacionalidad": "SWE",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kyle Hiebert",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "CAN",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 49,
+        "defensa": 75,
+        "pase": 57,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alfredo Morales",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 35,
+      "nacionalidad": "USA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 73,
+        "pase": 72,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Chris Durkin",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "USA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 71,
+        "pase": 73,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tomáš Ostrák",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "CZE",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 64,
+        "pase": 70,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sang Bin Jeong",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "KOR",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 49,
+        "pase": 65,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fallou Fall",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 21,
+      "nacionalidad": "SEN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 73,
+        "pase": 60,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Célio Pompeu",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 26,
+      "nacionalidad": "BRA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 46,
+        "pase": 64,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joshua Yaro",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "GHA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 73,
+        "pase": 56,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tomas Totland",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "NOR",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 65,
+        "pase": 59,
+        "fisico": 78,
+        "arquero": 1
+      }
+    }
+  ]
+}

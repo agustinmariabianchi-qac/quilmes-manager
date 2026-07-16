@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "FC Cincinnati",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "United States",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Evander",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "BRA",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 74,
+        "pase": 83,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kévin Denkey",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 25,
+      "nacionalidad": "TOG",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 55,
+        "pase": 63,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pavel Bucha",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "CZE",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 76,
+        "pase": 79,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Miles Robinson",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "USA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 79,
+        "pase": 64,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luca Orellano",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 26,
+      "nacionalidad": "ARG",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 55,
+        "pase": 72,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Obinna Nwobodo",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "NGA",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 80,
+        "pase": 71,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Matt Miazga",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "USA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 79,
+        "pase": 57,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Roman Celentano",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 25,
+      "nacionalidad": "USA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 79,
+        "pase": 77,
+        "fisico": 78,
+        "arquero": 78
+      }
+    },
+    {
+      "nombreFC26": "Lukas Engel",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "DEN",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 73,
+        "pase": 71,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yuya Kubo",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 32,
+      "nacionalidad": "JPN",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 71,
+        "pase": 74,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dominik Marczuk",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 22,
+      "nacionalidad": "POL",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 66,
+        "pase": 72,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Teenage Hadebe",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "ZIM",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 76,
+        "pase": 58,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nick Hagglund",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "USA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 74,
+        "pase": 67,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ender Echenique",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 22,
+      "nacionalidad": "VEN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 43,
+        "pase": 62,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kei Kamara",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 41,
+      "nacionalidad": "SLE",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 57,
+        "pase": 70,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alec Kann",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 35,
+      "nacionalidad": "USA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 69,
+        "fisico": 80,
+        "arquero": 72
+      }
+    },
+    {
+      "nombreFC26": "Alvas Powell",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 31,
+      "nacionalidad": "JAM",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 69,
+        "pase": 64,
+        "fisico": 87,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ayoub Jabbari",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "MAR",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 51,
+        "pase": 62,
+        "fisico": 71,
+        "arquero": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Atlanta United",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "United States",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Aleksey Miranchuk",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 30,
+      "nacionalidad": "RUS",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 51,
+        "pase": 82,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Miguel Almirón",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 32,
+      "nacionalidad": "PAR",
+      "ovrFC26": 76,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 67,
+        "pase": 76,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Saba Lobjanidze",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 31,
+      "nacionalidad": "GEO",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 60,
+        "pase": 76,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emmanuel Latte Lath",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "CIV",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 56,
+        "pase": 70,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bartosz Slisz",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "POL",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 76,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Enea Mihaj",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "ALB",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 79,
+        "pase": 60,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Steven Alzate",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 27,
+      "nacionalidad": "COL",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 74,
+        "pase": 78,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Berrocal",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 79,
+        "pase": 60,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Stian Gregersen",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "NOR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 78,
+        "pase": 61,
+        "fisico": 85,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brooks Lennon",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "USA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 73,
+        "pase": 77,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pedro Amador",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "POR",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 71,
+        "pase": 74,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brad Guzan",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 41,
+      "nacionalidad": "USA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 77,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Jamal Thiaré",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 33,
+      "nacionalidad": "SEN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 50,
+        "pase": 64,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tristan Muyumba",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "FRA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 73,
+        "pase": 69,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Josh Cohen",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "USA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 64,
+        "arquero": 73
+      }
+    },
+    {
+      "nombreFC26": "Ronald Hernández",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 28,
+      "nacionalidad": "VEN",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 71,
+        "pase": 66,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cayman Togashi",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 32,
+      "nacionalidad": "JPN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 53,
+        "pase": 56,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ajani Fortune",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "INT",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 61,
+        "pase": 68,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

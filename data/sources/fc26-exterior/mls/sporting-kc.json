@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Sporting KC",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "United States",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Dejan Joveljić",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "SRB",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Manu García",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 28,
+      "nacionalidad": "ESP",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 55,
+        "pase": 79,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Erik Thommy",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 31,
+      "nacionalidad": "GER",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 60,
+        "pase": 79,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joaquín",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 78,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nemanja Radoja",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "SRB",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 75,
+        "pase": 75,
+        "fisico": 65,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dániel Sallói",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 29,
+      "nacionalidad": "HUN",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 56,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tim Leibold",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 32,
+      "nacionalidad": "GER",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 73,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Magomed-Shapi Suleymanov",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 26,
+      "nacionalidad": "RUS",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 50,
+        "pase": 71,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andrew Brody",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "USA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 72,
+        "pase": 65,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jake Davis",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 70,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Memo Rodríguez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "USA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 66,
+        "pase": 73,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Logan Ndenbe",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "BEL",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 69,
+        "pase": 66,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mason Toye",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "USA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 51,
+        "pase": 55,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "John Pulskamp",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 72,
+        "pase": 67,
+        "fisico": 69,
+        "arquero": 70
+      }
+    },
+    {
+      "nombreFC26": "Khiry Shelton",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 32,
+      "nacionalidad": "USA",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 72,
+        "pase": 66,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Zorhan Bassong",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 26,
+      "nacionalidad": "CAN",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 56,
+        "defensa": 68,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Santiago Muñoz",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "MEX",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 47,
+        "pase": 66,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Robert Voloder",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "GER",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 48,
+        "defensa": 69,
+        "pase": 52,
+        "fisico": 71,
+        "arquero": 1
+      }
+    }
+  ]
+}

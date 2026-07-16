@@ -16,6 +16,7 @@ export const NOMBRE_LIGA: Record<string, string> = {
   'saudi-league': 'Saudi Pro League',
   'k-league': 'K League',
   csl: 'Superliga China',
+  mls: 'MLS',
   libertadores: 'Copa Libertadores',
   'libertadores-brasil': 'Brasileirão',
   sudamericana: 'Copa Sudamericana',
@@ -25,11 +26,12 @@ export const NOMBRE_LIGA: Record<string, string> = {
 export const NOMBRE_REGION: Record<string, string> = {
   sudamerica: 'Sudamérica',
   europa: 'Europa',
+  norteamerica: 'Norteamérica',
   asia: 'Asia',
 };
 
 /** Orden en que se muestran las regiones en la UI. */
-export const ORDEN_REGION: string[] = ['europa', 'sudamerica', 'asia'];
+export const ORDEN_REGION: string[] = ['europa', 'sudamerica', 'norteamerica', 'asia'];
 
 /**
  * Ligas "top" (tier 1) cuyos campeones se anuncian en la bandeja como

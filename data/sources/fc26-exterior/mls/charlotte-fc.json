@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Charlotte FC",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "United States",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Wilfried Zaha",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 33,
+      "nacionalidad": "CIV",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 58,
+        "pase": 78,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pep Biel",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 29,
+      "nacionalidad": "ESP",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 60,
+        "pase": 80,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Liel Abada",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "ISR",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 56,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kristijan Kahlina",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "CRO",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 81,
+        "pase": 77,
+        "fisico": 76,
+        "arquero": 79
+      }
+    },
+    {
+      "nombreFC26": "Ashley Westwood",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 36,
+      "nacionalidad": "ENG",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 76,
+        "pase": 80,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tim Ream",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 38,
+      "nacionalidad": "USA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 79,
+        "pase": 75,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Harry Toffolo",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 30,
+      "nacionalidad": "ENG",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 75,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nathan Byrne",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 33,
+      "nacionalidad": "ENG",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 73,
+        "pase": 73,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brandt Bronico",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "USA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 74,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Adilson Malanda",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 76,
+        "pase": 60,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kerwin Vargas",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "COL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 51,
+        "pase": 73,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Eryk Williamson",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "USA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 72,
+        "pase": 72,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Djibril Diani",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 28,
+      "nacionalidad": "FRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 74,
+        "pase": 66,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Drake Callender",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "USA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 70,
+        "fisico": 79,
+        "arquero": 73
+      }
+    },
+    {
+      "nombreFC26": "Andrew Privett",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 25,
+      "nacionalidad": "USA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 74,
+        "pase": 63,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Idan Toklomati",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 21,
+      "nacionalidad": "ISR",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 47,
+        "pase": 60,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David Bingham",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 36,
+      "nacionalidad": "USA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 73,
+        "fisico": 72,
+        "arquero": 73
+      }
+    },
+    {
+      "nombreFC26": "Bill Tuiloma",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "NZL",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 73,
+        "pase": 70,
+        "fisico": 73,
+        "arquero": 1
+      }
+    }
+  ]
+}

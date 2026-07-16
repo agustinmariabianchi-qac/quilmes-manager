@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Houston Dynamo",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "United States",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Ezequiel Ponce",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "ARG",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 59,
+        "pase": 69,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ondřej Lingr",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 27,
+      "nacionalidad": "CZE",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 69,
+        "pase": 74,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Erik Sviatchenko",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 34,
+      "nacionalidad": "DEN",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 78,
+        "pase": 68,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Antônio Carlos",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "BRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 79,
+        "pase": 54,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Artur",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "BRA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 76,
+        "pase": 70,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jack McGlynn",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "USA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 67,
+        "pase": 78,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Amine Bassi",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 28,
+      "nacionalidad": "MAR",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 62,
+        "pase": 76,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Griffin Dorsey",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "USA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 74,
+        "pase": 73,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonathan Bond",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 32,
+      "nacionalidad": "ENG",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 71,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Duane Holmes",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 31,
+      "nacionalidad": "USA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 69,
+        "pase": 71,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Franco Escobar",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 31,
+      "nacionalidad": "ARG",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 74,
+        "pase": 65,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sebastian Kowalczyk",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 27,
+      "nacionalidad": "POL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Felipe Andrade",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 23,
+      "nacionalidad": "BRA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 74,
+        "pase": 64,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Júnior Urso",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 37,
+      "nacionalidad": "BRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 74,
+        "pase": 69,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sergio Santos",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 31,
+      "nacionalidad": "BRA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 51,
+        "pase": 64,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daniel Steres",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 35,
+      "nacionalidad": "USA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 48,
+        "defensa": 74,
+        "pase": 64,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ethan Bartlow",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "USA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 44,
+        "defensa": 73,
+        "pase": 49,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lawrence Ennali",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 24,
+      "nacionalidad": "GER",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 46,
+        "pase": 63,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

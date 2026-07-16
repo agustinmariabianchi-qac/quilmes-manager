@@ -92,6 +92,9 @@ function factorTechoBlando(media: number): number {
  * se encarga avanzarTemporada); usa la edad vigente para la curva. Puro.
  */
 export function progresarJugador(j: Jugador, rng: Rng): Jugador {
+  // Las leyendas (Messi) no declinan: mantienen su media intacta hasta los 45.
+  if (j.leyenda && j.edad < 45) return j;
+
   const mediaActual = calcularMedia(j.posicion, j.atributos);
   const ruido = (rng.next() - 0.5) * 0.8; // ±0.4
   let delta = deltaEdad(j.edad) + deltaDesempeno(j) + ruido;

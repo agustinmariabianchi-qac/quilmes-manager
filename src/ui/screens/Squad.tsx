@@ -78,7 +78,9 @@ export default function Squad() {
               <Fragment key={j.id}>
                 <tr className={j.lesionado.activa ? 'fila-lesionado' : ''}>
                   <td className="num">{j.dorsal}</td>
-                  <td className="nombre">{j.nombre}</td>
+                  <td className="nombre" title={j.leyenda ? 'Leyenda: potencia a todo el equipo en cancha' : undefined}>
+                    {j.leyenda ? '⭐ ' : ''}{j.nombre}
+                  </td>
                   <td className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</td>
                   <td className="num">{j.edad}</td>
                   <td className="num media">{calcularMedia(j.posicion, j.atributos)}</td>

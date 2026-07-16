@@ -58,11 +58,11 @@ const idsExterior = (save: SaveGame): string[] =>
 // ── 1. Carga inicial ──────────────────────────────────────────────────────────
 
 describe('carga inicial del exterior', () => {
-  it('carga 228 equipos del exterior con metadata de tier/region/liga', () => {
-    // 216 del CSV FC26 (12 ligas) + 12 brasileños curados (libertadores-brasil).
+  it('carga 258 equipos del exterior con metadata de tier/region/liga', () => {
+    // 246 del CSV FC26 (13 ligas, incl. MLS) + 12 brasileños curados (libertadores-brasil).
     const save = crearSaveDePrueba('carga');
     const exterior = idsExterior(save);
-    expect(exterior).toHaveLength(228);
+    expect(exterior).toHaveLength(258);
     for (const id of exterior) {
       const eq = save.equipos[id];
       expect(eq.tierExterior).toBeGreaterThanOrEqual(1);

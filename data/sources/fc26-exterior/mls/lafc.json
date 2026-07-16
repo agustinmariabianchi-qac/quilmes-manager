@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "LAFC",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "United States",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Heung Min Son",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 33,
+      "nacionalidad": "KOR",
+      "ovrFC26": 85,
+      "atributos": {
+        "ataque": 88,
+        "defensa": 60,
+        "pase": 85,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Denis Bouanga",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 31,
+      "nacionalidad": "GAB",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 60,
+        "pase": 77,
+        "fisico": 86,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Hugo Lloris",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 39,
+      "nacionalidad": "FRA",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 82,
+        "pase": 75,
+        "fisico": 50,
+        "arquero": 80
+      }
+    },
+    {
+      "nombreFC26": "Mark Delgado",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 30,
+      "nacionalidad": "USA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 75,
+        "pase": 73,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ryan Hollingshead",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 34,
+      "nacionalidad": "USA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 79,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aaron Long",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "USA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 78,
+        "pase": 64,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jeremy Ebobisse",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "CMR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 58,
+        "pase": 69,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Timothy Tillman",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "USA",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 68,
+        "pase": 74,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ryan Porteous",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "SCO",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 78,
+        "pase": 70,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sergi Palencia",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "ESP",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 69,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Frankie Amaya",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "USA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 72,
+        "pase": 73,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Eddie Segura",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "COL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 76,
+        "pase": 58,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Igor Jesus",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 23,
+      "nacionalidad": "BRA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 74,
+        "pase": 71,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yaw Yeboah",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 29,
+      "nacionalidad": "GHA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 66,
+        "pase": 67,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mathieu Choinière",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "CAN",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 69,
+        "pase": 73,
+        "fisico": 68,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nkosi Tafari",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "USA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 75,
+        "pase": 57,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "David Martínez",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 20,
+      "nacionalidad": "VEN",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 44,
+        "pase": 65,
+        "fisico": 63,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nathan Ordaz",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 22,
+      "nacionalidad": "INT",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 44,
+        "pase": 58,
+        "fisico": 69,
+        "arquero": 1
+      }
+    }
+  ]
+}

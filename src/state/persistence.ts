@@ -5,6 +5,7 @@
 import type { SaveGame, TacticaJugador } from '../domain/types';
 import { repararPlantelesVacios } from '../engine/seasonEngine';
 import { crearRng } from '../engine/rng';
+import { cargarMundoInicial } from '../data/loader';
 
 export const NUM_RANURAS = 3;
 
@@ -60,6 +61,25 @@ export function migrarSave(save: SaveGame): SaveGame {
   if (!save.flags) save.flags = {};
   if (!save.bandejaEntrada) save.bandejaEntrada = [];
   if (!save.palmares) save.palmares = [];
+
+  // La MLS (con Messi) se agregó en v0.1.5 y los equipos del mundo se hornean al
+  // crear la partida: los saves anteriores no la traen, así que se inyecta acá.
+  // Los jugadores llegan envejecidos según las temporadas ya transcurridas; el
+  // fix de contratos de abajo levanta los que hubieran quedado vencidos.
+  const tieneMls = Object.values(save.equipos).some((e) => e.liga === 'mls');
+  if (!tieneMls) {
+    const mundo = cargarMundoInicial();
+    const aniosTranscurridos = Math.max(0, save.temporadaActual - 2026);
+    for (const eq of Object.values(mundo.equipos)) {
+      if (eq.liga !== 'mls' || save.equipos[eq.id]) continue;
+      save.equipos[eq.id] = eq;
+      for (const jId of eq.jugadores) {
+        const j = mundo.jugadores[jId];
+        if (!j || save.jugadores[jId]) continue;
+        save.jugadores[jId] = { ...j, edad: j.edad + aniosTranscurridos };
+      }
+    }
+  }
 
   // Corregir contratos que vencen en la temporada actual o anterior
   // (bug de datos: el converter usó 2025 como año base; la mayoría vencían en 2026).

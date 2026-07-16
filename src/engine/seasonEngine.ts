@@ -1017,10 +1017,12 @@ export function avanzarTemporada(
     });
     // Extender contratos de los que se quedan (1-3 años).
     // Jugadores > 35 no se renuevan: terminan su contrato vigente y se retiran.
+    // Las leyendas (Messi) estiran ese límite hasta los 45.
     const jugadoresParaSiguienteTemporada: string[] = [];
     for (const jId of jugadoresActivos) {
       const j = nuevosJugadores[jId];
-      if (j.edad > 35) {
+      const limiteRetiro = j.leyenda ? 45 : 35;
+      if (j.edad > limiteRetiro) {
         // Solo queda si su contrato aún no venció (no lo renovamos)
         if (j.contrato.expiraTemporada > nuevaTemporada) {
           jugadoresParaSiguienteTemporada.push(jId);

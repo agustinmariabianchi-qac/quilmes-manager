@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Nashville SC",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "United States",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Hany Mukhtar",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 31,
+      "nacionalidad": "GER",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 59,
+        "pase": 82,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Walker Zimmerman",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "USA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 81,
+        "pase": 64,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sam Surridge",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "ENG",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 52,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gastón Brugman",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "URU",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 76,
+        "defensa": 76,
+        "pase": 79,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andy Najar",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 33,
+      "nacionalidad": "HON",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 76,
+        "pase": 75,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bryan Acosta",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 32,
+      "nacionalidad": "HON",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 76,
+        "pase": 75,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Joe Willis",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 37,
+      "nacionalidad": "USA",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 76,
+        "pase": 71,
+        "fisico": 77,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Tyler Boyd",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 31,
+      "nacionalidad": "USA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 62,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daniel Lovitz",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 34,
+      "nacionalidad": "USA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 73,
+        "pase": 72,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alex Muyl",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 30,
+      "nacionalidad": "USA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 74,
+        "pase": 69,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jeison Palacios",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "COL",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 45,
+        "defensa": 74,
+        "pase": 58,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jacob Shaffelburg",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 26,
+      "nacionalidad": "CAN",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 64,
+        "pase": 68,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Edvard Tagseth",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "NOR",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 69,
+        "pase": 71,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ahmed Qasem",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 22,
+      "nacionalidad": "SWE",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 55,
+        "pase": 69,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Patrick Yazbek",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "AUS",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 72,
+        "pase": 69,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jack Maher",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "USA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 74,
+        "pase": 57,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Teal Bunbury",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 36,
+      "nacionalidad": "USA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 60,
+        "pase": 67,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brian Schwake",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 70,
+        "pase": 66,
+        "fisico": 77,
+        "arquero": 69
+      }
+    }
+  ]
+}

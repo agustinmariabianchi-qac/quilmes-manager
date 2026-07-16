@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Red Bulls",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "United States",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Emil Forsberg",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 34,
+      "nacionalidad": "SWE",
+      "ovrFC26": 79,
+      "atributos": {
+        "ataque": 81,
+        "defensa": 54,
+        "pase": 85,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Eric Maxim Choupo-Moting",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 37,
+      "nacionalidad": "CMR",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 58,
+        "pase": 74,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Lewis Morgan",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "SCO",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 67,
+        "pase": 77,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Gustav Berggren",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 28,
+      "nacionalidad": "SWE",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 78,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Carlos Miguel Coronel",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 29,
+      "nacionalidad": "PAR",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 78,
+        "pase": 79,
+        "fisico": 78,
+        "arquero": 78
+      }
+    },
+    {
+      "nombreFC26": "Alexander Hack",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 32,
+      "nacionalidad": "GER",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 79,
+        "pase": 67,
+        "fisico": 72,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sean Nealis",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "USA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 79,
+        "pase": 50,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "John McCarthy",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 33,
+      "nacionalidad": "USA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 66,
+        "fisico": 68,
+        "arquero": 73
+      }
+    },
+    {
+      "nombreFC26": "Tim Parker",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 33,
+      "nacionalidad": "USA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 75,
+        "pase": 55,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kyle Duncan",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 28,
+      "nacionalidad": "USA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 72,
+        "pase": 60,
+        "fisico": 82,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Noah Eile",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 23,
+      "nacionalidad": "SWE",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 48,
+        "defensa": 74,
+        "pase": 57,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Raheem Edwards",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 30,
+      "nacionalidad": "CAN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 71,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dylan Nealis",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 27,
+      "nacionalidad": "USA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 74,
+        "pase": 61,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Cameron Harper",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 61,
+        "pase": 61,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcelo Morales",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 22,
+      "nacionalidad": "CHI",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 69,
+        "pase": 61,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daniel Edelman",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 22,
+      "nacionalidad": "USA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 74,
+        "pase": 68,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Peter Stroud",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 23,
+      "nacionalidad": "USA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 69,
+        "pase": 68,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Wikelman Carmona",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "VEN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 55,
+        "pase": 65,
+        "fisico": 75,
+        "arquero": 1
+      }
+    }
+  ]
+}

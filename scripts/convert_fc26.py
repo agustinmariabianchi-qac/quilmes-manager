@@ -50,6 +50,7 @@ EXTERIOR_LEAGUE_SLUG = {
     "ROSHN Saudi League": "saudi-league",
     "K League 1": "k-league",
     "CSL": "csl",
+    "MLS": "mls",
 }
 
 # slug -> region (PLAN-EXTERIOR.md #1).
@@ -59,13 +60,14 @@ LIGA_REGION = {
     "bundesliga": "europa", "ligue-1": "europa", "liga-portugal": "europa",
     "eredivisie": "europa",
     "saudi-league": "asia", "k-league": "asia", "csl": "asia",
+    "mls": "norteamerica",
 }
 
 # slug -> tierExterior (PLAN-EXTERIOR.md #4).
 LIGA_TIER = {
     "premier-league": 1, "laliga": 1, "serie-a": 1, "bundesliga": 1, "ligue-1": 1,
     "liga-portugal": 2, "eredivisie": 2, "saudi-league": 2,
-    "k-league": 3, "csl": 3, "libertadores": 3,
+    "k-league": 3, "csl": 3, "libertadores": 3, "mls": 3,
     "sudamericana": 4,
 }
 
@@ -74,7 +76,12 @@ LIGA_PAIS = {
     "premier-league": "England", "laliga": "Spain", "serie-a": "Italy",
     "bundesliga": "Germany", "ligue-1": "France", "liga-portugal": "Portugal",
     "eredivisie": "Netherlands", "saudi-league": "Saudi Arabia",
-    "k-league": "Korea Republic", "csl": "China PR",
+    "k-league": "Korea Republic", "csl": "China PR", "mls": "United States",
+}
+
+# La MLS mezcla clubes de EEUU y Canadá: se resuelven a mano los canadienses.
+CLUB_PAIS_MLS = {
+    "CF Montréal": "Canada", "Toronto FC": "Canada", "Whitecaps FC": "Canada",
 }
 
 # Libertadores/Sudamericana mezclan clubes de varios paises: el CSV no trae
@@ -143,6 +150,8 @@ def nacion3(pais: str) -> str:
 def pais_club(liga_slug: str, team: str) -> str:
     if liga_slug in ("libertadores", "sudamericana"):
         return CLUB_PAIS_SUDAMERICA.get(team, "Argentina")
+    if liga_slug == "mls":
+        return CLUB_PAIS_MLS.get(team, LIGA_PAIS[liga_slug])
     return LIGA_PAIS[liga_slug]
 
 # Diferencia de nivel estimada Primera -> Nacional (en puntos de overall).

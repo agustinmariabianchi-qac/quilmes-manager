@@ -120,38 +120,6 @@ function getPlantel(save: SaveGame, equipoId: string): Jugador[] {
     .filter((j): j is Jugador => Boolean(j));
 }
 
-/** Peso de cada posición como repartidor de asistencias. */
-const PESO_ASISTENCIA: Record<string, number> = { MED: 1, DEL: 0.75, DEF: 0.35, ARQ: 0.05 };
-
-/**
- * Elige al autor de la asistencia de un gol entre los compañeros en cancha
- * (excluido el goleador), ponderado por posición y pase. ~35 % de los goles no
- * llevan asistencia (jugada individual / pelota suelta). Usa un rng aparte para
- * no alterar el determinismo del motor de partido.
- */
-function elegirAsistente(
-  participantesIds: string[],
-  goleadorId: string,
-  jugadores: Record<string, Jugador>,
-  rng: ReturnType<typeof crearRng>,
-): string | null {
-  if (rng.next() >= 0.65) return null;
-  const candidatos = participantesIds
-    .filter((id) => id !== goleadorId && jugadores[id])
-    .map((id) => jugadores[id]);
-  if (candidatos.length === 0) return null;
-  const pesos = candidatos.map(
-    (j) => (PESO_ASISTENCIA[j.posicion] ?? 0.2) * (j.atributos.pase / 100 + 0.5),
-  );
-  const total = pesos.reduce((a, b) => a + b, 0);
-  let r = rng.next() * total;
-  for (let i = 0; i < candidatos.length; i++) {
-    r -= pesos[i];
-    if (r <= 0) return candidatos[i].id;
-  }
-  return candidatos[candidatos.length - 1].id;
-}
-
 export function crearSaveVacio(seed: string): SaveGame {
   return {
     version: VERSION,
@@ -262,17 +230,14 @@ function aplicarPostJornada(
       mut(id, (j) => ({ ...j.statsTemporada, partidos: j.statsTemporada.partidos + 1 }));
     }
 
-    const rngAsist = crearRng(`${nuevoSave.seed}:asist:${partidoQuilmes.id}`);
     for (const evento of partidoQuilmes.eventos) {
       if (!jugadoresActualizados[evento.jugadorId]) continue;
       if (evento.tipo === 'gol') {
         mut(evento.jugadorId, (j) => ({ ...j.statsTemporada, goles: j.statsTemporada.goles + 1 }));
-        // ~65 % de los goles llevan asistencia de un compañero en cancha.
-        const asistente = elegirAsistente(
-          titularesQuilmesEnPartido, evento.jugadorId, jugadoresActualizados, rngAsist,
-        );
-        if (asistente) {
-          mut(asistente, (j) => ({
+        // La asistencia viene resuelta por el motor de partido (compañero en
+        // cancha del equipo que anotó); ausente = jugada individual.
+        if (evento.asistenteId) {
+          mut(evento.asistenteId, (j) => ({
             ...j.statsTemporada,
             asistencias: j.statsTemporada.asistencias + 1,
           }));
@@ -618,11 +583,27 @@ function autoSustituirPorCansancio(
 }
 
 /** Construye el Partido final de Quilmes a partir de la sesión completada. */
-function partidoDesdeSesion(sesion: SesionPartido, quilmesId: string): Partido {
+function partidoDesdeSesion(sesion: SesionPartido, save: SaveGame): Partido {
+  const quilmesId = save.clubJugador;
   const localId = sesion.quilmesEsLocal ? quilmesId : sesion.rivalId;
   const visitanteId = sesion.quilmesEsLocal ? sesion.rivalId : quilmesId;
   const golesLocal = sesion.quilmesEsLocal ? sesion.golesQuilmes : sesion.golesRival;
   const golesVisitante = sesion.quilmesEsLocal ? sesion.golesRival : sesion.golesQuilmes;
+
+  // Arquero real de cada lado, para que las vallas invictas se acrediten bien.
+  // Quilmes: el ARQ del XI final (si el arquero salió, el que participó).
+  const esArq = (id: string) => save.jugadores[id]?.posicion === 'ARQ';
+  const arqueroQuilmes =
+    sesion.titularesIds.find(esArq) ?? sesion.participaronIds.find(esArq);
+  // Rival: el mismo XI que usó el último tramo (elegirOnce sin las bajas del partido).
+  const bajasRival = new Set([
+    ...(sesion.rivalExpulsados ?? []),
+    ...(sesion.rivalLesionados ?? []),
+  ]);
+  const arqueroRival = elegirOnce(
+    getPlantel(save, sesion.rivalId).filter((j) => !bajasRival.has(j.id)),
+  ).find((j) => j.posicion === 'ARQ')?.id;
+
   return {
     id: sesion.partidoId,
     competicionId: sesion.competicionId,
@@ -633,6 +614,8 @@ function partidoDesdeSesion(sesion: SesionPartido, quilmesId: string): Partido {
     golesLocal,
     golesVisitante,
     eventos: [...sesion.eventos].sort((a, b) => a.minuto - b.minuto),
+    arqueroLocalId: sesion.quilmesEsLocal ? arqueroQuilmes : arqueroRival,
+    arqueroVisitanteId: sesion.quilmesEsLocal ? arqueroRival : arqueroQuilmes,
   };
 }
 
@@ -1317,9 +1300,8 @@ function aplicarProximoCompromiso(save: SaveGame): SaveGame {
  * simula el resto de la jornada (IA) y aplica el pipeline post-jornada.
  */
 function finalizarSesionPartido(save: SaveGame, sesion: SesionPartido): SaveGame {
-  const quilmesId = save.clubJugador;
   const jornada = sesion.jornada;
-  const partidoQuilmes = partidoDesdeSesion(sesion, quilmesId);
+  const partidoQuilmes = partidoDesdeSesion(sesion, save);
 
   const rng = crearRng(`${save.seed}:${save.temporadaActual}:${jornada}`);
   const actualizados: Record<string, Partido> = { [partidoQuilmes.id]: partidoQuilmes };

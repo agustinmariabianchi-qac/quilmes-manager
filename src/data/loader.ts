@@ -164,6 +164,20 @@ interface ArchivoFC26Exterior extends ArchivoFC26 {
 
 /** Premium de compra sobre valorDesdeMedia, por tier (PLAN-EXTERIOR §4). */
 const PREMIUM_EXTERIOR: Record<Tier, number> = { 1: 6, 2: 4, 3: 2.5, 4: 1.8 };
+
+/**
+ * Leyendas del fútbol con tratamiento especial (hoy: solo Messi). Los atributos
+ * pisan a los del dataset para que la media sea 91 (DEL: .45 ataque + .25 físico
+ * + .2 pase + .1 defensa); `leyenda: true` congela su progresión hasta los 45,
+ * posterga su retiro y activa el aura de equipo en el motor de partido.
+ */
+const LEYENDAS: Record<string, { atributos: Atributos; apodo: string; dorsal: number }> = {
+  'Lionel Messi': {
+    atributos: { ataque: 98, defensa: 58, pase: 97, fisico: 85, arquero: 1 },
+    apodo: 'La Pulga',
+    dorsal: 10,
+  },
+};
 /** Presupuesto y reputación por tier (ajustables). */
 const PRESUPUESTO_EXTERIOR: Record<Tier, number> = {
   1: 200_000_000, 2: 60_000_000, 3: 25_000_000, 4: 12_000_000,
@@ -201,17 +215,20 @@ function convertirEquipoExterior(rutaArchivo: string, data: ArchivoFC26Exterior)
 
   const idJugador = crearGeneradorIdJugador(id);
   const jugadores: Jugador[] = data.jugadores.map((p, idx) => {
-    const media = calcularMedia(p.posicion, p.atributos);
+    const leyenda = LEYENDAS[p.nombreFC26];
+    const atributos = leyenda?.atributos ?? p.atributos;
+    const media = calcularMedia(p.posicion, atributos);
     return {
       id: idJugador(p.nombreFC26),
       nombre: p.nombreFC26,
+      ...(leyenda ? { apodo: leyenda.apodo, leyenda: true, potencial: media } : {}),
       posicion: p.posicion,
       edad: p.edad,
-      dorsal: idx + 1,
+      dorsal: leyenda?.dorsal ?? idx + 1,
       // El JSON del exterior ya trae el código de 3 letras; NACIONALIDAD3 es
       // fallback por si alguno viniera con nombre de país en inglés.
       nacionalidad: NACIONALIDAD3[p.nacionalidad] ?? p.nacionalidad,
-      atributos: p.atributos,
+      atributos,
       moral: 70,
       condicionFisica: 100,
       lesionado: { activa: false, semanasRestantes: 0 },

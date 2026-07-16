@@ -178,6 +178,15 @@ const PESO_ATAQUE: Record<Posicion, number> = { ARQ: 0, DEF: 0.3, MED: 0.8, DEL:
 const PESO_DEFENSA: Record<Posicion, number> = { ARQ: 1, DEF: 1, MED: 0.5, DEL: 0.15 };
 /** Propensión a la amarilla por posición (los que más cruzan, más cobran). */
 const PESO_AMARILLA: Record<Posicion, number> = { ARQ: 0.15, DEF: 1, MED: 0.9, DEL: 0.5 };
+/** Peso de cada posición como repartidor de asistencias. */
+const PESO_ASISTENCIA: Record<Posicion, number> = { ARQ: 0.05, DEF: 0.35, MED: 1, DEL: 0.75 };
+/** ~65 % de los goles llevan asistencia; el resto es jugada individual. */
+const PROB_ASISTENCIA = 0.65;
+
+// Aura de leyenda (GDD: "el efecto Messi"): con una leyenda en cancha todo el
+// equipo juega mejor — más llegada y más orden. Multiplica las fuerzas del 11.
+const AURA_LEYENDA_ATAQUE = 1.08;
+const AURA_LEYENDA_DEFENSA = 1.04;
 
 interface Fuerzas {
   ataque: number;
@@ -251,7 +260,13 @@ export function calcularFuerzas(
     defensa += pd * valorDefensivo * estado;
     pesoDefensa += pd;
   }
-  const fuerzas = { ataque: ataque / pesoAtaque, defensa: defensa / pesoDefensa };
+  // Aura de leyenda: con Messi (u otra leyenda) en cancha, el equipo entero rinde más.
+  const auraAtaque = titulares.some((j) => j.leyenda) ? AURA_LEYENDA_ATAQUE : 1;
+  const auraDefensa = auraAtaque > 1 ? AURA_LEYENDA_DEFENSA : 1;
+  const fuerzas = {
+    ataque: (ataque / pesoAtaque) * auraAtaque,
+    defensa: (defensa / pesoDefensa) * auraDefensa,
+  };
   if (!formacion) return fuerzas;
   const factorAtaque =
     1 +
@@ -290,6 +305,23 @@ function elegirPonderado(rng: Rng, items: Jugador[], peso: (j: Jugador) => numbe
     if (r <= 0) return items[i];
   }
   return items[items.length - 1];
+}
+
+/**
+ * Elige al autor de la asistencia de un gol entre los compañeros en cancha
+ * (excluido el goleador), ponderado por posición y pase. Se resuelve al momento
+ * del gol y queda persistido en el evento: las estadísticas leen ese id en vez
+ * de re-sintetizarlo con el plantel completo (que incluía suplentes sin jugar).
+ */
+function elegirAsistente(rng: Rng, titulares: Jugador[], goleadorId: string): string | undefined {
+  if (rng.next() >= PROB_ASISTENCIA) return undefined;
+  const candidatos = titulares.filter((j) => j.id !== goleadorId);
+  if (candidatos.length === 0) return undefined;
+  return elegirPonderado(
+    rng,
+    candidatos,
+    (j) => PESO_ASISTENCIA[j.posicion] * (j.atributos.pase / 100 + 0.5),
+  ).id;
 }
 
 // ── Relato (GDD §5.1.5) ──────────────────────────────────────────────────────
@@ -376,6 +408,7 @@ function simularOcasiones(
       equipoId: equipo.id,
       jugadorId: jugador.id,
       relato: relatar(rng, esGol ? RELATOS_GOL : RELATOS_OCASION, jugador, equipo),
+      ...(esGol ? { asistenteId: elegirAsistente(rng, titulares, jugador.id) } : {}),
     });
   }
   return goles;
@@ -543,6 +576,8 @@ export function simularPartido(opts: OpcionesPartido): Partido {
     golesLocal,
     golesVisitante,
     eventos,
+    arqueroLocalId: local.titulares.find((j) => j.posicion === 'ARQ')?.id,
+    arqueroVisitanteId: visitante.titulares.find((j) => j.posicion === 'ARQ')?.id,
   };
 }
 

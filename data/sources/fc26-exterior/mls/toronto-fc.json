@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Toronto FC",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "Canada",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Djordje Mihailovic",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 27,
+      "nacionalidad": "USA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 69,
+        "pase": 80,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Richie Laryea",
+      "posicion": "MED",
+      "posicionFC26": "RM",
+      "edad": 31,
+      "nacionalidad": "CAN",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 73,
+        "pase": 72,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "José Cifuentes",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "ECU",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 79,
+        "pase": 74,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonathan Osorio",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "CAN",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 69,
+        "pase": 76,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Maxime Dominguez",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 30,
+      "nacionalidad": "SUI",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 77,
+        "defensa": 67,
+        "pase": 78,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kevin Long",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 35,
+      "nacionalidad": "IRL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 54,
+        "defensa": 76,
+        "pase": 60,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sean Johnson",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 36,
+      "nacionalidad": "USA",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 75,
+        "fisico": 78,
+        "arquero": 74
+      }
+    },
+    {
+      "nombreFC26": "Theo Corbeanu",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "CAN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 62,
+        "pase": 73,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Raoul Petretta",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 29,
+      "nacionalidad": "ITA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 58,
+        "defensa": 72,
+        "pase": 69,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Derrick Etienne Jr.",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 29,
+      "nacionalidad": "HAI",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 57,
+        "pase": 68,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sigurd Rosted",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 31,
+      "nacionalidad": "NOR",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 73,
+        "pase": 60,
+        "fisico": 64,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Henry Wingo",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 30,
+      "nacionalidad": "USA",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 71,
+        "pase": 66,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alonso Coello",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "ESP",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 59,
+        "defensa": 69,
+        "pase": 69,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luka Gavran",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 25,
+      "nacionalidad": "CAN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 70,
+        "pase": 73,
+        "fisico": 82,
+        "arquero": 71
+      }
+    },
+    {
+      "nombreFC26": "Kosi Thompson",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 23,
+      "nacionalidad": "CAN",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 63,
+        "defensa": 67,
+        "pase": 63,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kobe Franklin",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 22,
+      "nacionalidad": "CAN",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 55,
+        "defensa": 65,
+        "pase": 63,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Nicksoen Gomis",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 24,
+      "nacionalidad": "FRA",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 48,
+        "defensa": 71,
+        "pase": 54,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Deandre Kerr",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "CAN",
+      "ovrFC26": 61,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 63,
+        "pase": 61,
+        "fisico": 79,
+        "arquero": 1
+      }
+    }
+  ]
+}

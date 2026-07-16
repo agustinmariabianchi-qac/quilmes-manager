@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "Whitecaps FC",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "Canada",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Thomas Müller",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 36,
+      "nacionalidad": "GER",
+      "ovrFC26": 80,
+      "atributos": {
+        "ataque": 84,
+        "defensa": 66,
+        "pase": 86,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ryan Gauld",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 30,
+      "nacionalidad": "SCO",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 79,
+        "defensa": 61,
+        "pase": 82,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Brian White",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "USA",
+      "ovrFC26": 75,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 64,
+        "pase": 61,
+        "fisico": 83,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andrés Cubas",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 29,
+      "nacionalidad": "PAR",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 65,
+        "defensa": 74,
+        "pase": 73,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Yohei Takaoka",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "JPN",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 77,
+        "pase": 74,
+        "fisico": 69,
+        "arquero": 76
+      }
+    },
+    {
+      "nombreFC26": "Ranko Veselinović",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 27,
+      "nacionalidad": "SRB",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 48,
+        "defensa": 79,
+        "pase": 60,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kenji Cabrera",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 23,
+      "nacionalidad": "PER",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 64,
+        "pase": 74,
+        "fisico": 69,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emmanuel Sabbi",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 28,
+      "nacionalidad": "USA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 55,
+        "pase": 68,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tristan Blackmon",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 29,
+      "nacionalidad": "USA",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 77,
+        "pase": 66,
+        "fisico": 88,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Mathías Laborda",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "URU",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 62,
+        "defensa": 76,
+        "pase": 65,
+        "fisico": 80,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sam Adekugbe",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 31,
+      "nacionalidad": "CAN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 71,
+        "pase": 68,
+        "fisico": 84,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jayden Nelson",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 23,
+      "nacionalidad": "CAN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 72,
+        "defensa": 60,
+        "pase": 66,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Ali Ahmed",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 25,
+      "nacionalidad": "CAN",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 69,
+        "pase": 72,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Edier Ocampo",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 22,
+      "nacionalidad": "COL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 68,
+        "pase": 64,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sebastian Berhalter",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 74,
+        "pase": 73,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Daniel Ríos",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 31,
+      "nacionalidad": "MEX",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 50,
+        "pase": 55,
+        "fisico": 66,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jean-Claude Ngando",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "CMR",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 66,
+        "pase": 71,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Belal Halbouni",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "SYR",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 72,
+        "pase": 56,
+        "fisico": 73,
+        "arquero": 1
+      }
+    }
+  ]
+}

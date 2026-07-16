@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "CF Montréal",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "Canada",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Samuel Piette",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 31,
+      "nacionalidad": "CAN",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 47,
+        "defensa": 77,
+        "pase": 64,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Giacomo Vrioni",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 27,
+      "nacionalidad": "ALB",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 49,
+        "pase": 63,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Prince Owusu",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 29,
+      "nacionalidad": "GER",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 59,
+        "pase": 56,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jonathan Sirois",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 24,
+      "nacionalidad": "CAN",
+      "ovrFC26": 67,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 74,
+        "pase": 64,
+        "fisico": 60,
+        "arquero": 72
+      }
+    },
+    {
+      "nombreFC26": "Matty Longstaff",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 26,
+      "nacionalidad": "ENG",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 74,
+        "defensa": 64,
+        "pase": 71,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Kwadwo Opoku",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 24,
+      "nacionalidad": "GHA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 51,
+        "pase": 64,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jalen Neal",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "USA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 49,
+        "defensa": 73,
+        "pase": 63,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bryce Duke",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 25,
+      "nacionalidad": "USA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 55,
+        "pase": 74,
+        "fisico": 60,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sunusi Ibrahim",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "NGA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 47,
+        "pase": 62,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Thomas Gillier",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 21,
+      "nacionalidad": "CHI",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 73,
+        "pase": 68,
+        "fisico": 52,
+        "arquero": 71
+      }
+    },
+    {
+      "nombreFC26": "Tom Pearce",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 27,
+      "nacionalidad": "ENG",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 69,
+        "pase": 69,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Sebastian Breza",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 28,
+      "nacionalidad": "CAN",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 71,
+        "pase": 60,
+        "fisico": 79,
+        "arquero": 69
+      }
+    },
+    {
+      "nombreFC26": "Fernando Álvarez",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 22,
+      "nacionalidad": "COL",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 53,
+        "defensa": 72,
+        "pase": 56,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Fabian Herbers",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 32,
+      "nacionalidad": "GER",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 69,
+        "pase": 70,
+        "fisico": 73,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Dante Sealy",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 22,
+      "nacionalidad": "INT",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 50,
+        "pase": 62,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Victor Loturi",
+      "posicion": "MED",
+      "posicionFC26": "CDM",
+      "edad": 24,
+      "nacionalidad": "CAN",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 67,
+        "defensa": 69,
+        "pase": 68,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Bode Hidalgo",
+      "posicion": "DEF",
+      "posicionFC26": "RB",
+      "edad": 24,
+      "nacionalidad": "USA",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 61,
+        "defensa": 66,
+        "pase": 55,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luca Petrasso",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 25,
+      "nacionalidad": "CAN",
+      "ovrFC26": 62,
+      "atributos": {
+        "ataque": 60,
+        "defensa": 66,
+        "pase": 67,
+        "fisico": 74,
+        "arquero": 1
+      }
+    }
+  ]
+}

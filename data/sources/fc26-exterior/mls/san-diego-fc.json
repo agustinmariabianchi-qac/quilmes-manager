@@ -1,0 +1,280 @@
+{
+  "equipoFC26": "San Diego FC",
+  "liga": "mls",
+  "region": "norteamerica",
+  "pais": "United States",
+  "tierExterior": 3,
+  "cantidad": 18,
+  "jugadores": [
+    {
+      "nombreFC26": "Hirving Lozano",
+      "posicion": "DEL",
+      "posicionFC26": "LW",
+      "edad": 30,
+      "nacionalidad": "MEX",
+      "ovrFC26": 78,
+      "atributos": {
+        "ataque": 82,
+        "defensa": 56,
+        "pase": 77,
+        "fisico": 79,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Anders Dreyer",
+      "posicion": "DEL",
+      "posicionFC26": "RW",
+      "edad": 27,
+      "nacionalidad": "DEN",
+      "ovrFC26": 77,
+      "atributos": {
+        "ataque": 83,
+        "defensa": 58,
+        "pase": 80,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Marcus Ingvartsen",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "DEN",
+      "ovrFC26": 74,
+      "atributos": {
+        "ataque": 80,
+        "defensa": 59,
+        "pase": 74,
+        "fisico": 74,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Paddy McNair",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 30,
+      "nacionalidad": "NIR",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 79,
+        "pase": 74,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Jeppe Tverskov",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 33,
+      "nacionalidad": "DEN",
+      "ovrFC26": 73,
+      "atributos": {
+        "ataque": 66,
+        "defensa": 79,
+        "pase": 72,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Luca de la Torre",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 27,
+      "nacionalidad": "USA",
+      "ovrFC26": 72,
+      "atributos": {
+        "ataque": 73,
+        "defensa": 69,
+        "pase": 78,
+        "fisico": 70,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Amahl Pellegrino",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 35,
+      "nacionalidad": "NOR",
+      "ovrFC26": 71,
+      "atributos": {
+        "ataque": 78,
+        "defensa": 55,
+        "pase": 71,
+        "fisico": 76,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Aníbal Godoy",
+      "posicion": "MED",
+      "posicionFC26": "CM",
+      "edad": 36,
+      "nacionalidad": "PAN",
+      "ovrFC26": 70,
+      "atributos": {
+        "ataque": 68,
+        "defensa": 74,
+        "pase": 72,
+        "fisico": 67,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Franco Negri",
+      "posicion": "DEF",
+      "posicionFC26": "LB",
+      "edad": 31,
+      "nacionalidad": "ARG",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 72,
+        "pase": 73,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Tomás Ángel",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 23,
+      "nacionalidad": "COL",
+      "ovrFC26": 69,
+      "atributos": {
+        "ataque": 75,
+        "defensa": 43,
+        "pase": 64,
+        "fisico": 75,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Andrés Reyes",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 26,
+      "nacionalidad": "COL",
+      "ovrFC26": 68,
+      "atributos": {
+        "ataque": 50,
+        "defensa": 77,
+        "pase": 51,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Corey Baird",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 30,
+      "nacionalidad": "USA",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 55,
+        "pase": 67,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Onni Valakari",
+      "posicion": "DEL",
+      "posicionFC26": "ST",
+      "edad": 26,
+      "nacionalidad": "FIN",
+      "ovrFC26": 66,
+      "atributos": {
+        "ataque": 71,
+        "defensa": 68,
+        "pase": 74,
+        "fisico": 77,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Emmanuel Boateng",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 32,
+      "nacionalidad": "GHA",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 70,
+        "defensa": 57,
+        "pase": 68,
+        "fisico": 81,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alex Mighten",
+      "posicion": "MED",
+      "posicionFC26": "LM",
+      "edad": 23,
+      "nacionalidad": "ENG",
+      "ovrFC26": 65,
+      "atributos": {
+        "ataque": 69,
+        "defensa": 47,
+        "pase": 68,
+        "fisico": 71,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Pablo Sisniega",
+      "posicion": "ARQ",
+      "posicionFC26": "GK",
+      "edad": 30,
+      "nacionalidad": "MEX",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 1,
+        "defensa": 71,
+        "pase": 71,
+        "fisico": 69,
+        "arquero": 71
+      }
+    },
+    {
+      "nombreFC26": "Christopher McVey",
+      "posicion": "DEF",
+      "posicionFC26": "CB",
+      "edad": 28,
+      "nacionalidad": "SWE",
+      "ovrFC26": 64,
+      "atributos": {
+        "ataque": 52,
+        "defensa": 74,
+        "pase": 64,
+        "fisico": 78,
+        "arquero": 1
+      }
+    },
+    {
+      "nombreFC26": "Alejandro Alvarado",
+      "posicion": "MED",
+      "posicionFC26": "CAM",
+      "edad": 22,
+      "nacionalidad": "USA",
+      "ovrFC26": 63,
+      "atributos": {
+        "ataque": 64,
+        "defensa": 55,
+        "pase": 73,
+        "fisico": 64,
+        "arquero": 1
+      }
+    }
+  ]
+}
