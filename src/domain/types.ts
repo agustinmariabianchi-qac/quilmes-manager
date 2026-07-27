@@ -336,7 +336,7 @@ export interface OfertaExterior {
 }
 
 /** Tipos de evento dinámico de vestuario (src/engine/vestuarioEngine.ts). */
-export type TipoEventoVestuario = 'sacalo-del-plantel' | 'el-fiestero';
+export type TipoEventoVestuario = 'sacalo-del-plantel' | 'el-fiestero' | 'preparador-dudoso';
 
 /**
  * Conflicto de vestuario que involucra a jugadores CONCRETOS del plantel.

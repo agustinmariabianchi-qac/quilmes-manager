@@ -38,6 +38,27 @@ export const UMBRAL_MORAL_QUEJA = 40;
 /** Plantel mínimo para que un conflicto tenga sentido (hace falta un par plausible). */
 const MIN_PLANTEL = 6;
 
+// ── Parámetros del preparador dudoso ─────────────────────────────────────────
+
+/** Probabilidad de que aparezca el preparador (por temporada, si el equipo viene mal). */
+export const PROB_PREPARADOR_DUDOSO = 0.15;
+/** Jornadas de vigencia del boost antes de expirar (sin escándalo). */
+export const VIGENCIA_MEJORA = 8;
+/** Probabilidad de escándalo antidóping por jornada activa. */
+export const PROB_ESCANDALO = 0.10;
+/** Suspendidos mínimos en el escándalo (los de más minutos). */
+export const SUSPENDIDOS_MIN = 3;
+/** Suspendidos máximos en el escándalo. */
+export const SUSPENDIDOS_MAX = 5;
+/** Duración mínima de la suspensión (jornadas). */
+export const SUSPENSION_MIN = 8;
+/** Duración máxima de la suspensión (jornadas). */
+export const SUSPENSION_MAX = 12;
+/** Porcentaje del presupuesto que se lleva la multa. */
+export const PORCENTAJE_MULTA_DOPING = 0.15;
+/** Multa mínima fija si el presupuesto es muy bajo. */
+export const MULTA_MINIMA_DOPING = 50_000;
+
 // ── Flags de estado (numéricas; los saves viejos simplemente no las traen) ────
 
 /** Contador monótono de jornadas evaluadas: sobrevive al reset de jornadaActual. */
@@ -48,6 +69,10 @@ const F_ULTIMO = 'vestuario:ultimoEvento';
 const F_FIESTERO_BLOQUEO = 'vestuario:fiesteroBloqueadoHasta';
 /** true si el fiestero ya zafó: reincide con el doble de probabilidad. */
 const F_FIESTERO_REINCIDENTE = 'vestuario:fiesteroReincidente';
+/** Temporada en la que se disparó el evento del preparador (evita repetición). */
+const F_PREPARADOR_TEMPORADA = 'vestuario:preparadorTemporada';
+/** Jornada en la que el DT aceptó las "vitaminas" (base del VIGENCIA_MEJORA check). */
+const F_MEJORA_DESDE = 'vestuario:mejoraDudosaDesde';
 
 const ETIQUETA_EVENTO = 'vestuario';
 
@@ -279,6 +304,14 @@ export function evaluarEventosVestuario(save: SaveGame, rng: Rng): SaveGame {
   // Un solo conflicto abierto por vez: si el DT todavía no decidió, no se apila otro.
   if (hayEventoVestuarioPendiente(nuevo)) return nuevo;
 
+  // Preparador dudoso: gating propio por temporada, no comparte cooldown con sacalo/fiestero.
+  const msgPreparador = generarPreparadorDudoso(nuevo, rng, contador);
+  if (msgPreparador) {
+    nuevo = conFlags(nuevo, { [F_PREPARADOR_TEMPORADA]: nuevo.temporadaActual });
+    return { ...nuevo, bandejaEntrada: [...nuevo.bandejaEntrada, msgPreparador] };
+  }
+
+  // Cooldown compartido entre sacalo y fiestero.
   const ultimo = nuevo.flags[F_ULTIMO];
   if (typeof ultimo === 'number' && contador - ultimo < COOLDOWN_VESTUARIO) return nuevo;
 
@@ -503,6 +536,259 @@ function resolverFiestero(
   );
 }
 
+// ── Preparador dudoso: helpers ────────────────────────────────────────────────
+
+/** Elimina las flags de mejora dudosa del save (sin mutar). */
+function sinFlagsDoping(save: SaveGame): SaveGame {
+  const flags = Object.fromEntries(
+    Object.entries(save.flags).filter(([k]) => k !== 'mejoraDudosa' && k !== F_MEJORA_DESDE),
+  ) as Record<string, ValorFlag>;
+  return { ...save, flags };
+}
+
+/**
+ * true si el equipo viene mal: los últimos 3 partidos de Quilmes son todos
+ * no-victorias (derrotas o empates). Si hay menos de 3 partidos disputados,
+ * devuelve false (demasiado temprano para hablar de racha).
+ */
+function estaViniendoMal(save: SaveGame): boolean {
+  const clubId = save.clubJugador;
+  const todos = Object.values(save.partidos)
+    .filter((p) => p.jugado && (p.localId === clubId || p.visitanteId === clubId))
+    .sort((a, b) => b.fecha - a.fecha);
+  if (todos.length < 3) return false;
+  return todos.slice(0, 3).every((p) => {
+    const esLocal = p.localId === clubId;
+    return esLocal
+      ? p.golesLocal <= p.golesVisitante
+      : p.golesVisitante <= p.golesLocal;
+  });
+}
+
+/**
+ * Si el plantel tiene menos de 11 jugadores habilitados (no lesionados, no
+ * suspendidos), promueve juveniles de la cantera para completar el cupo mínimo.
+ * No muta el save; devuelve una copia con los cambios aplicados si hace falta.
+ */
+function asegurarOnceHabilitados(save: SaveGame): SaveGame {
+  const club = save.equipos[save.clubJugador];
+  if (!club) return save;
+  const habilitados = club.jugadores.filter((id) => {
+    const j = save.jugadores[id];
+    return j && !j.lesionado.activa && !j.suspendidoHasta;
+  }).length;
+  if (habilitados >= 11) return save;
+
+  const idCantera = (save.cantera ?? {})[save.clubJugador] ?? [];
+  const needed = 11 - habilitados;
+  const aPromover = idCantera.slice(0, needed);
+  if (aPromover.length === 0) return save;
+
+  const nuevaCantera = idCantera.filter((id) => !aPromover.includes(id));
+  const jugadores = { ...save.jugadores };
+  for (const id of aPromover) {
+    const j = jugadores[id];
+    if (j) jugadores[id] = { ...j, esJuvenil: false };
+  }
+  return {
+    ...save,
+    jugadores,
+    equipos: {
+      ...save.equipos,
+      [save.clubJugador]: { ...club, jugadores: [...club.jugadores, ...aPromover] },
+    },
+    cantera: { ...(save.cantera ?? {}), [save.clubJugador]: nuevaCantera },
+  };
+}
+
+// ── Preparador dudoso: generación ─────────────────────────────────────────────
+
+function generarPreparadorDudoso(save: SaveGame, rng: Rng, _contador: number): MensajeInbox | null {
+  // Una vez por temporada
+  if (numFlag(save, F_PREPARADOR_TEMPORADA, 0) === save.temporadaActual) return null;
+  // Solo cuando el equipo viene mal
+  if (!estaViniendoMal(save)) return null;
+  // Probabilidad por temporada
+  if (!rng.chance(PROB_PREPARADOR_DUDOSO)) return null;
+
+  const cuerpo =
+    `Antes de que terminara el entrenamiento, un tipo de maletín y campera de rompeviento te ` +
+    `esperó cerca de los vestuarios. Se presentó como "preparador físico especializado", mostró ` +
+    `tarjetas de visita con logos que nadie conoce y habló de "suplementos de alto rendimiento" ` +
+    `que "el grupo va a notar enseguida". Te dejó un frasco sin etiqueta y una sonrisa ` +
+    `demasiado ancha. "Es todo natural, DT. Los mejores clubes del mundo lo usan." ` +
+    `El utilero lo vio y se fue directo al otro lado del predio, sin decir nada.`;
+
+  return crearMensaje(
+    save,
+    numFlag(save, F_CONTADOR, 0),
+    'Preparador físico',
+    'Un visitante con maletín y promesas',
+    cuerpo,
+    opcionesDe('preparador-dudoso', [
+      'Rechazarlo — acá no entra nadie sin aval médico',
+      'Rechazarlo y denunciarlo a la AFA',
+      'Darle el sí — si los chicos rinden, no hay preguntas',
+    ]),
+    { tipo: 'preparador-dudoso', jugadorIds: [] },
+  );
+}
+
+// ── Preparador dudoso: resolución ─────────────────────────────────────────────
+
+function resolverPreparadorDudoso(
+  save: SaveGame,
+  _evento: EventoVestuario,
+  indiceOpcion: number,
+  _rng: Rng,
+): SaveGame {
+  if (indiceOpcion === 0) {
+    // Rechazar: se va, la prensa no se entera de nada importante.
+    return agregarAviso(
+      save,
+      'Cuerpo técnico',
+      'El visitante se fue con su maletín',
+      `Le dijiste que no, con educación pero sin titubear. El tipo guardó el frasco, sacó una ` +
+        `segunda tarjeta "por si cambias de opinión" y desapareció por la puerta del estacionamiento. ` +
+        `El utilero, que miraba de lejos, asintió. La nota de prensa del día siguiente no menciona ` +
+        `nada. El grupo ni se enteró.`,
+    );
+  }
+
+  if (indiceOpcion === 1) {
+    // Denunciar: +10 relacionAfa, AFA felicita, -3 moral (algunos querían probar).
+    const nuevaRelacion = clamp(Number(save.flags.relacionAfa ?? 50) + 10, 0, 100);
+    let s = conFlags(save, { relacionAfa: nuevaRelacion });
+    s = modMoralPlantel(s, -3);
+    return agregarAviso(
+      s,
+      'AFA — Secretaría de Integridad',
+      'La AFA agradece la denuncia',
+      `Llamaste a la secretaría de la AFA y reportaste al visitante con nombre, descripción y ` +
+        `frasco de por medio. Te mandaron una nota oficial agradeciéndote "la conducta ejemplar ` +
+        `ante una situación de riesgo para el fútbol argentino". La relación con los organismos ` +
+        `del fútbol mejoró.\n\n` +
+        `En el vestuario, la noticia no cayó del todo bien: tres o cuatro de los chicos ` +
+        `preguntaron, entre dientes, "¿y si igual servía?". Algo de la mística se fue con el ` +
+        `tipo del maletín.`,
+    );
+  }
+
+  // Opción 2: Aceptar → boost activo.
+  const s = conFlags(save, {
+    mejoraDudosa: true,
+    [F_MEJORA_DESDE]: save.jornadaActual,
+  });
+  return agregarAviso(
+    s,
+    'Cuerpo técnico',
+    'Las "vitaminas" están en la heladera del predio',
+    `Le dijiste que sí. El tipo se fue contento y el preparador repartió los frascos sin hacer ` +
+      `preguntas. Al tercer día de la semana el fisio dijo que nunca había visto al grupo tan ` +
+      `activo en los trabajos de fuerza. El capitán preguntó qué era exactamente. Nadie ` +
+      `contestó. Los resultados, por ahora, hablan solos.`,
+  );
+}
+
+// ── Preparador dudoso: chequeo de escándalo por jornada ──────────────────────
+
+/**
+ * Corre cada jornada cuando la flag `mejoraDudosa` está activa. Si pasaron 8
+ * jornadas sin incidente, expira en silencio. Si cae la tirada de escándalo
+ * (10%), aplica suspensiones, multa y todos los efectos del antidóping.
+ *
+ * Devuelve un SaveGame nuevo con los efectos aplicados (o el mismo si no hubo
+ * nada). Puro: sin React, sin Zustand.
+ */
+export function evaluarEscandaloDoping(save: SaveGame, rng: Rng): SaveGame {
+  if (!save.flags.mejoraDudosa) return save;
+
+  const desde = numFlag(save, F_MEJORA_DESDE, 0);
+  const jornada = save.jornadaActual;
+
+  // ── Expiración silenciosa ──────────────────────────────────────────────────
+  if (jornada - desde >= VIGENCIA_MEJORA) {
+    const s = sinFlagsDoping(save);
+    return agregarAviso(
+      s,
+      'Preparador físico',
+      'Mejor lo dejamos acá',
+      `El preparador apareció antes del entrenamiento con cara de pocos amigos y te dijo ` +
+        `que "el ciclo terminó, menos rastros mejor". Agarró las cosas y se fue sin despedirse. ` +
+        `Tres jugadores le preguntaron qué habían tomado exactamente. No respondió. ` +
+        `El utilero cerró la heladera del predio con llave y tiro la llave. Nadie habla del tema.`,
+    );
+  }
+
+  // ── Tirada de escándalo ────────────────────────────────────────────────────
+  if (!rng.chance(PROB_ESCANDALO)) return save;
+
+  const plantel = plantelDe(save);
+  // Candidatos: los que más partidos jugaron (mayor exposición al análisis).
+  const candidatos = [...plantel]
+    .filter((j) => !j.suspendidoHasta)
+    .sort((a, b) => b.statsTemporada.partidos - a.statsTemporada.partidos || a.id.localeCompare(b.id));
+
+  const nSuspendidos = clamp(
+    SUSPENDIDOS_MIN + Math.floor(rng.next() * (SUSPENDIDOS_MAX - SUSPENDIDOS_MIN + 1)),
+    SUSPENDIDOS_MIN,
+    Math.min(SUSPENDIDOS_MAX, candidatos.length),
+  );
+  const elegidos = candidatos.slice(0, nSuspendidos);
+  const duracion = SUSPENSION_MIN + Math.floor(rng.next() * (SUSPENSION_MAX - SUSPENSION_MIN + 1));
+
+  // Suspender y bajar forma de los implicados.
+  let s = save;
+  const jugs = { ...s.jugadores };
+  for (const j of elegidos) {
+    jugs[j.id] = { ...j, suspendidoHasta: jornada + duracion, forma: 20 };
+  }
+  s = { ...s, jugadores: jugs };
+
+  // Multa: 15 % del presupuesto, mínimo MULTA_MINIMA_DOPING.
+  const club = s.equipos[s.clubJugador];
+  if (club) {
+    const multa = Math.max(MULTA_MINIMA_DOPING, Math.round(club.presupuesto * PORCENTAJE_MULTA_DOPING));
+    s = {
+      ...s,
+      equipos: {
+        ...s.equipos,
+        [s.clubJugador]: { ...club, presupuesto: club.presupuesto - multa },
+      },
+    };
+  }
+
+  // −30 relacionAfa, −10 moral plantel.
+  const nuevaRelacion = clamp(Number(s.flags.relacionAfa ?? 50) - 30, 0, 100);
+  s = conFlags(s, { relacionAfa: nuevaRelacion });
+  s = modMoralPlantel(s, -10);
+
+  // Marcar escándalo y limpiar flags de mejora.
+  s = sinFlagsDoping(s);
+  s = conFlags(s, { escandaloDoping: true });
+
+  // Si el plantel quedó con menos de 11 disponibles, promover juveniles de cantera.
+  s = asegurarOnceHabilitados(s);
+
+  const nombresAfectados = elegidos.map((j) => j.nombre).join(', ');
+  const multaTexto = club
+    ? `$${Math.max(MULTA_MINIMA_DOPING, Math.round(club.presupuesto * PORCENTAJE_MULTA_DOPING)).toLocaleString('es-AR')}`
+    : 'una suma importante';
+
+  return agregarAviso(
+    s,
+    'AFA / Prensa',
+    'Operativo antidóping: el escándalo llegó a los medios',
+    `La AFA envió inspectores sin previo aviso. Los análisis de ${nombresAfectados} dieron ` +
+      `positivo en sustancias no reglamentarias. La noticia la dio primero un portal deportivo ` +
+      `antes de que la federación emitiera el comunicado oficial.\n\n` +
+      `Consecuencias inmediatas: los jugadores implicados quedan suspendidos por ${duracion} ` +
+      `fechas, el club recibe una multa de ${multaTexto} y la relación con la AFA se fue al piso. ` +
+      `En el vestuario nadie habla, nadie pregunta, y todos se miran a los ojos con la misma ` +
+      `cara de "¿y ahora?". La prensa va a estar en la puerta del predio mañana a las ocho.`,
+  );
+}
+
 /**
  * Resuelve la decisión del DT sobre un evento de vestuario de la bandeja.
  * Idempotente: si el mensaje no existe, ya se resolvió o no es de vestuario,
@@ -522,7 +808,9 @@ export function resolverEventoVestuario(
   const resuelto =
     evento.tipo === 'sacalo-del-plantel'
       ? resolverSacalo(save, evento, indiceOpcion, rng)
-      : resolverFiestero(save, evento, indiceOpcion, rng);
+      : evento.tipo === 'el-fiestero'
+        ? resolverFiestero(save, evento, indiceOpcion, rng)
+        : resolverPreparadorDudoso(save, evento, indiceOpcion, rng);
 
   return marcarResuelto(resuelto, mensajeId);
 }

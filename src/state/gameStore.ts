@@ -77,6 +77,7 @@ import {
 } from '../engine/eventEngine';
 import {
   evaluarEventosVestuario,
+  evaluarEscandaloDoping,
   resolverEventoVestuario,
 } from '../engine/vestuarioEngine';
 import {
@@ -436,6 +437,16 @@ function aplicarPostJornada(
       `${save.seed}:vestuario:${save.temporadaActual}:${jornada}`,
     );
     nuevoSave = evaluarEventosVestuario(nuevoSave, rngVestuario);
+  }
+
+  // ── 8a-ter. Antidóping: chequeo de escándalo si mejoraDudosa está activa ──
+  // Corre cada jornada en la que el DT aceptó las "vitaminas". A los 8 jornadas
+  // expira en silencio; antes puede saltar el control sorpresa (10 % por fecha).
+  if (nuevoSave.flags.mejoraDudosa) {
+    const rngDoping = crearRng(
+      `${save.seed}:doping:${save.temporadaActual}:${jornada}`,
+    );
+    nuevoSave = evaluarEscandaloDoping(nuevoSave, rngDoping);
   }
 
   // ── 8b. Ofertas del exterior por las figuras de Quilmes (apertura de ventana) ─

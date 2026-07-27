@@ -191,6 +191,9 @@ const PROB_ASISTENCIA = 0.65;
 // equipo juega mejor — más llegada y más orden. Multiplica las fuerzas del 11.
 const AURA_LEYENDA_ATAQUE = 1.08;
 const AURA_LEYENDA_DEFENSA = 1.04;
+// Mejora dudosa: boost temporal al rendimiento del plantel cuando la flag está
+// activa. Mismo orden que el aura defensiva de leyenda — tentador pero finito.
+const BOOST_MEJORA_DUDOSA = 1.04;
 
 interface Fuerzas {
   ataque: number;
@@ -498,14 +501,30 @@ function construirLados(
     ataque: f.ataque * (n / 11),
     defensa: f.defensa * (n / 11),
   });
-  const fuerzasLocal = escalar(
+  let fuerzasLocal = escalar(
     aplicarSistema(calcularFuerzas(local.titulares, minuto, formacionLocal), sistemaLocal),
     local.titulares.length,
   );
-  const fuerzasVisitante = escalar(
+  let fuerzasVisitante = escalar(
     aplicarSistema(calcularFuerzas(visitante.titulares, minuto, formacionVisitante), sistemaVisitante),
     visitante.titulares.length,
   );
+
+  // Boost por mejora dudosa: +4 % a ataque y defensa del club del jugador.
+  if (flags?.mejoraDudosa) {
+    if (local.equipo.esControladoPorJugador) {
+      fuerzasLocal = {
+        ataque: fuerzasLocal.ataque * BOOST_MEJORA_DUDOSA,
+        defensa: fuerzasLocal.defensa * BOOST_MEJORA_DUDOSA,
+      };
+    }
+    if (visitante.equipo.esControladoPorJugador) {
+      fuerzasVisitante = {
+        ataque: fuerzasVisitante.ataque * BOOST_MEJORA_DUDOSA,
+        defensa: fuerzasVisitante.defensa * BOOST_MEJORA_DUDOSA,
+      };
+    }
+  }
 
   // Los sesgos de eventos solo operan en partidos parejos (GDD §9.2: "sesgo en
   // partidos ajustados"). La paridad se mide sin localía: calidad de planteles.
