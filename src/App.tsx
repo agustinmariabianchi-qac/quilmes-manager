@@ -17,6 +17,7 @@ import RivalScout from './ui/screens/RivalScout';
 import CampeonesHistoricos from './ui/screens/CampeonesHistoricos';
 import Creditos from './ui/screens/Creditos';
 import Guia from './ui/screens/Guia';
+import { VERSION } from './version';
 
 export default function App() {
   const save = useGameStore((s) => s.save);
@@ -24,8 +25,10 @@ export default function App() {
 
   if (pantalla === 'titulo' || !save) return <TitleScreen />;
 
+  // Versión del BUILD que corre, no la del save: save.version quedó congelada
+  // en la que creó la partida y mostraba "v0.1.0" en partidas viejas.
   const tituloBarras: Record<string, string> = {
-    escritorio: `QUILMES MANAGER v${save.version}`,
+    escritorio: `QUILMES MANAGER v${VERSION}`,
     plantel: 'PLANTEL',
     tactica: 'TÁCTICA',
     fixture: 'FIXTURE',

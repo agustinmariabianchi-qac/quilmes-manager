@@ -80,8 +80,27 @@ function acumularGoles(): void {
   }
 }
 
+/**
+ * Resuelve las decisiones pendientes de la bandeja (el juego ahora frena el
+ * avance hasta que el DT decida): primera opción para eventos/vestuario,
+ * rechazo para ofertas del exterior (mantiene el plantel estable).
+ */
+function resolverDecisionesPendientes(): void {
+  for (let guard = 0; guard < 50; guard++) {
+    const pendiente = getSave().bandejaEntrada.find(
+      (m) => !m.resuelto && (m.opciones.length > 0 || m.oferta),
+    );
+    if (!pendiente) return;
+    const store = useGameStore.getState();
+    if (pendiente.oferta) store.resolverOfertaExterior(pendiente.id, false);
+    else store.elegirOpcionMensaje(pendiente.id, 0);
+  }
+  throw new Error('decisiones pendientes que no se pudieron resolver');
+}
+
 /** Juega una jornada como lo haría el usuario: interactivo si juega Quilmes. */
 function jugarProximaJornada(): void {
+  resolverDecisionesPendientes();
   const store = useGameStore.getState();
   const save = getSave();
   const quilmesId = save.clubJugador;
@@ -136,6 +155,7 @@ function jugarTemporadaCompleta(): void {
       // Desvío de copa en curso: se juega la fecha internacional.
       jugarProximaJornada();
     } else if (totales > 0 && save.jornadaActual >= totales && playoffsLpfListos(save)) {
+      resolverDecisionesPendientes();
       useGameStore.getState().cerrarTemporada();
       acumularGoles();
     } else {
@@ -326,6 +346,7 @@ describe('simulación larga (5 temporadas, flujo real de UI)', () => {
     while (getSave().jornadaActual < 34) jugarProximaJornada();
 
     // Cierre 1: Quilmes potenciado termina 1° de su zona → se genera la Gran Final
+    resolverDecisionesPendientes();
     useGameStore.getState().cerrarTemporada();
     let save = getSave();
     const quilmesId = save.clubJugador;
@@ -346,6 +367,7 @@ describe('simulación larga (5 temporadas, flujo real de UI)', () => {
     });
 
     // Cierre 2: entra al Reducido — repechaje (ronda 1003) donde Quilmes tiene bye
+    resolverDecisionesPendientes();
     useGameStore.getState().cerrarTemporada();
     save = getSave();
     expect(save.temporadaActual).toBe(2026);
@@ -358,6 +380,7 @@ describe('simulación larga (5 temporadas, flujo real de UI)', () => {
     // Cierre 3 — el click que en v0.1.1 resolvía la temporada con el bracket
     // incompleto y dejaba a Quilmes afuera sin jugar. Ahora debe avanzar el
     // bracket: simular el repechaje IA y generar las semis con Quilmes.
+    resolverDecisionesPendientes();
     useGameStore.getState().cerrarTemporada();
     save = getSave();
     expect(save.temporadaActual, 'la temporada NO debe resolverse con el bracket incompleto').toBe(2026);

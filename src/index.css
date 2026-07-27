@@ -745,6 +745,29 @@ td.pts { font-weight: bold; color: var(--celeste); }
   box-shadow: 0 0 0 1px var(--azul-quilmes);
 }
 
+/* Aviso del escritorio cuando hay decisiones sin tomar en la bandeja */
+.desktop-decisiones {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  border: 2px solid #e8c44a;
+  background: rgba(232, 196, 74, 0.12);
+  padding: 12px 16px;
+  margin-bottom: 8px;
+}
+
+.desktop-decisiones .label { color: #e8c44a; font-weight: bold; letter-spacing: 1px; }
+
+.desktop-decisiones-detalle {
+  font-size: 0.8em;
+  color: var(--gris-texto);
+  text-align: center;
+}
+
+.btn-decisiones { background: #8a6d1a; }
+.btn-decisiones:hover:not(:disabled) { background: #a3821f; }
+
 .inbox-lista {
   display: flex;
   flex-direction: column;

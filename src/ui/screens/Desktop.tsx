@@ -10,6 +10,7 @@ import {
   nombreCopa,
 } from '../../engine/copaEngine';
 import { crearRng } from '../../engine/rng';
+import { decisionesPendientes } from '../../engine/eventEngine';
 import { buildBugReportUrl } from '../../version';
 
 function buscarPartidoQuilmes(
@@ -61,6 +62,9 @@ export default function Desktop() {
     Object.values(save.competiciones)[0];
 
   const noLeidos = save.bandejaEntrada.filter((m) => !m.leido).length;
+  // Decisiones sin tomar en la bandeja: frenan el avance (el store también las
+  // bloquea; esto le explica al jugador por qué no puede seguir).
+  const pendientes = decisionesPendientes(save);
 
   const ri = save.reducidoInteractivo;
   const pl = save.playoffLpf;
@@ -466,8 +470,29 @@ export default function Desktop() {
       </div>
 
       <div className="desktop-actions">
+        {/* Obstáculo: hay decisiones esperando en la bandeja — no se sigue sin decidir */}
+        {pendientes.length > 0 && (
+          <div className="desktop-decisiones">
+            <span className="label">
+              ⚠ HAY {pendientes.length === 1
+                ? 'UNA DECISIÓN PENDIENTE'
+                : `${pendientes.length} DECISIONES PENDIENTES`}{' '}
+              EN LA BANDEJA
+            </span>
+            <span className="desktop-decisiones-detalle">
+              {pendientes
+                .slice(0, 3)
+                .map((m) => m.titulo)
+                .join(' · ')}
+              {pendientes.length > 3 ? ' · …' : ''}
+            </span>
+            <button className="btn-jugar btn-decisiones" onClick={() => irA('bandeja')}>
+              ▶ IR A LA BANDEJA Y DECIDIR
+            </button>
+          </div>
+        )}
         {/* Pre-temporada: semana de mercado antes de la primera jornada */}
-        {!temporadaTerminada && save.jornadaActual === 0 && jornadasTotales > 0 && (
+        {pendientes.length === 0 && !temporadaTerminada && save.jornadaActual === 0 && jornadasTotales > 0 && (
           <div className="desktop-pretemporada">
             <span className="label" style={{ color: 'var(--celeste)', display: 'block', marginBottom: '6px' }}>
               PRE-TEMPORADA — Mercado abierto hasta Jornada 5
@@ -482,7 +507,7 @@ export default function Desktop() {
             SCOUT RIVAL
           </button>
         )}
-        {copaActiva && copa && partidoProxima && proximaJornada >= 3001 && (
+        {pendientes.length === 0 && copaActiva && copa && partidoProxima && proximaJornada >= 3001 && (
           <button className="btn-jugar" onClick={handleJugar}>
             {copa.fase === 'grupos'
               ? `▶ JUGAR COPA — FECHA ${proximaJornada - 3000} DEL GRUPO`
@@ -490,20 +515,20 @@ export default function Desktop() {
           </button>
         )}
         {/* Playoff LPF en curso: Quilmes juega su cruce en vivo */}
-        {pl && partidoProxima && (
+        {pendientes.length === 0 && pl && partidoProxima && (
           <button className="btn-jugar" onClick={handleJugar}>
             ▶ JUGAR PLAYOFF {plTorneo} — {plRondaNombre}
           </button>
         )}
         {/* Zonas terminadas con playoff sin disputar (save viejo): dispararlo */}
-        {!pl && playoffLpfPendiente && proximaJornada > jornadasTotales && proximaJornada < 999 && (
+        {pendientes.length === 0 && !pl && playoffLpfPendiente && proximaJornada > jornadasTotales && proximaJornada < 999 && (
           <button className="btn-jugar" onClick={() => avanzarJornada()}>
             ▶ DEFINICIÓN DEL{' '}
             {partidosComp.some((p) => p.subTorneo === 'playoff-apertura') ? 'CLAUSURA' : 'APERTURA'}
             {' '}— JUGAR PLAYOFF
           </button>
         )}
-        {!temporadaTerminada && proximaJornada <= jornadasTotales && (
+        {pendientes.length === 0 && !temporadaTerminada && proximaJornada <= jornadasTotales && (
           <button className="btn-jugar" onClick={handleJugar}>
             {ri
               ? partidoProxima
@@ -518,7 +543,7 @@ export default function Desktop() {
                     : `▶ SIMULAR JORNADA ${proximaJornada} (día libre)`}
           </button>
         )}
-        {temporadaTerminada && !copaActiva && (
+        {pendientes.length === 0 && temporadaTerminada && !copaActiva && (
           <>
             <button className="btn-jugar" onClick={handleCerrarTemporada}>
               {copaPendiente && copa && zonaResultado !== 'gran-final' && granFinalResult !== 'perdida'

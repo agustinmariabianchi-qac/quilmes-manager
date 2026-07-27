@@ -68,6 +68,7 @@ import {
   evaluarEventos,
   aplicarEfecto,
   crearMensajeDesdeEvento,
+  decisionesPendientes,
   resolverElegirOpcion,
   resolverOperativoPapelitos,
   resolverClasicoFantasma,
@@ -405,10 +406,13 @@ function aplicarPostJornada(
   const compJugador =
     nuevoSave.competiciones[club?.categoriaActual ?? ''] ??
     Object.values(nuevoSave.competiciones)[0];
+  // Solo fechas de la fase regular (< 999): las especiales (Reducido 1001+,
+  // playoffs LPF, copas 3001+) inflarían el total y los disparadores por
+  // jornada (mitadDeTorneo, zonaDescenso) no volverían a acertar nunca.
   const jornadasTotales = compJugador
     ? Math.max(
         ...Object.values(nuevoSave.partidos)
-          .filter((p) => p.competicionId === compJugador.id)
+          .filter((p) => p.competicionId === compJugador.id && p.fecha < 999)
           .map((p) => p.fecha),
         0,
       )
@@ -1579,6 +1583,10 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (!state.save) return state;
       const save = state.save;
 
+      // Decisiones pendientes en la bandeja (evento, oferta, vestuario): el
+      // torneo no sigue hasta que el DT decida. La UI muestra el aviso.
+      if (decisionesPendientes(save).length > 0) return state;
+
       // Compromisos pendientes (playoff LPF por disparar, fecha de copa
       // intercalada vencida): si algo cambió se aplica y se devuelve sin
       // avanzar jornada, para que la UI muestre el próximo compromiso real.
@@ -1716,6 +1724,8 @@ export const useGameStore = create<GameState>((set, get) => ({
     const state = get();
     if (!state.save) return false;
     const save = state.save;
+    // Mismo freno que avanzarJornada: con decisiones pendientes no se juega.
+    if (decisionesPendientes(save).length > 0) return false;
     const jornada = save.jornadaActual + 1;
     const quilmesId = save.clubJugador;
 
@@ -1961,6 +1971,11 @@ export const useGameStore = create<GameState>((set, get) => ({
       if (!state.save) return state;
       let save = state.save;
       if (Object.keys(save.competiciones).length === 0) return state;
+
+      // El cierre de temporada resetea la bandeja: sin este freno, una
+      // decisión sin tomar (oferta del exterior, evento) se perdería en
+      // silencio. La UI redirige a la bandeja.
+      if (decisionesPendientes(save).length > 0) return state;
 
       // Reducido interactivo pendiente: la temporada NO puede resolverse con el
       // bracket incompleto (coronaría al ganador del último partido jugado).

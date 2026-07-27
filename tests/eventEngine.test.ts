@@ -8,6 +8,7 @@ import {
   evaluarEventos,
   aplicarEfecto,
   crearMensajeDesdeEvento,
+  decisionesPendientes,
   resolverElegirOpcion,
   resolverOperativoPapelitos,
   resolverClasicoFantasma,
@@ -716,5 +717,69 @@ describe('descensosHistoricos', () => {
   it('arranca en 12 sin flag y lee la flag cuando existe', () => {
     expect(descensosHistoricos(crearSaveBase())).toBe(12);
     expect(descensosHistoricos(crearSaveBase({ descensosHistoricos: 13 }))).toBe(13);
+  });
+});
+
+// ── Decisiones pendientes: el freno de la bandeja ─────────────────────────────
+
+/** Mensaje sintético de la bandeja, pendiente o resuelto, ligado a un evento. */
+function mensajeDeEvento(eventoId: string, resuelto: boolean): MensajeInbox {
+  return {
+    id: `evt-${eventoId}-2026-12`,
+    temporada: 2026,
+    jornada: 12,
+    remitente: 'Test',
+    titulo: 'Mensaje de test',
+    cuerpo: '...',
+    leido: false,
+    resuelto,
+    opciones: [
+      { etiqueta: 'Sí', eventoId, indiceOpcion: 0 },
+      { etiqueta: 'No', eventoId, indiceOpcion: 1 },
+    ],
+  };
+}
+
+describe('decisionesPendientes', () => {
+  it('devuelve solo los mensajes sin resolver que piden una decisión', () => {
+    const save = crearSaveBase();
+    save.bandejaEntrada = [
+      mensajeDeEvento('aniversario-decano', false), // pendiente
+      mensajeDeEvento('operativo-papelitos', true), // ya decidido
+      {
+        ...mensajeDeEvento('x', false),
+        id: 'informativo',
+        opciones: [], // informativo puro: no frena nada
+      },
+    ];
+    const pendientes = decisionesPendientes(save);
+    expect(pendientes).toHaveLength(1);
+    expect(pendientes[0].id).toBe('evt-aniversario-decano-2026-12');
+  });
+});
+
+describe('evaluarEventos — no apila decisiones repetidas', () => {
+  it('un evento repetible NO vuelve a disparar mientras su mensaje siga sin decidirse', () => {
+    // aniversario-decano dispara todas las temporadas en la jornada 12; si la
+    // decisión del año pasado (o de un save colgado) sigue abierta, no se apila.
+    const save = crearSaveBase();
+    save.bandejaEntrada = [mensajeDeEvento('aniversario-decano', false)];
+    const disparos = evaluarEventos(save, {
+      jornada: 12,
+      jornadasTotales: 34,
+      rng: rngForzado(),
+    });
+    expect(disparos.find((d) => d.eventoId === 'aniversario-decano')).toBeUndefined();
+  });
+
+  it('con la decisión anterior ya tomada, el evento repetible puede volver a disparar', () => {
+    const save = crearSaveBase();
+    save.bandejaEntrada = [mensajeDeEvento('aniversario-decano', true)];
+    const disparos = evaluarEventos(save, {
+      jornada: 12,
+      jornadasTotales: 34,
+      rng: rngForzado(),
+    });
+    expect(disparos.find((d) => d.eventoId === 'aniversario-decano')).toBeDefined();
   });
 });

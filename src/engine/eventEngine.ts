@@ -125,6 +125,25 @@ function condicionSeCumple(
 }
 
 /**
+ * Mensajes de la bandeja que esperan una decisión del DT: no resueltos y con
+ * opciones (evento del catálogo o de vestuario) o con una oferta del exterior.
+ * Es la fuente única que usan el escritorio y el gameStore para frenar el
+ * avance de jornada hasta que el jugador decida.
+ */
+export function decisionesPendientes(save: SaveGame): MensajeInbox[] {
+  return save.bandejaEntrada.filter(
+    (m) => !m.resuelto && (m.opciones.length > 0 || Boolean(m.oferta)),
+  );
+}
+
+/** true si el evento ya tiene un mensaje sin resolver esperando en la bandeja. */
+function tieneDecisionAbierta(save: SaveGame, eventoId: string): boolean {
+  return save.bandejaEntrada.some(
+    (m) => !m.resuelto && m.opciones.some((o) => o.eventoId === eventoId),
+  );
+}
+
+/**
  * Recorre el catálogo y devuelve los eventos que disparan en este contexto.
  * Puede devolver 0, 1 o más. No muta el save: solo describe qué disparó, con
  * los efectos inmediatos (variante de impuesto + marca de consumido) ya resueltos.
@@ -134,6 +153,9 @@ export function evaluarEventos(save: SaveGame, contexto: ContextoEvento): Dispar
 
   for (const evento of EVENTOS) {
     if (evento.unaVezPorPartida && save.flags[claveConsumido(evento.id)]) continue;
+    // Un evento repetible (papelitos, aniversario) no se apila: mientras su
+    // mensaje anterior siga sin decidirse, no vuelve a disparar.
+    if (evento.opciones.length > 0 && tieneDecisionAbierta(save, evento.id)) continue;
 
     const dispara = evento.disparadores.some((c) => condicionSeCumple(c, save, contexto));
     if (!dispara) continue;

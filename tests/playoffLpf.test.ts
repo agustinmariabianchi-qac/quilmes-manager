@@ -151,6 +151,29 @@ function armarSaveLpf(): SaveGame {
   return crearSaveBase(comp, clubes, fixture);
 }
 
+/**
+ * Resuelve las decisiones pendientes de la bandeja (el avance está frenado
+ * hasta que el DT decida): primera opción para eventos, rechazo para ofertas
+ * del exterior.
+ */
+function resolverDecisiones(): void {
+  for (let guard = 0; guard < 50; guard++) {
+    const pendiente = getSave().bandejaEntrada.find(
+      (m) => !m.resuelto && (m.opciones.length > 0 || m.oferta),
+    );
+    if (!pendiente) return;
+    const store = useGameStore.getState();
+    if (pendiente.oferta) store.resolverOfertaExterior(pendiente.id, false);
+    else store.elegirOpcionMensaje(pendiente.id, 0);
+  }
+}
+
+/** Avanza una jornada como lo haría el usuario: decide y después juega. */
+function avanzar(): void {
+  resolverDecisiones();
+  useGameStore.getState().avanzarJornada();
+}
+
 /** Última fecha de la fase de zonas de un subtorneo. */
 function ultimaFecha(save: SaveGame, subTorneo: string): number {
   return Math.max(
@@ -169,7 +192,7 @@ describe('playoff LPF intercalado (Apertura y Clausura)', () => {
   it('al cerrar las zonas del Apertura arranca su playoff con Quilmes clasificado', () => {
     const finApertura = ultimaFecha(getSave(), 'apertura');
     while (getSave().jornadaActual < finApertura && !getSave().playoffLpf) {
-      useGameStore.getState().avanzarJornada();
+      avanzar();
     }
 
     const save = getSave();
@@ -194,11 +217,11 @@ describe('playoff LPF intercalado (Apertura y Clausura)', () => {
     // Jugar Apertura completo + playoff (avanzarJornada simula el cruce de Quilmes)
     while (!getSave().playoffLpf) {
       if (++guard > 30) throw new Error('el playoff del Apertura nunca arrancó');
-      useGameStore.getState().avanzarJornada();
+      avanzar();
     }
     while (getSave().playoffLpf) {
       if (++guard > 40) throw new Error('el playoff del Apertura no converge');
-      useGameStore.getState().avanzarJornada();
+      avanzar();
     }
 
     const save = getSave();
@@ -229,7 +252,7 @@ describe('playoff LPF intercalado (Apertura y Clausura)', () => {
     const finClausura = ultimaFecha(getSave(), 'clausura');
     while (getSave().jornadaActual < finClausura || getSave().playoffLpf) {
       if (++guard > 80) throw new Error('la temporada no converge');
-      useGameStore.getState().avanzarJornada();
+      avanzar();
     }
 
     let save = getSave();
@@ -249,6 +272,7 @@ describe('playoff LPF intercalado (Apertura y Clausura)', () => {
     const esperadoClausura = ganadorDe(finalClausura);
 
     // Cerrar la temporada: el resolutor debe LEER los playoffs jugados
+    resolverDecisiones();
     useGameStore.getState().cerrarTemporada();
     save = getSave();
     expect(save.temporadaActual).toBe(2027);
@@ -308,11 +332,11 @@ describe('copa internacional intercalada con el torneo local', () => {
     const dueGrupos = JORNADA_LOCAL_COPA[3001];
     // Antes de la jornada due: sin desvío, la copa sigue pendiente
     while (getSave().jornadaActual < dueGrupos - 1) {
-      useGameStore.getState().avanzarJornada();
+      avanzar();
       expect(getSave().copaInternacional!.fase).toBe('pendiente');
     }
     // Jugar la jornada due: al completarla se sortea el grupo y se desvía
-    useGameStore.getState().avanzarJornada();
+    avanzar();
     const save = getSave();
     expect(save.copaInternacional!.fase).toBe('grupos');
     expect(save.copaInternacional!.jornadaReanudar).toBe(dueGrupos);
@@ -326,10 +350,10 @@ describe('copa internacional intercalada con el torneo local', () => {
   it('tras jugar la fecha de copa se reanuda el calendario local', () => {
     const dueGrupos = JORNADA_LOCAL_COPA[3001];
     while (getSave().jornadaActual !== 3000) {
-      useGameStore.getState().avanzarJornada();
+      avanzar();
     }
     // Jugar la fecha 3001 de la copa
-    useGameStore.getState().avanzarJornada();
+    avanzar();
     const save = getSave();
     const fecha3001 = Object.values(save.partidos).filter(
       (p) => p.competicionId === 'copa-libertadores-2026' && p.fecha === 3001,
@@ -351,7 +375,7 @@ describe('copa internacional intercalada con el torneo local', () => {
     let guard = 0;
     while (ligaIncompleta()) {
       if (++guard > 40) throw new Error('el calendario intercalado no converge');
-      useGameStore.getState().avanzarJornada();
+      avanzar();
     }
     const save = getSave();
     // El calendario local terminó donde debía (sin desvío colgado)
@@ -361,5 +385,60 @@ describe('copa internacional intercalada con el torneo local', () => {
       (p) => p.competicionId === 'copa-libertadores-2026' && p.jugado,
     );
     expect(copaJugadas.map((p) => p.fecha).sort()).toEqual([3001, 3001, 3002, 3002]);
+  });
+});
+
+// ── Freno por decisiones pendientes en la bandeja ─────────────────────────────
+
+describe('decisiones pendientes frenan el avance', () => {
+  beforeEach(() => {
+    useGameStore.setState({ save: armarSaveLpf(), sesion: null });
+  });
+
+  /** Inyecta en la bandeja un mensaje que espera decisión del DT. */
+  function inyectarDecision(): void {
+    const save = getSave();
+    useGameStore.setState({
+      save: {
+        ...save,
+        bandejaEntrada: [
+          ...save.bandejaEntrada,
+          {
+            id: 'decision-test',
+            temporada: save.temporadaActual,
+            jornada: save.jornadaActual,
+            remitente: 'Comisión Directiva',
+            titulo: 'Decisión de test',
+            cuerpo: '...',
+            leido: false,
+            resuelto: false,
+            opciones: [
+              { etiqueta: 'Sí', eventoId: 'evento-inexistente', indiceOpcion: 0 },
+              { etiqueta: 'No', eventoId: 'evento-inexistente', indiceOpcion: 1 },
+            ],
+          },
+        ],
+      },
+    });
+  }
+
+  it('avanzarJornada no avanza con una decisión sin tomar; decide y sigue', () => {
+    inyectarDecision();
+    useGameStore.getState().avanzarJornada();
+    expect(getSave().jornadaActual).toBe(0); // frenado
+
+    // El jugador decide (aunque el evento ya no exista en el catálogo, el
+    // mensaje se cierra igual: nunca puede trabar la partida).
+    useGameStore.getState().elegirOpcionMensaje('decision-test', 0);
+    expect(getSave().bandejaEntrada.find((m) => m.id === 'decision-test')?.resuelto).toBe(true);
+
+    useGameStore.getState().avanzarJornada();
+    expect(getSave().jornadaActual).toBe(1); // liberado
+  });
+
+  it('iniciarPartidoInteractivo devuelve false con una decisión sin tomar', () => {
+    inyectarDecision();
+    expect(useGameStore.getState().iniciarPartidoInteractivo()).toBe(false);
+    expect(getSave().jornadaActual).toBe(0);
   });
 });

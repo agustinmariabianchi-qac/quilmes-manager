@@ -21,8 +21,15 @@ export default function Inbox() {
 
   if (!save) return null;
 
+  // Las decisiones sin tomar van SIEMPRE arriba (son las que frenan el juego);
+  // después el resto, de más nuevo a más viejo.
+  const esPendiente = (m: MensajeInbox) =>
+    !m.resuelto && (m.opciones.length > 0 || Boolean(m.oferta));
   const mensajes: MensajeInbox[] = [...save.bandejaEntrada].sort(
-    (a, b) => b.temporada - a.temporada || b.jornada - a.jornada,
+    (a, b) =>
+      Number(esPendiente(b)) - Number(esPendiente(a)) ||
+      b.temporada - a.temporada ||
+      b.jornada - a.jornada,
   );
 
   return (
