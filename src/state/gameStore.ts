@@ -74,6 +74,10 @@ import {
   descensosHistoricos,
 } from '../engine/eventEngine';
 import {
+  evaluarEventosVestuario,
+  resolverEventoVestuario,
+} from '../engine/vestuarioEngine';
+import {
   generarMensajeResultado,
   mensajeCopaVisitante,
   mensajeRecordDescenso,
@@ -417,6 +421,16 @@ function aplicarPostJornada(
     }
     const mensaje = crearMensajeDesdeEvento(disparo, nuevoSave);
     nuevoSave = { ...nuevoSave, bandejaEntrada: [...nuevoSave.bandejaEntrada, mensaje] };
+  }
+
+  // ── 8a-bis. Eventos de vestuario (jugadores concretos, decisión del DT) ───
+  // Van aparte del catálogo declarativo: sus disparadores necesitan elegir
+  // jugadores del plantel. A lo sumo uno por jornada, con cooldown propio.
+  {
+    const rngVestuario = crearRng(
+      `${save.seed}:vestuario:${save.temporadaActual}:${jornada}`,
+    );
+    nuevoSave = evaluarEventosVestuario(nuevoSave, rngVestuario);
   }
 
   // ── 8b. Ofertas del exterior por las figuras de Quilmes (apertura de ventana) ─
@@ -2536,7 +2550,21 @@ export const useGameStore = create<GameState>((set, get) => ({
   elegirOpcionMensaje: (mensajeId, indiceOpcion) =>
     set((state) => {
       if (!state.save) return state;
-      const nuevoSave = resolverElegirOpcion(state.save, mensajeId, indiceOpcion);
+      const save = state.save;
+      // Los eventos de vestuario llevan payload propio y no existen en el
+      // catálogo de events.json: se resuelven con su resolver dedicado. El
+      // resto cae al resolver declarativo del eventEngine.
+      const esVestuario = save.bandejaEntrada.some(
+        (m) => m.id === mensajeId && Boolean(m.vestuario),
+      );
+      const nuevoSave = esVestuario
+        ? resolverEventoVestuario(
+            save,
+            mensajeId,
+            indiceOpcion,
+            crearRng(`${save.seed}:vestuario:resolucion:${mensajeId}:${indiceOpcion}`),
+          )
+        : resolverElegirOpcion(save, mensajeId, indiceOpcion);
       autosave(nuevoSave);
       return { save: nuevoSave };
     }),

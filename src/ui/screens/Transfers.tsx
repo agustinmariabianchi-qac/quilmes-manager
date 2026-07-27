@@ -278,7 +278,16 @@ export default function Transfers() {
               {plantel.map((j) => (
                 <tr key={j.id} className={j.lesionado.activa ? 'fila-lesionado' : ''}>
                   <td className="num">{j.dorsal}</td>
-                  <td className="nombre">{j.nombre}</td>
+                  <td
+                    className="nombre"
+                    title={
+                      j.transferible
+                        ? 'En la lista de transferibles: los clubes preguntan más, pero ofrecen menos'
+                        : undefined
+                    }
+                  >
+                    {j.nombre}{j.transferible ? ' 💸' : ''}
+                  </td>
                   <td className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</td>
                   <td className="num">{j.edad}</td>
                   <td className="num media">{calcularMedia(j.posicion, j.atributos)}</td>

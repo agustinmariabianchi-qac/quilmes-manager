@@ -6,9 +6,18 @@ import { useUiStore } from '../../state/uiStore';
 import { calcularMedia } from '../../data/proceduralGen';
 import { calcularSalarioRenovacion } from '../../engine/financeEngine';
 import { formaDe, UMBRAL_RACHA, UMBRAL_FRIO } from '../../engine/formaEngine';
-import type { Jugador } from '../../domain/types';
+import { personalidadDe } from '../../engine/vestuarioEngine';
+import type { Jugador, Personalidad } from '../../domain/types';
 
 const POS_ORDEN = { ARQ: 0, DEF: 1, MED: 2, DEL: 3 };
+
+/** Marca de personalidad en el plantel (el profesional no lleva ninguna). */
+const MARCA_PERSONALIDAD: Record<Personalidad, { icono: string; titulo: string }> = {
+  profesional: { icono: '', titulo: '' },
+  lider: { icono: ' 🎖️', titulo: 'Referente: ordena el vestuario' },
+  fiestero: { icono: ' 🍻', titulo: 'Fiestero: alguna se manda' },
+  conflictivo: { icono: ' 🧨', titulo: 'Conflictivo: prende fuego el vestuario' },
+};
 
 function estadoJugador(j: Jugador): string {
   if (j.lesionado.activa) return `${j.lesionado.semanasRestantes}sem lesion`;
@@ -83,12 +92,20 @@ export default function Squad() {
             const esRenovando = renovando === j.id;
             const nuevoSueldo = calcularSalarioRenovacion(j.contrato.salarioSemanal);
             const alertaContrato = colorContrato(j.contrato.expiraTemporada);
+            const marca = MARCA_PERSONALIDAD[personalidadDe(save.seed, j)];
+            const titulos = [
+              j.leyenda ? 'Leyenda: potencia a todo el equipo en cancha' : '',
+              marca.titulo,
+              j.transferible ? 'En la lista de transferibles' : '',
+              j.enConflicto ? 'Enojado con el cuerpo técnico' : '',
+            ].filter(Boolean);
             return (
               <Fragment key={j.id}>
                 <tr className={j.lesionado.activa ? 'fila-lesionado' : ''}>
                   <td className="num">{j.dorsal}</td>
-                  <td className="nombre" title={j.leyenda ? 'Leyenda: potencia a todo el equipo en cancha' : undefined}>
-                    {j.leyenda ? '⭐ ' : ''}{j.nombre}
+                  <td className="nombre" title={titulos.length > 0 ? titulos.join(' · ') : undefined}>
+                    {j.leyenda ? '⭐ ' : ''}{j.nombre}{marca.icono}
+                    {j.transferible ? ' 💸' : ''}{j.enConflicto ? ' ⚡' : ''}
                   </td>
                   <td className={`pos pos-${j.posicion.toLowerCase()}`}>{j.posicion}</td>
                   <td className="num">{j.edad}</td>

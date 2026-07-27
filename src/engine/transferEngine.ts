@@ -51,8 +51,12 @@ export function generarOfertasIA(save: SaveGame, rng: Rng): OfertaIA[] {
   for (const jugadorId of club.jugadores) {
     const j = save.jugadores[jugadorId];
     if (!j) continue;
-    if (!rng.chance(0.15)) continue;
-    const factor = 0.8 + rng.next() * 0.4; // 80-120 %
+    // Transferible (evento de vestuario): el mercado sabe que lo querés sacar,
+    // así que preguntan mucho más… y ofrecen un poco menos.
+    if (!rng.chance(j.transferible ? 0.5 : 0.15)) continue;
+    const factor = j.transferible
+      ? 0.7 + rng.next() * 0.25 // 70-95 %: descuento leve por listado
+      : 0.8 + rng.next() * 0.4; // 80-120 %
     const monto = Math.round((j.valorMercado * factor) / 1000) * 1000;
     const ofertanteId = rng.pick(equiposRivales);
     ofertas.push({ jugadorId, equipoOfertanteId: ofertanteId, monto });
@@ -74,10 +78,22 @@ export function procesarTransferencia(
 ): SaveGame {
   const origen = save.equipos[equipoOrigenId];
   const destino = save.equipos[equipoDestinoId];
-  if (!origen || !destino || !save.jugadores[jugadorId]) return save;
+  const jugador = save.jugadores[jugadorId];
+  if (!origen || !destino || !jugador) return save;
+
+  // Cambiar de club apaga las marcas del vestuario anterior: en el club nuevo
+  // nadie lo puso en ninguna lista ni se peleó con el DT.
+  const jugadores =
+    jugador.transferible || jugador.enConflicto
+      ? {
+          ...save.jugadores,
+          [jugadorId]: { ...jugador, transferible: false, enConflicto: false },
+        }
+      : save.jugadores;
 
   return {
     ...save,
+    jugadores,
     equipos: {
       ...save.equipos,
       [equipoOrigenId]: {

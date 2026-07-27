@@ -208,6 +208,22 @@ Si clasificás a la Libertadores (campañas reales: 1979 con Independiente, Depo
 
 A mitad de temporada, con ~15% de probabilidad, la AFA puede cambiar las reglas de la categoría **en caliente y sin consultarte**: suspender descensos, eliminar el Reducido, cambiar el criterio de desempate, hacer que los goles de visitante valgan doble. No hay decisión que tomar (es la AFA): leé el comunicado y adaptá la estrategia — si suspenden los descensos, por ejemplo, podés arriesgar mucho más en las fechas finales.
 
+### El vestuario (personalidades y quilombos)
+
+Cada jugador tiene un **rasgo de personalidad** que se ve en la pantalla PLANTEL, al lado del nombre: 🎖️ referente, 🍻 fiestero, 🧨 conflictivo (el 60% del plantel es profesional y no lleva marca). No cambia atributos: cambia lo que te puede pasar en la semana. Como máximo salta **un quilombo cada 4 jornadas**, y nunca dos abiertos a la vez.
+
+**"Sacalo del plantel"**: un jugador con la moral por el piso (menos de 40) o directamente conflictivo te exige que eches a un compañero de su puesto — casi siempre el que le está sacando el lugar. Tenés tres salidas:
+
+- **Bancar al acusado**: el quejoso pierde 15 de moral y queda enojado con vos. Si es conflictivo, la mitad de las veces pide el pase.
+- **Ponerlo transferible**: el acusado se hunde (-20 de moral) y queda en la lista — los clubes preguntan por él mucho más seguido, pero ofrecen entre un 70% y un 95% de su valor. El quejoso festeja (+10).
+- **Mediar**: 60% de que se den la mano (+5 a los dos) y 40% de que explote (-8 a los dos y **-3 a todo el plantel**). Es la opción de mayor techo y mayor riesgo: mediá cuando el vestuario está entero, no cuando ya viene golpeado.
+
+**"El fiestero"**: si tenés un 🍻 en el plantel, cada tanto llega al entrenamiento en condiciones dudosas.
+
+- **Multa**: dos sueldos que entran a la caja del club, -12 de moral, y no se manda ninguna por 10 jornadas. Aburrido y efectivo.
+- **Charla en privado**: **75% de éxito si tenés un referente 🎖️ en el plantel, 40% si no**. Si sale bien, +5 de moral y se acomoda; si sale mal, reincide antes. Tener un líder en el plantel se paga solo acá.
+- **Vista gorda**: -4 de moral a **todo** el vestuario (el grupo ve que no pasa nada), reincide con el doble de probabilidad y encima llega al próximo partido a media máquina. Solo si el tipo es imprescindible y viene la fecha brava.
+
 ### Las voces del barrio
 
 Además de la Comisión y La Hinchada, te van a escribir **Radio Kilme AM 890** (alarmista profesional: 3 derrotas seguidas son "una CRISIS TOTAL"), **Don Cholo el utilero** (30 años lavando camisetas; cuando te aconseja en una racha ganadora, hacele caso) y **el canillita del Centenario** (te chicanea y chicanea a los rivales según cómo venga la venta de diarios). No mueven números: te cuentan cómo se vive tu campaña en el barrio. La radio exagera siempre; el utilero, nunca.

@@ -33,6 +33,14 @@ export interface StatsTemporada {
   vallasInvictas?: number;
 }
 
+/**
+ * Rasgo de personalidad del jugador — insumo de los eventos de vestuario
+ * (src/engine/vestuarioEngine.ts). Se asigna LAZY y de forma determinista
+ * (seed del save + id del jugador) la primera vez que hace falta: los saves
+ * viejos no lo traen y no necesitan migración.
+ */
+export type Personalidad = 'profesional' | 'lider' | 'fiestero' | 'conflictivo';
+
 export interface Jugador {
   id: string; // uuid estable
   nombre: string; // "Juan Pérez" — REAL
@@ -71,6 +79,23 @@ export interface Jugador {
    * saves viejos de la beta. Ver src/engine/formaEngine.ts.
    */
   forma?: number;
+  /**
+   * Rasgo de personalidad (ver Personalidad). Ausente en saves viejos y en
+   * jugadores que todavía no lo necesitaron: vestuarioEngine.personalidadDe()
+   * lo deriva de la seed del save cuando hace falta.
+   */
+  personalidad?: Personalidad;
+  /**
+   * El DT lo puso en la lista de transferibles (evento "Sacalo del plantel"):
+   * los clubes preguntan mucho más por él y con un descuento leve.
+   */
+  transferible?: boolean;
+  /**
+   * Quedó enojado con el cuerpo técnico tras un evento de vestuario (se le
+   * bancó al compañero que quería echar). Marca de color: el golpe de moral ya
+   * se aplicó al resolver.
+   */
+  enConflicto?: boolean;
 }
 
 export interface Equipo {
@@ -310,6 +335,32 @@ export interface OfertaExterior {
   tierComprador: 1 | 2 | 3 | 4;
 }
 
+/** Tipos de evento dinámico de vestuario (src/engine/vestuarioEngine.ts). */
+export type TipoEventoVestuario = 'sacalo-del-plantel' | 'el-fiestero';
+
+/**
+ * Conflicto de vestuario que involucra a jugadores CONCRETOS del plantel.
+ * Viaja como payload de un MensajeInbox, igual que OfertaExterior: el catálogo
+ * declarativo de events.json no puede elegir jugadores, así que estos eventos
+ * se generan en vestuarioEngine y se resuelven con su propio resolver (las
+ * opciones del mensaje traen eventoId "vestuario:<tipo>" en vez de un id del
+ * catálogo).
+ */
+export interface EventoVestuario {
+  tipo: TipoEventoVestuario;
+  /**
+   * Protagonistas del conflicto:
+   * - 'sacalo-del-plantel': [quejoso, acusado].
+   * - 'el-fiestero': [fiestero].
+   */
+  jugadorIds: string[];
+  /**
+   * Solo en 'el-fiestero': referente del plantel al momento de generar el
+   * evento. Si sigue en el club, la charla en privado tiene mucha más chance.
+   */
+  liderId?: string;
+}
+
 export interface MensajeInbox {
   id: string;
   temporada: number;
@@ -322,6 +373,8 @@ export interface MensajeInbox {
   opciones: OpcionInbox[];
   /** Solo en mensajes de oferta del exterior: datos para Aceptar/Rechazar. */
   oferta?: OfertaExterior;
+  /** Solo en eventos de vestuario: protagonistas y tipo de conflicto. */
+  vestuario?: EventoVestuario;
 }
 
 export type ValorFlag = boolean | number | string;
