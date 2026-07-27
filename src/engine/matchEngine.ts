@@ -42,8 +42,9 @@ export interface OpcionesPartido {
   modificadores?: ModificadoresPartido;
   /**
    * Flags del save (GDD §9). Si el club del jugador (esControladoPorJugador)
-   * disputa este partido y está parejo, `favorBruja`/`maldicionBruja` sesgan su
-   * conversión. El motor no sabe de brujas: solo lee un par de flags.
+   * disputa este partido y está parejo, `favorBruja`/`maldicionBruja` y
+   * `relacionAfa` sesgan su conversión. El motor no sabe de brujas ni de AFA:
+   * solo lee un puñado de flags.
    */
   flags?: Record<string, ValorFlag>;
   /** Sistema de juego de cada lado (default 'equilibrado'). */
@@ -94,6 +95,8 @@ const PROB_GOL_MAX = 0.55;
 const UMBRAL_PARTIDO_PAREJO = 0.06; // dif. relativa de fuerzas para aplicar sesgos
 const UMBRAL_MEDIAS_BRUJA = 10; // dif. absoluta de medias para que la bruja influya (GDD §9.2)
 const SESGO_BRUJA = 0.05; // ±5% de conversión por favor/maldición de la bruja
+const UMBRAL_AFA_ALTA = 75; // relacionAfa >= esto: sesgo arbitral a favor (GDD §9)
+const UMBRAL_AFA_BAJA = 25; // relacionAfa <= esto: sesgo arbitral en contra
 const AMARILLAS_ESPERADAS = 1.1; // λ de Poisson por equipo
 const PROB_ROJA = 0.045; // por equipo por partido
 const PROB_LESION = 0.04; // por equipo por partido
@@ -516,12 +519,25 @@ function construirLados(
   // Sesgo de la bruja (GDD §9.2): solo si el club del jugador disputa el partido
   // y las medias están cerca (dif. absoluta < 10). favorBruja suma, maldición resta.
   const difMedias = Math.abs(fuerzaGlobalLocal - fuerzaGlobalVisitante);
+  const partidoParejoParaSesgo = difMedias < UMBRAL_MEDIAS_BRUJA;
   const buffBruja =
-    flags && difMedias < UMBRAL_MEDIAS_BRUJA
+    flags && partidoParejoParaSesgo
       ? (flags.favorBruja ? SESGO_BRUJA : 0) + (flags.maldicionBruja ? -SESGO_BRUJA : 0)
       : 0;
-  const buffLocal = local.equipo.esControladoPorJugador ? buffBruja : 0;
-  const buffVisitante = visitante.equipo.esControladoPorJugador ? buffBruja : 0;
+  // Sesgo de la relación con la AFA (GDD §9): mismo mecanismo que la bruja.
+  // relacionAfa >= 75 sesga a favor, <= 25 en contra; entre medio, cero efecto
+  // (zona neutral amplia para que la mayoría de las partidas no lo sientan).
+  const relacionAfaVal = Number(flags?.relacionAfa ?? 50);
+  const buffAfa =
+    flags && partidoParejoParaSesgo
+      ? relacionAfaVal >= UMBRAL_AFA_ALTA
+        ? SESGO_BRUJA
+        : relacionAfaVal <= UMBRAL_AFA_BAJA
+        ? -SESGO_BRUJA
+        : 0
+      : 0;
+  const buffLocal = local.equipo.esControladoPorJugador ? buffBruja + buffAfa : 0;
+  const buffVisitante = visitante.equipo.esControladoPorJugador ? buffBruja + buffAfa : 0;
 
   const ladoLocal: LadoPartido = {
     alineacion: local,

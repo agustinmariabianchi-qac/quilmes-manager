@@ -241,6 +241,108 @@ describe('matchEngine — modificadores de eventos (GDD §9)', () => {
   });
 });
 
+describe('matchEngine — sesgo por relación con la AFA (GDD §9, mismo mecanismo que la bruja)', () => {
+  /** Alineación parejo con el club del jugador marcado como local o visitante. */
+  function alineacionJugador(idEquipo: string, media: number): AlineacionEquipo {
+    const a = crearAlineacion(idEquipo, media);
+    return { ...a, equipo: { ...a.equipo, esControladoPorJugador: true } };
+  }
+
+  function simularConFlags(
+    seed: string,
+    flags?: Record<string, number>,
+  ) {
+    return simularPartido({
+      id: `p-${seed}`,
+      competicionId: 'primera-nacional-2026',
+      fecha: 1,
+      local: alineacionJugador('quilmes', 65),
+      visitante: crearAlineacion('rival', 65),
+      rng: crearRng(seed),
+      flags,
+    });
+  }
+
+  it('relacionAfa >= 75 aumenta los goles del club del jugador en partidos parejos', () => {
+    const N = 400;
+    let sinAfa = 0;
+    let conAfa = 0;
+    for (let i = 0; i < N; i++) {
+      sinAfa += simularConFlags(`afa-alta-${i}`).golesLocal;
+      conAfa += simularConFlags(`afa-alta-${i}`, { relacionAfa: 90 }).golesLocal;
+    }
+    expect(conAfa / N).toBeGreaterThan(sinAfa / N + 0.05);
+  });
+
+  it('relacionAfa <= 25 reduce los goles del club del jugador en partidos parejos', () => {
+    const N = 400;
+    let sinAfa = 0;
+    let conAfa = 0;
+    for (let i = 0; i < N; i++) {
+      sinAfa += simularConFlags(`afa-baja-${i}`).golesLocal;
+      conAfa += simularConFlags(`afa-baja-${i}`, { relacionAfa: 10 }).golesLocal;
+    }
+    expect(conAfa / N).toBeLessThan(sinAfa / N - 0.05);
+  });
+
+  it('relacionAfa neutral (50, o sin flag) es idéntico a no tener flags — determinismo de saves existentes', () => {
+    const base = simularConFlags('afa-neutral');
+    const conFlagNeutral = simularConFlags('afa-neutral', { relacionAfa: 50 });
+    const sinFlags = simularPartido({
+      id: 'p-afa-neutral',
+      competicionId: 'primera-nacional-2026',
+      fecha: 1,
+      local: alineacionJugador('quilmes', 65),
+      visitante: crearAlineacion('rival', 65),
+      rng: crearRng('afa-neutral'),
+    });
+    expect(conFlagNeutral).toEqual(base);
+    expect(sinFlags).toEqual(base);
+  });
+
+  it('en partidos NO parejos el sesgo AFA se ignora', () => {
+    const sin = simularPartido({
+      id: 'p-afa-despareja',
+      competicionId: 'primera-nacional-2026',
+      fecha: 1,
+      local: alineacionJugador('quilmes', 78),
+      visitante: crearAlineacion('rival', 60),
+      rng: crearRng('afa-despareja'),
+    });
+    const con = simularPartido({
+      id: 'p-afa-despareja',
+      competicionId: 'primera-nacional-2026',
+      fecha: 1,
+      local: alineacionJugador('quilmes', 78),
+      visitante: crearAlineacion('rival', 60),
+      rng: crearRng('afa-despareja'),
+      flags: { relacionAfa: 95 },
+    });
+    expect(con).toEqual(sin);
+  });
+
+  it('sin esControladoPorJugador en ninguno de los dos lados, relacionAfa no tiene efecto', () => {
+    const sin = simularPartido({
+      id: 'p-afa-sin-jugador',
+      competicionId: 'primera-nacional-2026',
+      fecha: 1,
+      local: crearAlineacion('a', 65),
+      visitante: crearAlineacion('b', 65),
+      rng: crearRng('afa-sin-jugador'),
+    });
+    const con = simularPartido({
+      id: 'p-afa-sin-jugador',
+      competicionId: 'primera-nacional-2026',
+      fecha: 1,
+      local: crearAlineacion('a', 65),
+      visitante: crearAlineacion('b', 65),
+      rng: crearRng('afa-sin-jugador'),
+      flags: { relacionAfa: 90 },
+    });
+    expect(con).toEqual(sin);
+  });
+});
+
 describe('elegirOnce', () => {
   it('arma un 11 válido con el plantel real de Quilmes', () => {
     const mundo = cargarMundoInicial();

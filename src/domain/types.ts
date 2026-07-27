@@ -393,13 +393,17 @@ export type TipoDisparador =
   | 'jornadaExacta'
   | 'proximoRivalClasico'
   | 'zonaDescenso'
+  | 'relacionAfaBaja'
+  | 'relacionAfaAlta'
   | 'flag';
 
 export interface CondicionDisparador {
   tipo: TipoDisparador;
   /**
-   * Umbral (>=) para flags numéricas, nº de jornada para 'jornadaExacta', o
-   * jornadas restantes de la recta final para 'zonaDescenso'.
+   * Umbral para flags numéricas (>=), nº de jornada para 'jornadaExacta',
+   * jornadas restantes de la recta final para 'zonaDescenso', o el corte de
+   * relación con la AFA para 'relacionAfaBaja' (<=, default 15) / 'relacionAfaAlta'
+   * (>=, default 90).
    */
   valor?: number;
   /** Probabilidad [0-1] para 'probabilidadPorTemporada', 'mitadDeTorneo', 'proximoRivalClasico' o 'zonaDescenso'. */
@@ -418,6 +422,7 @@ export type TipoEfecto =
   | 'modPresupuesto'
   | 'modMoralPlantel'
   | 'modConfigCompeticion'
+  | 'modRelacionAfa'
   | 'mostrarMensaje';
 
 /** Mutaciones posibles sobre Competicion.reglas en caliente (evento AFA). */
@@ -443,7 +448,8 @@ export interface EfectoEvento {
   // setFlag
   flag?: string;
   valor?: ValorFlag;
-  // modPresupuesto (delta sobre presupuesto) / modMoralPlantel (delta sobre moral)
+  // modPresupuesto (delta sobre presupuesto) / modMoralPlantel (delta sobre moral) /
+  // modRelacionAfa (delta sobre relación con la AFA, clamp 0-100)
   delta?: number;
   // modConfigCompeticion
   cambioConfig?: CambioConfigCompeticion;
@@ -462,6 +468,12 @@ export interface OpcionEvento {
 export interface VarianteImpuesto {
   cuerpoMensaje: string;
   efectos: EfectoEvento[];
+  /**
+   * Tono de la variante para la AFA (GDD §9): con la relación en un extremo,
+   * evaluarEventos pondera el sorteo a favor de las variantes de ese tono. Sin
+   * tono, la variante pesa lo mismo que siempre (retrocompatible).
+   */
+  tono?: 'favorable' | 'desfavorable' | 'neutro';
 }
 
 export interface DefinicionEvento {

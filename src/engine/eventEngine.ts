@@ -14,6 +14,7 @@ import type {
   Partido,
   ReglasCompeticion,
   SaveGame,
+  VarianteImpuesto,
 } from '../domain/types';
 import type { Rng } from './rng';
 import { calcularTabla } from './tournamentEngine';
@@ -40,12 +41,54 @@ function claveConsumido(eventoId: string): string {
   return `evento:${eventoId}:consumido`;
 }
 
+/** Peso de una variante-impuesto según la relación con la AFA (GDD §9). */
+function pesoVariante(variante: VarianteImpuesto, relacion: number): number {
+  if (relacion >= UMBRAL_AFA_ALTA) return variante.tono === 'favorable' ? 2 : 1;
+  if (relacion <= UMBRAL_AFA_BAJA) return variante.tono === 'desfavorable' ? 2 : 1;
+  return 1;
+}
+
+/**
+ * Elige una variante-impuesto ponderada por la relación con la AFA. En la
+ * zona neutral (o sin ninguna variante con `tono`) los pesos son todos 1: se
+ * usa `rng.pick` directo, sin consumir ninguna tirada extra ni cambiar el
+ * resultado de saves existentes (determinismo, GDD §9).
+ */
+function elegirVarianteImpuesto(
+  variantes: VarianteImpuesto[],
+  relacion: number,
+  rng: Rng,
+): VarianteImpuesto {
+  const pesos = variantes.map((v) => pesoVariante(v, relacion));
+  if (pesos.every((p) => p === 1)) return rng.pick(variantes);
+  const pool: VarianteImpuesto[] = [];
+  variantes.forEach((v, i) => {
+    for (let n = 0; n < pesos[i]; n++) pool.push(v);
+  });
+  return rng.pick(pool);
+}
+
 /**
  * Descensos históricos del club: Quilmes arranca toda partida con 12 (récord
  * real del fútbol argentino). La flag solo existe si el jugador sumó el 13°.
  */
 export function descensosHistoricos(save: SaveGame): number {
   return Number(save.flags.descensosHistoricos ?? 12);
+}
+
+/** Corte de relación con la AFA a partir del cual el matchEngine y el sorteo
+ * de variantes AFA empiezan a sesgar a favor (>=) o en contra (<=). Zona
+ * neutral amplia entre ambos: la mayoría de las partidas nunca la sienten. */
+export const UMBRAL_AFA_ALTA = 75;
+export const UMBRAL_AFA_BAJA = 25;
+
+/**
+ * Relación con la AFA (GDD §9): 0-100, arranca neutral (50) y se mueve con
+ * decisiones del DT ante eventos de la AFA. Opaca para la UI (texto
+ * cualitativo, nunca el número).
+ */
+export function relacionAfa(save: SaveGame): number {
+  return Number(save.flags.relacionAfa ?? 50);
 }
 
 /** Evalúa una condición de disparo contra el estado del save y el contexto. */
@@ -119,6 +162,10 @@ function condicionSeCumple(
     }
     case 'probabilidadPorTemporada':
       return contexto.rng.chance(c.probabilidad ?? c.valor ?? 0);
+    case 'relacionAfaBaja':
+      return relacionAfa(save) <= (c.valor ?? 15);
+    case 'relacionAfaAlta':
+      return relacionAfa(save) >= (c.valor ?? 90);
     default:
       return false;
   }
@@ -164,8 +211,14 @@ export function evaluarEventos(save: SaveGame, contexto: ContextoEvento): Dispar
     let cuerpoMensaje = evento.cuerpoMensaje;
 
     // Evento-impuesto (sin opciones): se elige una variante al azar y se aplica ya.
+    // Ponderada por la relación con la AFA (GDD §9): relación alta favorece las
+    // variantes 'favorable', relación baja las 'desfavorable'.
     if (evento.variantesImpuesto && evento.variantesImpuesto.length > 0) {
-      const variante = contexto.rng.pick(evento.variantesImpuesto);
+      const variante = elegirVarianteImpuesto(
+        evento.variantesImpuesto,
+        relacionAfa(save),
+        contexto.rng,
+      );
       cuerpoMensaje = variante.cuerpoMensaje;
       efectosInmediatos.push(...variante.efectos);
     }
@@ -234,6 +287,13 @@ export function aplicarEfecto(save: SaveGame, efecto: EfectoEvento): SaveGame {
         jugadores[id] = { ...j, moral: clamp(j.moral + delta, 0, 100) };
       }
       return { ...save, jugadores };
+    }
+
+    case 'modRelacionAfa': {
+      const delta = efecto.delta ?? 0;
+      if (delta === 0) return save;
+      const nueva = clamp(relacionAfa(save) + delta, 0, 100);
+      return { ...save, flags: { ...save.flags, relacionAfa: nueva } };
     }
 
     case 'modConfigCompeticion': {

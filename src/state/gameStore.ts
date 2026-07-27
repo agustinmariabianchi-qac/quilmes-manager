@@ -73,6 +73,7 @@ import {
   resolverOperativoPapelitos,
   resolverClasicoFantasma,
   descensosHistoricos,
+  relacionAfa,
 } from '../engine/eventEngine';
 import {
   evaluarEventosVestuario,
@@ -2387,6 +2388,17 @@ export const useGameStore = create<GameState>((set, get) => ({
           }
         }
         saveEventos = { ...saveEventos, flags };
+      }
+
+      // ── Deriva natural de la relación con la AFA (GDD §9): sin eventos que la
+      // muevan, +1 por temporada hacia la neutralidad (50). Sin RNG: es un ajuste
+      // determinístico de flags, igual que el resto del cierre de temporada.
+      const relAfaActual = relacionAfa(saveEventos);
+      if (relAfaActual !== 50) {
+        saveEventos = aplicarEfecto(saveEventos, {
+          tipo: 'modRelacionAfa',
+          delta: relAfaActual > 50 ? -1 : 1,
+        });
       }
 
       // ── Clasificación a copas internacionales (regla argentina, solo LPF) ──

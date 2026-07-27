@@ -4,7 +4,17 @@ import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
 import { calcularSueldosSemana, calcularIngresosSocios, calcularIngresosJornada } from '../../engine/financeEngine';
 import { calcularMedia } from '../../data/proceduralGen';
+import { relacionAfa } from '../../engine/eventEngine';
 import type { Jugador } from '../../domain/types';
+
+/** Texto cualitativo de la relación con la AFA — el número nunca se muestra (opaco, como la bruja). */
+function etiquetaRelacionAfa(v: number): string {
+  if (v <= 15) return 'Pésima';
+  if (v <= 25) return 'Tensa';
+  if (v < 75) return 'Neutral';
+  if (v < 90) return 'Buena';
+  return 'Excelente';
+}
 
 export default function Finances() {
   const save = useGameStore((s) => s.save);
@@ -26,6 +36,8 @@ export default function Finances() {
   const top5 = [...plantel]
     .sort((a, b) => b.contrato.salarioSemanal - a.contrato.salarioSemanal)
     .slice(0, 5);
+
+  const etiquetaAfa = etiquetaRelacionAfa(relacionAfa(save));
 
   return (
     <div className="pantalla-inner">
@@ -66,6 +78,10 @@ export default function Finances() {
             {ingresosTotalesEstimados - sueldosSemana >= 0 ? '+' : ''}
             ${(ingresosTotalesEstimados - sueldosSemana).toLocaleString('es-AR')}
           </span>
+        </div>
+        <div className="finanzas-card">
+          <span className="fin-label">RELACIÓN CON LA AFA</span>
+          <span className="fin-valor">{etiquetaAfa}</span>
         </div>
       </div>
 

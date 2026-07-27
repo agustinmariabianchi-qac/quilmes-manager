@@ -48,28 +48,46 @@
       { "tipo": "mitadDeTorneo", "probabilidad": 0.15 }
     ],
     "cuerpoMensaje": "COMUNICADO OFICIAL: la AFA resolvió modificar el reglamento de la categoría a mitad de temporada.",
-    "opciones": [],
+    "opciones": [
+      {
+        "etiqueta": "Acatar en silencio",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": 8 }
+        ]
+      },
+      {
+        "etiqueta": "Quejarse en la prensa",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": -10 },
+          { "tipo": "modMoralPlantel", "delta": 3 }
+        ]
+      }
+    ],
     "variantesImpuesto": [
       {
         "cuerpoMensaje": "COMUNICADO OFICIAL N° 4821: Atento a razones de público conocimiento, se resuelve que por la presente temporada NO HABRÁ DESCENSOS. Firmado: Comité Ejecutivo.",
+        "tono": "favorable",
         "efectos": [
           { "tipo": "modConfigCompeticion", "cambioConfig": { "suspenderDescensos": true } }
         ]
       },
       {
         "cuerpoMensaje": "COMUNICADO OFICIAL N° 4822: En pos de la competitividad, se resuelve que esta temporada ASCENDERÁ UN SOLO EQUIPO de manera directa y queda SUSPENDIDO el Torneo Reducido. Firmado: Comité Ejecutivo.",
+        "tono": "desfavorable",
         "efectos": [
           { "tipo": "modConfigCompeticion", "cambioConfig": { "soloUnAscenso": true } }
         ]
       },
       {
         "cuerpoMensaje": "COMUNICADO OFICIAL N° 4823: Por decisión unánime e inapelable, la categoría se AMPLIARÁ EN 2 EQUIPOS la próxima temporada. No se aceptarán reclamos. Firmado: Comité Ejecutivo.",
+        "tono": "neutro",
         "efectos": [
           { "tipo": "modConfigCompeticion", "cambioConfig": { "ampliarCategoria": 2 } }
         ]
       },
       {
         "cuerpoMensaje": "COMUNICADO OFICIAL N° 4824: Se modifica el criterio de desempate: en caso de igualdad de puntos, prevalecerá el equipo con mayor cantidad de GOLES A FAVOR antes que la diferencia de gol. Firmado: Comité Ejecutivo.",
+        "tono": "neutro",
         "efectos": [
           {
             "tipo": "modConfigCompeticion",
@@ -81,12 +99,14 @@
       },
       {
         "cuerpoMensaje": "COMUNICADO OFICIAL N° 4825: En pos de fomentar la competencia en igualdad de condiciones, se resuelve que esta temporada los DOS PRIMEROS de CADA ZONA ascenderán de manera DIRECTA. El Torneo Reducido queda suspendido. Firmado: Comité Ejecutivo.",
+        "tono": "favorable",
         "efectos": [
           { "tipo": "modConfigCompeticion", "cambioConfig": { "ascensoDirectoPorZona": 2 } }
         ]
       },
       {
         "cuerpoMensaje": "COMUNICADO OFICIAL N° 4826: Por unanimidad del Comité de Competencias, se modifica el sistema de descensos: TRES equipos descenderán según la tabla general combinada, independientemente de la zona. La resolución es irrecurrible. Firmado: Comité Ejecutivo.",
+        "tono": "desfavorable",
         "efectos": [
           {
             "tipo": "modConfigCompeticion",
@@ -104,6 +124,7 @@
       },
       {
         "cuerpoMensaje": "COMUNICADO OFICIAL N° 4827: Con el objetivo de estimular el fútbol ofensivo, se dispone que en el Torneo Reducido los GOLES CONVERTIDOS DE VISITANTE VALDRÁN DOBLE. La medida rige a partir de la presente temporada y es irrecurrible. Firmado: Comité Ejecutivo.",
+        "tono": "neutro",
         "efectos": [
           { "tipo": "modConfigCompeticion", "cambioConfig": { "golVisitanteDobleReducido": true } }
         ]
@@ -256,5 +277,33 @@
         ]
       }
     ]
+  },
+  {
+    "id": "viamonte-no-atiende",
+    "titulo": "En Viamonte no te atienden el teléfono",
+    "remitente": "AFA",
+    "disparadores": [
+      { "tipo": "relacionAfaBaja", "valor": 15 }
+    ],
+    "unaVezPorPartida": true,
+    "efectosAlDisparar": [
+      { "tipo": "modPresupuesto", "delta": -80000 }
+    ],
+    "cuerpoMensaje": "DT, en la sede de Viamonte no atienden más el teléfono del club. Llegó una multa de $80.000 por 'incumplimiento de protocolo' que nadie sabe explicar bien. El tesorero jura que ni siquiera hubo notificación previa. En este vínculo con la Casa Madre, ya no hay buena fe que valga.",
+    "opciones": []
+  },
+  {
+    "id": "amigos-de-la-casa",
+    "titulo": "Amigos de la casa",
+    "remitente": "AFA",
+    "disparadores": [
+      { "tipo": "relacionAfaAlta", "valor": 90 }
+    ],
+    "unaVezPorPartida": true,
+    "efectosAlDisparar": [
+      { "tipo": "modPresupuesto", "delta": 150000 }
+    ],
+    "cuerpoMensaje": "DT, desde Viamonte llamaron para invitar a Quilmes a un amistoso de exhibición organizado por la Casa Madre, con un caché de $150.000 por asistir. 'El club se porta bien y eso se nota', dijo un dirigente por lo bajo. Nadie en el club recuerda la última vez que la relación con la AFA fue tan cordial.",
+    "opciones": []
   }
 ]

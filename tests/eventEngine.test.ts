@@ -13,6 +13,8 @@ import {
   resolverOperativoPapelitos,
   resolverClasicoFantasma,
   descensosHistoricos,
+  relacionAfa,
+  EVENTOS,
   type ContextoEvento,
 } from '../src/engine/eventEngine';
 import type {
@@ -181,7 +183,9 @@ describe('evaluarEventos — La AFA', () => {
 
     const afa = disparos.find((d) => d.eventoId === 'afa-cambia-reglas');
     expect(afa).toBeDefined();
-    expect(afa!.opciones).toHaveLength(0); // es impuesto, sin elección
+    // La variante (impuesta) se aplica ya; las opciones son la reacción del DT
+    // ante el comunicado (acatar/quejarse), no una elección de la variante.
+    expect(afa!.opciones).toHaveLength(2);
     expect(afa!.efectosInmediatos.some((e) => e.tipo === 'modConfigCompeticion')).toBe(true);
   });
 
@@ -342,25 +346,145 @@ describe('aplicarEfecto', () => {
     expect(nuevo.bandejaEntrada[0].resuelto).toBe(true);
     expect(nuevo.bandejaEntrada[0].titulo).toBe('Hola');
   });
+
+  it('modRelacionAfa suma el delta y clampea 0-100', () => {
+    const save = crearSaveBase({ relacionAfa: 95 });
+    const subeClampeado = aplicarEfecto(save, { tipo: 'modRelacionAfa', delta: 20 });
+    expect(subeClampeado.flags.relacionAfa).toBe(100);
+
+    const baja = aplicarEfecto(crearSaveBase({ relacionAfa: 30 }), {
+      tipo: 'modRelacionAfa',
+      delta: -50,
+    });
+    expect(baja.flags.relacionAfa).toBe(0);
+
+    // Sin flag previa, parte del default (50)
+    const desdeDefault = aplicarEfecto(crearSaveBase(), { tipo: 'modRelacionAfa', delta: 8 });
+    expect(desdeDefault.flags.relacionAfa).toBe(58);
+
+    // No muta el original (pureza)
+    expect(save.flags.relacionAfa).toBe(95);
+  });
+});
+
+// ── relacionAfa (GDD §9) ─────────────────────────────────────────────────────
+
+describe('relacionAfa', () => {
+  it('arranca en 50 sin flag y lee la flag cuando existe', () => {
+    expect(relacionAfa(crearSaveBase())).toBe(50);
+    expect(relacionAfa(crearSaveBase({ relacionAfa: 80 }))).toBe(80);
+  });
+});
+
+// ── Ponderación de variantesImpuesto por relación con la AFA ─────────────────
+
+describe('evaluarEventos — ponderación de variantes AFA por relación', () => {
+  const eventoAfa = EVENTOS.find((e) => e.id === 'afa-cambia-reglas')!;
+
+  function tonoDeVariante(cuerpoMensaje: string): string {
+    return eventoAfa.variantesImpuesto?.find((v) => v.cuerpoMensaje === cuerpoMensaje)?.tono ?? 'sin-tono';
+  }
+
+  function frecuenciaTono(relacionAfaFlag: number | undefined, N = 300): Record<string, number> {
+    const freq: Record<string, number> = {};
+    for (let i = 0; i < N; i++) {
+      const save = crearSaveBase(relacionAfaFlag === undefined ? {} : { relacionAfa: relacionAfaFlag });
+      const ctx: ContextoEvento = { jornada: 5, jornadasTotales: 10, rng: rngForzado(`peso-${relacionAfaFlag}-${i}`) };
+      const disparo = evaluarEventos(save, ctx).find((d) => d.eventoId === 'afa-cambia-reglas')!;
+      const tono = tonoDeVariante(disparo.cuerpoMensaje);
+      freq[tono] = (freq[tono] ?? 0) + 1;
+    }
+    return freq;
+  }
+
+  it('relación alta (>=75) favorece las variantes "favorable" frente a la zona neutral', () => {
+    const neutral = frecuenciaTono(50);
+    const alta = frecuenciaTono(90);
+    expect(alta.favorable ?? 0).toBeGreaterThan(neutral.favorable ?? 0);
+  });
+
+  it('relación baja (<=25) favorece las variantes "desfavorable" frente a la zona neutral', () => {
+    const neutral = frecuenciaTono(50);
+    const baja = frecuenciaTono(10);
+    expect(baja.desfavorable ?? 0).toBeGreaterThan(neutral.desfavorable ?? 0);
+  });
+
+  it('sin flag (default 50) se comporta igual que relacionAfa=50 explícito — mismo seed, misma variante', () => {
+    const ctxSinFlag: ContextoEvento = { jornada: 5, jornadasTotales: 10, rng: rngForzado('sin-flag-det') };
+    const ctxConFlag: ContextoEvento = { jornada: 5, jornadasTotales: 10, rng: rngForzado('sin-flag-det') };
+    const sinFlag = evaluarEventos(crearSaveBase(), ctxSinFlag).find(
+      (d) => d.eventoId === 'afa-cambia-reglas',
+    )!;
+    const conFlag = evaluarEventos(crearSaveBase({ relacionAfa: 50 }), ctxConFlag).find(
+      (d) => d.eventoId === 'afa-cambia-reglas',
+    )!;
+    expect(sinFlag.cuerpoMensaje).toBe(conFlag.cuerpoMensaje);
+  });
+});
+
+// ── Eventos umbral de relación con la AFA ────────────────────────────────────
+
+describe('evaluarEventos — eventos umbral de relación con la AFA', () => {
+  it('relación <= 15 dispara "viamonte-no-atiende" con una multa chica', () => {
+    const save = crearSaveBase({ relacionAfa: 10 });
+    const disparo = evaluarEventos(save, contextoNeutro()).find(
+      (d) => d.eventoId === 'viamonte-no-atiende',
+    );
+    expect(disparo).toBeDefined();
+    expect(
+      disparo!.efectosInmediatos.some((e) => e.tipo === 'modPresupuesto' && (e.delta ?? 0) < 0),
+    ).toBe(true);
+  });
+
+  it('relación >= 90 dispara "amigos-de-la-casa" con un ingreso', () => {
+    const save = crearSaveBase({ relacionAfa: 95 });
+    const disparo = evaluarEventos(save, contextoNeutro()).find(
+      (d) => d.eventoId === 'amigos-de-la-casa',
+    );
+    expect(disparo).toBeDefined();
+    expect(
+      disparo!.efectosInmediatos.some((e) => e.tipo === 'modPresupuesto' && (e.delta ?? 0) > 0),
+    ).toBe(true);
+  });
+
+  it('con relación neutral (50) ninguno de los dos eventos umbral dispara', () => {
+    const save = crearSaveBase({ relacionAfa: 50 });
+    const disparos = evaluarEventos(save, contextoNeutro());
+    expect(disparos.find((d) => d.eventoId === 'viamonte-no-atiende')).toBeUndefined();
+    expect(disparos.find((d) => d.eventoId === 'amigos-de-la-casa')).toBeUndefined();
+  });
+
+  it('cada uno es unaVezPorPartida: no vuelve a disparar tras consumirse', () => {
+    const save = crearSaveBase({ relacionAfa: 10, 'evento:viamonte-no-atiende:consumido': true });
+    const disparos = evaluarEventos(save, contextoNeutro());
+    expect(disparos.find((d) => d.eventoId === 'viamonte-no-atiende')).toBeUndefined();
+  });
 });
 
 // ── crearMensajeDesdeEvento ─────────────────────────────────────────────────────
 
 describe('crearMensajeDesdeEvento', () => {
-  it('un evento con opciones queda sin resolver; uno impuesto queda resuelto', () => {
+  it('un evento con opciones queda sin resolver; uno sin opciones (informativo) queda resuelto', () => {
     const save = crearSaveBase({ temporadasSinAscender: 3 });
     const bruja = evaluarEventos(save, contextoNeutro())[0];
     const mensaje = crearMensajeDesdeEvento(bruja, save);
     expect(mensaje.resuelto).toBe(false);
     expect(mensaje.opciones).toHaveLength(2);
 
+    const informativo = { ...bruja, opciones: [] };
+    const mensajeInformativo = crearMensajeDesdeEvento(informativo, save);
+    expect(mensajeInformativo.resuelto).toBe(true);
+  });
+
+  it('afa-cambia-reglas ahora tiene opciones de reacción: el mensaje queda sin resolver', () => {
     const afa = evaluarEventos(crearSaveBase(), {
       jornada: 5,
       jornadasTotales: 10,
       rng: rngForzado(),
     }).find((d) => d.eventoId === 'afa-cambia-reglas')!;
     const mensajeAfa = crearMensajeDesdeEvento(afa, crearSaveBase());
-    expect(mensajeAfa.resuelto).toBe(true);
+    expect(mensajeAfa.resuelto).toBe(false);
+    expect(mensajeAfa.opciones).toHaveLength(2);
   });
 });
 
