@@ -58,6 +58,7 @@ import {
 } from '../engine/exteriorEngine';
 import { avanzarSemana } from '../engine/trainingEngine';
 import { procesarFatiga, procesarLesiones, recuperarJugadores } from '../engine/injuryEngine';
+import { actualizarFormaPartido, type LadoForma } from '../engine/formaEngine';
 import {
   resolverCierreTemporada,
   avanzarTemporada,
@@ -303,6 +304,38 @@ function aplicarPostJornada(
       };
     }
     nuevoSave = { ...nuevoSave, jugadores: jugadoresMoral };
+  }
+
+  // ── 1c. Forma de TODOS los equipos con partido jugado esta jornada ───────
+  // A diferencia de moral (arriba, solo Quilmes), la forma es un dato del
+  // mundo: cada equipo que jugó esta jornada actualiza la racha de quienes
+  // participaron. Para Quilmes se usa el XI real (titularesQuilmesEnPartido,
+  // con ingresados); para el resto se reconstruye el mismo 11 que armó
+  // elegirOnce al simular (nada cambió en el plantel desde entonces, así que
+  // da exactamente la misma alineación). Partidos sin eventos (forfait por
+  // plantel incompleto) se saltean: no hay datos fiables de quién jugó.
+  {
+    const partidosJornada = Object.values(nuevoSave.partidos).filter(
+      (p) => p.fecha === jornada && p.jugado && p.eventos.length > 0,
+    );
+    let jugadoresForma = nuevoSave.jugadores;
+    for (const partido of partidosJornada) {
+      const ladoDe = (equipoId: string): LadoForma => {
+        const plantelIds = nuevoSave.equipos[equipoId]?.jugadores ?? [];
+        const jugaronIds =
+          equipoId === quilmesId
+            ? titularesQuilmesEnPartido
+            : elegirOnce(getPlantel(nuevoSave, equipoId)).map((j) => j.id);
+        return { plantelIds, jugaronIds };
+      };
+      jugadoresForma = actualizarFormaPartido(
+        jugadoresForma,
+        partido,
+        ladoDe(partido.localId),
+        ladoDe(partido.visitanteId),
+      );
+    }
+    nuevoSave = { ...nuevoSave, jugadores: jugadoresForma };
   }
 
   // ── 2. Fatiga del plantel de Quilmes (según resistencia) ──────────────────

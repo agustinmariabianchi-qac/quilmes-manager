@@ -19,6 +19,7 @@ import type {
 } from '../domain/types';
 import type { Rng } from './rng';
 import { calcularMedia } from '../data/proceduralGen';
+import { formaDe } from './formaEngine';
 
 export interface AlineacionEquipo {
   equipo: Equipo;
@@ -219,10 +220,16 @@ export function staminaEnPartido(j: Jugador, minuto: number): number {
   return 1 - perdidaMax * progreso;
 }
 
-/** Moral y energía (condición de arranque + desgaste del partido) escalan el aporte (GDD §5.1.1). */
+/**
+ * Moral, forma y energía (condición de arranque + desgaste del partido)
+ * escalan el aporte (GDD §5.1.1). Forma es la racha anímica reciente (goles,
+ * asistencias, vallas, resultado — ver formaEngine.ts): mismo patrón chico y
+ * acotado que la moral, pero derivada del desempeño individual, no del humor.
+ */
 function factorEstado(j: Jugador, minuto: number): number {
   const moral = 0.92 + (j.moral / 100) * 0.08; // 0.92 – 1.00
-  return moral * staminaEnPartido(j, minuto);
+  const forma = 0.96 + (formaDe(j) / 100) * 0.08; // 0.96 – 1.04
+  return moral * forma * staminaEnPartido(j, minuto);
 }
 
 /**

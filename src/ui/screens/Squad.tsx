@@ -5,6 +5,7 @@ import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
 import { calcularMedia } from '../../data/proceduralGen';
 import { calcularSalarioRenovacion } from '../../engine/financeEngine';
+import { formaDe, UMBRAL_RACHA, UMBRAL_FRIO } from '../../engine/formaEngine';
 import type { Jugador } from '../../domain/types';
 
 const POS_ORDEN = { ARQ: 0, DEF: 1, MED: 2, DEL: 3 };
@@ -12,6 +13,13 @@ const POS_ORDEN = { ARQ: 0, DEF: 1, MED: 2, DEL: 3 };
 function estadoJugador(j: Jugador): string {
   if (j.lesionado.activa) return `${j.lesionado.semanasRestantes}sem lesion`;
   if (j.condicionFisica < 50) return 'cansado';
+  return '';
+}
+
+/** 🔥 en racha (forma >= 85), ❄️ en frío (forma <= 20), nada en el medio. */
+function iconoForma(forma: number): string {
+  if (forma >= UMBRAL_RACHA) return ' 🔥';
+  if (forma <= UMBRAL_FRIO) return ' ❄️';
   return '';
 }
 
@@ -60,6 +68,7 @@ export default function Squad() {
             <th className="num">Edad</th>
             <th className="num">Media</th>
             <th className="num">Moral</th>
+            <th className="num">Forma</th>
             <th className="num">Cond</th>
             <th>Estado</th>
             <th className="num">PJ</th>
@@ -85,6 +94,9 @@ export default function Squad() {
                   <td className="num">{j.edad}</td>
                   <td className="num media">{calcularMedia(j.posicion, j.atributos)}</td>
                   <td className="num">{j.moral}</td>
+                  <td className="num" title="Racha anímica: sube con goles, asistencias, vallas y victorias">
+                    {formaDe(j)}{iconoForma(formaDe(j))}
+                  </td>
                   <td className="num">{Math.round(j.condicionFisica)}</td>
                   <td>{estadoJugador(j)}</td>
                   <td className="num">{j.statsTemporada.partidos}</td>
@@ -132,7 +144,7 @@ export default function Squad() {
                 </tr>
                 {esRenovando && (
                   <tr style={{ background: 'var(--fondo-panel)' }}>
-                    <td colSpan={13} style={{ padding: '8px 12px' }}>
+                    <td colSpan={14} style={{ padding: '8px 12px' }}>
                       <span style={{ fontSize: '0.8em', color: 'var(--gris-texto)' }}>
                         {j.nombre} pide{' '}
                         <strong style={{ color: 'var(--celeste)' }}>

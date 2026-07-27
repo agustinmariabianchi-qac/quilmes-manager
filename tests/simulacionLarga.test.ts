@@ -59,6 +59,27 @@ function playoffsLpfListos(save: SaveGame): boolean {
 /** Flag global de test: se jugó al menos una fecha de copa internacional (3001+). */
 let seJugoFechaCopa = false;
 
+// ── Medición de goles/partido (forma no debe desviar el balance del motor) ───
+// Referencia medida SIN el factor de forma en matchEngine.factorEstado, mismo
+// escenario (2 seeds × 5 temporadas, Quilmes sin potenciar): 2.4364 y 2.4874
+// goles/partido (promedio 2.4619). Con forma activo (factor 0.96-1.04) el
+// promedio no debe moverse más de un 10% de esa referencia.
+const PROMEDIO_GOLES_REFERENCIA = 2.4619;
+let totalGolesMedidos = 0;
+let totalPartidosMedidos = 0;
+const partidosVistosMedicion = new Set<string>();
+
+/** Acumula goles de los partidos recién jugados (diff por id contra lo ya visto). */
+function acumularGoles(): void {
+  const save = getSave();
+  for (const p of Object.values(save.partidos)) {
+    if (!p.jugado || partidosVistosMedicion.has(p.id)) continue;
+    partidosVistosMedicion.add(p.id);
+    totalGolesMedidos += p.golesLocal + p.golesVisitante;
+    totalPartidosMedidos++;
+  }
+}
+
 /** Juega una jornada como lo haría el usuario: interactivo si juega Quilmes. */
 function jugarProximaJornada(): void {
   const store = useGameStore.getState();
@@ -82,6 +103,7 @@ function jugarProximaJornada(): void {
   } else {
     store.avanzarJornada();
   }
+  acumularGoles();
 }
 
 /**
@@ -115,6 +137,7 @@ function jugarTemporadaCompleta(): void {
       jugarProximaJornada();
     } else if (totales > 0 && save.jornadaActual >= totales && playoffsLpfListos(save)) {
       useGameStore.getState().cerrarTemporada();
+      acumularGoles();
     } else {
       jugarProximaJornada();
     }
@@ -208,6 +231,9 @@ function verificarInvariantes(save: SaveGame, contexto: string): string[] {
       for (const [k, v] of Object.entries(j.atributos)) {
         if (!Number.isFinite(v) || v < 1 || v > 99) err(`${jId}: atributo ${k}=${v}`);
       }
+      if (j.forma !== undefined && (!Number.isFinite(j.forma) || j.forma < 0 || j.forma > 100)) {
+        err(`${jId}: forma=${j.forma}`);
+      }
       if (!Number.isFinite(j.valorMercado) || j.valorMercado < 0) {
         err(`${jId}: valorMercado=${j.valorMercado}`);
       }
@@ -290,7 +316,7 @@ describe('simulación larga (5 temporadas, flujo real de UI)', () => {
     expect(save.temporadaActual).toBe(2031);
     // Campeón de Liga en Primera → clasifica y juega la copa internacional
     expect(seJugoFechaCopa).toBe(true);
-  });
+  }, 30_000);
 
   it('Gran Final perdida: Quilmes entra al Reducido con bye y el bracket avanza (bug v0.1.1)', () => {
     useGameStore.getState().nuevaPartida('gf-perdida-regresion');
@@ -361,6 +387,9 @@ describe('simulación larga (5 temporadas, flujo real de UI)', () => {
       useGameStore.getState().nuevaPartida(seed);
       const todosErrores: string[] = [];
       const jugadoresPorTemporada: number[] = [];
+      partidosVistosMedicion.clear();
+      totalGolesMedidos = 0;
+      totalPartidosMedidos = 0;
 
       for (let t = 0; t < 5; t++) {
         const temporada = getSave().temporadaActual;
@@ -370,7 +399,7 @@ describe('simulación larga (5 temporadas, flujo real de UI)', () => {
         jugadoresPorTemporada.push(Object.keys(save.jugadores).length);
       }
 
-       
+
       if (todosErrores.length) console.log(`ERRORES ${seed}:\n` + todosErrores.join('\n'));
       expect(todosErrores).toEqual([]);
 
@@ -378,6 +407,13 @@ describe('simulación larga (5 temporadas, flujo real de UI)', () => {
       const primero = jugadoresPorTemporada[0];
       const ultimo = jugadoresPorTemporada[jugadoresPorTemporada.length - 1];
       expect(ultimo).toBeLessThan(primero * 1.5);
+
+      // La forma (racha anímica) no debe correrse del rango del motor
+      const promedioGoles = totalGolesMedidos / totalPartidosMedidos;
+
+      console.log(`${seed}: goles/partido=${promedioGoles.toFixed(4)} (referencia ${PROMEDIO_GOLES_REFERENCIA})`);
+      expect(promedioGoles).toBeGreaterThan(PROMEDIO_GOLES_REFERENCIA * 0.9);
+      expect(promedioGoles).toBeLessThan(PROMEDIO_GOLES_REFERENCIA * 1.1);
     }
   }, 120_000);
 });

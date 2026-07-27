@@ -64,6 +64,13 @@ export interface Jugador {
    * y su presencia en cancha potencia a todo su equipo (aura en calcularFuerzas).
    */
   leyenda?: boolean;
+  /**
+   * Forma / racha anímica (0-100). A diferencia de moral (reacciona al humor
+   * del plantel), forma reacciona al desempeño individual reciente (goles,
+   * asistencias, vallas, resultado). Default 50 vía formaDe() — ausente en
+   * saves viejos de la beta. Ver src/engine/formaEngine.ts.
+   */
+  forma?: number;
 }
 
 export interface Equipo {
