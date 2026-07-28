@@ -800,8 +800,9 @@ export function resolverEventoVestuario(
   indiceOpcion: number,
   rng: Rng,
 ): SaveGame {
-  const mensaje = save.bandejaEntrada.find((m) => m.id === mensajeId);
-  if (!mensaje || mensaje.resuelto || !mensaje.vestuario) return save;
+  // La copia sin resolver: ids duplicados (saves viejos) no deben trabar la bandeja.
+  const mensaje = save.bandejaEntrada.find((m) => m.id === mensajeId && !m.resuelto);
+  if (!mensaje || !mensaje.vestuario) return save;
   if (indiceOpcion < 0 || indiceOpcion >= mensaje.opciones.length) return save;
 
   const evento = mensaje.vestuario;

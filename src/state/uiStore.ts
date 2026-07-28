@@ -17,6 +17,7 @@ export type Pantalla =
   | 'otras-ligas'
   | 'bandeja'
   | 'scout'
+  | 'simular-temporada'
   | 'campeones-historicos'
   | 'creditos'
   | 'guia';

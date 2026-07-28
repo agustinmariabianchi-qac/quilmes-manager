@@ -26,9 +26,13 @@ const MINUTO_VENTANA = [0, 45, 60, 75, 90];
 /** Orden de líneas para listar el once en cancha: arquero, defensa, medio, ataque. */
 const ORDEN_POS: Record<string, number> = { ARQ: 0, DEF: 1, MED: 2, DEL: 3 };
 
-/** Energía efectiva 0-100 de un titular en cancha a esta altura del partido. */
-function energiaEnCancha(j: Jugador, minuto: number): number {
-  return Math.round(j.condicionFisica * staminaEnPartido(j, minuto));
+/**
+ * Energía efectiva 0-100 de un titular en cancha a esta altura del partido.
+ * `entrada` es el minuto en el que pisó la cancha (0 si arrancó de titular):
+ * la fatiga corre desde ahí, igual que en el motor.
+ */
+function energiaEnCancha(j: Jugador, minuto: number, entrada = 0): number {
+  return Math.round(j.condicionFisica * staminaEnPartido(j, Math.max(0, minuto - entrada)));
 }
 
 /** Clase de color según el nivel de energía (verde → amarillo → rojo). */
@@ -370,7 +374,7 @@ function PartidoEnVivo({ sesion }: { sesion: SesionPartido }) {
               <div className="col-titulo">SALE (cancha) — energía {minutoActual}′</div>
               <div className="cambios-lista">
                 {enCancha.map(({ j, linea, factor }) => {
-                  const energia = energiaEnCancha(j, minutoActual);
+                  const energia = energiaEnCancha(j, minutoActual, sesion.entradas?.[j.id] ?? 0);
                   const media = calcularMedia(j.posicion, j.atributos);
                   const statsLabel = j.posicion === 'ARQ'
                     ? `${j.statsTemporada.vallasInvictas ?? 0}VA`

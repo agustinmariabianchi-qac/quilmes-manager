@@ -292,6 +292,12 @@ export interface SesionPartido {
   participaronIds: string[];
   /** IDs de jugadores que ya fueron sustituidos y no pueden volver a entrar. */
   sustituidos: string[];
+  /**
+   * Minuto de ingreso de cada jugador que ENTRÓ desde el banco (id → minuto).
+   * Los titulares del arranque no figuran (entraron al 0'). El motor usa esto
+   * para que la fatiga corra desde que el jugador pisó la cancha.
+   */
+  entradas?: Record<string, number>;
   cambiosRestantes: number;
   golesQuilmes: number;
   golesRival: number;

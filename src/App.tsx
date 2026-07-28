@@ -14,6 +14,7 @@ import PrimeraTabla from './ui/screens/PrimeraTabla';
 import OtrasLigas from './ui/screens/OtrasLigas';
 import Inbox from './ui/screens/Inbox';
 import RivalScout from './ui/screens/RivalScout';
+import SimularTemporada from './ui/screens/SimularTemporada';
 import CampeonesHistoricos from './ui/screens/CampeonesHistoricos';
 import Creditos from './ui/screens/Creditos';
 import Guia from './ui/screens/Guia';
@@ -41,6 +42,7 @@ export default function App() {
     'otras-ligas': 'OTRAS LIGAS',
     bandeja: 'BANDEJA DE ENTRADA',
     scout: 'SCOUT DE RIVAL',
+    'simular-temporada': 'SIMULAR TEMPORADA',
     'campeones-historicos': 'HISTORIA — CAMPEONES',
     creditos: 'CRÉDITOS',
     guia: 'GUÍA DEL DT',
@@ -65,6 +67,7 @@ export default function App() {
         {pantalla === 'otras-ligas' && <OtrasLigas />}
         {pantalla === 'bandeja' && <Inbox />}
         {pantalla === 'scout' && <RivalScout />}
+        {pantalla === 'simular-temporada' && <SimularTemporada />}
         {pantalla === 'campeones-historicos' && <CampeonesHistoricos />}
         {pantalla === 'creditos' && <Creditos />}
         {pantalla === 'guia' && <Guia />}

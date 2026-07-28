@@ -48,6 +48,7 @@ import {
   staminaEnPartido,
   type AlineacionEquipo,
 } from '../engine/matchEngine';
+import { calcularMedia } from '../data/proceduralGen';
 import { crearRng } from '../engine/rng';
 import { aplicarBalanceJornada, calcularSalarioRenovacion } from '../engine/financeEngine';
 import { procesarTransferencia as _procesarTransferencia } from '../engine/transferEngine';
@@ -422,10 +423,14 @@ function aplicarPostJornada(
   const rngEventos = crearRng(`${save.seed}:eventos:${save.temporadaActual}:${jornada}`);
   const disparos = evaluarEventos(nuevoSave, { jornada, jornadasTotales, rng: rngEventos });
   for (const disparo of disparos) {
+    const mensaje = crearMensajeDesdeEvento(disparo, nuevoSave);
+    // Si la misma jornada se reprocesa (saves reparados, dobles pasadas), el
+    // mensaje ya existe: no duplicar el id ni re-aplicar los efectos — un id
+    // repetido en la bandeja dejaba la decisión imposible de resolver.
+    if (nuevoSave.bandejaEntrada.some((m) => m.id === mensaje.id)) continue;
     for (const efecto of disparo.efectosInmediatos) {
       nuevoSave = aplicarEfecto(nuevoSave, efecto);
     }
-    const mensaje = crearMensajeDesdeEvento(disparo, nuevoSave);
     nuevoSave = { ...nuevoSave, bandejaEntrada: [...nuevoSave.bandejaEntrada, mensaje] };
   }
 
@@ -507,9 +512,17 @@ function simularTramoDeSesion(save: SaveGame, sesion: SesionPartido, tramoIdx: n
     ...(sesion.rivalLesionados ?? []),
   ]);
   const enCanchaRival = Math.max(7, 11 - (sesion.rivalExpulsados?.length ?? 0));
-  const rivalTitulares = elegirOnce(
-    getPlantel(save, sesion.rivalId).filter((j) => !bajasRival.has(j.id)),
-  ).slice(0, enCanchaRival);
+  const plantelRivalDisponible = getPlantel(save, sesion.rivalId).filter(
+    (j) => !bajasRival.has(j.id),
+  );
+  const rivalTitularesBase = elegirOnce(plantelRivalDisponible).slice(0, enCanchaRival);
+  // El DT rival también refresca piernas en las ventanas ya pasadas.
+  const { titulares: rivalTitulares, entradas: entradasRival } = emularCambiosRival(
+    rivalTitularesBase,
+    plantelRivalDisponible,
+    tramoIdx,
+  );
+  const entradasQuilmes = sesion.entradas ?? {};
 
   const quilmesAline: AlineacionEquipo = { equipo: quilmesEquipo, titulares: quilmesTitulares };
   const rivalAline: AlineacionEquipo = { equipo: rivalEquipo, titulares: rivalTitulares };
@@ -522,11 +535,13 @@ function simularTramoDeSesion(save: SaveGame, sesion: SesionPartido, tramoIdx: n
         local: quilmesAline, visitante: rivalAline, desde: tramo.desde, hasta: tramo.hasta,
         rng, flags: save.flags, sistemaLocal: sistemaQuilmes, sistemaVisitante: 'equilibrado',
         formacionLocal: formacionQuilmes,
+        entradasLocal: entradasQuilmes, entradasVisitante: entradasRival,
       })
     : simularSegmento({
         local: rivalAline, visitante: quilmesAline, desde: tramo.desde, hasta: tramo.hasta,
         rng, flags: save.flags, sistemaLocal: 'equilibrado', sistemaVisitante: sistemaQuilmes,
         formacionVisitante: formacionQuilmes,
+        entradasLocal: entradasRival, entradasVisitante: entradasQuilmes,
       });
 
   const golesQuilmes = sesion.quilmesEsLocal ? res.golesLocal : res.golesVisitante;
@@ -586,13 +601,25 @@ function aplicarBajasTramo(
 
 /** Umbral de energía bajo el cual conviene sacar a un titular cansado (GDD §8). */
 const UMBRAL_CANSANCIO = 0.8;
+/** Cambios automáticos máximos en las ventanas tempranas (45'/60'): se guardan piernas para el final. */
+const MAX_CAMBIOS_POR_VENTANA = 2;
+
+/**
+ * Rendimiento esperado de un jugador de acá al final del partido: media de
+ * juego × energía que le va a quedar al 90'. `minutosAlNoventa` son los minutos
+ * que le tocaría jugar (90 para un titular, 90 − ventana para un suplente).
+ */
+function valorProyectadoAl90(j: Jugador, minutosAlNoventa: number): number {
+  return calcularMedia(j.posicion, j.atributos) * staminaEnPartido(j, minutosAlNoventa);
+}
 
 /**
  * Cambios automáticos por cansancio para "saltar al final": en cada ventana
- * (45'/60'/75') saca a los titulares más cansados y los reemplaza por el
- * suplente más fresco de su misma posición, dentro de los cambios que
- * queden disponibles. Solo mueve jugadores, uno por uno — nunca toca
- * sistema ni formación.
+ * (45'/60'/75') saca a los titulares que llegan fundidos al 90' (proyección,
+ * no la energía del momento) y mete al suplente de su posición que más rinde,
+ * pero SOLO si el fresco proyecta mejor que el cansado — nunca degrada el
+ * equipo por cambiar por cambiar. Solo mueve jugadores, uno por uno — nunca
+ * toca sistema ni formación.
  */
 function autoSustituirPorCansancio(
   sesion: SesionPartido,
@@ -602,26 +629,36 @@ function autoSustituirPorCansancio(
   if (sesion.cambiosRestantes <= 0) return sesion;
   const jugadores = save.jugadores;
   const sustituidosSet = new Set(sesion.sustituidos ?? []);
+  const entradasPrevias = sesion.entradas ?? {};
 
+  // Titulares que llegan fundidos al final, los más vaciados primero. Los que
+  // entraron desde el banco en este partido no se recambian.
   const cansados = sesion.titularesIds
     .map((id) => jugadores[id])
     .filter((j): j is Jugador => Boolean(j))
-    .map((j) => ({ jugador: j, stamina: staminaEnPartido(j, minuto) }))
-    .filter((x) => x.stamina < UMBRAL_CANSANCIO)
-    .sort((a, b) => a.stamina - b.stamina);
+    .filter((j) => entradasPrevias[j.id] === undefined)
+    .map((j) => ({ jugador: j, stamina90: staminaEnPartido(j, 90) }))
+    .filter((x) => x.stamina90 < UMBRAL_CANSANCIO)
+    .sort((a, b) => a.stamina90 - b.stamina90);
 
+  const maxVentana = Math.min(
+    sesion.cambiosRestantes,
+    minuto < 75 ? MAX_CAMBIOS_POR_VENTANA : sesion.cambiosRestantes,
+  );
   const usados = new Set<string>();
   const salidaIds: string[] = [];
   const entradaIds: string[] = [];
 
   for (const { jugador } of cansados) {
-    if (entradaIds.length >= sesion.cambiosRestantes) break;
+    if (entradaIds.length >= maxVentana) break;
     const suplente = sesion.bancaIds
       .filter((id) => !sustituidosSet.has(id) && !usados.has(id))
       .map((id) => jugadores[id])
       .filter((j): j is Jugador => Boolean(j) && j.posicion === jugador.posicion)
-      .sort((a, b) => staminaEnPartido(b, minuto) - staminaEnPartido(a, minuto))[0];
+      .sort((a, b) => valorProyectadoAl90(b, 90 - minuto) - valorProyectadoAl90(a, 90 - minuto))[0];
     if (!suplente) continue;
+    // El cambio tiene que mejorar al equipo: fresco proyectado > cansado proyectado.
+    if (valorProyectadoAl90(suplente, 90 - minuto) <= valorProyectadoAl90(jugador, 90)) continue;
     salidaIds.push(jugador.id);
     entradaIds.push(suplente.id);
     usados.add(suplente.id);
@@ -634,15 +671,67 @@ function autoSustituirPorCansancio(
   const titularesIds = sesion.titularesIds.map((id) => reemplazo.get(id) ?? id);
   const entradaSet = new Set(entradaIds);
   const bancaIds = [...sesion.bancaIds.filter((id) => !entradaSet.has(id)), ...salidaIds];
+  const entradas = { ...entradasPrevias };
+  for (const id of entradaIds) entradas[id] = minuto;
 
   return {
     ...sesion,
     titularesIds,
     bancaIds,
     sustituidos: [...(sesion.sustituidos ?? []), ...salidaIds],
+    entradas,
     participaronIds: [...new Set([...sesion.participaronIds, ...entradaIds])],
     cambiosRestantes: sesion.cambiosRestantes - entradaIds.length,
   };
+}
+
+/**
+ * Emula los cambios del DT rival (la IA no tiene sesión propia): para cada
+ * ventana ya pasada (45'/60'/75' según el tramo a jugar) reemplaza a los
+ * titulares que llegan fundidos al 90' por el mejor suplente de su posición,
+ * con la misma regla que Quilmes (solo si el fresco proyecta mejor, máx. 2 por
+ * ventana temprana, 5 en total). Es determinista y se recomputa por tramo con
+ * los mismos insumos, así que las "decisiones" son consistentes entre tramos.
+ */
+function emularCambiosRival(
+  titulares: Jugador[],
+  plantelDisponible: Jugador[],
+  tramoIdx: number,
+): { titulares: Jugador[]; entradas: Record<string, number> } {
+  const entradas: Record<string, number> = {};
+  if (tramoIdx === 0) return { titulares, entradas };
+
+  let xi = [...titulares];
+  const enCancha = new Set(xi.map((j) => j.id));
+  const salieron = new Set<string>();
+  let cambios = 5;
+
+  for (const ventana of [45, 60, 75]) {
+    if (ventana >= TRAMOS[tramoIdx].desde) break;
+    const maxVentana = Math.min(cambios, ventana < 75 ? MAX_CAMBIOS_POR_VENTANA : cambios);
+    let hechos = 0;
+    const cansados = xi
+      .filter((j) => entradas[j.id] === undefined)
+      .map((j) => ({ jugador: j, stamina90: staminaEnPartido(j, 90) }))
+      .filter((x) => x.stamina90 < UMBRAL_CANSANCIO)
+      .sort((a, b) => a.stamina90 - b.stamina90);
+    for (const { jugador } of cansados) {
+      if (hechos >= maxVentana) break;
+      const suplente = plantelDisponible
+        .filter((c) => !enCancha.has(c.id) && !salieron.has(c.id) && c.posicion === jugador.posicion)
+        .sort((a, b) => valorProyectadoAl90(b, 90 - ventana) - valorProyectadoAl90(a, 90 - ventana))[0];
+      if (!suplente) continue;
+      if (valorProyectadoAl90(suplente, 90 - ventana) <= valorProyectadoAl90(jugador, 90)) continue;
+      xi = xi.map((t) => (t.id === jugador.id ? suplente : t));
+      enCancha.delete(jugador.id);
+      enCancha.add(suplente.id);
+      salieron.add(jugador.id);
+      entradas[suplente.id] = ventana;
+      cambios--;
+      hechos++;
+    }
+  }
+  return { titulares: xi, entradas };
 }
 
 /** Construye el Partido final de Quilmes a partir de la sesión completada. */
@@ -1787,6 +1876,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       bancaIds,
       participaronIds: [...titularesIds],
       sustituidos: [],
+      entradas: {},
       // Reglamento AFA / IFAB vigente: 5 sustituciones por partido (en hasta 3
       // ventanas más el entretiempo). Las ventanas del juego son 45/60/75.
       cambiosRestantes: 5,
@@ -1860,12 +1950,18 @@ export const useGameStore = create<GameState>((set, get) => ({
         ...sesion.bancaIds.filter((id) => !entradaSet.has(id)),
         ...salidaIds,
       ];
+      // Minuto de la ventana en curso (45'/60'/75'): desde acá corre la fatiga
+      // de los que entran.
+      const minutoVentana = TRAMOS[sesion.tramo - 1]?.hasta ?? 45;
+      const entradasSesion = { ...(sesion.entradas ?? {}) };
+      for (const id of entradaIds) entradasSesion[id] = minutoVentana;
       return {
         sesion: {
           ...sesion,
           titularesIds,
           bancaIds,
           sustituidos: [...sustituidos, ...salidaIds],
+          entradas: entradasSesion,
           participaronIds: [...new Set([...sesion.participaronIds, ...entradaIds])],
           cambiosRestantes: sesion.cambiosRestantes - nEntradas,
         },

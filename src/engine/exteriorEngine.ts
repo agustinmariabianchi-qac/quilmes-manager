@@ -376,8 +376,9 @@ export function resolverOfertaExterior(
   mensajeId: string,
   aceptar: boolean,
 ): SaveGame {
-  const mensaje = save.bandejaEntrada.find((m) => m.id === mensajeId);
-  if (!mensaje || mensaje.resuelto || !mensaje.oferta) return save;
+  // La copia sin resolver: ids duplicados (saves viejos) no deben trabar la bandeja.
+  const mensaje = save.bandejaEntrada.find((m) => m.id === mensajeId && !m.resuelto);
+  if (!mensaje || !mensaje.oferta) return save;
 
   const marcarResuelto = (s: SaveGame): SaveGame => ({
     ...s,

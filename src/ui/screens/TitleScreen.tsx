@@ -30,7 +30,7 @@ export default function TitleScreen() {
   const irA = useUiStore((s) => s.irA);
 
   const [vista, setVista] = useState<Vista>('menu');
-  const [ranuras, setRanuras] = useState<(ResumenRanura | null)[]>([]);
+  const [ranuras, setRanuras] = useState<(ResumenRanura | null)[]>(() => listarRanurasFn());
   const [mensaje, setMensaje] = useState<string | null>(null);
   const ranuraImportObjetivo = useRef<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -43,8 +43,21 @@ export default function TitleScreen() {
 
   const volverAlMenu = () => {
     setMensaje(null);
+    setRanuras(listarRanurasFn());
     setVista('menu');
   };
+
+  // Última partida guardada (para el botón CONTINUAR directo del menú).
+  const ultima = ranuras.reduce<{ ranura: number; resumen: ResumenRanura } | null>(
+    (mejor, resumen, i) => {
+      if (!resumen) return mejor;
+      if (!mejor || (resumen.guardadoEn ?? '') > (mejor.resumen.guardadoEn ?? '')) {
+        return { ranura: i + 1, resumen };
+      }
+      return mejor;
+    },
+    null,
+  );
 
   const handleNuevaEnRanura = (ranura: number, resumen: ResumenRanura | null) => {
     if (resumen) {
@@ -106,20 +119,46 @@ export default function TitleScreen() {
   return (
     <div className="pantalla titulo-pantalla">
       <div className="titulo-crt">
+        <div className="titulo-cancha" aria-hidden="true" />
         <div className="titulo-logo">
+          <span className="titulo-franja" aria-hidden="true" />
           <span className="titulo-nombre">QUILMES<br />MANAGER</span>
+          <span className="titulo-lema">EL MANAGER CERVECERO</span>
           <span className="titulo-beta">BETA v{VERSION}</span>
         </div>
 
         {vista === 'menu' && (
           <nav className="titulo-menu">
-            <button onClick={() => abrirVista('nueva')}>NUEVA PARTIDA</button>
-            <button onClick={() => abrirVista('continuar')}>CONTINUAR</button>
-            <button onClick={() => abrirVista('importar')}>IMPORTAR PARTIDA</button>
-            <button onClick={() => abrirVista('exportar')}>EXPORTAR PARTIDA</button>
-            <button onClick={() => abrirVista('guia')}>GUÍA</button>
-            <button onClick={() => abrirVista('creditos')}>CRÉDITOS</button>
-            <button onClick={handleReportarBug}>REPORTAR UN ERROR</button>
+            {ultima && (
+              <button
+                className="titulo-btn-hero"
+                onClick={() => handleContinuarEnRanura(ultima.ranura, ultima.resumen)}
+              >
+                <span className="titulo-hero-accion">▶ CONTINUAR</span>
+                <span className="titulo-hero-detalle">
+                  {ultima.resumen.clubNombre} — Temporada {ultima.resumen.temporada} · Jornada{' '}
+                  {ultima.resumen.jornada}
+                </span>
+                <span className="titulo-hero-fecha">{formatearFecha(ultima.resumen.guardadoEn)}</span>
+              </button>
+            )}
+            <button className="titulo-btn-primario" onClick={() => abrirVista('nueva')}>
+              {ultima ? 'NUEVA PARTIDA' : '▶ NUEVA PARTIDA'}
+            </button>
+            {ultima && (
+              <button className="titulo-btn-link" onClick={() => abrirVista('continuar')}>
+                elegir otra ranura ›
+              </button>
+            )}
+            <div className="titulo-menu-sec">
+              <button onClick={() => abrirVista('importar')}>IMPORTAR</button>
+              <button onClick={() => abrirVista('exportar')}>EXPORTAR</button>
+              <button onClick={() => abrirVista('guia')}>GUÍA</button>
+              <button onClick={() => abrirVista('creditos')}>CRÉDITOS</button>
+            </div>
+            <button className="titulo-btn-bug" onClick={handleReportarBug}>
+              ⚑ REPORTAR UN ERROR
+            </button>
           </nav>
         )}
 

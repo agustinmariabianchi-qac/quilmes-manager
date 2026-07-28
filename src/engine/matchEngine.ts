@@ -74,6 +74,13 @@ export interface OpcionesSegmento {
   sistemaVisitante?: SistemaJuego;
   formacionLocal?: NombreFormacion;
   formacionVisitante?: NombreFormacion;
+  /**
+   * Minuto de ingreso por jugador (id → minuto). Los que faltan arrancaron de
+   * titulares: su fatiga corre desde el minuto 0. Un suplente que entró a los
+   * 60' llega al final con piernas frescas — sin esto, los cambios no aportan.
+   */
+  entradasLocal?: Record<string, number>;
+  entradasVisitante?: Record<string, number>;
 }
 
 export interface ResultadoTramo {
@@ -216,13 +223,13 @@ const MAX_PERDIDA_PARTIDO = 0.5; // tope de energía perdida al minuto 90 (jugad
  *  - condición física de arranque: si entra cansado, se le acaba antes.
  * La fatiga se acelera en el segundo tiempo (exponente 1.5 sobre el minuto).
  */
-export function staminaEnPartido(j: Jugador, minuto: number): number {
+export function staminaEnPartido(j: Jugador, minutosJugados: number): number {
   const componenteEdad = clamp(1 - Math.max(0, j.edad - 23) * 0.045, 0.25, 1);
   const componenteFisico = 0.5 + (j.atributos.fisico / 100) * 0.5; // 0.5 – 1.0
   const frescura = 0.7 + (j.condicionFisica / 100) * 0.3; // 0.7 – 1.0
   const aguante = componenteEdad * componenteFisico * frescura; // 0 – 1
   const perdidaMax = MAX_PERDIDA_PARTIDO * (1 - aguante);
-  const progreso = Math.pow(clamp(minuto, 0, 90) / 90, 1.5);
+  const progreso = Math.pow(clamp(minutosJugados, 0, 90) / 90, 1.5);
   return 1 - perdidaMax * progreso;
 }
 
@@ -231,11 +238,13 @@ export function staminaEnPartido(j: Jugador, minuto: number): number {
  * escalan el aporte (GDD §5.1.1). Forma es la racha anímica reciente (goles,
  * asistencias, vallas, resultado — ver formaEngine.ts): mismo patrón chico y
  * acotado que la moral, pero derivada del desempeño individual, no del humor.
+ * La fatiga cuenta desde que el jugador PISÓ la cancha (`entrada`): un suplente
+ * que entró a los 60' está fresco a los 80'.
  */
-function factorEstado(j: Jugador, minuto: number): number {
+function factorEstado(j: Jugador, minuto: number, entrada = 0): number {
   const moral = 0.92 + (j.moral / 100) * 0.08; // 0.92 – 1.00
   const forma = 0.96 + (formaDe(j) / 100) * 0.08; // 0.96 – 1.04
-  return moral * forma * staminaEnPartido(j, minuto);
+  return moral * forma * staminaEnPartido(j, Math.max(0, minuto - entrada));
 }
 
 /**
@@ -251,6 +260,7 @@ export function calcularFuerzas(
   titulares: Jugador[],
   minuto = 1,
   formacion?: NombreFormacion,
+  entradas?: Record<string, number>,
 ): Fuerzas {
   const asignacion = formacion ? asignarLineas(titulares, formacion) : undefined;
   let ataque = 0;
@@ -264,7 +274,7 @@ export function calcularFuerzas(
     const penalizacion = posicion === 'ARQ'
       ? 1
       : factorFueraDePosicion(j.posicion as Linea, posicion);
-    const estado = factorEstado(j, minuto) * penalizacion;
+    const estado = factorEstado(j, minuto, entradas?.[j.id] ?? 0) * penalizacion;
     const pa = PESO_ATAQUE[posicion];
     ataque += pa * (0.65 * j.atributos.ataque + 0.35 * j.atributos.pase) * estado;
     pesoAtaque += pa;
@@ -494,6 +504,8 @@ function construirLados(
   minuto: number,
   formacionLocal?: NombreFormacion,
   formacionVisitante?: NombreFormacion,
+  entradasLocal?: Record<string, number>,
+  entradasVisitante?: Record<string, number>,
 ): { ladoLocal: LadoPartido; ladoVisitante: LadoPartido } {
   // Jugar con menos de 11 (expulsión) achica las fuerzas proporcionalmente:
   // el promedio ponderado por posición no distingue 10 de 11 por sí solo.
@@ -502,11 +514,11 @@ function construirLados(
     defensa: f.defensa * (n / 11),
   });
   let fuerzasLocal = escalar(
-    aplicarSistema(calcularFuerzas(local.titulares, minuto, formacionLocal), sistemaLocal),
+    aplicarSistema(calcularFuerzas(local.titulares, minuto, formacionLocal, entradasLocal), sistemaLocal),
     local.titulares.length,
   );
   let fuerzasVisitante = escalar(
-    aplicarSistema(calcularFuerzas(visitante.titulares, minuto, formacionVisitante), sistemaVisitante),
+    aplicarSistema(calcularFuerzas(visitante.titulares, minuto, formacionVisitante, entradasVisitante), sistemaVisitante),
     visitante.titulares.length,
   );
 
@@ -643,7 +655,7 @@ export function simularSegmento(opts: OpcionesSegmento): ResultadoTramo {
   const minutoMedio = Math.round((desde + hasta) / 2);
   const { ladoLocal, ladoVisitante } = construirLados(
     local, visitante, modificadores, flags, opts.sistemaLocal, opts.sistemaVisitante, minutoMedio,
-    opts.formacionLocal, opts.formacionVisitante,
+    opts.formacionLocal, opts.formacionVisitante, opts.entradasLocal, opts.entradasVisitante,
   );
   const fraccion = (hasta - desde + 1) / 90;
   return jugarTramo(ladoLocal, ladoVisitante, rng, fraccion, desde, hasta);

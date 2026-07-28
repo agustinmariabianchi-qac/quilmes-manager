@@ -543,6 +543,12 @@ export default function Desktop() {
                     : `▶ SIMULAR JORNADA ${proximaJornada} (día libre)`}
           </button>
         )}
+        {/* Simulación de toda la temporada de un tirón (wizard con plan de juego) */}
+        {!temporadaTerminada && jornadasTotales > 0 && !ri && !pl && !granFinalPendiente && (
+          <button className="btn-simular-temporada" onClick={() => irA('simular-temporada')}>
+            ⏩ SIMULAR TEMPORADA COMPLETA
+          </button>
+        )}
         {pendientes.length === 0 && temporadaTerminada && !copaActiva && (
           <>
             <button className="btn-jugar" onClick={handleCerrarTemporada}>

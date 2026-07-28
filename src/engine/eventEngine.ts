@@ -400,8 +400,11 @@ export function resolverElegirOpcion(
   mensajeId: string,
   indiceOpcion: number,
 ): SaveGame {
-  const mensaje = save.bandejaEntrada.find((m) => m.id === mensajeId);
-  if (!mensaje || mensaje.resuelto) return save;
+  // Buscar la copia SIN resolver: saves viejos pueden tener el mismo id
+  // duplicado (evento re-disparado en la misma jornada) y quedarse trabados si
+  // solo se mira la primera. El map de abajo resuelve todas las copias del id.
+  const mensaje = save.bandejaEntrada.find((m) => m.id === mensajeId && !m.resuelto);
+  if (!mensaje) return save;
 
   const opcionInbox = mensaje.opciones[indiceOpcion];
   if (!opcionInbox) return save;
