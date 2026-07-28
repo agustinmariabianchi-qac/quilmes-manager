@@ -12,6 +12,7 @@ import {
 import { crearRng } from '../../engine/rng';
 import { decisionesPendientes } from '../../engine/eventEngine';
 import { buildBugReportUrl } from '../../version';
+import EscudoQuilmes from '../escudo/EscudoQuilmes';
 
 function buscarPartidoQuilmes(
   partidos: Record<string, Partido>,
@@ -162,6 +163,52 @@ export default function Desktop() {
 
   const nombre = (id: string) => save.equipos[id]?.nombreCorto ?? save.equipos[id]?.nombre ?? id;
 
+  // ── Palmarés del escudo: estrellas ganadas EN el juego ─────────────────────
+  const titulosQuilmes = (save.campeonesHistoricos ?? []).filter(
+    (c) => c.equipoId === quilmesId,
+  );
+  const palmaresEscudo = {
+    locales: titulosQuilmes.filter((c) => c.tipo === 'apertura' || c.tipo === 'clausura').length,
+    internacionales: titulosQuilmes.filter(
+      (c) => c.tipo === 'copa' && c.competicionNombre !== 'Copa Intercontinental',
+    ).length,
+    mundiales: titulosQuilmes.filter(
+      (c) => c.competicionNombre === 'Copa Intercontinental',
+    ).length,
+  };
+
+  // ── Mini tabla de posiciones del torneo local (la zona de Quilmes) ─────────
+  const quilmesJuegaComp = club?.categoriaActual === comp?.id;
+  let miniTabla: ReturnType<typeof calcularTabla> = [];
+  let miniTablaEtiqueta = '';
+  if (comp && quilmesJuegaComp) {
+    const deLiga = partidosComp.filter((p) => p.fecha < 999);
+    let delTorneo = deLiga;
+    miniTablaEtiqueta = comp.nombre.toUpperCase();
+    if (esLPF) {
+      const apertura = deLiga.filter((p) => p.subTorneo === 'apertura');
+      const enClausura = apertura.length > 0 && apertura.every((p) => p.jugado);
+      delTorneo = deLiga.filter(
+        (p) => p.subTorneo === (enClausura ? 'clausura' : 'apertura'),
+      );
+      miniTablaEtiqueta = `TORNEO ${enClausura ? 'CLAUSURA' : 'APERTURA'}`;
+    }
+    const tabla = calcularTabla(comp, delTorneo, crearRng('tabla-desktop'));
+    const filaQ = tabla.find((f) => f.equipoId === quilmesId);
+    miniTabla = filaQ ? tabla.filter((f) => f.zona === filaQ.zona) : tabla;
+    if ((comp.zonaEquipos?.length ?? 1) > 1 && filaQ) {
+      miniTablaEtiqueta += ` — ZONA ${String.fromCharCode(65 + filaQ.zona)}`;
+    }
+  }
+  // Recorte de la mini tabla: los primeros 8 y, si Quilmes quedó más abajo,
+  // puntos suspensivos + su fila (siempre tiene que verse dónde está Quilmes).
+  const CORTE_MINI = 8;
+  const miniArriba = miniTabla.slice(0, CORTE_MINI);
+  const filaQuilmesAbajo =
+    miniTabla.length > CORTE_MINI
+      ? miniTabla.slice(CORTE_MINI).find((f) => f.equipoId === quilmesId) ?? null
+      : null;
+
   // ── Resultado de fin de temporada ──────────────────────────────────────────
   const reducidoJugado = Object.values(save.partidos).some(
     (p) => p.subTorneo === 'reducido' && p.fecha >= 1001 && p.jugado,
@@ -266,25 +313,66 @@ export default function Desktop() {
 
   return (
     <div className="desktop">
-      <div className="desktop-header">
-        <span className="desktop-club">{club?.nombre ?? 'Quilmes AC'}</span>
-        <span className="desktop-cat">{comp?.nombre ?? 'Sin competición'} {save.temporadaActual}</span>
+      {/* ── Cabecera: escudo con estrellas + club + estado ─────────────────── */}
+      <div className="desktop-hero">
+        <EscudoQuilmes palmares={palmaresEscudo} />
+        <div className="desktop-hero-info">
+          <span className="desktop-club">{club?.nombre ?? 'Quilmes AC'}</span>
+          <span className="desktop-cat">
+            {comp?.nombre ?? 'Sin competición'} {save.temporadaActual}
+          </span>
+          <div className="desktop-stats">
+            {copaActiva && copa && save.jornadaActual >= 3000
+              ? <span>{nombreCopa(copa.tipo).toUpperCase()} — {etiquetaFaseCopa(copa.fase).toUpperCase()}</span>
+              : pl
+                ? <span>PLAYOFF {plTorneo} — {plRondaNombre}</span>
+                : ri
+                  ? <span>REDUCIDO — RONDA {ri.rondaNum - 1000}</span>
+                  : granFinalPendiente
+                    ? <span>GRAN FINAL — {save.temporadaActual}</span>
+                    : <span>JORNADA {save.jornadaActual} / {jornadasTotales}</span>}
+            <span>PRESUPUESTO ${club?.presupuesto?.toLocaleString('es-AR') ?? '—'}</span>
+            <span>REP {club?.reputacion ?? '—'}/100</span>
+          </div>
+        </div>
       </div>
 
-      <div className="desktop-stats">
-        {copaActiva && copa && save.jornadaActual >= 3000
-          ? <span>{nombreCopa(copa.tipo).toUpperCase()} — {etiquetaFaseCopa(copa.fase).toUpperCase()}</span>
-          : pl
-            ? <span>PLAYOFF {plTorneo} — {plRondaNombre}</span>
-            : ri
-              ? <span>REDUCIDO — RONDA {ri.rondaNum - 1000}</span>
-              : granFinalPendiente
-                ? <span>GRAN FINAL — {save.temporadaActual}</span>
-                : <span>JORNADA {save.jornadaActual} / {jornadasTotales}</span>}
-        <span>PRESUPUESTO ${club?.presupuesto?.toLocaleString('es-AR') ?? '—'}</span>
-        <span>REP {club?.reputacion ?? '—'}/100</span>
-      </div>
+      {/* ── Navegación agrupada ────────────────────────────────────────────── */}
+      <nav className="desktop-nav-grupos">
+        <div className="nav-grupo">
+          <span className="nav-grupo-titulo">EL CLUB</span>
+          <div className="nav-grupo-botones">
+            <button onClick={() => irA('plantel')}>PLANTEL</button>
+            <button onClick={() => irA('tactica')}>TÁCTICA</button>
+            <button onClick={() => irA('cantera')}>CANTERA</button>
+            <button onClick={() => irA('finanzas')}>FINANZAS</button>
+            <button onClick={() => irA('mercado')}>MERCADO</button>
+          </div>
+        </div>
+        <div className="nav-grupo">
+          <span className="nav-grupo-titulo">COMPETENCIA</span>
+          <div className="nav-grupo-botones">
+            <button onClick={() => irA('fixture')}>FIXTURE</button>
+            <button onClick={() => irA('tabla')}>TABLA</button>
+            <button onClick={() => irA('otras-ligas')}>OTRAS LIGAS</button>
+            <button onClick={() => irA('campeones-historicos')}>HISTORIA</button>
+          </div>
+        </div>
+        <div className="nav-grupo">
+          <span className="nav-grupo-titulo">DESPACHO</span>
+          <div className="nav-grupo-botones">
+            <button className="btn-bandeja" onClick={() => irA('bandeja')}>
+              BANDEJA
+              {noLeidos > 0 && <span className="bandeja-badge">{noLeidos}</span>}
+            </button>
+            <button onClick={() => irA('guia')}>GUÍA</button>
+            <button onClick={() => irA('creditos')}>CRÉDITOS</button>
+          </div>
+        </div>
+      </nav>
 
+      <div className="desktop-grid">
+      <div className="desktop-col-main">
       {ultimo && (
         <div className="desktop-ultimo">
           <span className="label">ÚLTIMO RESULTADO — JORNADA {save.jornadaActual}</span>
@@ -345,40 +433,6 @@ export default function Desktop() {
             {ri
               ? `REDUCIDO — Quilmes pasó de ronda sin jugar (ronda ${ri.rondaNum - 1000}): avanzá para simular los otros cruces y pasar a la siguiente ronda`
               : 'Temporada en curso — sin próximos partidos'}
-          </span>
-        </div>
-      )}
-
-      {/* Tabla del grupo de la copa (fase de grupos en curso) */}
-      {tablaGrupoCopa && copa && (
-        <div className="desktop-proximo">
-          <span className="label">GRUPO DE QUILMES — {nombreCopa(copa.tipo).toUpperCase()}</span>
-          <table style={{ width: '100%', fontSize: '0.85em', borderCollapse: 'collapse' }}>
-            <thead>
-              <tr style={{ textAlign: 'left', color: 'var(--gris-texto)' }}>
-                <th>EQUIPO</th><th>PJ</th><th>DG</th><th>PTS</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tablaGrupoCopa.map((fila, i) => (
-                <tr
-                  key={fila.equipoId}
-                  style={{
-                    color: fila.equipoId === quilmesId ? 'var(--celeste)' : 'var(--blanco)',
-                    fontWeight: fila.equipoId === quilmesId ? 'bold' : 'normal',
-                    opacity: i < 2 ? 1 : 0.65,
-                  }}
-                >
-                  <td>{i + 1}. {nombre(fila.equipoId)}</td>
-                  <td>{fila.pj}</td>
-                  <td>{fila.dg > 0 ? `+${fila.dg}` : fila.dg}</td>
-                  <td>{fila.puntos}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <span style={{ fontSize: '0.75em', color: 'var(--gris-texto)' }}>
-            Avanzan a octavos los 2 primeros
           </span>
         </div>
       )}
@@ -447,27 +501,6 @@ export default function Desktop() {
           )}
         </div>
       )}
-
-      <div className="desktop-nav">
-        <button onClick={() => irA('plantel')}>PLANTEL</button>
-        <button onClick={() => irA('tactica')}>TÁCTICA</button>
-        <button onClick={() => irA('fixture')}>FIXTURE</button>
-        <button onClick={() => irA('tabla')}>TABLA</button>
-        <button onClick={() => irA('finanzas')}>FINANZAS</button>
-        <button onClick={() => irA('mercado')}>MERCADO</button>
-        <button onClick={() => irA('cantera')}>CANTERA</button>
-        <button onClick={() => irA('otras-ligas')}>OTRAS LIGAS</button>
-        <button className="btn-bandeja" onClick={() => irA('bandeja')}>
-          BANDEJA
-          {noLeidos > 0 && <span className="bandeja-badge">{noLeidos}</span>}
-        </button>
-        <button onClick={() => irA('campeones-historicos')}>HISTORIA</button>
-        <button onClick={() => irA('guia')}>GUÍA</button>
-        <button onClick={() => irA('creditos')}>CRÉDITOS</button>
-        <button className="btn-reportar-bug" onClick={handleReportarBug}>⚑ REPORTAR BUG</button>
-        <button className="btn-reiniciar" onClick={handleReiniciar}>↺ NUEVA PARTIDA</button>
-        <button onClick={() => irA('titulo')}>‹ MENÚ</button>
-      </div>
 
       <div className="desktop-actions">
         {/* Obstáculo: hay decisiones esperando en la bandeja — no se sigue sin decidir */}
@@ -574,6 +607,105 @@ export default function Desktop() {
             </button>
           </>
         )}
+      </div>
+      </div>
+
+      {/* ── Panel lateral: tablas de posiciones ────────────────────────────── */}
+      <aside className="desktop-col-aside">
+        {miniTabla.length > 0 && (
+          <div className="panel-tabla">
+            <span className="label">{miniTablaEtiqueta}</span>
+            <table className="mini-tabla">
+              <thead>
+                <tr><th>#</th><th className="col-equipo">EQUIPO</th><th>PJ</th><th>DG</th><th>PTS</th></tr>
+              </thead>
+              <tbody>
+                {miniArriba.map((fila) => (
+                  <tr
+                    key={fila.equipoId}
+                    className={fila.equipoId === quilmesId ? 'fila-quilmes' : ''}
+                  >
+                    <td>{fila.posicion}</td>
+                    <td className="col-equipo">{nombre(fila.equipoId)}</td>
+                    <td>{fila.pj}</td>
+                    <td>{fila.dg > 0 ? `+${fila.dg}` : fila.dg}</td>
+                    <td className="col-pts">{fila.puntos}</td>
+                  </tr>
+                ))}
+                {filaQuilmesAbajo && (
+                  <>
+                    <tr className="fila-corte"><td colSpan={5}>⋯</td></tr>
+                    <tr className="fila-quilmes">
+                      <td>{filaQuilmesAbajo.posicion}</td>
+                      <td className="col-equipo">{nombre(filaQuilmesAbajo.equipoId)}</td>
+                      <td>{filaQuilmesAbajo.pj}</td>
+                      <td>{filaQuilmesAbajo.dg > 0 ? `+${filaQuilmesAbajo.dg}` : filaQuilmesAbajo.dg}</td>
+                      <td className="col-pts">{filaQuilmesAbajo.puntos}</td>
+                    </tr>
+                  </>
+                )}
+              </tbody>
+            </table>
+            <button className="btn-ver-tabla" onClick={() => irA('tabla')}>
+              VER TABLA COMPLETA ›
+            </button>
+          </div>
+        )}
+
+        {/* Copa internacional: tabla del grupo o fase eliminatoria en curso */}
+        {copaActiva && copa && (
+          <div className="panel-tabla panel-copa">
+            <span className="label">★ {nombreCopa(copa.tipo).toUpperCase()}</span>
+            {tablaGrupoCopa ? (
+              <>
+                <table className="mini-tabla">
+                  <thead>
+                    <tr><th>#</th><th className="col-equipo">EQUIPO</th><th>PJ</th><th>DG</th><th>PTS</th></tr>
+                  </thead>
+                  <tbody>
+                    {tablaGrupoCopa.map((fila, i) => (
+                      <tr
+                        key={fila.equipoId}
+                        className={
+                          (fila.equipoId === quilmesId ? 'fila-quilmes ' : '') +
+                          (i >= 2 ? 'fila-afuera' : '')
+                        }
+                      >
+                        <td>{i + 1}</td>
+                        <td className="col-equipo">{nombre(fila.equipoId)}</td>
+                        <td>{fila.pj}</td>
+                        <td>{fila.dg > 0 ? `+${fila.dg}` : fila.dg}</td>
+                        <td className="col-pts">{fila.puntos}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <span className="panel-nota">Avanzan a octavos los 2 primeros</span>
+              </>
+            ) : (
+              <span className="panel-nota">
+                Quilmes está en {etiquetaFaseCopa(copa.fase).toLowerCase()}
+              </span>
+            )}
+          </div>
+        )}
+
+        {copaPendiente && copa && (
+          <div className="panel-tabla panel-copa">
+            <span className="label">★ {nombreCopa(copa.tipo).toUpperCase()}</span>
+            <span className="panel-nota">
+              Clasificado — se juega intercalada con el torneo local
+            </span>
+          </div>
+        )}
+      </aside>
+      </div>
+
+      {/* ── Fila de sistema ────────────────────────────────────────────────── */}
+      <div className="desktop-sistema">
+        <button className="btn-reportar-bug" onClick={handleReportarBug}>⚑ REPORTAR BUG</button>
+        <button className="btn-reiniciar" onClick={handleReiniciar}>↺ NUEVA PARTIDA</button>
+        <button onClick={() => irA('titulo')}>‹ MENÚ</button>
       </div>
     </div>
   );

@@ -999,18 +999,11 @@ td.pts { font-weight: bold; color: var(--celeste); }
   z-index: 1;
 }
 
-/* Franja cervecera: la banda azul sobre blanco de la camiseta. */
-.titulo-franja {
-  width: 220px;
-  height: 10px;
-  margin-bottom: 16px;
-  background: linear-gradient(
-    to bottom,
-    var(--blanco) 0 3px,
-    var(--celeste) 3px 7px,
-    var(--blanco) 7px 10px
-  );
-  box-shadow: 0 0 12px rgba(107, 184, 232, 0.4);
+/* Escudo del menú: separado del wordmark y con halo claro, porque el navy del
+   escudo se confunde con el fondo de la pantalla de título. */
+.titulo-logo .escudo-bloque { margin-bottom: 14px; }
+.titulo-logo .escudo-fila svg {
+  filter: drop-shadow(0 0 10px rgba(107, 184, 232, 0.55));
 }
 
 .titulo-nombre {
@@ -1444,3 +1437,191 @@ td.pts { font-weight: bold; color: var(--celeste); }
 .simtemp-res-caja p { margin: 2px 0; }
 .simtemp-res-caja .rojo { color: #e07070; font-weight: bold; }
 .simtemp-res-caja .verde { color: #5cc05c; font-weight: bold; }
+
+/* ─── Desktop v2: hero con escudo, nav agrupada, grid con tablas ─────────────── */
+
+.desktop-hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 4px 4px 10px;
+  border-bottom: 1px solid var(--celeste);
+}
+
+.desktop-hero-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.desktop-hero-info .desktop-club { font-size: 20px; }
+.desktop-hero-info .desktop-stats { margin-top: 4px; }
+
+/* Escudo + estrellas */
+.escudo-bloque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.escudo-estrellas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 20px;
+  flex-wrap: wrap;
+  max-width: 150px;
+}
+.escudo-fila { display: flex; align-items: center; gap: 2px; }
+
+/* Navegación agrupada */
+.desktop-nav-grupos {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+.nav-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border: 1px solid rgba(192, 192, 192, 0.25);
+  background: rgba(0, 0, 0, 0.18);
+  padding: 7px 9px 9px;
+}
+.nav-grupo-titulo {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--celeste);
+  opacity: 0.85;
+}
+.nav-grupo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.nav-grupo-botones button {
+  padding: 4px 9px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(192, 192, 192, 0.45);
+  color: var(--blanco);
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s, color 0.12s;
+}
+.nav-grupo-botones button:hover {
+  border-color: var(--celeste);
+  background: rgba(107, 184, 232, 0.12);
+  color: var(--celeste);
+}
+.nav-grupo-botones .btn-bandeja { position: relative; }
+
+/* Grid principal: columna de juego + panel de tablas */
+.desktop-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.desktop-col-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.desktop-col-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.panel-tabla {
+  border: 1px solid rgba(107, 184, 232, 0.35);
+  background: rgba(0, 0, 0, 0.2);
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.panel-copa { border-color: rgba(232, 196, 74, 0.45); }
+.panel-copa .label { color: #e8c44a; opacity: 0.9; }
+.panel-nota { font-size: 10px; opacity: 0.6; }
+
+.mini-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.mini-tabla th {
+  text-align: right;
+  font-size: 9px;
+  letter-spacing: 1px;
+  opacity: 0.5;
+  padding: 2px 4px;
+  border-bottom: 1px solid rgba(192, 192, 192, 0.3);
+}
+.mini-tabla td {
+  text-align: right;
+  padding: 2.5px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
+}
+.mini-tabla .col-equipo {
+  text-align: left;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mini-tabla .col-pts { font-weight: bold; }
+.mini-tabla .fila-quilmes td {
+  color: var(--celeste);
+  font-weight: bold;
+  background: rgba(107, 184, 232, 0.08);
+}
+.mini-tabla .fila-afuera td { opacity: 0.55; }
+.mini-tabla .fila-corte td {
+  text-align: center;
+  opacity: 0.4;
+  padding: 0 4px;
+  border-bottom: none;
+}
+
+.btn-ver-tabla {
+  align-self: flex-end;
+  padding: 2px 6px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  background: none;
+  border: none;
+  color: var(--celeste);
+  cursor: pointer;
+  opacity: 0.75;
+}
+.btn-ver-tabla:hover { opacity: 1; text-decoration: underline; }
+
+/* Acciones dentro de la columna principal: apiladas, no en fila */
+.desktop-col-main .desktop-actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+.desktop-col-main .desktop-actions .btn-jugar { width: 100%; }
+
+/* Fila de sistema al pie */
+.desktop-sistema {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(192, 192, 192, 0.2);
+}
+.desktop-sistema button {
+  font-size: 10px;
+  padding: 3px 10px;
+  letter-spacing: 1px;
+}
+.desktop-sistema .btn-reiniciar { margin-left: 0; }

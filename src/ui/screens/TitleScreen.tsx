@@ -6,6 +6,7 @@ import { useUiStore } from '../../state/uiStore';
 import { NUM_RANURAS, type ResumenRanura } from '../../state/persistence';
 import { VERSION, buildBugReportUrl } from '../../version';
 import GuiaContenido from './GuiaContenido';
+import EscudoQuilmes from '../escudo/EscudoQuilmes';
 
 type Vista = 'menu' | 'nueva' | 'continuar' | 'importar' | 'exportar' | 'creditos' | 'guia';
 
@@ -121,7 +122,9 @@ export default function TitleScreen() {
       <div className="titulo-crt">
         <div className="titulo-cancha" aria-hidden="true" />
         <div className="titulo-logo">
-          <span className="titulo-franja" aria-hidden="true" />
+          {/* En el título el escudo va siempre con las 3 estrellas históricas:
+              el palmarés del juego es de cada partida, no del menú. */}
+          <EscudoQuilmes palmares={{ locales: 0, internacionales: 0, mundiales: 0 }} ancho={76} />
           <span className="titulo-nombre">QUILMES<br />MANAGER</span>
           <span className="titulo-lema">EL MANAGER CERVECERO</span>
           <span className="titulo-beta">BETA v{VERSION}</span>
