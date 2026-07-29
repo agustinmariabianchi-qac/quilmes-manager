@@ -438,11 +438,38 @@ acompaña a Viamonte y la última la que se planta. `simuladorTemporada` elige l
 el sentido del vínculo al simular una temporada entera. Hay un test que lo cuida.
 
 **Cómo se habla de más** — `src/engine/afaEngine.ts` + pantalla `SalaPrensa`:
-**una declaración por jornada** (flag `ultimaDeclaracionPrensa`), contextual
-según el último partido, el próximo rival, la tabla y la relación vigente. Cada
-declaración mueve `relacionAfa` y la moral del plantel en sentidos opuestos
+**una declaración por jornada** (flag `ultimaDeclaracionPrensa`), y solo cuando
+la sala está abierta. `estadoPrensa(save)` es la fuente única: devuelve si hay
+conferencia, los MOTIVOS que la abrieron (que la UI muestra: el jugador siempre
+sabe por qué lo esperan los micrófonos) y las declaraciones que esos motivos
+habilitan, sin repetidos.
+
+| Motivo | Condición |
+|---|---|
+| `inicio-temporada` | `jornadaActual === 0` |
+| `cayo-con-protegido` | perdió con un club de `CLUBES_CASA_MADRE` |
+| `goleada-en-contra` | diferencia >= 3 en contra |
+| `crisis` | 3 derrotas al hilo |
+| `racha-ganadora` | 3 victorias al hilo |
+| `zona-roja` | en puestos de descenso, últimas 8 fechas |
+| `previa-caliente` | próximo rival protegido o puntero de la zona |
+
+Dos reglas que sostienen el diseño y conviene no romper:
+
+1. **Fuera de la jornada 0, la sala solo se abre si Quilmes jugó esa fecha.** Sin
+   partido no hay conferencia (fecha libre, bye, pre-temporada avanzada).
+2. **`vinculo-roto` (<=30) y `vinculo-fuerte` (>=70) NO abren la sala solos**:
+   son estados pegajosos y, cuando abrían, dejaban la conferencia disponible las
+   34 fechas (medido: 82-94 % de las jornadas). Solo agregan su declaración
+   cuando la sala ya está abierta por otro motivo. Con la regla puesta, la sala
+   se abre en el **24-32 % de las fechas** (8-11 conferencias por temporada),
+   que es el número que hace que el sistema se sienta un evento y no un menú.
+
+Cada declaración mueve `relacionAfa` y la moral del plantel en sentidos opuestos
 (bancar a la AFA baja el vestuario; romper con la AFA lo levanta), deja un eco de
 prensa en la bandeja y, si el tema le pega a Viamonte, la respuesta del Chiqui.
+La polémica arbitral de un partido puntual NO vive en la sala: tiene su propia
+conferencia obligatoria en la bandeja. La sala solo ofrece el reclamo general.
 
 `CLUBES_CASA_MADRE` marca los clubes que la AFA cuida (`circulo` = -16 de
 relación, `periferia` = -8; cualquier otro club, -1). El jugador no tiene la lista

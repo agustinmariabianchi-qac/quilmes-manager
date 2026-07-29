@@ -22,6 +22,8 @@
 
 import type { MensajeInbox, Partido, SaveGame, ValorFlag } from '../domain/types';
 import { aplicarEfecto, relacionAfa } from './eventEngine';
+import { calcularTabla } from './tournamentEngine';
+import { crearRng } from './rng';
 
 /** Remitente de todo lo que baja firmado desde Viamonte. */
 export const CHIQUI = "Claudio 'Chiqui' Tapia";
@@ -166,7 +168,19 @@ export function marcarPolemicaArbitral(save: SaveGame, partido: Partido): SaveGa
   return { ...save, flags };
 }
 
-// ── 3. Sala de prensa: hablar de más tiene precio ────────────────────────────
+// ── 3. Sala de prensa: los micrófonos se prenden cuando pasó algo ────────────
+//
+// La sala NO está siempre abierta. Un DT no convoca a conferencia en la
+// pre-temporada para pedir que no haya descensos: habla cuando el partido, la
+// racha o la tabla le ponen el tema delante. Cada MOTIVO activo (una derrota
+// dura, una racha, la zona roja, la previa de un partido caliente, el vínculo
+// con Viamonte roto) abre la sala y trae SUS declaraciones. Sin motivos no hay
+// conferencia, y el jugador ve por qué.
+//
+// La polémica arbitral de un partido puntual no vive acá: tiene su propia
+// conferencia obligatoria en la bandeja (evento `conferencia-el-arbitro`). Lo
+// que la sala ofrece sobre arbitraje es el reclamo general, y solo cuando el
+// contexto lo justifica.
 
 export type ObjetivoDeclaracion =
   | 'apoyo'
@@ -174,7 +188,8 @@ export type ObjetivoDeclaracion =
   | 'arbitraje'
   | 'club'
   | 'descensos'
-  | 'reconciliacion';
+  | 'reconciliacion'
+  | 'plantel';
 
 export interface Declaracion {
   id: string;
@@ -193,8 +208,46 @@ export interface Declaracion {
   riesgo: string;
 }
 
+/** Por qué hay conferencia hoy. Cada motivo habilita sus propias declaraciones. */
+export type MotivoPrensa =
+  | 'inicio-temporada'
+  | 'cayo-con-protegido'
+  | 'goleada-en-contra'
+  | 'crisis'
+  | 'zona-roja'
+  | 'racha-ganadora'
+  | 'previa-caliente'
+  | 'vinculo-roto'
+  | 'vinculo-fuerte';
+
+export interface MotivoActivo {
+  id: MotivoPrensa;
+  /** Frase que le explica al jugador por qué lo esperan los micrófonos. */
+  titular: string;
+}
+
+export interface EstadoPrensa {
+  /** true si hoy hay conferencia (al menos un motivo activo). */
+  abierta: boolean;
+  /** Motivos que abrieron la sala, para mostrar en pantalla. */
+  motivos: MotivoActivo[];
+  /** Declaraciones habilitadas por esos motivos (sin repetidos). */
+  declaraciones: Declaracion[];
+  /** true si el DT ya habló en esta jornada. */
+  yaDeclaro: boolean;
+  /** Explicación de por qué no hay conferencia (solo si `abierta` es false). */
+  motivoCierre: string;
+}
+
 /** Clave de la última jornada en la que el DT habló (una declaración por fecha). */
 const F_ULTIMA_DECLARACION = 'ultimaDeclaracionPrensa';
+
+/** Últimas N fechas del torneo en las que la zona de descenso ya es tema. */
+const RECTA_FINAL = 8;
+/** Derrotas al hilo que convierten el mal momento en crisis pública. */
+const DERROTAS_CRISIS = 3;
+/** Victorias al hilo que ponen al DT en todos los programas. */
+const VICTORIAS_RACHA = 3;
 
 function claveJornada(save: SaveGame): string {
   return `${save.temporadaActual}-${save.jornadaActual}`;
@@ -203,6 +256,11 @@ function claveJornada(save: SaveGame): string {
 /** true si el DT todavía no habló en esta jornada. */
 export function puedeDeclarar(save: SaveGame): boolean {
   return String(save.flags[F_ULTIMA_DECLARACION] ?? '') !== claveJornada(save);
+}
+
+/** Nombre corto de un equipo, con fallbacks. */
+function nombreDe(save: SaveGame, equipoId: string): string {
+  return save.equipos[equipoId]?.nombreCorto ?? save.equipos[equipoId]?.nombre ?? equipoId;
 }
 
 /** Último partido jugado por el club del jugador (el de mayor fecha). */
@@ -228,6 +286,198 @@ export function proximoRivalId(save: SaveGame): string | null {
   return p.localId === clubId ? p.visitanteId : p.localId;
 }
 
+/** Rival, goles a favor y en contra de un partido, desde la vista de Quilmes. */
+function ladoQuilmes(save: SaveGame, p: Partido) {
+  const esLocal = p.localId === save.clubJugador;
+  return {
+    rivalId: esLocal ? p.visitanteId : p.localId,
+    gf: esLocal ? p.golesLocal : p.golesVisitante,
+    gc: esLocal ? p.golesVisitante : p.golesLocal,
+  };
+}
+
+/** Racha en curso del club del jugador (victorias o derrotas al hilo). */
+function rachaActual(save: SaveGame): { tipo: 'V' | 'E' | 'D'; largo: number } {
+  const clubId = save.clubJugador;
+  const jugados = Object.values(save.partidos)
+    .filter((p) => p.jugado && (p.localId === clubId || p.visitanteId === clubId))
+    .sort((a, b) => a.fecha - b.fecha);
+  if (jugados.length === 0) return { tipo: 'E', largo: 0 };
+
+  const resultado = (p: Partido): 'V' | 'E' | 'D' => {
+    const { gf, gc } = ladoQuilmes(save, p);
+    return gf > gc ? 'V' : gf < gc ? 'D' : 'E';
+  };
+  const ultimo = resultado(jugados[jugados.length - 1]);
+  let largo = 0;
+  for (let i = jugados.length - 1; i >= 0; i--) {
+    if (resultado(jugados[i]) === ultimo) largo++;
+    else break;
+  }
+  return { tipo: ultimo, largo };
+}
+
+/**
+ * Posición del club del jugador en su zona y si está en puestos de descenso.
+ * Devuelve null si todavía no hay tabla (pre-temporada) o el club no compite.
+ * Usa un rng de seed fija: la tabla es una consulta, no puede consumir azar
+ * de la partida ni cambiar entre dos renders de la misma pantalla.
+ */
+function situacionEnTabla(
+  save: SaveGame,
+): { enDescenso: boolean; jornadasTotales: number; punteroId: string | null } | null {
+  const comp = save.competiciones[save.equipos[save.clubJugador]?.categoriaActual ?? ''];
+  if (!comp) return null;
+  const partidosLiga = Object.values(save.partidos).filter(
+    (p) => p.competicionId === comp.id && p.fecha < 999,
+  );
+  if (!partidosLiga.some((p) => p.jugado)) return null;
+
+  const tabla = calcularTabla(comp, partidosLiga.filter((p) => p.jugado), crearRng('prensa:tabla'));
+  const fila = tabla.find((f) => f.equipoId === save.clubJugador);
+  if (!fila) return null;
+
+  const grupo = tabla.filter((f) => f.zona === fila.zona);
+  const nDescienden = comp.reglas.descensos.reduce((s, r) => s + r.cantidad, 0);
+  const pos = grupo.findIndex((f) => f.equipoId === save.clubJugador);
+
+  return {
+    enDescenso: nDescienden > 0 && pos >= grupo.length - nDescienden,
+    jornadasTotales: Math.max(...partidosLiga.map((p) => p.fecha), 0),
+    punteroId: grupo[0]?.equipoId ?? null,
+  };
+}
+
+// ── Catálogo de declaraciones ────────────────────────────────────────────────
+// Cada una se construye solo cuando su motivo está activo: no hay declaraciones
+// "de base" disponibles siempre.
+
+function declElogiarOrganizacion(): Declaracion {
+  return {
+    id: 'elogiar-organizacion',
+    etiqueta: 'Elogiar la organización del torneo',
+    detalle:
+      '«Hay que reconocer el laburo de la dirigencia del fútbol argentino. El torneo está mejor ' +
+      'organizado que nunca y los clubes tenemos que estar agradecidos.»',
+    objetivo: 'apoyo',
+    deltaAfa: 7,
+    deltaMoral: -3,
+    riesgo: 'En Viamonte lo van a leer bien. En el vestuario y en la tribuna, como obsecuencia.',
+  };
+}
+
+function declReclamarCalendario(): Declaracion {
+  return {
+    id: 'reclamar-calendario',
+    etiqueta: 'Reclamar por el calendario',
+    detalle:
+      '«Jugamos cada tres días, viajamos como podemos y los horarios los deciden otros. Así es ' +
+      'imposible. Que alguien se acuerde de que del otro lado hay futbolistas.»',
+    objetivo: 'calendario',
+    deltaAfa: -7,
+    deltaMoral: 3,
+    riesgo: 'Reclamo legítimo, pero en la Casa Madre nadie festeja que le marquen la cancha.',
+  };
+}
+
+function declArbitrajeGeneral(): Declaracion {
+  return {
+    id: 'arbitraje-general',
+    etiqueta: 'Poner en duda el arbitraje en general',
+    detalle:
+      '«No hablo de un partido puntual: hablo de que hay fallos que siempre caen para el mismo ' +
+      'lado, y nunca es para el nuestro. Que alguien me explique por qué.»',
+    objetivo: 'arbitraje',
+    deltaAfa: -10,
+    deltaMoral: 4,
+    riesgo: 'El plantel se siente respaldado. Los árbitros leen los diarios.',
+  };
+}
+
+function declBancarPlantel(): Declaracion {
+  return {
+    id: 'bancar-plantel',
+    etiqueta: 'Bancar al plantel en público',
+    detalle:
+      '«De acá no se salva nadie solo y estos jugadores dejan todo. El que quiera criticar, que ' +
+      'me critique a mí, que para eso estoy sentado en esta silla.»',
+    objetivo: 'plantel',
+    deltaAfa: 0,
+    deltaMoral: 6,
+    riesgo: 'No mueve una coma con la AFA. El vestuario te lo devuelve entero.',
+  };
+}
+
+function declElogiarPlantel(): Declaracion {
+  return {
+    id: 'elogiar-plantel',
+    etiqueta: 'Poner el foco en los jugadores',
+    detalle:
+      '«El mérito es de ellos. Yo escribo once nombres en una pizarra; después corren, meten y ' +
+      'ganan ellos. A mí no me toca ni un pedacito de esto.»',
+    objetivo: 'plantel',
+    deltaAfa: 0,
+    deltaMoral: 5,
+    riesgo: 'Gratis y efectivo cuando las cosas salen bien. A nadie le molesta.',
+  };
+}
+
+function declPedirSinDescensos(): Declaracion {
+  return {
+    id: 'pedir-sin-descensos',
+    etiqueta: 'Pedir públicamente que no haya descensos',
+    detalle:
+      '«En un país así, con los clubes fundidos, ¿de verdad vamos a mandar gente a la B? ' +
+      'Que la AFA se ponga los pantalones y suspenda los descensos de una vez.»',
+    objetivo: 'descensos',
+    deltaAfa: -9,
+    deltaMoral: 2,
+    riesgo: 'Suena a que ya te ves abajo. Y en Viamonte no les gusta que les digan qué hacer.',
+  };
+}
+
+function declPedirAudiencia(): Declaracion {
+  return {
+    id: 'pedir-audiencia',
+    etiqueta: 'Bajar el tono y pedir una reunión en Viamonte',
+    detalle:
+      '«Prefiero no polemizar más. Le pedí una reunión al presidente de la AFA porque los ' +
+      'problemas se arreglan hablando, no por los medios. Quilmes quiere estar bien con todos.»',
+    objetivo: 'reconciliacion',
+    deltaAfa: 12,
+    deltaMoral: -4,
+    riesgo: 'La forma más rápida de recomponer. El vestuario lo va a sentir como retroceder.',
+  };
+}
+
+function declRespaldarGestion(): Declaracion {
+  return {
+    id: 'respaldar-gestion',
+    etiqueta: 'Respaldar públicamente a la Casa Madre',
+    detalle:
+      '«Quilmes acompaña la gestión, como acompañó siempre. Cuando al fútbol argentino le va ' +
+      'bien, nos va bien a todos. Y a nosotros nos tratan como corresponde.»',
+    objetivo: 'apoyo',
+    deltaAfa: 10,
+    deltaMoral: -5,
+    riesgo: 'Te consolida como amigo de la casa. La hinchada te lo va a cantar en la tribuna.',
+  };
+}
+
+function declPromesaHinchada(): Declaracion {
+  return {
+    id: 'promesa-hinchada',
+    etiqueta: 'Prometerle a la gente un equipo que compita',
+    detalle:
+      '«No prometo campeonatos porque los campeonatos no se prometen. Prometo un equipo que ' +
+      'corra los noventa minutos y que la gente se vaya del Centenario con la cara en alto.»',
+    objetivo: 'plantel',
+    deltaAfa: 0,
+    deltaMoral: 4,
+    riesgo: 'No compromete a nadie con nadie. El vestuario igual lo escucha.',
+  };
+}
+
 /** Delta de relación por apuntar contra un club, según qué tan de la casa sea. */
 function castigoPorClub(equipoId: string): number {
   const circulo = circuloDe(equipoId);
@@ -236,8 +486,8 @@ function castigoPorClub(equipoId: string): number {
   return -1; // Un club sin padrinos: a Viamonte le da lo mismo.
 }
 
-function declaracionContraClub(save: SaveGame, equipoId: string, cuando: string): Declaracion {
-  const nombre = save.equipos[equipoId]?.nombreCorto ?? save.equipos[equipoId]?.nombre ?? equipoId;
+function declContraClub(save: SaveGame, equipoId: string, cuando: string): Declaracion {
+  const nombre = nombreDe(save, equipoId);
   return {
     id: `club:${equipoId}`,
     etiqueta: `Apuntar contra ${nombre}`,
@@ -253,184 +503,248 @@ function declaracionContraClub(save: SaveGame, equipoId: string, cuando: string)
   };
 }
 
+// ── Estado de la sala ────────────────────────────────────────────────────────
+
 /**
- * Declaraciones disponibles esta jornada. La lista es contextual: depende del
- * último partido, del próximo rival, de la tabla y de cómo esté hoy el vínculo
- * con Viamonte. Determinística: la misma partida en la misma jornada siempre
- * ofrece lo mismo (es una pantalla, no un sorteo).
+ * Qué pasa hoy en la sala de prensa: si hay conferencia, por qué, y qué puede
+ * decir el DT. Determinística — la misma partida en la misma jornada siempre
+ * devuelve lo mismo (es una pantalla, no un sorteo).
+ *
+ * La sala se abre en dos situaciones: el arranque de temporada (conferencia de
+ * presentación) o una fecha en la que Quilmes jugó Y pasó algo que justifique
+ * los micrófonos. En una fecha libre, o después de un empate anodino a mitad de
+ * tabla, no hay conferencia.
+ */
+export function estadoPrensa(save: SaveGame): EstadoPrensa {
+  const yaDeclaro = !puedeDeclarar(save);
+  const motivos: MotivoActivo[] = [];
+  const declaraciones: Declaracion[] = [];
+  const agregar = (d: Declaracion) => {
+    if (!declaraciones.some((x) => x.id === d.id)) declaraciones.push(d);
+  };
+
+  // ── Arranque de temporada: la conferencia de presentación ──────────────────
+  if (save.jornadaActual === 0) {
+    motivos.push({
+      id: 'inicio-temporada',
+      titular:
+        `Arranca la temporada ${save.temporadaActual} y el periodismo te espera en la ` +
+        `presentación del plantel.`,
+    });
+    agregar(declPromesaHinchada());
+    agregar(declElogiarOrganizacion());
+    return {
+      abierta: true,
+      motivos,
+      declaraciones,
+      yaDeclaro,
+      motivoCierre: '',
+    };
+  }
+
+  // ── El resto del año: solo se habla después de jugar ───────────────────────
+  const ultimo = ultimoPartidoQuilmes(save);
+  const jugoEstaFecha = ultimo !== null && ultimo.fecha === save.jornadaActual;
+  if (!jugoEstaFecha) {
+    return {
+      abierta: false,
+      motivos: [],
+      declaraciones: [],
+      yaDeclaro,
+      motivoCierre:
+        'Fecha libre para Quilmes: no hubo partido y no hay conferencia. Los micrófonos ' +
+        'vuelven cuando el equipo juegue.',
+    };
+  }
+
+  const { rivalId, gf, gc } = ladoQuilmes(save, ultimo);
+  const rivalNombre = nombreDe(save, rivalId);
+  const perdio = gf < gc;
+
+  // Cayó con un club que la Casa Madre cuida: el tema se instala solo.
+  if (perdio && circuloDe(rivalId) !== null) {
+    motivos.push({
+      id: 'cayo-con-protegido',
+      titular:
+        `Quilmes perdió con ${rivalNombre} y en el barrio no se habla de otra cosa que de ` +
+        `cómo se le arman las campañas a ese club.`,
+    });
+    agregar(declContraClub(save, rivalId, 'lo acaban de sufrir'));
+    agregar(declArbitrajeGeneral());
+  }
+
+  // Goleada en contra: hay que dar la cara por el plantel.
+  if (gc - gf >= 3) {
+    motivos.push({
+      id: 'goleada-en-contra',
+      titular: `La goleada ante ${rivalNombre} dejó al vestuario golpeado y a la prensa afilada.`,
+    });
+    agregar(declBancarPlantel());
+    agregar(declReclamarCalendario());
+  }
+
+  const racha = rachaActual(save);
+
+  // Crisis de resultados: la conferencia va a estar caliente.
+  if (racha.tipo === 'D' && racha.largo >= DERROTAS_CRISIS) {
+    motivos.push({
+      id: 'crisis',
+      titular:
+        `${racha.largo} derrotas al hilo. La sala está llena y la primera pregunta va a doler.`,
+    });
+    agregar(declArbitrajeGeneral());
+    agregar(declReclamarCalendario());
+    agregar(declBancarPlantel());
+  }
+
+  // Racha ganadora: todos quieren escucharte.
+  if (racha.tipo === 'V' && racha.largo >= VICTORIAS_RACHA) {
+    motivos.push({
+      id: 'racha-ganadora',
+      titular: `${racha.largo} victorias seguidas: no hay programa que no te quiera al aire.`,
+    });
+    agregar(declElogiarPlantel());
+    agregar(declElogiarOrganizacion());
+  }
+
+  // Zona de descenso en la recta final: el tema es uno solo.
+  const tabla = situacionEnTabla(save);
+  if (
+    tabla &&
+    tabla.enDescenso &&
+    tabla.jornadasTotales > 0 &&
+    save.jornadaActual >= tabla.jornadasTotales - RECTA_FINAL
+  ) {
+    motivos.push({
+      id: 'zona-roja',
+      titular:
+        `Quilmes está en zona de descenso a ${Math.max(0, tabla.jornadasTotales - save.jornadaActual)} ` +
+        `fechas del final. Te lo van a preguntar de todas las formas posibles.`,
+    });
+    agregar(declPedirSinDescensos());
+    agregar(declArbitrajeGeneral());
+  }
+
+  // Previa caliente: el próximo rival es un club protegido o el puntero.
+  const proximo = proximoRivalId(save);
+  if (proximo) {
+    const esProtegido = circuloDe(proximo) !== null;
+    const esPuntero = tabla?.punteroId === proximo;
+    if (esProtegido || esPuntero) {
+      motivos.push({
+        id: 'previa-caliente',
+        titular: esProtegido
+          ? `La próxima fecha es contra ${nombreDe(save, proximo)}, uno de los clubes de la casa.`
+          : `La próxima fecha es contra ${nombreDe(save, proximo)}, que hoy lidera la zona.`,
+      });
+      agregar(declContraClub(save, proximo, 'lo enfrentan la próxima fecha'));
+    }
+  }
+
+  // Nada de lo que pasó da para convocar a los micrófonos.
+  if (motivos.length === 0) {
+    return {
+      abierta: false,
+      motivos: [],
+      declaraciones: [],
+      yaDeclaro,
+      motivoCierre:
+        'Semana tranquila: nada de lo que pasó da para una conferencia. Los micrófonos se ' +
+        'prenden cuando el partido, la racha o la tabla ponen el tema sobre la mesa.',
+    };
+  }
+
+  // El estado del vínculo con Viamonte NO convoca a conferencia por sí solo
+  // (nadie llama a la prensa porque se lleva bien con la AFA): solo agrega su
+  // tema cuando la sala ya está abierta por otra cosa. Sin esto, un vínculo
+  // extremo dejaba la sala abierta las 34 fechas y el sistema perdía sentido.
+  const relacion = relacionAfa(save);
+  if (relacion <= 30) {
+    motivos.push({
+      id: 'vinculo-roto',
+      titular:
+        'Y de paso: en Viamonte no te devuelven los llamados, y el periodismo ya lo sabe.',
+    });
+    agregar(declPedirAudiencia());
+  } else if (relacion >= 70) {
+    motivos.push({
+      id: 'vinculo-fuerte',
+      titular:
+        'Y de paso: se comenta que a Quilmes lo tratan como amigo de la casa. Alguno te lo va a preguntar.',
+    });
+    agregar(declRespaldarGestion());
+  }
+
+  return { abierta: true, motivos, declaraciones, yaDeclaro, motivoCierre: '' };
+}
+
+/**
+ * Declaraciones habilitadas hoy. Atajo sobre `estadoPrensa` para el resolver y
+ * los tests: si la sala está cerrada, devuelve lista vacía.
  */
 export function declaracionesDisponibles(save: SaveGame): Declaracion[] {
-  const lista: Declaracion[] = [];
-  const relacion = relacionAfa(save);
-
-  // ── Siempre disponibles ────────────────────────────────────────────────────
-  lista.push({
-    id: 'elogiar-organizacion',
-    etiqueta: 'Elogiar la organización del torneo',
-    detalle:
-      '«Hay que reconocer el laburo de la dirigencia del fútbol argentino. El torneo está mejor ' +
-      'organizado que nunca y los clubes tenemos que estar agradecidos.»',
-    objetivo: 'apoyo',
-    deltaAfa: 7,
-    deltaMoral: -3,
-    riesgo: 'En Viamonte lo van a leer bien. En el vestuario y en la tribuna, como obsecuencia.',
-  });
-
-  lista.push({
-    id: 'reclamar-calendario',
-    etiqueta: 'Reclamar por el calendario',
-    detalle:
-      '«Jugamos cada tres días, viajamos como podemos y los horarios los deciden otros. Así es ' +
-      'imposible. Que alguien se acuerde de que del otro lado hay futbolistas.»',
-    objetivo: 'calendario',
-    deltaAfa: -7,
-    deltaMoral: 3,
-    riesgo: 'Reclamo legítimo, pero en la Casa Madre nadie festeja que le marquen la cancha.',
-  });
-
-  lista.push({
-    id: 'arbitraje-general',
-    etiqueta: 'Poner en duda el arbitraje en general',
-    detalle:
-      '«No hablo de un partido puntual: hablo de que hay fallos que siempre caen para el mismo ' +
-      'lado, y nunca es para el nuestro. Que alguien me explique por qué.»',
-    objetivo: 'arbitraje',
-    deltaAfa: -10,
-    deltaMoral: 4,
-    riesgo: 'El plantel se siente respaldado. Los árbitros leen los diarios.',
-  });
-
-  // ── Contexto: el último partido ────────────────────────────────────────────
-  const ultimo = ultimoPartidoQuilmes(save);
-  if (ultimo) {
-    const esLocal = ultimo.localId === save.clubJugador;
-    const gf = esLocal ? ultimo.golesLocal : ultimo.golesVisitante;
-    const gc = esLocal ? ultimo.golesVisitante : ultimo.golesLocal;
-    const rivalId = esLocal ? ultimo.visitanteId : ultimo.localId;
-    const rivalNombre =
-      save.equipos[rivalId]?.nombreCorto ?? save.equipos[rivalId]?.nombre ?? 'el rival';
-
-    if (gf <= gc) {
-      lista.push({
-        id: 'arbitraje-ultimo',
-        etiqueta: `Denunciar el arbitraje ante ${rivalNombre}`,
-        detalle:
-          `«Vean el video del partido con ${rivalNombre} y después me cuentan. No fue un error: ` +
-          `fue una decisión. Y las decisiones se toman en algún lado, no en la cancha.»`,
-        objetivo: 'arbitraje',
-        deltaAfa: -14,
-        deltaMoral: 6,
-        riesgo: 'La bancada más fuerte que podés dar. También la que más caro se paga.',
-      });
-    }
-
-    lista.push(declaracionContraClub(save, rivalId, 'ya lo enfrentaron'));
-  }
-
-  // ── Contexto: el próximo rival ─────────────────────────────────────────────
-  const proximo = proximoRivalId(save);
-  if (proximo && (!ultimo || proximo !== (ultimo.localId === save.clubJugador ? ultimo.visitanteId : ultimo.localId))) {
-    lista.push(declaracionContraClub(save, proximo, 'lo enfrentan la próxima fecha'));
-  }
-
-  // ── Contexto: la tabla y el vínculo ────────────────────────────────────────
-  const comp = save.competiciones[save.equipos[save.clubJugador]?.categoriaActual ?? ''];
-  const hayDescensos = (comp?.reglas.descensos ?? []).some((r) => r.cantidad > 0);
-  if (hayDescensos) {
-    lista.push({
-      id: 'pedir-sin-descensos',
-      etiqueta: 'Pedir públicamente que no haya descensos',
-      detalle:
-        '«En un país así, con los clubes fundidos, ¿de verdad vamos a mandar gente a la B? ' +
-        'Que la AFA se ponga los pantalones y suspenda los descensos de una vez.»',
-      objetivo: 'descensos',
-      deltaAfa: -9,
-      deltaMoral: 2,
-      riesgo: 'Suena a que ya te ves abajo. Y en Viamonte no les gusta que les digan qué hacer.',
-    });
-  }
-
-  if (relacion <= 40) {
-    lista.push({
-      id: 'pedir-audiencia',
-      etiqueta: 'Bajar el tono y pedir una reunión en Viamonte',
-      detalle:
-        '«Prefiero no polemizar más. Le pedí una reunión al presidente de la AFA porque los ' +
-        'problemas se arreglan hablando, no por los medios. Quilmes quiere estar bien con todos.»',
-      objetivo: 'reconciliacion',
-      deltaAfa: 12,
-      deltaMoral: -4,
-      riesgo: 'La forma más rápida de recomponer. El vestuario lo va a sentir como retroceder.',
-    });
-  }
-
-  if (relacion >= 60) {
-    lista.push({
-      id: 'respaldar-gestion',
-      etiqueta: 'Respaldar públicamente a la Casa Madre',
-      detalle:
-        '«Quilmes acompaña la gestión, como acompañó siempre. Cuando al fútbol argentino le va ' +
-        'bien, nos va bien a todos. Y a nosotros nos tratan como corresponde.»',
-      objetivo: 'apoyo',
-      deltaAfa: 10,
-      deltaMoral: -5,
-      riesgo: 'Te consolida como amigo de la casa. La hinchada te lo va a cantar en la tribuna.',
-    });
-  }
-
-  return lista;
+  return estadoPrensa(save).declaraciones;
 }
 
 /** Eco de prensa de una declaración ya hecha. */
 function ecoPrensa(d: Declaracion): { titulo: string; cuerpo: string } {
+  const frase = d.detalle.replace(/^«|»$/g, '');
   switch (d.objetivo) {
     case 'apoyo':
       return {
         titulo: 'El DT de Quilmes respaldó a la dirigencia',
         cuerpo:
-          `«${d.detalle.replace(/^«|»$/g, '')}» Las declaraciones del DT cervecero se replicaron ` +
-          'en todos los portales. En la sede de Viamonte cayeron muy bien; en el paravalanchas del ' +
-          'Centenario, bastante menos: hubo silbidos cuando el micrófono lo agarró un hincha.',
+          `«${frase}» Las declaraciones del DT cervecero se replicaron en todos los portales. ` +
+          'En la sede de Viamonte cayeron muy bien; en el paravalanchas del Centenario, bastante ' +
+          'menos: hubo silbidos cuando el micrófono lo agarró un hincha.',
       };
     case 'calendario':
       return {
         titulo: 'Quilmes se quejó por el calendario',
         cuerpo:
-          `«${d.detalle.replace(/^«|»$/g, '')}» El reclamo lo levantaron varios clubes del ` +
-          'interior y un par de programas de radio. En la AFA, en cambio, no dijeron una palabra. ' +
-          'Que es, exactamente, la forma que tienen de decir algo.',
+          `«${frase}» El reclamo lo levantaron varios clubes del interior y un par de programas ` +
+          'de radio. En la AFA, en cambio, no dijeron una palabra. Que es, exactamente, la forma ' +
+          'que tienen de decir algo.',
       };
     case 'arbitraje':
       return {
         titulo: 'Fuerte cruce del DT con el arbitraje',
         cuerpo:
-          `«${d.detalle.replace(/^«|»$/g, '')}» La frase abrió todos los programas de la noche. ` +
-          'El plantel salió a bancarlo en redes y la hinchada lo aplaudió en la práctica. ' +
-          'En la Asociación tomaron nota. Literalmente: tomaron nota.',
+          `«${frase}» La frase abrió todos los programas de la noche. El plantel salió a bancarlo ` +
+          'en redes y la hinchada lo aplaudió en la práctica. En la Asociación tomaron nota. ' +
+          'Literalmente: tomaron nota.',
       };
     case 'club':
       return {
         titulo: 'Palos del DT de Quilmes a un rival',
         cuerpo:
-          `«${d.detalle.replace(/^«|»$/g, '')}» El club aludido salió a responder con un ` +
-          'comunicado de tres carillas hablando de "respeto institucional". En el vestuario ' +
-          'cervecero, el discurso cayó bárbaro: al DT que banca a los suyos se lo sigue a cualquier lado.',
+          `«${frase}» El club aludido salió a responder con un comunicado de tres carillas ` +
+          'hablando de "respeto institucional". En el vestuario cervecero, el discurso cayó ' +
+          'bárbaro: al DT que banca a los suyos se lo sigue a cualquier lado.',
       };
     case 'descensos':
       return {
         titulo: 'Quilmes pidió que se suspendan los descensos',
         cuerpo:
-          `«${d.detalle.replace(/^«|»$/g, '')}» El pedido generó ruido. Los que pelean arriba ` +
-          'salieron a cruzarlo; los que pelean abajo, a agradecerle en voz baja. En Viamonte ' +
-          'dijeron que "no está en agenda", que es lo que se dice justo antes de que esté en agenda.',
+          `«${frase}» El pedido generó ruido. Los que pelean arriba salieron a cruzarlo; los que ` +
+          'pelean abajo, a agradecerle en voz baja. En Viamonte dijeron que "no está en agenda", ' +
+          'que es lo que se dice justo antes de que esté en agenda.',
       };
     case 'reconciliacion':
       return {
         titulo: 'El DT bajó el tono con la AFA',
         cuerpo:
-          `«${d.detalle.replace(/^«|»$/g, '')}» El giro sorprendió a todos. En la sede lo tomaron ` +
-          'como un gesto y ya hablan de una reunión. En el vestuario, algunos preguntaron por lo ' +
-          'bajo si ahora hay que pedir permiso para todo.',
+          `«${frase}» El giro sorprendió a todos. En la sede lo tomaron como un gesto y ya hablan ` +
+          'de una reunión. En el vestuario, algunos preguntaron por lo bajo si ahora hay que ' +
+          'pedir permiso para todo.',
+      };
+    case 'plantel':
+      return {
+        titulo: 'El DT se paró delante de sus jugadores',
+        cuerpo:
+          `«${frase}» No hubo titular escandaloso ni cruce con nadie de arriba, así que los ` +
+          'portales lo pasaron rápido. Adentro del vestuario, en cambio, la frase circuló todo ' +
+          'el día por los teléfonos. Esas cosas se pagan en la cancha.',
       };
   }
 }
@@ -440,10 +754,7 @@ function respuestaTapia(d: Declaracion, save: SaveGame): { titulo: string; cuerp
   if (d.objetivo === 'club' && d.clubObjetivoId) {
     const circulo = circuloDe(d.clubObjetivoId);
     if (!circulo) return null;
-    const nombre =
-      save.equipos[d.clubObjetivoId]?.nombreCorto ??
-      save.equipos[d.clubObjetivoId]?.nombre ??
-      'ese club';
+    const nombre = nombreDe(save, d.clubObjetivoId);
     return {
       titulo: 'Un llamado que no esperaba',
       cuerpo:
@@ -484,11 +795,14 @@ function respuestaTapia(d: Declaracion, save: SaveGame): { titulo: string; cuerp
  * Aplica una declaración de la sala de prensa: mueve la relación con la AFA y la
  * moral del plantel, deja el eco en la prensa y, si el tema le pega a Viamonte,
  * la respuesta del Chiqui. Idempotente por jornada: si el DT ya habló esta
- * fecha, o el id no está disponible, devuelve el save sin cambios.
+ * fecha, si la sala está cerrada o si el id no está habilitado hoy, devuelve el
+ * save sin cambios.
  */
 export function aplicarDeclaracion(save: SaveGame, declaracionId: string): SaveGame {
   if (!puedeDeclarar(save)) return save;
-  const d = declaracionesDisponibles(save).find((x) => x.id === declaracionId);
+  const estado = estadoPrensa(save);
+  if (!estado.abierta) return save;
+  const d = estado.declaraciones.find((x) => x.id === declaracionId);
   if (!d) return save;
 
   let nuevo: SaveGame = {

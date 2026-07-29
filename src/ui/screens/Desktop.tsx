@@ -11,7 +11,7 @@ import {
 } from '../../engine/copaEngine';
 import { crearRng } from '../../engine/rng';
 import { decisionesPendientes } from '../../engine/eventEngine';
-import { puedeDeclarar } from '../../engine/afaEngine';
+import { estadoPrensa } from '../../engine/afaEngine';
 import { buildBugReportUrl } from '../../version';
 import EscudoQuilmes from '../escudo/EscudoQuilmes';
 
@@ -64,6 +64,10 @@ export default function Desktop() {
     Object.values(save.competiciones)[0];
 
   const noLeidos = save.bandejaEntrada.filter((m) => !m.leido).length;
+  // El punto celeste del botón PRENSA solo se prende si hoy hay conferencia y el
+  // DT todavía no habló: la sala está cerrada la mayoría de las fechas.
+  const prensa = estadoPrensa(save);
+  const hayConferencia = prensa.abierta && !prensa.yaDeclaro;
   // Decisiones sin tomar en la bandeja: frenan el avance (el store también las
   // bloquea; esto le explica al jugador por qué no puede seguir).
   const pendientes = decisionesPendientes(save);
@@ -368,7 +372,9 @@ export default function Desktop() {
             </button>
             <button className="btn-prensa" onClick={() => irA('prensa')}>
               PRENSA
-              {puedeDeclarar(save) && <span className="prensa-punto" title="Podés declarar" />}
+              {hayConferencia && (
+                <span className="prensa-punto" title="Hay conferencia de prensa" />
+              )}
             </button>
             <button onClick={() => irA('guia')}>GUÍA</button>
             <button onClick={() => irA('creditos')}>CRÉDITOS</button>

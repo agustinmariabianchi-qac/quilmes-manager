@@ -8,7 +8,7 @@ import {
   CHIQUI,
   aplicarDeclaracion,
   circuloDe,
-  declaracionesDisponibles,
+  estadoPrensa,
   etiquetaRelacionAfa,
   marcarPolemicaArbitral,
   mensajeBienvenidaTapia,
@@ -351,50 +351,205 @@ describe('eventos de Tapia en events.json', () => {
 
 // ── 4. Sala de prensa ─────────────────────────────────────────────────────────
 
-describe('declaracionesDisponibles', () => {
-  it('siempre ofrece las tres declaraciones base', () => {
-    const ids = declaracionesDisponibles(crearSaveBase()).map((d) => d.id);
-    expect(ids).toContain('elogiar-organizacion');
-    expect(ids).toContain('reclamar-calendario');
+// ── 4. Sala de prensa: la sala se abre solo cuando pasó algo ──────────────────
+
+/**
+ * Fixture de relleno sin jugar hasta la fecha 30: sin esto `jornadasTotales`
+ * saldría del puñado de partidos del test y cualquier jornada caería dentro de
+ * la "recta final", abriendo la sala por zona roja donde no corresponde.
+ */
+function conFixtureLargo(partidos: Record<string, Partido>): Record<string, Partido> {
+  return {
+    ...partidos,
+    'filler-30': crearPartido({
+      id: 'filler-30',
+      fecha: 30,
+      jugado: false,
+      localId: 'barracas-central',
+      visitanteId: 'temperley',
+    }),
+  };
+}
+
+/** Save con Quilmes habiendo jugado la fecha actual contra `rival`. */
+function conPartidoJugado(
+  rival: string,
+  gf: number,
+  gc: number,
+  jornada = 5,
+  sobre: Partial<SaveGame> = {},
+): SaveGame {
+  return {
+    ...crearSaveBase(),
+    jornadaActual: jornada,
+    partidos: conFixtureLargo({
+      [`p${jornada}`]: crearPartido({
+        id: `p${jornada}`,
+        fecha: jornada,
+        visitanteId: rival,
+        golesLocal: gf,
+        golesVisitante: gc,
+      }),
+    }),
+    ...sobre,
+  };
+}
+
+/** Encadena N partidos con el mismo resultado, el último en `hasta`. */
+function conRacha(resultado: 'V' | 'D', n: number, hasta = 5): SaveGame {
+  const partidos: Record<string, Partido> = {};
+  for (let i = hasta - n + 1; i <= hasta; i++) {
+    partidos[`p${i}`] = crearPartido({
+      id: `p${i}`,
+      fecha: i,
+      golesLocal: resultado === 'V' ? 2 : 0,
+      golesVisitante: resultado === 'V' ? 0 : 1,
+    });
+  }
+  return { ...crearSaveBase(), jornadaActual: hasta, partidos: conFixtureLargo(partidos) };
+}
+
+describe('estadoPrensa — cuándo se abre la sala', () => {
+  it('en la jornada 0 hay conferencia de presentación, con temas suaves', () => {
+    const estado = estadoPrensa({ ...crearSaveBase(), jornadaActual: 0 });
+    expect(estado.abierta).toBe(true);
+    expect(estado.motivos.map((m) => m.id)).toEqual(['inicio-temporada']);
+    expect(estado.declaraciones.map((d) => d.id).sort()).toEqual([
+      'elogiar-organizacion',
+      'promesa-hinchada',
+    ]);
+  });
+
+  it('en la presentación NO se puede pedir que no haya descensos ni hablar de árbitros', () => {
+    const ids = estadoPrensa({ ...crearSaveBase(), jornadaActual: 0 }).declaraciones.map(
+      (d) => d.id,
+    );
+    expect(ids).not.toContain('pedir-sin-descensos');
+    expect(ids).not.toContain('arbitraje-general');
+    expect(ids.some((id) => id.startsWith('club:'))).toBe(false);
+  });
+
+  it('sin partido en la fecha (bye) la sala está cerrada', () => {
+    const estado = estadoPrensa({ ...crearSaveBase(), jornadaActual: 7 });
+    expect(estado.abierta).toBe(false);
+    expect(estado.declaraciones).toHaveLength(0);
+    expect(estado.motivoCierre).toContain('Fecha libre');
+  });
+
+  it('después de un empate anodino no hay conferencia', () => {
+    const estado = estadoPrensa(conPartidoJugado('temperley', 1, 1));
+    expect(estado.abierta).toBe(false);
+    expect(estado.motivoCierre).toContain('Semana tranquila');
+  });
+
+  it('después de una derrota común tampoco hay conferencia', () => {
+    expect(estadoPrensa(conPartidoJugado('temperley', 0, 1)).abierta).toBe(false);
+  });
+});
+
+describe('estadoPrensa — motivos', () => {
+  it('perder con un club de la Casa Madre abre la sala y habilita apuntarle', () => {
+    const estado = estadoPrensa(conPartidoJugado('barracas-central', 0, 1));
+    expect(estado.motivos.map((m) => m.id)).toContain('cayo-con-protegido');
+    const ids = estado.declaraciones.map((d) => d.id);
+    expect(ids).toContain('club:barracas-central');
     expect(ids).toContain('arbitraje-general');
   });
 
-  it('ofrece denunciar el arbitraje solo si el último partido no se ganó', () => {
-    const perdido: SaveGame = { ...crearSaveBase(), partidos: { p1: crearPartido() } };
-    expect(declaracionesDisponibles(perdido).map((d) => d.id)).toContain('arbitraje-ultimo');
+  it('perder con un club sin padrinos NO abre la sala', () => {
+    const estado = estadoPrensa(conPartidoJugado('temperley', 0, 1));
+    expect(estado.motivos.map((m) => m.id)).not.toContain('cayo-con-protegido');
+  });
 
-    const ganado: SaveGame = {
-      ...crearSaveBase(),
-      partidos: { p1: crearPartido({ golesLocal: 3, golesVisitante: 0 }) },
+  it('GANARLE a un club protegido no abre la sala: el motivo es la derrota', () => {
+    expect(estadoPrensa(conPartidoJugado('barracas-central', 2, 0)).abierta).toBe(false);
+  });
+
+  it('una goleada en contra habilita bancar al plantel', () => {
+    const estado = estadoPrensa(conPartidoJugado('temperley', 0, 4));
+    expect(estado.motivos.map((m) => m.id)).toContain('goleada-en-contra');
+    expect(estado.declaraciones.map((d) => d.id)).toContain('bancar-plantel');
+  });
+
+  it('3 derrotas al hilo abren la crisis; 2 no alcanzan', () => {
+    expect(estadoPrensa(conRacha('D', 3)).motivos.map((m) => m.id)).toContain('crisis');
+    expect(estadoPrensa(conRacha('D', 2)).motivos.map((m) => m.id)).not.toContain('crisis');
+  });
+
+  it('3 victorias al hilo habilitan elogiar al plantel y a la organización', () => {
+    const estado = estadoPrensa(conRacha('V', 3));
+    expect(estado.motivos.map((m) => m.id)).toContain('racha-ganadora');
+    const ids = estado.declaraciones.map((d) => d.id);
+    expect(ids).toContain('elogiar-plantel');
+    expect(ids).toContain('elogiar-organizacion');
+  });
+
+  it('la zona roja solo es tema en la recta final, no en la fecha 5', () => {
+    // Mismo escenario (Quilmes último tras perder), distinta altura del torneo.
+    const temprano = estadoPrensa(conPartidoJugado('temperley', 0, 1, 5));
+    expect(temprano.motivos.map((m) => m.id)).not.toContain('zona-roja');
+
+    const rectaFinal = estadoPrensa(conPartidoJugado('temperley', 0, 1, 28));
+    expect(rectaFinal.motivos.map((m) => m.id)).toContain('zona-roja');
+    expect(rectaFinal.declaraciones.map((d) => d.id)).toContain('pedir-sin-descensos');
+  });
+
+  it('la previa contra un club protegido abre la sala aunque el último partido fuera tranquilo', () => {
+    const save = conPartidoJugado('temperley', 1, 1);
+    const conProxima: SaveGame = {
+      ...save,
+      partidos: {
+        ...save.partidos,
+        prox: crearPartido({
+          id: 'prox',
+          fecha: 6,
+          jugado: false,
+          visitanteId: 'barracas-central',
+        }),
+      },
     };
-    expect(declaracionesDisponibles(ganado).map((d) => d.id)).not.toContain('arbitraje-ultimo');
+    const estado = estadoPrensa(conProxima);
+    expect(estado.motivos.map((m) => m.id)).toContain('previa-caliente');
+    expect(estado.declaraciones.map((d) => d.id)).toContain('club:barracas-central');
+  });
+
+  it('con el vínculo roto aparece pedir audiencia; con el vínculo fuerte, respaldar', () => {
+    const roto = estadoPrensa({ ...conRacha('D', 3), flags: { relacionAfa: 20 } });
+    expect(roto.declaraciones.map((d) => d.id)).toContain('pedir-audiencia');
+
+    const fuerte = estadoPrensa({ ...conRacha('V', 3), flags: { relacionAfa: 80 } });
+    expect(fuerte.declaraciones.map((d) => d.id)).toContain('respaldar-gestion');
+    expect(fuerte.declaraciones.map((d) => d.id)).not.toContain('pedir-audiencia');
+  });
+
+  it('no repite declaraciones cuando varios motivos habilitan la misma', () => {
+    // Goleada en contra + crisis: las dos traen reclamar-calendario.
+    const save: SaveGame = { ...conRacha('D', 3), partidos: {} };
+    const partidos: Record<string, Partido> = {};
+    for (let i = 3; i <= 5; i++) {
+      partidos[`p${i}`] = crearPartido({
+        id: `p${i}`,
+        fecha: i,
+        golesLocal: 0,
+        golesVisitante: i === 5 ? 4 : 1,
+      });
+    }
+    const estado = estadoPrensa({ ...save, partidos });
+    expect(estado.motivos.map((m) => m.id)).toEqual(
+      expect.arrayContaining(['goleada-en-contra', 'crisis']),
+    );
+    const ids = estado.declaraciones.map((d) => d.id);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('castiga mucho más apuntar a un club de la Casa Madre que a uno cualquiera', () => {
-    const save: SaveGame = {
-      ...crearSaveBase(),
-      partidos: {
-        p1: crearPartido({ visitanteId: 'barracas-central' }),
-        p2: crearPartido({ id: 'p2', fecha: 6, jugado: false, visitanteId: 'temperley' }),
-      },
-    };
-    const lista = declaracionesDisponibles(save);
-    const contraBarracas = lista.find((d) => d.id === 'club:barracas-central')!;
-    const contraTemperley = lista.find((d) => d.id === 'club:temperley')!;
+    const contraBarracas = estadoPrensa(
+      conPartidoJugado('barracas-central', 0, 1),
+    ).declaraciones.find((d) => d.id === 'club:barracas-central')!;
 
     expect(circuloDe('barracas-central')).toBe('circulo');
     expect(circuloDe('temperley')).toBeNull();
-    expect(contraBarracas.deltaAfa).toBeLessThan(contraTemperley.deltaAfa - 10);
-  });
-
-  it('ofrece reconciliarse solo con la relación baja y respaldar solo con la alta', () => {
-    const baja = declaracionesDisponibles(crearSaveBase({ relacionAfa: 20 })).map((d) => d.id);
-    expect(baja).toContain('pedir-audiencia');
-    expect(baja).not.toContain('respaldar-gestion');
-
-    const alta = declaracionesDisponibles(crearSaveBase({ relacionAfa: 80 })).map((d) => d.id);
-    expect(alta).toContain('respaldar-gestion');
-    expect(alta).not.toContain('pedir-audiencia');
+    expect(contraBarracas.deltaAfa).toBe(-16);
   });
 
   it('proximoRivalId y ultimoPartidoQuilmes leen el fixture del club del jugador', () => {
@@ -411,9 +566,11 @@ describe('declaracionesDisponibles', () => {
 });
 
 describe('aplicarDeclaracion', () => {
+  /** Save con la sala abierta por crisis (3 derrotas), que habilita arbitraje-general. */
+  const enCrisis = () => conRacha('D', 3);
+
   it('mueve la relación con la AFA, la moral y deja el eco de prensa', () => {
-    const save = crearSaveBase();
-    const nuevo = aplicarDeclaracion(save, 'arbitraje-general');
+    const nuevo = aplicarDeclaracion(enCrisis(), 'arbitraje-general');
 
     expect(relacionAfa(nuevo)).toBe(40);
     expect(nuevo.jugadores.j1.moral).toBe(74);
@@ -421,56 +578,49 @@ describe('aplicarDeclaracion', () => {
   });
 
   it('una declaración fuerte contra la AFA se gana una respuesta del Chiqui', () => {
-    const nuevo = aplicarDeclaracion(crearSaveBase(), 'arbitraje-general');
+    const nuevo = aplicarDeclaracion(enCrisis(), 'arbitraje-general');
     expect(nuevo.bandejaEntrada.some((m) => m.remitente === CHIQUI)).toBe(true);
   });
 
-  it('apuntar contra un club de la Casa Madre trae el llamado; contra uno cualquiera, no', () => {
-    const base: SaveGame = {
-      ...crearSaveBase(),
-      partidos: {
-        p1: crearPartido({ visitanteId: 'barracas-central' }),
-        p2: crearPartido({ id: 'p2', fecha: 6, jugado: false, visitanteId: 'temperley' }),
-      },
-    };
-
-    const conBarracas = aplicarDeclaracion(base, 'club:barracas-central');
-    expect(conBarracas.bandejaEntrada.some((m) => m.remitente === CHIQUI)).toBe(true);
-    expect(relacionAfa(conBarracas)).toBe(34);
-
-    const conTemperley = aplicarDeclaracion(base, 'club:temperley');
-    expect(conTemperley.bandejaEntrada.some((m) => m.remitente === CHIQUI)).toBe(false);
-    expect(relacionAfa(conTemperley)).toBe(49);
+  it('apuntar contra un club de la Casa Madre trae el llamado del Chiqui', () => {
+    const nuevo = aplicarDeclaracion(
+      conPartidoJugado('barracas-central', 0, 1),
+      'club:barracas-central',
+    );
+    expect(nuevo.bandejaEntrada.some((m) => m.remitente === CHIQUI)).toBe(true);
+    expect(relacionAfa(nuevo)).toBe(34);
   });
 
   it('solo se puede declarar una vez por jornada', () => {
-    const save = crearSaveBase();
+    const save = enCrisis();
     expect(puedeDeclarar(save)).toBe(true);
 
-    const primera = aplicarDeclaracion(save, 'elogiar-organizacion');
+    const primera = aplicarDeclaracion(save, 'arbitraje-general');
     expect(puedeDeclarar(primera)).toBe(false);
 
     const segunda = aplicarDeclaracion(primera, 'reclamar-calendario');
     expect(segunda).toBe(primera);
-    expect(relacionAfa(segunda)).toBe(57);
+    expect(relacionAfa(segunda)).toBe(40);
   });
 
-  it('la sala se reabre en la jornada siguiente', () => {
-    const hablo = aplicarDeclaracion(crearSaveBase(), 'elogiar-organizacion');
-    expect(puedeDeclarar({ ...hablo, jornadaActual: 6 })).toBe(true);
+  it('ignora la declaración si la sala está cerrada', () => {
+    const tranquilo = conPartidoJugado('temperley', 1, 1);
+    expect(estadoPrensa(tranquilo).abierta).toBe(false);
+    expect(aplicarDeclaracion(tranquilo, 'arbitraje-general')).toBe(tranquilo);
   });
 
-  it('ignora ids que no están disponibles en el contexto actual', () => {
-    const save = crearSaveBase({ relacionAfa: 50 });
-    expect(aplicarDeclaracion(save, 'respaldar-gestion')).toBe(save);
+  it('ignora ids que no están habilitados por los motivos de hoy', () => {
+    const save = enCrisis();
+    // La crisis no habilita pedir-sin-descensos (eso es de la zona roja).
+    expect(aplicarDeclaracion(save, 'pedir-sin-descensos')).toBe(save);
     expect(aplicarDeclaracion(save, 'inventado')).toBe(save);
   });
 
   it('la relación queda siempre en el rango 0-100', () => {
-    const casiRoto = crearSaveBase({ relacionAfa: 5 });
+    const casiRoto: SaveGame = { ...enCrisis(), flags: { relacionAfa: 5 } };
     expect(relacionAfa(aplicarDeclaracion(casiRoto, 'arbitraje-general'))).toBe(0);
 
-    const casiPerfecto = crearSaveBase({ relacionAfa: 97 });
+    const casiPerfecto: SaveGame = { ...conRacha('V', 3), flags: { relacionAfa: 97 } };
     expect(relacionAfa(aplicarDeclaracion(casiPerfecto, 'elogiar-organizacion'))).toBe(100);
   });
 });
@@ -495,13 +645,17 @@ describe('etiquetaRelacionAfa', () => {
   });
 });
 
+
 // ── 5. El círculo se cierra: declaración → relación → eventos de la AFA ──────
 
 describe('el vínculo cierra el círculo', () => {
   it('hablar de más repetidas veces termina activando "viamonte-no-atiende"', () => {
-    let save = crearSaveBase({ relacionAfa: 30 });
+    // Cinco fechas seguidas de crisis (3 derrotas al hilo) con el DT apuntando
+    // al arbitraje: la sala se abre cada vez y la relación se hunde.
+    let save: SaveGame = { ...conRacha('D', 3, 5), flags: { relacionAfa: 30 } };
     for (let j = 5; j <= 9; j++) {
-      save = aplicarDeclaracion({ ...save, jornadaActual: j }, 'arbitraje-general');
+      const conFecha: SaveGame = { ...conRacha('D', 5, j), flags: save.flags };
+      save = aplicarDeclaracion(conFecha, 'arbitraje-general');
     }
     expect(relacionAfa(save)).toBeLessThanOrEqual(15);
 
@@ -510,9 +664,10 @@ describe('el vínculo cierra el círculo', () => {
   });
 
   it('acompañar sin chistar termina activando "amigos-de-la-casa"', () => {
-    let save = crearSaveBase({ relacionAfa: 60 });
+    let save: SaveGame = { ...conRacha('V', 3, 5), flags: { relacionAfa: 72 } };
     for (let j = 5; j <= 10; j++) {
-      save = aplicarDeclaracion({ ...save, jornadaActual: j }, 'respaldar-gestion');
+      const conFecha: SaveGame = { ...conRacha('V', 5, j), flags: save.flags };
+      save = aplicarDeclaracion(conFecha, 'respaldar-gestion');
     }
     expect(relacionAfa(save)).toBeGreaterThanOrEqual(90);
 

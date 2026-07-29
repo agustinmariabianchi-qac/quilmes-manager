@@ -1722,6 +1722,51 @@ td.pts { font-weight: bold; color: var(--celeste); }
   line-height: 1.5;
 }
 
+.prensa-motivos {
+  margin: 10px 10px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--celeste);
+  background: rgba(107, 184, 232, 0.08);
+}
+
+.prensa-motivos .label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--celeste);
+  margin-bottom: 4px;
+}
+
+.prensa-motivos ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.prensa-cerrada-box {
+  margin: 10px;
+  padding: 14px 12px;
+  border: 2px dashed var(--gris-ventana);
+  background: rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.prensa-cerrada-box .label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--gris-texto);
+  margin-bottom: 6px;
+}
+
+.prensa-cerrada-box p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--gris-texto);
+}
+
 .btn-prensa { position: relative; }
 
 .prensa-punto {

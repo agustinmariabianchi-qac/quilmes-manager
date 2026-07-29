@@ -216,16 +216,27 @@ El presidente de la AFA te escribe apenas asumís y después vuelve **cada tanto
 
 ### La sala de prensa: hablar también cuesta
 
-Desde el escritorio (DESPACHO → PRENSA) podés hacer **una declaración por jornada**. Es gratis en plata y cara en vínculos:
+Desde el escritorio (DESPACHO → PRENSA). **La sala NO está siempre abierta**: un DT no convoca a conferencia porque sí. Los micrófonos se prenden cuando pasó algo, y la pantalla te dice exactamente qué. En una temporada te vas a encontrar con **8 a 11 conferencias**, no con un menú permanente.
 
-- **Elogiar la organización / respaldar la gestión**: sube la relación con la AFA, baja la moral del plantel (te ven obsecuente).
-- **Reclamar por el calendario**: baja poco la relación, sube un poco la moral.
-- **Poner en duda el arbitraje** (en general, o el del último partido que no ganaste): la que más levanta al vestuario y la que más rompe con Viamonte.
-- **Apuntar contra un rival** (el último o el próximo): el plantel se envalentona igual siempre, pero el costo institucional depende de **quién sea el club**. Hay clubes que la Casa Madre cuida y otros que no. No hay lista a la vista: te vas a enterar porque, si tocaste a uno protegido, te llega un mensaje del presidente al rato.
-- **Pedir que no haya descensos**: baja la relación, y de paso avisás que te ves abajo.
-- **Bajar el tono y pedir una reunión** (solo con la relación por el piso): la forma más rápida de recomponer.
+Lo que abre la sala:
 
-Además, cuando te expulsan a alguien en un partido que no ganaste — o cuando perdés contra uno de los clubes protegidos — el periodismo te espera en la sala con la pregunta del arbitraje y **te obliga a elegir qué decir**. Callarse es siempre una opción válida: si no declarás nada, la relación no se mueve (entre temporada y temporada tiende sola hacia la neutralidad, un punto por año).
+| Se abre cuando… | Y ahí podés… |
+|---|---|
+| **Arranca la temporada** (jornada 0) | Prometerle un equipo a la gente; elogiar la organización |
+| **Perdiste con un club protegido** | Apuntar contra ese club; poner en duda el arbitraje |
+| **Te golearon** (3+ de diferencia) | Bancar al plantel; reclamar por el calendario |
+| **3 derrotas al hilo** | Arbitraje; calendario; bancar al plantel |
+| **3 victorias al hilo** | Elogiar al plantel; elogiar la organización |
+| **Zona de descenso en las últimas 8 fechas** | Pedir que no haya descensos; arbitraje |
+| **La próxima fecha es contra un protegido o el puntero** | Apuntar contra ese rival |
+
+Y si además el vínculo con la AFA está en un extremo, se suma un tema: con la relación por el piso podés **bajar el tono y pedir una reunión en Viamonte** (la forma más rápida de recomponer, aunque el vestuario lo lea como retroceder); con la relación alta, **respaldar públicamente la gestión**. Eso solo aparece si la sala ya se abrió por otra cosa.
+
+Si Quilmes tuvo fecha libre, o si la fecha pasada fue un empate anodino a mitad de tabla, **no hay conferencia**. Podés hacer **una sola declaración por jornada**.
+
+La clave de todo el sistema está en **apuntar contra un rival**: el plantel se envalentona igual siempre (+5 de moral), pero el costo institucional depende de **quién sea el club**. Hay clubes que la Casa Madre cuida y otros que no. No hay lista a la vista: te vas a enterar porque, si tocaste a uno protegido, te llega un mensaje del presidente al rato.
+
+Aparte de la sala, cuando te expulsan a alguien en un partido que no ganaste — o cuando perdés contra uno de los clubes protegidos — el periodismo te espera con **la pregunta del arbitraje de ESE partido**, y eso sí te obliga a elegir qué decir antes de seguir. Callarse siempre es válido: si no declarás nada, la relación no se mueve (entre temporada y temporada tiende sola hacia la neutralidad, un punto por año).
 
 **Consejo de gestión**: la relación es una moneda, no una virtud. Si venís peleando el ascenso y los partidos se te definen por detalles, tenerla en Buena te paga en la cancha; si venís cómodo, romperla te paga en moral de vestuario. Lo que no conviene es quedarse en el medio a fuerza de callarse siempre.
 
