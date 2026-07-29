@@ -1779,3 +1779,100 @@ td.pts { font-weight: bold; color: var(--celeste); }
   background: var(--celeste);
   box-shadow: 0 0 0 1px var(--azul-quilmes);
 }
+
+/* ─── Placa de fin de temporada (compartible por WhatsApp) ──────────────────── */
+
+.btn-resumen {
+  background: var(--celeste);
+  color: #04203c;
+  font-weight: bold;
+}
+
+.resumen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  background: rgba(2, 10, 24, 0.88);
+}
+
+.resumen-modal {
+  width: 100%;
+  max-width: 420px;
+  border: 2px solid var(--gris-ventana);
+  background: #00184a;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55);
+}
+
+.resumen-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 4px 10px;
+  background: var(--gris-ventana);
+  color: #000;
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.resumen-cerrar {
+  border: 2px outset var(--blanco);
+  padding: 0 7px;
+  font-weight: bold;
+  line-height: 18px;
+}
+
+/* El canvas se dibuja a 1080×1350 y se muestra escalado: así el PNG que se
+   comparte tiene resolución de teléfono aunque la vista previa sea chica. */
+.resumen-placa {
+  padding: 12px;
+  text-align: center;
+}
+
+.resumen-placa canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid rgba(107, 184, 232, 0.35);
+}
+
+.resumen-aviso {
+  margin: 0 12px 8px;
+  padding: 6px 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--blanco);
+  background: rgba(107, 184, 232, 0.16);
+  border-left: 3px solid var(--celeste);
+}
+
+.resumen-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 0 12px 10px;
+}
+
+.resumen-btn-primario {
+  background: var(--celeste);
+  color: #04203c;
+  font-weight: bold;
+  padding: 7px 16px;
+  font-size: 13px;
+}
+
+.resumen-pie {
+  margin: 0;
+  padding: 0 12px 14px;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.5;
+  opacity: 0.55;
+}

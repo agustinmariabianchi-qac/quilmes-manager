@@ -50,7 +50,8 @@ export default function Desktop() {
   const avanzarJornada = useGameStore((s) => s.avanzarJornada);
   const iniciarPartidoInteractivo = useGameStore((s) => s.iniciarPartidoInteractivo);
   const cerrarTemporada = useGameStore((s) => s.cerrarTemporada);
-  const { irA, alineacionManual, setPartidoActual, setAlineacionManual } = useUiStore();
+  const { irA, alineacionManual, setPartidoActual, setAlineacionManual, setResumenAbierto } =
+    useUiStore();
 
   if (!save) return null;
 
@@ -376,6 +377,15 @@ export default function Desktop() {
                 <span className="prensa-punto" title="Hay conferencia de prensa" />
               )}
             </button>
+            {save.resumenTemporada && (
+              <button
+                className="btn-resumen"
+                onClick={() => setResumenAbierto(true)}
+                title={`Placa compartible de la temporada ${save.resumenTemporada.temporada}`}
+              >
+                ↗ RESUMEN {save.resumenTemporada.temporada}
+              </button>
+            )}
             <button onClick={() => irA('guia')}>GUÍA</button>
             <button onClick={() => irA('creditos')}>CRÉDITOS</button>
           </div>

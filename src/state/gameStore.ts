@@ -65,6 +65,7 @@ import {
   avanzarTemporada,
   construirMensajeNoticiasMundo,
 } from '../engine/seasonEngine';
+import { construirResumenTemporada } from '../engine/resumenEngine';
 import {
   evaluarEventos,
   aplicarEfecto,
@@ -1604,6 +1605,11 @@ interface GameState {
    * Solo invocable cuando la temporada está terminada (jornadaActual >= jornadasTotales).
    */
   cerrarTemporada: () => void;
+  /**
+   * Marca la placa de fin de temporada como vista: deja de abrirse sola, pero
+   * queda en el save para reabrirla desde el escritorio.
+   */
+  marcarResumenVisto: () => void;
   /** Aplica la opción elegida de un mensaje-evento de la bandeja y autosalva. */
   elegirOpcionMensaje: (mensajeId: string, indiceOpcion: number) => void;
   /**
@@ -2533,6 +2539,18 @@ export const useGameStore = create<GameState>((set, get) => ({
         });
       }
 
+      // ── Placa compartible de la temporada que cierra ───────────────────────
+      // Se arma ACÁ y no más abajo porque `saveEventos` todavía tiene todo lo
+      // que la placa necesita: los partidos del año, las estadísticas de los
+      // jugadores y la copa de ESTA temporada. Unas líneas más adelante
+      // `copaInternacional` pasa a ser la clasificación del año que viene, y
+      // `avanzarTemporada` borra el fixture y resetea las stats.
+      const resumenPlaca = construirResumenTemporada(saveEventos, {
+        compId: quilmesCompId,
+        ascendio,
+        descendio: desciendio,
+      });
+
       // ── Clasificación a copas internacionales (regla argentina, solo LPF) ──
       // Libertadores: campeón Apertura + campeón Clausura + mejores de la tabla
       // anual hasta 6 plazas. Sudamericana: los siguientes 6 de la tabla anual.
@@ -2694,7 +2712,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         `${save.seed}:ofertas-exterior:${temporadaNueva}:inicio`,
       );
       const ofertasExt = generarOfertasExterior(nuevoSaveConMensajes, rngOfertasExt);
-      const saveFinal: SaveGame =
+      const saveConOfertas: SaveGame =
         ofertasExt.length > 0
           ? {
               ...nuevoSaveConMensajes,
@@ -2702,8 +2720,24 @@ export const useGameStore = create<GameState>((set, get) => ({
             }
           : nuevoSaveConMensajes;
 
+      // La placa viaja en el save: se abre sola una vez y después queda
+      // disponible en el escritorio para volver a compartirla.
+      const saveFinal: SaveGame = { ...saveConOfertas, resumenTemporada: resumenPlaca };
+
       autosave(saveFinal);
       return { save: saveFinal, sesion: null };
+    }),
+
+  marcarResumenVisto: () =>
+    set((state) => {
+      const resumen = state.save?.resumenTemporada;
+      if (!state.save || !resumen || resumen.visto) return state;
+      const nuevoSave: SaveGame = {
+        ...state.save,
+        resumenTemporada: { ...resumen, visto: true },
+      };
+      autosave(nuevoSave);
+      return { save: nuevoSave };
     }),
 
   elegirOpcionMensaje: (mensajeId, indiceOpcion) =>

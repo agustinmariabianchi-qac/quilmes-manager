@@ -19,13 +19,20 @@ import SimularTemporada from './ui/screens/SimularTemporada';
 import CampeonesHistoricos from './ui/screens/CampeonesHistoricos';
 import Creditos from './ui/screens/Creditos';
 import Guia from './ui/screens/Guia';
+import ResumenTemporadaModal from './ui/resumen/ResumenTemporadaModal';
 import { VERSION } from './version';
 
 export default function App() {
   const save = useGameStore((s) => s.save);
   const pantalla = useUiStore((s) => s.pantalla);
+  const resumenAbierto = useUiStore((s) => s.resumenAbierto);
 
   if (pantalla === 'titulo' || !save) return <TitleScreen />;
+
+  // La placa de fin de temporada se abre sola la primera vez (apenas se cierra
+  // la temporada) y después solo si el DT la pide desde el escritorio.
+  const mostrarResumen =
+    Boolean(save.resumenTemporada) && (!save.resumenTemporada?.visto || resumenAbierto);
 
   // Versión del BUILD que corre, no la del save: save.version quedó congelada
   // en la que creó la partida y mostraba "v0.1.0" en partidas viejas.
@@ -75,6 +82,7 @@ export default function App() {
         {pantalla === 'creditos' && <Creditos />}
         {pantalla === 'guia' && <Guia />}
       </main>
+      {mostrarResumen && <ResumenTemporadaModal />}
     </div>
   );
 }

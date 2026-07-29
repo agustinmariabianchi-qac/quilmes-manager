@@ -285,6 +285,12 @@ export default function SimularTemporada() {
               </div>
             </div>
           </div>
+          {presupuestoProyectado < 0 && (
+            <p className="simtemp-aviso">
+              ⚠ El presupuesto proyectado es negativo: marcá jugadores para VENDER (o sacá alguna
+              compra) hasta que quede en $0 o más para poder avanzar.
+            </p>
+          )}
           {plantelFinal < PLANTEL_MINIMO && (
             <p className="simtemp-aviso">
               ⚠ El plantel no puede quedar con menos de {PLANTEL_MINIMO} jugadores.

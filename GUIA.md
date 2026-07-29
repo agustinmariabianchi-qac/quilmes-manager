@@ -260,6 +260,16 @@ Cada jugador tiene un **rasgo de personalidad** que se ve en la pantalla PLANTEL
 
 Además de la Comisión y La Hinchada, te van a escribir **Radio Kilme AM 890** (alarmista profesional: 3 derrotas seguidas son "una CRISIS TOTAL"), **Don Cholo el utilero** (30 años lavando camisetas; cuando te aconseja en una racha ganadora, hacele caso) y **el canillita del Centenario** (te chicanea y chicanea a los rivales según cómo venga la venta de diarios). No mueven números: te cuentan cómo se vive tu campaña en el barrio. La radio exagera siempre; el utilero, nunca.
 
+## 11. La placa de fin de temporada (para mandar al grupo)
+
+Cuando cerrás una temporada, el juego te arma una **imagen** con lo que pasó: el veredicto en grande (¡ASCENSO!, DESCENSO, ¡CAMPEONES DEL MUNDO!), el récord del año contando **todos** los partidos (liga, playoffs, Reducido y copa internacional), los logros, el goleador del plantel y —lo que le da la gracia— **dos oraciones**: cómo quedaste con el vestuario y cómo quedaste con la AFA.
+
+- **COMPARTIR** abre el menú del teléfono con la imagen adjunta (WhatsApp aparece primero). En la compu, donde el navegador no comparte archivos, se descarga el PNG.
+- **GUARDAR IMAGEN** baja el PNG (1080×1350, el formato que WhatsApp e Instagram muestran sin recortar).
+- Se abre sola una única vez. Después queda en **DESPACHO › ↗ RESUMEN**, para volver a mirarla o mandarla cuando quieras.
+
+Las dos oraciones no son decorativas: salen de la **moral promedio del plantel** y de tu **relación con la Casa Madre**, los mismos números que el motor usa para rendir en cancha y para inclinar los fallos parejos. Si la placa dice que el Chiqui te bloqueó, es porque los árbitros te lo están cobrando.
+
 ---
 
 *Esta guía se corresponde con el motor real del juego (`src/engine/`). Si en algún parche cambian los números de calibración, esta guía puede quedar desactualizada — ante la duda, el código manda.*

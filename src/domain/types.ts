@@ -176,6 +176,52 @@ export interface CampeonHistorico {
   tipo: string;
 }
 
+/**
+ * Tono general de la temporada cerrada. Pinta la placa compartible: dorado si
+ * hubo gloria, celeste si estuvo bien, gris si fue del montón, rojo si fue un
+ * desastre.
+ */
+export type TonoResumen = 'gloria' | 'buena' | 'neutral' | 'desastre';
+
+/**
+ * Resumen de la temporada que acaba de cerrar, pensado para convertirse en una
+ * imagen y compartirse por WhatsApp. Se guarda en el save para que la placa se
+ * pueda volver a abrir desde el escritorio.
+ */
+export interface ResumenTemporada {
+  temporada: number;
+  club: string;
+  /** Categoría donde se jugó la temporada (nombre legible). */
+  categoria: string;
+  /** Posición final; null si la temporada no dejó tabla (p. ej. save raro). */
+  posicion: number | null;
+  /** "en su zona" / "en la tabla anual" — contexto de la posición. */
+  contextoPosicion: string;
+  /** Récord de TODOS los partidos jugados en la temporada (liga + copas + playoffs). */
+  pj: number;
+  pg: number;
+  pe: number;
+  pp: number;
+  gf: number;
+  gc: number;
+  /** Titular grande de la placa: "¡ASCENSO!", "DESCENSO", "CAMPEÓN DEL MUNDO". */
+  veredicto: string;
+  tono: TonoResumen;
+  /** Logros de la temporada, ya redactados (máximo 4 en la placa). */
+  logros: string[];
+  goleador: { nombre: string; goles: number } | null;
+  /** Una oración sobre cómo quedó el DT con el plantel. */
+  fraseVestuario: string;
+  /** Una oración sobre cómo quedó el DT con la AFA. */
+  fraseAfa: string;
+  /** Remate humorístico al pie de la placa. */
+  remate: string;
+  /** Estrellas del escudo al cierre (ganadas en la partida). */
+  palmares: { locales: number; internacionales: number; mundiales: number };
+  /** true una vez que el jugador cerró la placa: no se vuelve a abrir sola. */
+  visto?: boolean;
+}
+
 /** Puntos y PJ de una sola temporada en fase de zonas, para calcular promedios. */
 export interface TemporadaPromedios {
   temporada: number;
@@ -655,4 +701,10 @@ export interface SaveGame {
    * undefined si no hay clasificación.
    */
   copaInternacional?: CopaInternacionalState;
+  /**
+   * Placa compartible de la última temporada cerrada. La escribe el cierre de
+   * temporada y se muestra una sola vez (`visto`), pero queda en el save para
+   * poder reabrirla desde el escritorio.
+   */
+  resumenTemporada?: ResumenTemporada;
 }
