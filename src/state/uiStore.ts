@@ -16,6 +16,7 @@ export type Pantalla =
   | 'primera'
   | 'otras-ligas'
   | 'bandeja'
+  | 'prensa'
   | 'scout'
   | 'simular-temporada'
   | 'campeones-historicos'

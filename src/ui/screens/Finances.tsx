@@ -5,16 +5,10 @@ import { useUiStore } from '../../state/uiStore';
 import { calcularSueldosSemana, calcularIngresosSocios, calcularIngresosJornada } from '../../engine/financeEngine';
 import { calcularMedia } from '../../data/proceduralGen';
 import { relacionAfa } from '../../engine/eventEngine';
+// El texto cualitativo de la relación con la AFA vive en el afaEngine: el número
+// nunca se muestra (opaco, como la bruja) y la sala de prensa usa la misma escala.
+import { etiquetaRelacionAfa } from '../../engine/afaEngine';
 import type { Jugador } from '../../domain/types';
-
-/** Texto cualitativo de la relación con la AFA — el número nunca se muestra (opaco, como la bruja). */
-function etiquetaRelacionAfa(v: number): string {
-  if (v <= 15) return 'Pésima';
-  if (v <= 25) return 'Tensa';
-  if (v < 75) return 'Neutral';
-  if (v < 90) return 'Buena';
-  return 'Excelente';
-}
 
 export default function Finances() {
   const save = useGameStore((s) => s.save);

@@ -410,6 +410,51 @@ El `eventEngine`:
   - Cambiar criterio de desempate.
 - **Mensaje:** comunicado burocrático y absurdo, en tono. *"COMUNICADO OFICIAL N° 4821: Atento a razones de público conocimiento, se resuelve que por la presente temporada NO HABRÁ DESCENSOS. Firmado: Comité Ejecutivo."*
 
+### 9.3-bis Relación con la AFA: el Chiqui y la sala de prensa (implementado)
+
+La flag `relacionAfa` (0-100, arranca en 50) es la moneda del vínculo con la Casa
+Madre. Ya la leían el `matchEngine` (sesgo de fallos parejos con `>=75` a favor y
+`<=25` en contra) y el sorteo de variantes de 9.3. Lo que agrega esta sección son
+las dos puntas: **quién escribe** y **cómo se puede hablar de más**.
+
+**Quién escribe** — `data/events/events.json`, remitente `Claudio 'Chiqui' Tapia`.
+Toda partida arranca con su mensaje de bienvenida (`afaEngine.mensajeBienvenidaTapia`,
+sin opciones: no frena la pre-temporada) y después vuelve *cada tanto*, con
+disparadores atados al desarrollo del torneo:
+
+| Evento | Disparador | Qué pide |
+|---|---|---|
+| `tapia-el-llamado` | `probabilidadPorTemporada` 0.05 | Nada. "¿Necesitan algo?" |
+| `tapia-el-favor` | `proximoRivalClasico` sobre los clubes de la Casa Madre | "Un partido tranquilo" |
+| `tapia-la-asamblea` | `jornadaExacta` 18 | El voto del club |
+| `tapia-la-mano` | `zonaDescenso` | Ayudar… y que se la devuelvan |
+| `tapia-felicitaciones` | `rachaVictorias` >= 4 | Que no se marée |
+| `tapia-el-juvenil` | `probabilidadPorTemporada` 0.035 | Un pibe para Ezeiza |
+| `conferencia-el-arbitro` | `flag: polemicaArbitral` | Es la prensa, no él |
+
+Convención de orden **obligatoria** en estos eventos: la opción `0` es la que
+acompaña a Viamonte y la última la que se planta. `simuladorTemporada` elige la
+`0` con política *conservador* y la última con *audaz*; invertirlas daría vuelta
+el sentido del vínculo al simular una temporada entera. Hay un test que lo cuida.
+
+**Cómo se habla de más** — `src/engine/afaEngine.ts` + pantalla `SalaPrensa`:
+**una declaración por jornada** (flag `ultimaDeclaracionPrensa`), contextual
+según el último partido, el próximo rival, la tabla y la relación vigente. Cada
+declaración mueve `relacionAfa` y la moral del plantel en sentidos opuestos
+(bancar a la AFA baja el vestuario; romper con la AFA lo levanta), deja un eco de
+prensa en la bandeja y, si el tema le pega a Viamonte, la respuesta del Chiqui.
+
+`CLUBES_CASA_MADRE` marca los clubes que la AFA cuida (`circulo` = -16 de
+relación, `periferia` = -8; cualquier otro club, -1). El jugador no tiene la lista
+a la vista: la descubre porque, al apuntar contra uno protegido, le llega el
+llamado. El círculo se cierra solo — criticar al arbitraje empeora la relación, y
+la relación mala empeora los fallos parejos del `matchEngine`.
+
+`afaEngine.marcarPolemicaArbitral` corre en `aplicarPostJornada` **antes** de
+`evaluarEventos` y deja la flag `polemicaArbitral` cuando Quilmes no ganó y le
+expulsaron a alguien, o cuando perdió contra un club protegido (cooldown de 5
+fechas). El evento la consume y la apaga en sus tres opciones.
+
 ### 9.4 Eventos futuros (Fase 8)
 
 - Citación a la Selección (un jugador de Quilmes se ausenta N fechas, sube su valor).

@@ -401,18 +401,23 @@ export type TipoDisparador =
   | 'zonaDescenso'
   | 'relacionAfaBaja'
   | 'relacionAfaAlta'
+  | 'rachaVictorias'
   | 'flag';
 
 export interface CondicionDisparador {
   tipo: TipoDisparador;
   /**
    * Umbral para flags numéricas (>=), nº de jornada para 'jornadaExacta',
-   * jornadas restantes de la recta final para 'zonaDescenso', o el corte de
+   * jornadas restantes de la recta final para 'zonaDescenso', el corte de
    * relación con la AFA para 'relacionAfaBaja' (<=, default 15) / 'relacionAfaAlta'
-   * (>=, default 90).
+   * (>=, default 90), o el largo mínimo de la racha para 'rachaVictorias'
+   * (>=, default 3).
    */
   valor?: number;
-  /** Probabilidad [0-1] para 'probabilidadPorTemporada', 'mitadDeTorneo', 'proximoRivalClasico' o 'zonaDescenso'. */
+  /**
+   * Probabilidad [0-1] para 'probabilidadPorTemporada', 'mitadDeTorneo',
+   * 'proximoRivalClasico', 'zonaDescenso' o 'rachaVictorias'.
+   */
   probabilidad?: number;
   /**
    * Compuerta AND sobre cualquier tipo: la condición solo puede cumplirse si esta

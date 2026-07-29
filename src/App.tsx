@@ -13,6 +13,7 @@ import Cantera from './ui/screens/Cantera';
 import PrimeraTabla from './ui/screens/PrimeraTabla';
 import OtrasLigas from './ui/screens/OtrasLigas';
 import Inbox from './ui/screens/Inbox';
+import SalaPrensa from './ui/screens/SalaPrensa';
 import RivalScout from './ui/screens/RivalScout';
 import SimularTemporada from './ui/screens/SimularTemporada';
 import CampeonesHistoricos from './ui/screens/CampeonesHistoricos';
@@ -41,6 +42,7 @@ export default function App() {
     primera: 'PRIMERA DIVISIÓN',
     'otras-ligas': 'OTRAS LIGAS',
     bandeja: 'BANDEJA DE ENTRADA',
+    prensa: 'SALA DE PRENSA',
     scout: 'SCOUT DE RIVAL',
     'simular-temporada': 'SIMULAR TEMPORADA',
     'campeones-historicos': 'HISTORIA — CAMPEONES',
@@ -66,6 +68,7 @@ export default function App() {
         {pantalla === 'primera' && <PrimeraTabla />}
         {pantalla === 'otras-ligas' && <OtrasLigas />}
         {pantalla === 'bandeja' && <Inbox />}
+        {pantalla === 'prensa' && <SalaPrensa />}
         {pantalla === 'scout' && <RivalScout />}
         {pantalla === 'simular-temporada' && <SimularTemporada />}
         {pantalla === 'campeones-historicos' && <CampeonesHistoricos />}

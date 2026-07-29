@@ -82,6 +82,11 @@ import {
   resolverEventoVestuario,
 } from '../engine/vestuarioEngine';
 import {
+  mensajeBienvenidaTapia,
+  marcarPolemicaArbitral,
+  aplicarDeclaracion,
+} from '../engine/afaEngine';
+import {
   generarMensajeResultado,
   mensajeCopaVisitante,
   mensajeRecordDescenso,
@@ -179,7 +184,14 @@ export function crearSaveInicial(seed: string): SaveGame {
   for (const juv of camada) base.jugadores[juv.id] = juv;
   const cantera = { [base.clubJugador]: camada.map((j) => j.id) };
 
-  return { ...base, partidos, cantera };
+  // Primer mensaje de la partida: el saludo del presidente de la AFA al DT que
+  // acaba de asumir. Sin opciones, así no frena la pre-temporada.
+  return {
+    ...base,
+    partidos,
+    cantera,
+    bandejaEntrada: [mensajeBienvenidaTapia(base)],
+  };
 }
 
 /**
@@ -403,6 +415,13 @@ function aplicarPostJornada(
   // ── 7c. Clásico fantasma: el primer Quilmes–Argentino desde 1981 (GDD §9) ──
   if (partidoQuilmes) {
     nuevoSave = resolverClasicoFantasma(nuevoSave, partidoQuilmes);
+  }
+
+  // ── 7d. ¿Quedó el arbitraje en discusión? (GDD §9, relación con la AFA) ────
+  // Deja la flag ANTES de evaluar el catálogo: la conferencia de prensa
+  // (evento `conferencia-el-arbitro`) dispara en esta misma pasada.
+  if (partidoQuilmes) {
+    nuevoSave = marcarPolemicaArbitral(nuevoSave, partidoQuilmes);
   }
 
   // ── 8. Sistema de eventos (GDD §9) ────────────────────────────────────────
@@ -1594,6 +1613,12 @@ interface GameState {
   resolverOfertaExterior: (mensajeId: string, aceptar: boolean) => void;
   /** Marca todos los mensajes de la bandeja como leídos (apaga el indicador). */
   marcarMensajesLeidos: () => void;
+  /**
+   * Declaración pública del DT en la sala de prensa (GDD §9): mueve la relación
+   * con la AFA y la moral del plantel, y deja el eco en la bandeja. Una por
+   * jornada — si ya habló, no hace nada. Autosalva.
+   */
+  declararEnPrensa: (declaracionId: string) => void;
   /** Sube un juvenil de la cantera al plantel del club del jugador (en cualquier momento). */
   promoverJuvenil: (jugadorId: string) => void;
   /** Descarta un juvenil de la cantera (se borra del mundo). */
@@ -2707,6 +2732,15 @@ export const useGameStore = create<GameState>((set, get) => ({
     set((state) => {
       if (!state.save) return state;
       const nuevoSave = _resolverOfertaExterior(state.save, mensajeId, aceptar);
+      autosave(nuevoSave);
+      return { save: nuevoSave };
+    }),
+
+  declararEnPrensa: (declaracionId) =>
+    set((state) => {
+      if (!state.save) return state;
+      const nuevoSave = aplicarDeclaracion(state.save, declaracionId);
+      if (nuevoSave === state.save) return state;
       autosave(nuevoSave);
       return { save: nuevoSave };
     }),

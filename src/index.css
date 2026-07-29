@@ -726,7 +726,7 @@ td.pts { font-weight: bold; color: var(--celeste); }
 
 /* ─── Bandeja de entrada (Fase 7) ──────────────────────────────────────────── */
 
-.btn-bandeja { position: relative; }
+.btn-bandeja { position: relative; margin-right: 4px; }
 
 .bandeja-badge {
   position: absolute;
@@ -1517,7 +1517,7 @@ td.pts { font-weight: bold; color: var(--celeste); }
   background: rgba(107, 184, 232, 0.12);
   color: var(--celeste);
 }
-.nav-grupo-botones .btn-bandeja { position: relative; }
+.nav-grupo-botones .btn-bandeja { position: relative; margin-right: 4px; }
 
 /* Grid principal: columna de juego + panel de tablas */
 .desktop-grid {
@@ -1625,3 +1625,112 @@ td.pts { font-weight: bold; color: var(--celeste); }
   letter-spacing: 1px;
 }
 .desktop-sistema .btn-reiniciar { margin-left: 0; }
+
+/* ─── Sala de Prensa: declaraciones y relación con la AFA ──────────────────── */
+
+.prensa-estado {
+  margin: 10px 10px 0;
+  padding: 10px 12px;
+  border: 2px solid var(--gris-ventana);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.prensa-relacion {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.prensa-etiqueta {
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--celeste);
+}
+
+.prensa-consecuencia {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--gris-texto);
+}
+
+.prensa-intro {
+  margin: 10px 10px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.prensa-cerrada { color: #e8c44a; }
+
+.prensa-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  overflow: auto;
+}
+
+.prensa-decl {
+  border: 2px solid var(--gris-ventana);
+  background: rgba(0, 0, 0, 0.18);
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.prensa-decl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.prensa-decl-titulo { font-size: 13px; font-weight: bold; }
+
+.prensa-chip {
+  font-size: 10px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.prensa-decl-detalle {
+  font-size: 12px;
+  line-height: 1.5;
+  font-style: italic;
+  margin: 0 0 6px;
+  opacity: 0.9;
+}
+
+.prensa-decl-riesgo {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--gris-texto);
+  margin: 0 0 8px;
+}
+
+.prensa-decl .inbox-opcion:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.prensa-pie {
+  padding: 0 10px 16px;
+  font-size: 11px;
+  color: var(--gris-texto);
+  line-height: 1.5;
+}
+
+.btn-prensa { position: relative; }
+
+.prensa-punto {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--celeste);
+  box-shadow: 0 0 0 1px var(--azul-quilmes);
+}

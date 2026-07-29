@@ -208,6 +208,27 @@ Si clasificás a la Libertadores (campañas reales: 1979 con Independiente, Depo
 
 A mitad de temporada, con ~15% de probabilidad, la AFA puede cambiar las reglas de la categoría **en caliente y sin consultarte**: suspender descensos, eliminar el Reducido, cambiar el criterio de desempate, hacer que los goles de visitante valgan doble. No hay decisión que tomar (es la AFA): leé el comunicado y adaptá la estrategia — si suspenden los descensos, por ejemplo, podés arriesgar mucho más en las fechas finales.
 
+### La relación con la Casa Madre (y el Chiqui)
+
+El club tiene una **relación con la AFA** que arranca neutral y se ve en FINANZAS y en la SALA DE PRENSA, siempre como texto (Pésima / Tensa / Neutral / Cordial / Buena / Excelente), nunca como número. No es decorativa: **con la relación Buena o mejor, los fallos parejos empiezan a caer para tu lado; con la relación Tensa o peor, caen en contra**. Además, si toca fondo llegan multas "por incumplimiento de protocolo" y si llega al techo aparecen amistosos pagos.
+
+El presidente de la AFA te escribe apenas asumís y después vuelve **cada tanto**, con temas que dependen de cómo viene el torneo: un llamado de cortesía, la asamblea anual (jornada 18), un pibe que quieren llevar a Ezeiza, felicitaciones cuando encadenás 4 victorias, una mano cuando estás en zona de descenso, y un pedido de "partido tranquilo" en la previa de ciertos rivales. Nunca amenaza de frente. **Lo que le contestás mueve la relación**, y en general la respuesta más obediente es la que más suma.
+
+### La sala de prensa: hablar también cuesta
+
+Desde el escritorio (DESPACHO → PRENSA) podés hacer **una declaración por jornada**. Es gratis en plata y cara en vínculos:
+
+- **Elogiar la organización / respaldar la gestión**: sube la relación con la AFA, baja la moral del plantel (te ven obsecuente).
+- **Reclamar por el calendario**: baja poco la relación, sube un poco la moral.
+- **Poner en duda el arbitraje** (en general, o el del último partido que no ganaste): la que más levanta al vestuario y la que más rompe con Viamonte.
+- **Apuntar contra un rival** (el último o el próximo): el plantel se envalentona igual siempre, pero el costo institucional depende de **quién sea el club**. Hay clubes que la Casa Madre cuida y otros que no. No hay lista a la vista: te vas a enterar porque, si tocaste a uno protegido, te llega un mensaje del presidente al rato.
+- **Pedir que no haya descensos**: baja la relación, y de paso avisás que te ves abajo.
+- **Bajar el tono y pedir una reunión** (solo con la relación por el piso): la forma más rápida de recomponer.
+
+Además, cuando te expulsan a alguien en un partido que no ganaste — o cuando perdés contra uno de los clubes protegidos — el periodismo te espera en la sala con la pregunta del arbitraje y **te obliga a elegir qué decir**. Callarse es siempre una opción válida: si no declarás nada, la relación no se mueve (entre temporada y temporada tiende sola hacia la neutralidad, un punto por año).
+
+**Consejo de gestión**: la relación es una moneda, no una virtud. Si venís peleando el ascenso y los partidos se te definen por detalles, tenerla en Buena te paga en la cancha; si venís cómodo, romperla te paga en moral de vestuario. Lo que no conviene es quedarse en el medio a fuerza de callarse siempre.
+
 ### El vestuario (personalidades y quilombos)
 
 Cada jugador tiene un **rasgo de personalidad** que se ve en la pantalla PLANTEL, al lado del nombre: 🎖️ referente, 🍻 fiestero, 🧨 conflictivo (el 60% del plantel es profesional y no lleva marca). No cambia atributos: cambia lo que te puede pasar en la semana. Como máximo salta **un quilombo cada 4 jornadas**, y nunca dos abiertos a la vez.

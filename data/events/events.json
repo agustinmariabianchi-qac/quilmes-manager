@@ -305,5 +305,263 @@
     ],
     "cuerpoMensaje": "DT, desde Viamonte llamaron para invitar a Quilmes a un amistoso de exhibición organizado por la Casa Madre, con un caché de $150.000 por asistir. 'El club se porta bien y eso se nota', dijo un dirigente por lo bajo. Nadie en el club recuerda la última vez que la relación con la AFA fue tan cordial.",
     "opciones": []
+  },
+  {
+    "id": "tapia-el-llamado",
+    "titulo": "Un llamado de cortesía",
+    "remitente": "Claudio 'Chiqui' Tapia",
+    "disparadores": [
+      { "tipo": "probabilidadPorTemporada", "probabilidad": 0.05 }
+    ],
+    "cuerpoMensaje": "DT, ¿cómo anda? Nada importante, un llamado de cortesía nomás. Me gusta saber cómo están los clubes, sobre todo los que tienen historia como el suyo.\n\nLe hago una sola pregunta y lo dejo tranquilo: ¿está todo bien por ahí? ¿Necesitan algo? Porque acá la puerta está abierta. Eso sí: el que necesita y no pide, después no puede venir a quejarse de que nadie lo ayudó.",
+    "opciones": [
+      {
+        "etiqueta": "«Todo bien, presidente. Cualquier cosa lo llamo»",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": 8 }
+        ]
+      },
+      {
+        "etiqueta": "«Andamos, como todos. Gracias por preguntar»",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": 1 }
+        ]
+      },
+      {
+        "etiqueta": "«Nosotros nos arreglamos solos»",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": -11 },
+          { "tipo": "modMoralPlantel", "delta": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tapia-el-favor",
+    "titulo": "Un partido tranquilo",
+    "remitente": "Claudio 'Chiqui' Tapia",
+    "disparadores": [
+      {
+        "tipo": "proximoRivalClasico",
+        "probabilidad": 0.6,
+        "rivales": [
+          "barracas-central",
+          "central-cordoba",
+          "dep-riestra",
+          "rosario-central",
+          "midland",
+          "mitre-santiago",
+          "guemes"
+        ]
+      }
+    ],
+    "cuerpoMensaje": "DT: el fin de semana les toca un partido bravo. Bravo para los dos, digo.\n\nYo en lo deportivo no me meto nunca, usted arme el equipo que quiera. Le pido una sola cosa, y se la pido como presidente y como hincha del fútbol argentino: que sea un partido tranquilo. Sin protestas al árbitro, sin declaraciones raras después, sin cosas que después hay que andar explicando en la prensa.\n\nEl fútbol argentino necesita paz. ¿Contamos con usted?",
+    "opciones": [
+      {
+        "etiqueta": "«Contá conmigo, presidente. Va a ser un partido tranquilo»",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": 12 },
+          { "tipo": "modMoralPlantel", "delta": -4 },
+          {
+            "tipo": "mostrarMensaje",
+            "remitente": "Vestuario",
+            "titulo": "Se escuchó el llamado",
+            "cuerpo": "El capitán pasó por el despacho, se quedó parado en la puerta y preguntó, sin rodeos, si es verdad que hubo un llamado de Viamonte. Le dijeron que no. Se fue igual, pero se fue distinto: en el vestuario la charla del sábado ya no es sobre el rival."
+          }
+        ]
+      },
+      {
+        "etiqueta": "«Nosotros salimos a jugar, como siempre»",
+        "efectos": []
+      },
+      {
+        "etiqueta": "Filtrar el mensaje a la prensa",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": -20 },
+          { "tipo": "modMoralPlantel", "delta": 7 },
+          {
+            "tipo": "mostrarMensaje",
+            "remitente": "Prensa",
+            "titulo": "BOMBA: el mensaje que Quilmes hizo público",
+            "cuerpo": "El club filtró el mensaje que recibió desde la presidencia de la AFA pidiendo 'un partido tranquilo'. Los portales lo levantaron en minutos y no se habla de otra cosa. Desde Viamonte lo calificaron de 'una infidencia de mal gusto'. En el vestuario cervecero, en cambio, hay un DT que de golpe se convirtió en uno de ellos: el que no se calló."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tapia-la-asamblea",
+    "titulo": "Se viene la asamblea",
+    "remitente": "Claudio 'Chiqui' Tapia",
+    "disparadores": [
+      { "tipo": "jornadaExacta", "valor": 18 }
+    ],
+    "cuerpoMensaje": "DT, se viene la asamblea anual y, como siempre, hay dos listas: la de todos nosotros y la de los cuatro que se creen que esto se maneja desde un programa de televisión.\n\nYa sé que el voto lo firma el presidente del club. Pero también sé quién manda de verdad en Quilmes hoy, y por eso le escribo a usted. Contamos con el club, ¿no?",
+    "opciones": [
+      {
+        "etiqueta": "Que Quilmes vote con la lista oficial",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": 14 },
+          { "tipo": "modPresupuesto", "delta": 60000 },
+          {
+            "tipo": "mostrarMensaje",
+            "remitente": "Tesorería",
+            "titulo": "Un aporte que nadie pidió",
+            "cuerpo": "Entró una transferencia de $60.000 en concepto de 'aporte extraordinario por desarrollo institucional'. Nadie del club la solicitó y en el recibo no figura de dónde salió la partida. El tesorero preguntó si la asentaba igual. Se la asentó igual."
+          }
+        ]
+      },
+      {
+        "etiqueta": "Que el club se abstenga",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": -4 }
+        ]
+      },
+      {
+        "etiqueta": "Votar a la lista opositora",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": -22 },
+          { "tipo": "modMoralPlantel", "delta": 4 },
+          {
+            "tipo": "mostrarMensaje",
+            "remitente": "Prensa",
+            "titulo": "Quilmes votó con la oposición",
+            "cuerpo": "El voto cervecero fue para la lista opositora y en la asamblea se notó: hubo miradas, hubo silencio y hubo un dirigente que se levantó de la mesa. La lista oficial ganó igual, por supuesto. Pero ahora ya sabe quién no la votó."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tapia-la-mano",
+    "titulo": "Se puede dar una mano",
+    "remitente": "Claudio 'Chiqui' Tapia",
+    "disparadores": [
+      { "tipo": "zonaDescenso", "valor": 6, "probabilidad": 0.5 }
+    ],
+    "cuerpoMensaje": "DT, vi la tabla. No le voy a mentir para hacerlo sentir mejor: está complicado.\n\nPero mire, en este fútbol nadie se salva solo, y a los clubes con historia nosotros los queremos ver arriba. Se puede dar una mano. De verdad se puede.\n\nEso sí, y se lo digo de frente porque prefiero ser claro: las manos que se dan, después se devuelven. Siempre. ¿Estamos?",
+    "opciones": [
+      {
+        "etiqueta": "«Le agradezco, presidente. Estamos»",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": 18 },
+          { "tipo": "modMoralPlantel", "delta": -3 }
+        ]
+      },
+      {
+        "etiqueta": "«Preferimos salvarnos solos»",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": -9 },
+          { "tipo": "modMoralPlantel", "delta": 6 },
+          {
+            "tipo": "mostrarMensaje",
+            "remitente": "La Hinchada",
+            "titulo": "Nos salvamos como nos salvamos siempre",
+            "cuerpo": "Se filtró que el DT rechazó una ayuda de arriba y en el barrio no se habla de otra cosa. Apareció una bandera en el paredón del Centenario: 'ACÁ NO SE ARREGLA NADA'. Vamos a sufrir hasta la última fecha, pero vamos a sufrir de los nuestros."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tapia-felicitaciones",
+    "titulo": "Lindo lo suyo, DT",
+    "remitente": "Claudio 'Chiqui' Tapia",
+    "disparadores": [
+      { "tipo": "rachaVictorias", "valor": 4, "probabilidad": 0.6 }
+    ],
+    "cuerpoMensaje": "Lo felicito, DT, en serio. Lindo lo que está haciendo con Quilmes: se ve un equipo, se ve una idea.\n\nSe lo digo con cariño y con los años que llevo mirando esto: el que sube rápido a veces se marea, y acá arriba el aire es distinto. Hay que saber acompañarse. Nosotros acompañamos a los que acompañan; es la única receta que funcionó siempre.\n\nQue siga la racha.",
+    "opciones": [
+      {
+        "etiqueta": "«Gracias, presidente. Sabemos a quién agradecerle»",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": 9 },
+          { "tipo": "modMoralPlantel", "delta": -2 }
+        ]
+      },
+      {
+        "etiqueta": "«Gracias. Vamos partido a partido»",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": 2 }
+        ]
+      },
+      {
+        "etiqueta": "«La racha la hicieron los jugadores, no Viamonte»",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": -12 },
+          { "tipo": "modMoralPlantel", "delta": 5 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tapia-el-juvenil",
+    "titulo": "Un pibe para Ezeiza",
+    "remitente": "Claudio 'Chiqui' Tapia",
+    "disparadores": [
+      { "tipo": "probabilidadPorTemporada", "probabilidad": 0.035 }
+    ],
+    "cuerpoMensaje": "DT, una cosita chica: hay un pibe suyo que nos gustó para las juveniles de la Selección. Lo queremos tener unos días en Ezeiza.\n\nYa sé, ya sé: le rompo la semana de entrenamiento justo ahora. Pero mírele el lado bueno. Los clubes que ceden juveniles son los clubes que después reciben el llamado cuando hay algo lindo para repartir. Y siempre hay algo lindo para repartir.",
+    "opciones": [
+      {
+        "etiqueta": "Cederlo sin chistar",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": 11 },
+          { "tipo": "modMoralPlantel", "delta": -2 }
+        ]
+      },
+      {
+        "etiqueta": "Cederlo, pero pedir que se lo cuiden",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": 5 }
+        ]
+      },
+      {
+        "etiqueta": "«El pibe se queda: lo necesito acá»",
+        "efectos": [
+          { "tipo": "modRelacionAfa", "delta": -14 },
+          { "tipo": "modMoralPlantel", "delta": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "conferencia-el-arbitro",
+    "titulo": "Sala de prensa: la pregunta incómoda",
+    "remitente": "Prensa",
+    "disparadores": [
+      { "tipo": "flag", "flagRequerida": "polemicaArbitral" }
+    ],
+    "cuerpoMensaje": "DT, el periodismo lo está esperando en la sala y la primera pregunta ya se la sabe: qué le pareció el arbitraje del partido con {rivalPolemica}.\n\nHay diez micrófonos, tres cámaras en vivo y un cronista de radio que ya tiene el título escrito. Lo que diga acá va a estar en todos los portales en cinco minutos, y en Viamonte lo van a leer antes que nadie.",
+    "opciones": [
+      {
+        "etiqueta": "«El árbitro no tuvo nada que ver. Perdimos nosotros»",
+        "efectos": [
+          { "tipo": "setFlag", "flag": "polemicaArbitral", "valor": false },
+          { "tipo": "modRelacionAfa", "delta": 7 },
+          { "tipo": "modMoralPlantel", "delta": -3 }
+        ]
+      },
+      {
+        "etiqueta": "«Prefiero no hablar del árbitro»",
+        "efectos": [
+          { "tipo": "setFlag", "flag": "polemicaArbitral", "valor": false }
+        ]
+      },
+      {
+        "etiqueta": "«Fue un escándalo. Esto se digita en Viamonte»",
+        "efectos": [
+          { "tipo": "setFlag", "flag": "polemicaArbitral", "valor": false },
+          { "tipo": "modRelacionAfa", "delta": -16 },
+          { "tipo": "modMoralPlantel", "delta": 6 },
+          {
+            "tipo": "mostrarMensaje",
+            "remitente": "La Hinchada",
+            "titulo": "¡ESE ES EL DT QUE QUERÍAMOS!",
+            "cuerpo": "La conferencia se hizo viral antes de que el micro llegara a Quilmes. En el barrio lo bancan como no bancaban a un técnico hace años: 'por fin alguien lo dice'. El plantel salió a respaldarlo en bloque. Ahora habrá que ver qué pasa el domingo, cuando el que cobra sea otro."
+          }
+        ]
+      }
+    ]
   }
 ]

@@ -11,6 +11,7 @@ import {
 } from '../../engine/copaEngine';
 import { crearRng } from '../../engine/rng';
 import { decisionesPendientes } from '../../engine/eventEngine';
+import { puedeDeclarar } from '../../engine/afaEngine';
 import { buildBugReportUrl } from '../../version';
 import EscudoQuilmes from '../escudo/EscudoQuilmes';
 
@@ -364,6 +365,10 @@ export default function Desktop() {
             <button className="btn-bandeja" onClick={() => irA('bandeja')}>
               BANDEJA
               {noLeidos > 0 && <span className="bandeja-badge">{noLeidos}</span>}
+            </button>
+            <button className="btn-prensa" onClick={() => irA('prensa')}>
+              PRENSA
+              {puedeDeclarar(save) && <span className="prensa-punto" title="Podés declarar" />}
             </button>
             <button onClick={() => irA('guia')}>GUÍA</button>
             <button onClick={() => irA('creditos')}>CRÉDITOS</button>

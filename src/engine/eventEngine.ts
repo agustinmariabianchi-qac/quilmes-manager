@@ -166,6 +166,26 @@ function condicionSeCumple(
       return relacionAfa(save) <= (c.valor ?? 15);
     case 'relacionAfaAlta':
       return relacionAfa(save) >= (c.valor ?? 90);
+    case 'rachaVictorias': {
+      // Racha de victorias en curso del club del jugador (todas las competencias,
+      // igual que la que miran la hinchada y la radio en mensajesEngine).
+      const clubId = save.clubJugador;
+      const jugados = Object.values(save.partidos)
+        .filter((p) => p.jugado && (p.localId === clubId || p.visitanteId === clubId))
+        .sort((a, b) => a.fecha - b.fecha);
+      let racha = 0;
+      for (let i = jugados.length - 1; i >= 0; i--) {
+        const p = jugados[i];
+        const esLocal = p.localId === clubId;
+        const gf = esLocal ? p.golesLocal : p.golesVisitante;
+        const gc = esLocal ? p.golesVisitante : p.golesLocal;
+        if (gf > gc) racha++;
+        else break;
+      }
+      if (racha < (c.valor ?? 3)) return false;
+      // La tirada solo se consume con la racha ya cumplida → determinismo estable.
+      return c.probabilidad === undefined ? true : contexto.rng.chance(c.probabilidad);
+    }
     default:
       return false;
   }
@@ -223,11 +243,15 @@ export function evaluarEventos(save: SaveGame, contexto: ContextoEvento): Dispar
       efectosInmediatos.push(...variante.efectos);
     }
 
-    // Único token dinámico del catálogo: el contador de descensos históricos.
-    cuerpoMensaje = cuerpoMensaje.replaceAll(
-      '{descensosHistoricos}',
-      String(descensosHistoricos(save)),
-    );
+    // Tokens dinámicos del catálogo: el contador de descensos históricos y el
+    // rival del partido que dejó el arbitraje en discusión (lo escribe el
+    // afaEngine en la flag antes de esta pasada).
+    cuerpoMensaje = cuerpoMensaje
+      .replaceAll('{descensosHistoricos}', String(descensosHistoricos(save)))
+      .replaceAll(
+        '{rivalPolemica}',
+        String(save.flags.polemicaArbitralRival ?? 'el rival'),
+      );
 
     if (evento.unaVezPorPartida) {
       efectosInmediatos.push({ tipo: 'setFlag', flag: claveConsumido(evento.id), valor: true });
