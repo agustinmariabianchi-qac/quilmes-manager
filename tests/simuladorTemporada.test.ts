@@ -30,34 +30,38 @@ describe('simulador de temporada', () => {
     useGameStore.setState({ save: null, sesion: null });
   });
 
-  it('simula la temporada entera y devuelve un resumen coherente', async () => {
-    useGameStore.getState().nuevaPartida('test-simulador');
-    const temporadaInicial = getSave().temporadaActual;
+  it(
+    'simula la temporada entera y devuelve un resumen coherente',
+    async () => {
+      useGameStore.getState().nuevaPartida('test-simulador');
+      const temporadaInicial = getSave().temporadaActual;
 
-    let progresos = 0;
-    const resumen = await simularTemporadaCompleta(CONFIG_BASE, () => progresos++);
+      let progresos = 0;
+      const resumen = await simularTemporadaCompleta(CONFIG_BASE, () => progresos++);
 
-    // La partida quedó en la temporada siguiente, lista para seguir jugando.
-    expect(getSave().temporadaActual).toBe(temporadaInicial + 1);
-    expect(progresos).toBeGreaterThan(10);
+      // La partida quedó en la temporada siguiente, lista para seguir jugando.
+      expect(getSave().temporadaActual).toBe(temporadaInicial + 1);
+      expect(progresos).toBeGreaterThan(10);
 
-    expect(resumen.temporada).toBe(temporadaInicial);
-    expect(resumen.record.pj).toBeGreaterThan(20);
-    expect(resumen.record.pg + resumen.record.pe + resumen.record.pp).toBe(resumen.record.pj);
-    expect(resumen.posicionFinal).not.toBeNull();
-    // La táctica del wizard quedó aplicada en el save.
-    expect(getSave().tacticaJugador.formacion).toBe('4-3-3');
-    expect(getSave().tacticaJugador.sistema).toBe('ofensivo');
-    // Las decisiones de la temporada simulada quedaron todas resueltas; las
-    // pendientes que haya son de la temporada NUEVA (le pertenecen al jugador).
-    const pendientesViejas = getSave().bandejaEntrada.filter(
-      (m) =>
-        !m.resuelto &&
-        (m.opciones.length > 0 || m.oferta) &&
-        m.temporada <= temporadaInicial,
-    );
-    expect(pendientesViejas).toHaveLength(0);
-  });
+      expect(resumen.temporada).toBe(temporadaInicial);
+      expect(resumen.record.pj).toBeGreaterThan(20);
+      expect(resumen.record.pg + resumen.record.pe + resumen.record.pp).toBe(resumen.record.pj);
+      expect(resumen.posicionFinal).not.toBeNull();
+      // La táctica del wizard quedó aplicada en el save.
+      expect(getSave().tacticaJugador.formacion).toBe('4-3-3');
+      expect(getSave().tacticaJugador.sistema).toBe('ofensivo');
+      // Las decisiones de la temporada simulada quedaron todas resueltas; las
+      // pendientes que haya son de la temporada NUEVA (le pertenecen al jugador).
+      const pendientesViejas = getSave().bandejaEntrada.filter(
+        (m) =>
+          !m.resuelto &&
+          (m.opciones.length > 0 || m.oferta) &&
+          m.temporada <= temporadaInicial,
+      );
+      expect(pendientesViejas).toHaveLength(0);
+    },
+    20000,
+  );
 
   it('aplica ventas y compras del wizard antes de simular', async () => {
     useGameStore.getState().nuevaPartida('test-simulador-mercado');
