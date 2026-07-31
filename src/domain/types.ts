@@ -480,6 +480,7 @@ export type TipoEfecto =
   | 'modMoralPlantel'
   | 'modConfigCompeticion'
   | 'modRelacionAfa'
+  | 'modRelacionHinchada'
   | 'mostrarMensaje';
 
 /** Mutaciones posibles sobre Competicion.reglas en caliente (evento AFA). */
@@ -506,7 +507,8 @@ export interface EfectoEvento {
   flag?: string;
   valor?: ValorFlag;
   // modPresupuesto (delta sobre presupuesto) / modMoralPlantel (delta sobre moral) /
-  // modRelacionAfa (delta sobre relación con la AFA, clamp 0-100)
+  // modRelacionAfa (delta sobre relación con la AFA, clamp 0-100) /
+  // modRelacionHinchada (delta sobre el humor de la tribuna, clamp 0-100)
   delta?: number;
   // modConfigCompeticion
   cambioConfig?: CambioConfigCompeticion;

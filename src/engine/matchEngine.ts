@@ -104,6 +104,10 @@ const UMBRAL_MEDIAS_BRUJA = 10; // dif. absoluta de medias para que la bruja inf
 const SESGO_BRUJA = 0.05; // ±5% de conversión por favor/maldición de la bruja
 const UMBRAL_AFA_ALTA = 75; // relacionAfa >= esto: sesgo arbitral a favor (GDD §9)
 const UMBRAL_AFA_BAJA = 25; // relacionAfa <= esto: sesgo arbitral en contra
+// El humor de la tribuna (relacionHinchada, 0-100) mueve la localía del club del
+// jugador: con la gente enamorada el Centenario empuja, con la gente caliente
+// los silbidos juegan en contra. ±4 % sobre el factor de localía en los extremos.
+const SESGO_HINCHADA_LOCALIA = 0.04;
 const AMARILLAS_ESPERADAS = 1.1; // λ de Poisson por equipo
 const PROB_ROJA = 0.045; // por equipo por partido
 const PROB_LESION = 0.04; // por equipo por partido
@@ -570,14 +574,21 @@ function construirLados(
   const buffLocal = local.equipo.esControladoPorJugador ? buffBruja + buffAfa : 0;
   const buffVisitante = visitante.equipo.esControladoPorJugador ? buffBruja + buffAfa : 0;
 
+  // Localía con tribuna: solo cuando el local es el club del jugador (de los
+  // rivales no modelamos el humor de su gente). 50 = neutral → factor intacto.
+  const humorTribuna = Number(flags?.relacionHinchada ?? 50);
+  const factorLocalia = local.equipo.esControladoPorJugador
+    ? FACTOR_LOCALIA * (1 + ((humorTribuna - 50) / 50) * SESGO_HINCHADA_LOCALIA)
+    : FACTOR_LOCALIA;
+
   const ladoLocal: LadoPartido = {
     alineacion: local,
-    ratio: (fuerzasLocal.ataque * FACTOR_LOCALIA) / fuerzasVisitante.defensa,
+    ratio: (fuerzasLocal.ataque * factorLocalia) / fuerzasVisitante.defensa,
     sesgo: (esParejo ? (modificadores?.sesgoLocal ?? 0) : 0) + buffLocal,
   };
   const ladoVisitante: LadoPartido = {
     alineacion: visitante,
-    ratio: fuerzasVisitante.ataque / (fuerzasLocal.defensa * FACTOR_LOCALIA),
+    ratio: fuerzasVisitante.ataque / (fuerzasLocal.defensa * factorLocalia),
     sesgo: (esParejo ? (modificadores?.sesgoVisitante ?? 0) : 0) + buffVisitante,
   };
   return { ladoLocal, ladoVisitante };
@@ -659,6 +670,22 @@ export function simularSegmento(opts: OpcionesSegmento): ResultadoTramo {
   );
   const fraccion = (hasta - desde + 1) / 90;
   return jugarTramo(ladoLocal, ladoVisitante, rng, fraccion, desde, hasta);
+}
+
+/**
+ * true si el jugador arrastra una sanción que le impide jugar la PRÓXIMA fecha
+ * (la sanción se anota como `suspendidoHasta = jornada + 1` al ver la roja y se
+ * limpia una vez cumplida). Fuente única: la usan la pantalla de Táctica, el
+ * armado del XI y la ventana de cambios, para que un expulsado no pueda entrar
+ * por la ventana después de que la puerta le quedó cerrada.
+ */
+export function estaSuspendido(jugador: Jugador, jornadaActual: number): boolean {
+  return jugador.suspendidoHasta !== undefined && jugador.suspendidoHasta > jornadaActual;
+}
+
+/** true si el jugador está entero para jugar la próxima fecha (ni lesionado ni sancionado). */
+export function estaDisponible(jugador: Jugador, jornadaActual: number): boolean {
+  return !jugador.lesionado.activa && !estaSuspendido(jugador, jornadaActual);
 }
 
 /**

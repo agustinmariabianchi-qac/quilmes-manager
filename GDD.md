@@ -342,9 +342,20 @@ resolverFinTemporada(competicion): { asciende: string[]; desciende: string[] }
 | **Transferencias** | Comprar/vender/préstamos, IA de ofertas de otros clubes | `transferEngine` |
 | **Entrenamiento** | Mejora gradual de atributos según edad y plan | `trainingEngine` |
 | **Lesiones/Fatiga** | Probabilidad por carga, recuperación semanal | `injuryEngine` |
+| **Sanciones** | Roja = se pierde la fecha siguiente entera | `matchEngine` + `gameStore` |
 | **Cantera/Juveniles** | (Fase tardía) generar promesas | `proceduralGen` |
 
 Reglas simples y legibles: jugadores jóvenes mejoran, veteranos declinan, la fatiga sube con minutos y baja con descanso.
+
+**Sanciones (regla dura).** Una roja escribe `suspendidoHasta = jornada + 1` y el
+jugador **no está disponible para nada** en esa fecha: ni XI ni banco. La fuente
+única es `matchEngine.estaDisponible` / `estaSuspendido`, y la usan las tres
+puertas por las que un jugador entra a un partido: el armado del XI
+(`armarOnceQuilmes`, que además saca al sancionado de una alineación manual vieja
+y la completa con el mejor disponible en vez de irse a un forfait), la lista de
+convocables del banco (`plantelConvocable`) y la ventana de cambios
+(`hacerCambios`). La pantalla de Táctica usa el mismo helper. Si una de las tres
+se olvida del filtro, el expulsado vuelve a colarse desde el banco.
 
 ---
 
@@ -392,6 +403,14 @@ El `eventEngine`:
 ### 9.2 Evento "La Bruja" (detallado)
 
 - **Disparador:** `finalesPerdidas >= 2` O `temporadasSinAscender >= 3`.
+- **Gate obligatorio (`eventEngine.puedeAscender`):** el disparador
+  `temporadasSinAscender` **solo evalúa si la categoría del club tiene a dónde
+  ascender** (`comp.ascenderA` o `reglas.ascensos` no vacío). En Primera no hay
+  categoría superior: la bruja no puede venir a cobrar por un ascenso que no
+  existe. Por la misma razón, `cerrarTemporada` mantiene el contador en 0
+  mientras el club está en la máxima categoría (y así repara saves viejos que lo
+  venían inflando en Primera). `finalesPerdidas` no necesita gate: solo se
+  incrementa perdiendo la final del Reducido, que únicamente existe abajo.
 - **Mensaje (directivos):** *"DT, se acercó una señora... dice que es bruja y que puede hacer 'un trabajito' para que ascendamos. Pide una suma. ¿Qué hacemos?"*
 - **Opciones:**
   - **Pagar:** `modPresupuesto(-X)` + `setFlag(favorBruja, true)` → buff temporal: pequeño sesgo POSITIVO en partidos ajustados durante N partidos.
@@ -453,8 +472,10 @@ habilitan, sin repetidos.
 | `racha-ganadora` | 3 victorias al hilo |
 | `zona-roja` | en puestos de descenso, últimas 8 fechas |
 | `previa-caliente` | próximo rival protegido o puntero de la zona |
+| `tribuna-caliente` | `relacionHinchada <= 30` (no abre sola) |
+| `gente-de-fiesta` | `relacionHinchada >= 70` (no abre sola) |
 
-Dos reglas que sostienen el diseño y conviene no romper:
+Tres reglas que sostienen el diseño y conviene no romper:
 
 1. **Fuera de la jornada 0, la sala solo se abre si Quilmes jugó esa fecha.** Sin
    partido no hay conferencia (fecha libre, bye, pre-temporada avanzada).
@@ -464,10 +485,54 @@ Dos reglas que sostienen el diseño y conviene no romper:
    cuando la sala ya está abierta por otro motivo. Con la regla puesta, la sala
    se abre en el **24-32 % de las fechas** (8-11 conferencias por temporada),
    que es el número que hace que el sistema se sienta un evento y no un menú.
+   `tribuna-caliente` / `gente-de-fiesta` funcionan igual: son estados
+   pegajosos, se suman al temario pero nunca convocan solos.
+3. **El temario del día es un recorte sorteado** (`recortarTemario`): de todas
+   las declaraciones que los motivos habilitan (`EstadoPrensa.candidatas`) solo
+   llegan a la sala hasta **3** (`EstadoPrensa.declaraciones`), sorteadas con un
+   rng seedeado por `seed:temporada:jornada`. Es determinístico (dos renders de
+   la misma fecha muestran lo mismo, y `aplicarDeclaracion` valida contra la
+   misma lista) pero el DT no tiene siempre a mano la declaración cómoda.
 
-Cada declaración mueve `relacionAfa` y la moral del plantel en sentidos opuestos
-(bancar a la AFA baja el vestuario; romper con la AFA lo levanta), deja un eco de
-prensa en la bandeja y, si el tema le pega a Viamonte, la respuesta del Chiqui.
+**El triángulo (plantel / hinchada / AFA).** Cada declaración mueve las TRES
+puntas: `relacionAfa`, la moral del plantel y `relacionHinchada` (0-100, arranca
+en 50). **Ninguna suma en las tres y ninguna es gratis** — hay tests que lo
+cuidan. Quedar bien con todos es imposible por diseño: se puede estar más o menos
+bien con dos, o ser ídolo de uno y enemigo de los otros dos. Bancar a la AFA baja
+vestuario y tribuna; romper con la AFA los levanta a los dos; bancar al plantel
+en público enfría a la tribuna; la autocrítica dura levanta a la tribuna y hunde
+al vestuario. Los eventos de Tapia y la conferencia por arbitraje llevan el mismo
+costo cruzado (efecto `modRelacionHinchada` en `events.json`).
+
+**La repercusión** (`repercusionDe`): los deltas del catálogo son la INTENCIÓN.
+Entre el micrófono y el título hay un cronista: cada eje se multiplica por un
+ruido de 0,6 a 1,4 y con probabilidad 0,28 el titular **sale torcido** (lo que
+sumaba se diluye a un quinto, lo que restaba pega 1,5 veces, y el eje que iba a
+quedar neutral se lleva un coletazo de -2 a -5). La tirada está seedeada por
+`seed:temporada:jornada:declaracion`: es reproducible —no se puede volver a
+apretar el botón buscando otra— pero nunca se sabe de antemano cuánto va a mover.
+La respuesta de Tapia mira el delta PUBLICADO, no el nominal.
+
+**Qué hace la hinchada en el juego** (si no, sería una flag decorativa):
+
+- **Localía**: `matchEngine` escala `FACTOR_LOCALIA` ±4 % con el humor de la
+  tribuna, solo en los partidos de local del club del jugador. Neutral (50) deja
+  el factor intacto → los saves viejos simulan exactamente igual.
+- **Taquilla**: `financeEngine.asistenciaPorHumor` mueve la asistencia entre 40 %
+  y 100 % (70 % en el neutral, el valor histórico).
+- **Vestuario**: en `aplicarPostJornada`, tribuna `>= 70` suma +1 de moral a todo
+  el plantel por fecha y `<= 30` resta 1. Tener a la gente en contra se paga
+  adentro del club.
+- **Resultados**: la tribuna mira la tabla, no las conferencias. Ganar +2
+  (+1 más si es goleada), empatar 0, perder -3 (-1 más si es goleada); sin
+  partido deriva 1 hacia el neutral; ascenso +15 y descenso -20 al cerrar la
+  temporada. Ninguna conferencia compra un ascenso.
+
+**Moral con rendimientos decrecientes**: `modMoralPlantel` (y el delta por
+resultado) aplican solo el 65 % de las subidas a partir de moral 75 y el 35 % a
+partir de 85. Las bajadas pegan siempre enteras. Sin esto, cualquier frase linda
+por fecha dejaba al plantel clavado en 100.
+
 La polémica arbitral de un partido puntual NO vive en la sala: tiene su propia
 conferencia obligatoria en la bandeja. La sala solo ofrece el reclamo general.
 

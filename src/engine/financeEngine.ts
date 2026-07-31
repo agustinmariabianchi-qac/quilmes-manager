@@ -2,6 +2,7 @@
 // Funciones puras: sin React, sin Zustand, sin efectos secundarios.
 
 import type { Equipo, Jugador, SaveGame } from '../domain/types';
+import { relacionHinchada } from './eventEngine';
 
 /** Total semanal de sueldos del plantel activo. */
 export function calcularSueldosSemana(
@@ -37,6 +38,20 @@ export function calcularIngresosJornada(
   if (!esLocal) return 0;
   const factorHinchada = 0.4 + equipo.hinchada / 100; // 0.40 – 1.40
   return Math.round(RECAUDACION_LOCAL_BASE * factorHinchada * (asistencia / 100));
+}
+
+/**
+ * Asistencia estimada (0-100) según el HUMOR de la tribuna con el DT
+ * (flags.relacionHinchada, GDD §9) — distinto de `equipo.hinchada`, que es el
+ * tamaño estructural de la masa societaria. Con la gente caliente el Centenario
+ * se vacía; con la gente enamorada, se llena. Neutral (50) deja la asistencia
+ * histórica del 70 % y no cambia un peso respecto de saves viejos.
+ */
+export function asistenciaPorHumor(relacionHinchada: number): number {
+  // 50 – 90, con 70 exacto en el neutral: ni el DT más odiado se queda sin los
+  // socios de toda la vida, ni el más querido llena una cancha infinita. Mover
+  // el piso más abajo hundía la caja de una temporada mala hasta la quiebra.
+  return Math.round(50 + relacionHinchada * 0.4);
 }
 
 /**
@@ -117,7 +132,9 @@ export function aplicarBalanceJornada(save: SaveGame, jornada: number): SaveGame
       (p.localId === quilmesId || p.visitanteId === quilmesId),
   );
   const esLocal = partido?.localId === quilmesId;
-  const ingresos = partido ? calcularIngresosJornada(club, esLocal) : 0;
+  const ingresos = partido
+    ? calcularIngresosJornada(club, esLocal, asistenciaPorHumor(relacionHinchada(save)))
+    : 0;
 
   return {
     ...save,

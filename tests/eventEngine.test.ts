@@ -14,6 +14,8 @@ import {
   resolverClasicoFantasma,
   descensosHistoricos,
   relacionAfa,
+  relacionHinchada,
+  puedeAscender,
   EVENTOS,
   type ContextoEvento,
 } from '../src/engine/eventEngine';
@@ -173,6 +175,34 @@ describe('evaluarEventos — La Bruja', () => {
     const disparos = evaluarEventos(save, contextoNeutro());
     expect(disparos.find((d) => d.eventoId === 'la-bruja')).toBeUndefined();
   });
+
+  it('NO dispara por sequía de ascensos si el club ya está en la máxima categoría', () => {
+    // En Primera no hay a dónde ascender: la señora no puede venir a cobrar por
+    // un ascenso que no existe (y `puedeAscender` lo dice).
+    const base = crearSaveBase({ temporadasSinAscender: 5 });
+    const comp = base.competiciones['test-comp-2026'];
+    const enPrimera: SaveGame = {
+      ...base,
+      competiciones: {
+        'test-comp-2026': {
+          ...comp,
+          ascenderA: undefined,
+          reglas: { ...comp.reglas, ascensos: [] },
+        },
+      },
+    };
+    expect(puedeAscender(enPrimera)).toBe(false);
+    expect(puedeAscender(base)).toBe(true);
+
+    const disparos = evaluarEventos(enPrimera, contextoNeutro());
+    expect(disparos.find((d) => d.eventoId === 'la-bruja')).toBeUndefined();
+
+    // Pero perder finales (que solo pasa peleando un ascenso) la sigue trayendo.
+    const conFinales: SaveGame = { ...enPrimera, flags: { finalesPerdidas: 2 } };
+    expect(
+      evaluarEventos(conFinales, contextoNeutro()).find((d) => d.eventoId === 'la-bruja'),
+    ).toBeDefined();
+  });
 });
 
 describe('evaluarEventos — La AFA', () => {
@@ -226,6 +256,59 @@ describe('aplicarEfecto', () => {
     const save = crearSaveBase();
     const nuevo = aplicarEfecto(save, { tipo: 'modPresupuesto', delta: -150000 });
     expect(nuevo.equipos.quilmes.presupuesto).toBe(350000);
+  });
+
+  it('modRelacionHinchada arranca en 50 y clampea igual que la AFA', () => {
+    const save = crearSaveBase();
+    expect(relacionHinchada(save)).toBe(50);
+
+    const contenta = aplicarEfecto(save, { tipo: 'modRelacionHinchada', delta: 20 });
+    expect(relacionHinchada(contenta)).toBe(70);
+
+    const idolatria = aplicarEfecto(contenta, { tipo: 'modRelacionHinchada', delta: 99 });
+    expect(relacionHinchada(idolatria)).toBe(100);
+
+    const rota = aplicarEfecto(save, { tipo: 'modRelacionHinchada', delta: -99 });
+    expect(relacionHinchada(rota)).toBe(0);
+  });
+
+  it('la moral tiene rendimientos decrecientes: arriba de 85 subirla cuesta el triple', () => {
+    const conPlantel = (moral: number): SaveGame => {
+      const base = crearSaveBase();
+      return {
+        ...base,
+        equipos: { quilmes: { ...base.equipos.quilmes, jugadores: ['j1'] } },
+        jugadores: {
+          j1: {
+            id: 'j1',
+            nombre: 'Tester',
+            posicion: 'DEL',
+            edad: 25,
+            dorsal: 9,
+            nacionalidad: 'ARG',
+            atributos: { ataque: 70, defensa: 40, pase: 60, fisico: 65, arquero: 1 },
+            moral,
+            condicionFisica: 100,
+            lesionado: { activa: false, semanasRestantes: 0 },
+            contrato: { salarioSemanal: 1000, expiraTemporada: 2028 },
+            valorMercado: 100000,
+            statsTemporada: { partidos: 0, goles: 0, asistencias: 0, amarillas: 0, rojas: 0 },
+            esStatGenerado: true,
+          },
+        },
+      };
+    };
+    const subir = (moral: number): number =>
+      aplicarEfecto(conPlantel(moral), { tipo: 'modMoralPlantel', delta: 10 }).jugadores.j1.moral;
+
+    expect(subir(60)).toBe(70); // completo
+    expect(subir(78)).toBe(85); // +6.5 → 84.5 redondeado
+    expect(subir(90)).toBe(94); // +3.5 → 93.5 redondeado
+
+    // Las bajadas siguen pegando enteras: la euforia no protege de un golpe.
+    expect(
+      aplicarEfecto(conPlantel(90), { tipo: 'modMoralPlantel', delta: -10 }).jugadores.j1.moral,
+    ).toBe(80);
   });
 
   it('modConfigCompeticion suspende descensos en caliente', () => {

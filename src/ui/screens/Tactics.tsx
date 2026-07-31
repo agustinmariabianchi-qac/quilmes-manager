@@ -6,7 +6,7 @@ import { useState, useEffect } from 'react';
 import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
 import { calcularMedia } from '../../data/proceduralGen';
-import { elegirOnce, FORMACIONES } from '../../engine/matchEngine';
+import { elegirOnce, estaDisponible, estaSuspendido, FORMACIONES } from '../../engine/matchEngine';
 import type { Jugador, NombreFormacion, Posicion, SistemaJuego } from '../../domain/types';
 
 const POS_ORDEN = { ARQ: 0, DEF: 1, MED: 2, DEL: 3 };
@@ -72,13 +72,32 @@ export default function Tactics() {
   );
 
   useEffect(() => {
-    if (onceIds.length === 0 && save) {
-      const club = save.equipos[save.clubJugador];
-      const plantel = club.jugadores
-        .map((id) => save.jugadores[id])
-        .filter((j): j is Jugador => Boolean(j));
+    if (!save) return;
+    const club = save.equipos[save.clubJugador];
+    const plantel = club.jugadores
+      .map((id) => save.jugadores[id])
+      .filter((j): j is Jugador => Boolean(j));
+
+    if (onceIds.length === 0) {
       setOnceIds(elegirOnce(plantel, save.tacticaJugador.formacion).map((j) => j.id));
+      return;
     }
+
+    // Un titular guardado que vio la roja (o se lesionó) desde la última visita
+    // ya no puede jugar: se lo saca del once y se completa con el mejor
+    // disponible, así la pantalla muestra el equipo que realmente va a salir.
+    const disponibles = onceIds.filter((id) => {
+      const j = save.jugadores[id];
+      return Boolean(j) && estaDisponible(j!, save.jornadaActual);
+    });
+    if (disponibles.length === onceIds.length) return;
+
+    const yaElegidos = new Set(disponibles);
+    const relleno = elegirOnce(
+      plantel.filter((j) => !yaElegidos.has(j.id)),
+      save.tacticaJugador.formacion,
+    ).map((j) => j.id);
+    setOnceIds([...disponibles, ...relleno].slice(0, 11));
   }, [save]);
 
   if (!save) return null;
@@ -94,8 +113,7 @@ export default function Tactics() {
   const lineas = contarLineas(onceSorted);
   const objetivo = FORMACIONES[formacion];
 
-  const esSuspendido = (j: Jugador) =>
-    j.suspendidoHasta !== undefined && j.suspendidoHasta > (save?.jornadaActual ?? 0);
+  const esSuspendido = (j: Jugador) => estaSuspendido(j, save.jornadaActual);
 
   const toggleJugador = (jugador: Jugador) => {
     if (jugador.lesionado.activa || esSuspendido(jugador)) return;

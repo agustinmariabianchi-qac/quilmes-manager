@@ -45,6 +45,7 @@ import {
   simularPartido,
   simularSegmento,
   elegirOnce,
+  estaDisponible,
   staminaEnPartido,
   type AlineacionEquipo,
 } from '../engine/matchEngine';
@@ -76,6 +77,10 @@ import {
   resolverClasicoFantasma,
   descensosHistoricos,
   relacionAfa,
+  relacionHinchada,
+  puedeAscender,
+  UMBRAL_HINCHADA_ALTA,
+  UMBRAL_HINCHADA_BAJA,
 } from '../engine/eventEngine';
 import {
   evaluarEventosVestuario,
@@ -133,6 +138,41 @@ function getPlantel(save: SaveGame, equipoId: string): Jugador[] {
   return (save.equipos[equipoId]?.jugadores ?? [])
     .map((id) => save.jugadores[id])
     .filter((j): j is Jugador => Boolean(j));
+}
+
+/**
+ * Plantel del club del jugador en condiciones de jugar la próxima fecha: sin
+ * lesionados y sin sancionados. Es la lista de la que salen tanto el XI como el
+ * BANCO — un expulsado que se pierde la fecha no puede entrar como cambio.
+ */
+function plantelConvocable(save: SaveGame): Jugador[] {
+  return getPlantel(save, save.clubJugador).filter((j) => estaDisponible(j, save.jornadaActual));
+}
+
+/**
+ * Arma el XI de Quilmes para la próxima fecha respetando la alineación manual
+ * de la pantalla Táctica, pero filtrando a los que no pueden jugar (una roja de
+ * la fecha pasada deja al titular guardado fuera de la lista). Si la alineación
+ * manual queda incompleta, se completa con los mejores disponibles en vez de
+ * caerse a un forfait.
+ */
+function armarOnceQuilmes(save: SaveGame, idsManual?: string[]): Jugador[] {
+  const convocables = plantelConvocable(save);
+  const formacion = save.tacticaJugador.formacion;
+  const porId = new Map(convocables.map((j) => [j.id, j]));
+  const manual = (idsManual ?? [])
+    .map((id) => porId.get(id))
+    .filter((j): j is Jugador => Boolean(j));
+
+  if (manual.length === 11) return manual;
+  if (manual.length === 0) return elegirOnce(convocables, formacion);
+
+  const elegidos = new Set(manual.map((j) => j.id));
+  const relleno = elegirOnce(
+    convocables.filter((j) => !elegidos.has(j.id)),
+    formacion,
+  );
+  return [...manual, ...relleno].slice(0, 11);
 }
 
 export function crearSaveVacio(seed: string): SaveGame {
@@ -294,10 +334,40 @@ function aplicarPostJornada(
     nuevoSave = { ...nuevoSave, jugadores: jugadoresActualizados };
   }
 
-  // ── 1b. Moral del plantel según el resultado (GDD §8) ─────────────────────
+  // ── 1b. Humor de la tribuna según el resultado (GDD §9) ───────────────────
+  // La hinchada mira la tabla, no las conferencias: ganar la levanta, perder la
+  // calienta y las goleadas pesan doble. Sin partido, vuelve de a poco a la
+  // neutralidad. Es la tercera punta del triángulo (vestuario / tribuna / AFA)
+  // y se paga en la cancha: mueve la localía y la taquilla.
+  if (partidoQuilmes) {
+    const esLocal = partidoQuilmes.localId === quilmesId;
+    const gf = esLocal ? partidoQuilmes.golesLocal : partidoQuilmes.golesVisitante;
+    const gc = esLocal ? partidoQuilmes.golesVisitante : partidoQuilmes.golesLocal;
+    // Simétrico a propósito: un equipo que gana tanto como pierde mantiene a su
+    // gente donde estaba. Solo una campaña realmente mala hunde a la tribuna, y
+    // se sale de ahí ganando (si no, el equipo flojo entraba en una espiral de
+    // la que no podía salir: menos localía, menos plata y menos moral).
+    const goleada = Math.abs(gf - gc) >= 3 ? 1 : 0;
+    const delta = gf > gc ? 2 + goleada : gf === gc ? 0 : -(2 + goleada);
+    if (delta !== 0) {
+      nuevoSave = aplicarEfecto(nuevoSave, { tipo: 'modRelacionHinchada', delta });
+    }
+  } else {
+    const humor = relacionHinchada(nuevoSave);
+    if (humor !== 50) {
+      nuevoSave = aplicarEfecto(nuevoSave, {
+        tipo: 'modRelacionHinchada',
+        delta: Math.sign(50 - humor),
+      });
+    }
+  }
+
+  // ── 1b-2. Moral del plantel según el resultado (GDD §8) ───────────────────
   // Ganar levanta, perder golpea; el empate apenas mueve. Los que jugaron lo
   // sienten más que los que miraron desde afuera. Sin partido, la moral del
-  // plantel deriva 1 punto hacia su base (70).
+  // plantel deriva 1 punto hacia su base (70). Encima juega la tribuna: una
+  // hinchada enamorada empuja al vestuario y una hinchada caliente lo desgasta,
+  // así que tener a la gente en contra tiene precio adentro del club.
   {
     const plantelQ = nuevoSave.equipos[quilmesId]?.jugadores ?? [];
     let deltaTitular = 0;
@@ -310,14 +380,21 @@ function aplicarPostJornada(
       else if (golesFavor === golesContra) { deltaTitular = 1; deltaResto = 0; }
       else { deltaTitular = -5; deltaResto = -2; }
     }
+    const humor = relacionHinchada(nuevoSave);
+    const climaTribuna =
+      humor >= UMBRAL_HINCHADA_ALTA ? 1 : humor <= UMBRAL_HINCHADA_BAJA ? -1 : 0;
     const participo = new Set(titularesQuilmesEnPartido);
     const jugadoresMoral = { ...nuevoSave.jugadores };
     for (const id of plantelQ) {
       const j = jugadoresMoral[id];
       if (!j) continue;
-      const delta = partidoQuilmes
+      const base = partidoQuilmes
         ? (participo.has(id) ? deltaTitular : deltaResto)
         : Math.sign(70 - j.moral);
+      // Arriba de 85 la moral cuesta cada vez más: el plantel eufórico ya no se
+      // entusiasma con una victoria más (mismo criterio que modMoralPlantel).
+      const bruto = base + climaTribuna;
+      const delta = bruto > 0 && j.moral >= 85 ? Math.round(bruto * 0.35) : bruto;
       if (delta === 0) continue;
       jugadoresMoral[id] = {
         ...j,
@@ -1763,32 +1840,28 @@ export const useGameStore = create<GameState>((set, get) => ({
 
       for (const partido of partidosDeJornada) {
         const esQuilmes = partido.localId === quilmesId || partido.visitanteId === quilmesId;
-        const usarManual = esQuilmes && titularesQuilmesIds && titularesQuilmesIds.length === 11;
 
         let titularesLocal: Jugador[];
         let titularesVisitante: Jugador[];
 
-        if (usarManual) {
-          const manual = titularesQuilmesIds!
-            .map((id) => save.jugadores[id])
-            .filter((j): j is Jugador => Boolean(j));
+        if (esQuilmes) {
+          // El XI de Quilmes sale siempre del mismo armador: respeta la
+          // alineación manual pero deja afuera lesionados y sancionados (una
+          // roja de la fecha pasada invalida al titular guardado en Táctica).
+          const quilmes = armarOnceQuilmes(save, titularesQuilmesIds);
+          const rivalId = partido.localId === quilmesId ? partido.visitanteId : partido.localId;
+          const rival = elegirOnce(getPlantel(save, rivalId));
           if (partido.localId === quilmesId) {
-            titularesLocal = manual;
-            titularesVisitante = elegirOnce(getPlantel(save, partido.visitanteId));
+            titularesLocal = quilmes;
+            titularesVisitante = rival;
           } else {
-            titularesLocal = elegirOnce(getPlantel(save, partido.localId));
-            titularesVisitante = manual;
+            titularesLocal = rival;
+            titularesVisitante = quilmes;
           }
-          titularesQuilmesEnPartido = manual.map((j) => j.id);
+          titularesQuilmesEnPartido = quilmes.map((j) => j.id);
         } else {
-          const formLocal = partido.localId === quilmesId ? formacion : '4-4-2';
-          const formVisit = partido.visitanteId === quilmesId ? formacion : '4-4-2';
-          titularesLocal = elegirOnce(getPlantel(save, partido.localId), formLocal);
-          titularesVisitante = elegirOnce(getPlantel(save, partido.visitanteId), formVisit);
-          if (esQuilmes) {
-            const tq = partido.localId === quilmesId ? titularesLocal : titularesVisitante;
-            titularesQuilmesEnPartido = tq.map((j) => j.id);
-          }
+          titularesLocal = elegirOnce(getPlantel(save, partido.localId), '4-4-2');
+          titularesVisitante = elegirOnce(getPlantel(save, partido.visitanteId), '4-4-2');
         }
 
         if (titularesLocal.length < 11 || titularesVisitante.length < 11) {
@@ -1873,16 +1946,8 @@ export const useGameStore = create<GameState>((set, get) => ({
     const rivalId = quilmesEsLocal ? partido.visitanteId : partido.localId;
 
     // XI inicial: manual si vino completo, si no el mejor 11 por formación.
-    const plantel = getPlantel(save, quilmesId).filter((j) => !j.lesionado.activa);
-    let titulares: Jugador[];
-    if (titularesQuilmesIds && titularesQuilmesIds.length === 11) {
-      const manual = titularesQuilmesIds
-        .map((id) => save.jugadores[id])
-        .filter((j): j is Jugador => Boolean(j) && !j.lesionado.activa);
-      titulares = manual.length === 11 ? manual : elegirOnce(plantel, save.tacticaJugador.formacion);
-    } else {
-      titulares = elegirOnce(plantel, save.tacticaJugador.formacion);
-    }
+    // Lesionados y SANCIONADOS quedan afuera de las dos listas (XI y banco).
+    const titulares = armarOnceQuilmes(save, titularesQuilmesIds);
 
     const rivalTitulares = elegirOnce(getPlantel(save, rivalId));
     // Sin plantel suficiente de algún lado: avance simple (forfait incluido).
@@ -1893,8 +1958,8 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     const titularesIds = titulares.map((j) => j.id);
     const titularesSet = new Set(titularesIds);
-    const bancaIds = getPlantel(save, quilmesId)
-      .filter((j) => !titularesSet.has(j.id) && !j.lesionado.activa)
+    const bancaIds = plantelConvocable(save)
+      .filter((j) => !titularesSet.has(j.id))
       .map((j) => j.id);
 
     const sesionBase: SesionPartido = {
@@ -1964,6 +2029,18 @@ export const useGameStore = create<GameState>((set, get) => ({
       const sustituIdosSet = new Set(sustituidos);
       if (!salidaIds.every((id) => titularesSet.has(id))) return state;
       if (!entradaIds.every((id) => bancaSet.has(id))) return state;
+      // Cinturón y tirantes: el sancionado ni siquiera está en el banco, pero si
+      // un save viejo lo trae ahí, tampoco puede entrar por la ventana.
+      const saveActual = state.save;
+      if (
+        saveActual &&
+        entradaIds.some((id) => {
+          const j = saveActual.jugadores[id];
+          return j ? !estaDisponible(j, sesion.jornada - 1) : false;
+        })
+      ) {
+        return state;
+      }
       // Un jugador que ya fue sustituido (o quedó fuera por roja/lesión) no vuelve.
       if (entradaIds.some((id) => sustituIdosSet.has(id))) return state;
 
@@ -2516,7 +2593,12 @@ export const useGameStore = create<GameState>((set, get) => ({
           saveEventos = { ...saveEventos, flags };
         }
       } else {
-        flags.temporadasSinAscender = Number(flags.temporadasSinAscender ?? 0) + 1;
+        // Estando en la máxima categoría no se "deja de ascender": no hay a
+        // dónde. El contador queda en cero (también limpia saves que lo venían
+        // inflando en Primera) y solo vuelve a correr si el club baja.
+        flags.temporadasSinAscender = puedeAscender(saveEventos)
+          ? Number(flags.temporadasSinAscender ?? 0) + 1
+          : 0;
         if (flags.maldicionBruja) {
           const restantes = Number(flags.temporadasMaldito ?? 0) - 1;
           if (restantes <= 0) {
@@ -2536,6 +2618,18 @@ export const useGameStore = create<GameState>((set, get) => ({
         saveEventos = aplicarEfecto(saveEventos, {
           tipo: 'modRelacionAfa',
           delta: relAfaActual > 50 ? -1 : 1,
+        });
+      }
+
+      // ── El año que pasó, visto desde la tribuna (GDD §9) ──────────────────
+      // La gente cierra la temporada con lo único que le importa de verdad: si
+      // el club subió, si se salvó o si se fue al descenso. Pesa mucho más que
+      // cualquier declaración: ninguna conferencia compra un ascenso.
+      const deltaHinchadaTemporada = ascendio ? 15 : desciendio ? -20 : 0;
+      if (deltaHinchadaTemporada !== 0) {
+        saveEventos = aplicarEfecto(saveEventos, {
+          tipo: 'modRelacionHinchada',
+          delta: deltaHinchadaTemporada,
         });
       }
 

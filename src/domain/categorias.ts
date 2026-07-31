@@ -8,6 +8,8 @@
 // Este es el ÚNICO lugar donde vive el string "exterior-": todos los filtros
 // deben usar `esEquipoExterior` en vez de repetir el literal suelto.
 
+import type { SaveGame } from './types';
+
 /** Prefijo universal de la categoría de los equipos del exterior. */
 export const PREFIJO_EXTERIOR = 'exterior-';
 
@@ -17,4 +19,14 @@ export const PREFIJO_EXTERIOR = 'exterior-';
  */
 export function esEquipoExterior(categoriaActual: string | undefined): boolean {
   return (categoriaActual ?? '').startsWith(PREFIJO_EXTERIOR);
+}
+
+/**
+ * True si `categoriaActual` corresponde a una `Competicion` real con fixture
+ * (ej: Primera División, Primera Nacional). False para pools sin liga jugable
+ * como "primera-b" (descenso de la Nacional: solo reserva de equipos IA, sin
+ * tabla ni fixture — ver GDD.md "Categorías inferiores (nivel 3)").
+ */
+export function categoriaEsJugable(save: SaveGame, categoriaActual: string): boolean {
+  return categoriaActual in save.competiciones;
 }

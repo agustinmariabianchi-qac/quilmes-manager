@@ -10,8 +10,12 @@ import {
   nombreCopa,
 } from '../../engine/copaEngine';
 import { crearRng } from '../../engine/rng';
-import { decisionesPendientes } from '../../engine/eventEngine';
-import { estadoPrensa } from '../../engine/afaEngine';
+import { decisionesPendientes, relacionAfa, relacionHinchada } from '../../engine/eventEngine';
+import {
+  estadoPrensa,
+  etiquetaRelacionAfa,
+  etiquetaRelacionHinchada,
+} from '../../engine/afaEngine';
 import { buildBugReportUrl } from '../../version';
 import EscudoQuilmes from '../escudo/EscudoQuilmes';
 
@@ -28,6 +32,15 @@ function buscarPartidoQuilmes(
         (p.localId === quilmesId || p.visitanteId === quilmesId),
     ) ?? null
   );
+}
+
+/** Texto del humor del vestuario — misma escala cualitativa que tribuna y AFA. */
+function etiquetaMoralPlantel(v: number): string {
+  if (v <= 30) return 'Roto';
+  if (v <= 45) return 'Incómodo';
+  if (v < 65) return 'Normal';
+  if (v < 80) return 'Enchufado';
+  return 'Eufórico';
 }
 
 function ultimoPartidoJugado(
@@ -63,6 +76,14 @@ export default function Desktop() {
     (club ? save.competiciones[club.categoriaActual] : null) ??
     Object.values(save.competiciones).find((c) => c.equipos.includes(quilmesId)) ??
     Object.values(save.competiciones)[0];
+
+  // Moral promedio del plantel: la punta "vestuario" del triángulo del DT.
+  const plantelQuilmes = (club?.jugadores ?? [])
+    .map((id) => save.jugadores[id])
+    .filter((j) => Boolean(j));
+  const moralPromedio = plantelQuilmes.length
+    ? plantelQuilmes.reduce((s, j) => s + j!.moral, 0) / plantelQuilmes.length
+    : 70;
 
   const noLeidos = save.bandejaEntrada.filter((m) => !m.leido).length;
   // El punto celeste del botón PRENSA solo se prende si hoy hay conferencia y el
@@ -633,6 +654,29 @@ export default function Desktop() {
 
       {/* ── Panel lateral: tablas de posiciones ────────────────────────────── */}
       <aside className="desktop-col-aside">
+        {/* El triángulo del DT (GDD §9): vestuario, tribuna y Viamonte. Sin
+            números: las tres se leen como texto, igual que la bruja. */}
+        <div className="panel-tabla">
+          <span className="label">EL CLIMA DEL CLUB</span>
+          <table className="mini-tabla">
+            <tbody>
+              <tr>
+                <td className="col-equipo">Vestuario</td>
+                <td className="col-pts">{etiquetaMoralPlantel(moralPromedio)}</td>
+              </tr>
+              <tr>
+                <td className="col-equipo">Hinchada</td>
+                <td className="col-pts">{etiquetaRelacionHinchada(relacionHinchada(save))}</td>
+              </tr>
+              <tr>
+                <td className="col-equipo">AFA</td>
+                <td className="col-pts">{etiquetaRelacionAfa(relacionAfa(save))}</td>
+              </tr>
+            </tbody>
+          </table>
+          <span className="panel-nota">Con los tres a la vez no se puede quedar bien</span>
+        </div>
+
         {miniTabla.length > 0 && (
           <div className="panel-tabla">
             <span className="label">{miniTablaEtiqueta}</span>

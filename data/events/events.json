@@ -52,12 +52,14 @@
       {
         "etiqueta": "Acatar en silencio",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": -6 },
           { "tipo": "modRelacionAfa", "delta": 8 }
         ]
       },
       {
         "etiqueta": "Quejarse en la prensa",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": 6 },
           { "tipo": "modRelacionAfa", "delta": -10 },
           { "tipo": "modMoralPlantel", "delta": 3 }
         ]
@@ -197,6 +199,7 @@
       {
         "etiqueta": "Bancar el operativo ($80.000)",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": 9 },
           { "tipo": "modPresupuesto", "delta": -80000 },
           { "tipo": "setFlag", "flag": "operativoPapelitos", "valor": true },
           {
@@ -210,6 +213,7 @@
       {
         "etiqueta": "No hay presupuesto para papelitos",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": -6 },
           {
             "tipo": "mostrarMensaje",
             "remitente": "Peña Cervecera",
@@ -254,6 +258,7 @@
       {
         "etiqueta": "Fiesta grande con las glorias del club ($120.000)",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": 7 },
           { "tipo": "modPresupuesto", "delta": -120000 },
           { "tipo": "modMoralPlantel", "delta": 6 },
           {
@@ -267,6 +272,7 @@
       {
         "etiqueta": "Festejo austero: torta en el vestuario",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": -1 },
           { "tipo": "modMoralPlantel", "delta": 2 },
           {
             "tipo": "mostrarMensaje",
@@ -318,6 +324,7 @@
       {
         "etiqueta": "«Todo bien, presidente. Cualquier cosa lo llamo»",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": -3 },
           { "tipo": "modRelacionAfa", "delta": 8 }
         ]
       },
@@ -330,6 +337,7 @@
       {
         "etiqueta": "«Nosotros nos arreglamos solos»",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": 5 },
           { "tipo": "modRelacionAfa", "delta": -11 },
           { "tipo": "modMoralPlantel", "delta": 3 }
         ]
@@ -360,6 +368,7 @@
       {
         "etiqueta": "«Contá conmigo, presidente. Va a ser un partido tranquilo»",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": -8 },
           { "tipo": "modRelacionAfa", "delta": 12 },
           { "tipo": "modMoralPlantel", "delta": -4 },
           {
@@ -377,6 +386,7 @@
       {
         "etiqueta": "Filtrar el mensaje a la prensa",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": 14 },
           { "tipo": "modRelacionAfa", "delta": -20 },
           { "tipo": "modMoralPlantel", "delta": 7 },
           {
@@ -401,6 +411,7 @@
       {
         "etiqueta": "Que Quilmes vote con la lista oficial",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": -9 },
           { "tipo": "modRelacionAfa", "delta": 14 },
           { "tipo": "modPresupuesto", "delta": 60000 },
           {
@@ -414,12 +425,14 @@
       {
         "etiqueta": "Que el club se abstenga",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": 1 },
           { "tipo": "modRelacionAfa", "delta": -4 }
         ]
       },
       {
         "etiqueta": "Votar a la lista opositora",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": 10 },
           { "tipo": "modRelacionAfa", "delta": -22 },
           { "tipo": "modMoralPlantel", "delta": 4 },
           {
@@ -444,6 +457,7 @@
       {
         "etiqueta": "«Le agradezco, presidente. Estamos»",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": -12 },
           { "tipo": "modRelacionAfa", "delta": 18 },
           { "tipo": "modMoralPlantel", "delta": -3 }
         ]
@@ -451,6 +465,7 @@
       {
         "etiqueta": "«Preferimos salvarnos solos»",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": 12 },
           { "tipo": "modRelacionAfa", "delta": -9 },
           { "tipo": "modMoralPlantel", "delta": 6 },
           {
@@ -475,6 +490,7 @@
       {
         "etiqueta": "«Gracias, presidente. Sabemos a quién agradecerle»",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": -5 },
           { "tipo": "modRelacionAfa", "delta": 9 },
           { "tipo": "modMoralPlantel", "delta": -2 }
         ]
@@ -488,6 +504,7 @@
       {
         "etiqueta": "«La racha la hicieron los jugadores, no Viamonte»",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": 7 },
           { "tipo": "modRelacionAfa", "delta": -12 },
           { "tipo": "modMoralPlantel", "delta": 5 }
         ]
@@ -506,6 +523,7 @@
       {
         "etiqueta": "Cederlo sin chistar",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": -4 },
           { "tipo": "modRelacionAfa", "delta": 11 },
           { "tipo": "modMoralPlantel", "delta": -2 }
         ]
@@ -513,12 +531,14 @@
       {
         "etiqueta": "Cederlo, pero pedir que se lo cuiden",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": -1 },
           { "tipo": "modRelacionAfa", "delta": 5 }
         ]
       },
       {
         "etiqueta": "«El pibe se queda: lo necesito acá»",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": 5 },
           { "tipo": "modRelacionAfa", "delta": -14 },
           { "tipo": "modMoralPlantel", "delta": 3 }
         ]
@@ -537,6 +557,7 @@
       {
         "etiqueta": "«El árbitro no tuvo nada que ver. Perdimos nosotros»",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": -8 },
           { "tipo": "setFlag", "flag": "polemicaArbitral", "valor": false },
           { "tipo": "modRelacionAfa", "delta": 7 },
           { "tipo": "modMoralPlantel", "delta": -3 }
@@ -545,12 +566,14 @@
       {
         "etiqueta": "«Prefiero no hablar del árbitro»",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": -2 },
           { "tipo": "setFlag", "flag": "polemicaArbitral", "valor": false }
         ]
       },
       {
         "etiqueta": "«Fue un escándalo. Esto se digita en Viamonte»",
         "efectos": [
+          { "tipo": "modRelacionHinchada", "delta": 12 },
           { "tipo": "setFlag", "flag": "polemicaArbitral", "valor": false },
           { "tipo": "modRelacionAfa", "delta": -16 },
           { "tipo": "modMoralPlantel", "delta": 6 },

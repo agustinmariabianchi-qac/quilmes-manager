@@ -112,6 +112,7 @@ No hay forma de "prevenir" una lesión puntual (es aleatoria), pero tener plante
 - Amarillas: ~1.1 esperadas por equipo por partido, repartidas según qué tan "de contacto" es la posición (los defensores son los que más cobran, los arqueros casi nunca).
 - Rojas: ~4.5% de probabilidad por equipo por partido, **nunca antes del minuto 30** (el motor lo fuerza así, no vas a ver una roja al minuto 5).
 - Como se explicó en la sección 3, jugar con menos de 11 te escala TODA la fuerza del equipo hacia abajo, no solo te saca un jugador. Con una roja temprana, cambiar a mentalidad defensiva de entrada es casi obligatorio.
+- **El expulsado se pierde la fecha siguiente entera**: no lo podés poner de titular y tampoco lo vas a encontrar en el banco para meterlo en una ventana de cambios. Si estaba en tu alineación guardada, la pantalla de TÁCTICA lo saca sola y completa el once con el mejor disponible — igual conviene entrar a revisar el equipo, porque el reemplazo automático no siempre es el que vos hubieras puesto.
 
 ---
 
@@ -220,25 +221,49 @@ Desde el escritorio (DESPACHO → PRENSA). **La sala NO está siempre abierta**:
 
 Lo que abre la sala:
 
-| Se abre cuando… | Y ahí podés… |
+| Se abre cuando… | Y ahí te pueden preguntar por… |
 |---|---|
-| **Arranca la temporada** (jornada 0) | Prometerle un equipo a la gente; elogiar la organización |
+| **Arranca la temporada** (jornada 0) | Prometerle un equipo a la gente; elogiar la organización; pedir refuerzos |
 | **Perdiste con un club protegido** | Apuntar contra ese club; poner en duda el arbitraje |
-| **Te golearon** (3+ de diferencia) | Bancar al plantel; reclamar por el calendario |
-| **3 derrotas al hilo** | Arbitraje; calendario; bancar al plantel |
-| **3 victorias al hilo** | Elogiar al plantel; elogiar la organización |
-| **Zona de descenso en las últimas 8 fechas** | Pedir que no haya descensos; arbitraje |
+| **Te golearon** (3+ de diferencia) | Bancar al plantel; hacer autocrítica; reclamar por el calendario |
+| **3 derrotas al hilo** | Arbitraje; calendario; bancar al plantel; autocrítica; pedir refuerzos |
+| **3 victorias al hilo** | Elogiar al plantel; elogiar la organización; prometerle a la gente |
+| **Zona de descenso en las últimas 8 fechas** | Pedir que no haya descensos; arbitraje; autocrítica |
 | **La próxima fecha es contra un protegido o el puntero** | Apuntar contra ese rival |
 
-Y si además el vínculo con la AFA está en un extremo, se suma un tema: con la relación por el piso podés **bajar el tono y pedir una reunión en Viamonte** (la forma más rápida de recomponer, aunque el vestuario lo lea como retroceder); con la relación alta, **respaldar públicamente la gestión**. Eso solo aparece si la sala ya se abrió por otra cosa.
+**El temario no es un menú fijo**: de todo lo que se podría preguntar ese día, a la sala llegan **como mucho 3 preguntas**, y cambian de fecha en fecha. O sea: la declaración cómoda no siempre está a mano. Esa es la gracia.
+
+Y si además el vínculo con la AFA o el humor de la tribuna están en un extremo, se suma un tema: con la AFA por el piso podés **bajar el tono y pedir una reunión en Viamonte**; con la AFA alta, **respaldar la gestión**; con la gente caliente, **pedirle a la tribuna que acompañe en vez de silbar**; con la gente de fiesta, hablar de ellos. Esos temas solo aparecen si la sala ya se abrió por otra cosa.
 
 Si Quilmes tuvo fecha libre, o si la fecha pasada fue un empate anodino a mitad de tabla, **no hay conferencia**. Podés hacer **una sola declaración por jornada**.
 
-La clave de todo el sistema está en **apuntar contra un rival**: el plantel se envalentona igual siempre (+5 de moral), pero el costo institucional depende de **quién sea el club**. Hay clubes que la Casa Madre cuida y otros que no. No hay lista a la vista: te vas a enterar porque, si tocaste a uno protegido, te llega un mensaje del presidente al rato.
+### El triángulo: el plantel, la hinchada y la AFA
+
+Este es el corazón del sistema. Cada cosa que decís mueve **tres vínculos a la vez**: el **vestuario** (la moral del plantel), la **hinchada** (Insoportable / Caliente / Expectante / Contenta / Enamorada / Idolatría) y la **AFA**. Los tres se ven juntos en el escritorio, en EL CLIMA DEL CLUB.
+
+**Ninguna declaración suma en las tres y ninguna sale gratis.** Quedar bien con todo el mundo no se puede: podés estar más o menos bien con dos, o ser ídolo de uno y enemigo de los otros dos. Elegir es el juego.
+
+- Elogiar a la AFA o respaldar la gestión: **suma con Viamonte, enfría al vestuario y calienta a la tribuna**.
+- Cruzar al arbitraje o apuntar contra un club protegido: **rompe con la AFA, envalentona al plantel y te hace ídolo en la tribuna**.
+- Bancar al plantel en público: **el vestuario te lo devuelve entero, pero la gente no quiere escuchar que estos jugadores dejan todo**.
+- Autocrítica dura ("faltó actitud"): **la tribuna te aplaude, el vestuario no te lo perdona**.
+- Prometerle un equipo a la gente o pedir refuerzos por los medios: **suma en la tribuna y le pega al vestuario**, que lo escucha como "no me alcanzan".
+
+**Y no controlás el titular.** Entre lo que decís y lo que se publica hay un cronista: el efecto real puede salir más fuerte o más flojo de lo que esperabas, y **una de cada cuatro veces la frase sale recortada** y termina diciendo otra cosa (lo que iba a sumar no suma, y lo que iba a costar cuesta más). Aclarar sería peor.
+
+**Qué hace la hinchada, además de mirarte feo**:
+
+- **La localía del Centenario**: con la gente enamorada el equipo rinde más de local; con la gente caliente, los silbidos juegan en contra.
+- **La taquilla**: la asistencia va del 40 % al 100 % según el humor. Una hinchada enojada te vacía la cancha y se nota en las finanzas.
+- **El vestuario**: con la tribuna a favor el plantel gana moral fecha a fecha; con la tribuna en contra, la pierde. Tener a la gente en contra se paga adentro.
+
+Y sobre todo: **la hinchada mira la tabla, no las conferencias**. Ganar la levanta, perder la calienta (las goleadas pesan doble), ascender la enamora y descender la rompe. Ninguna frase linda compra un ascenso.
+
+La clave de todo el sistema está en **apuntar contra un rival**: el plantel se envalentona y la tribuna te aplaude siempre, pero el costo institucional depende de **quién sea el club**. Hay clubes que la Casa Madre cuida y otros que no. No hay lista a la vista: te vas a enterar porque, si tocaste a uno protegido, te llega un mensaje del presidente al rato.
 
 Aparte de la sala, cuando te expulsan a alguien en un partido que no ganaste — o cuando perdés contra uno de los clubes protegidos — el periodismo te espera con **la pregunta del arbitraje de ESE partido**, y eso sí te obliga a elegir qué decir antes de seguir. Callarse siempre es válido: si no declarás nada, la relación no se mueve (entre temporada y temporada tiende sola hacia la neutralidad, un punto por año).
 
-**Consejo de gestión**: la relación es una moneda, no una virtud. Si venís peleando el ascenso y los partidos se te definen por detalles, tenerla en Buena te paga en la cancha; si venís cómodo, romperla te paga en moral de vestuario. Lo que no conviene es quedarse en el medio a fuerza de callarse siempre.
+**Consejo de gestión**: las tres relaciones son monedas, no virtudes. Si venís peleando el ascenso y los partidos se te definen por detalles, la AFA en Buena te paga en la cancha; si tenés la cancha llena y la gente enamorada, la localía y la taquilla te pagan solas; si el plantel está enchufado, rinde. Elegí cuál de las tres te sirve para ESTE año y bancate el costo en las otras dos. Lo que no funciona es querer las tres.
 
 ### El vestuario (personalidades y quilombos)
 

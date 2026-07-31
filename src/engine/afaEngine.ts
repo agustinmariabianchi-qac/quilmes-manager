@@ -16,12 +16,21 @@
 //      SALA DE PRENSA: una declaración por jornada, gratis en plata y cara en
 //      vínculos.
 //
-// Nada de esto toca el motor de partido: solo escribe flags. El sesgo arbitral
-// sale del mismo umbral de siempre — criticar al árbitro empeora la relación y
-// la relación mala empeora los fallos. El círculo se cierra solo.
+// EL TRIÁNGULO (GDD §9): toda declaración toca tres vínculos a la vez —el
+// vestuario (moral), la tribuna (flags.relacionHinchada) y Viamonte
+// (flags.relacionAfa)— y ninguna suma en los tres. Quedar bien con todos es
+// imposible por diseño: se puede estar más o menos bien con dos, o ser ídolo de
+// uno y enemigo de los otros dos. Encima, entre lo que el DT dice y lo que se
+// publica hay un editor: `repercusionDe` mete ruido y a veces tuerce el titular,
+// así que ni la declaración "segura" es segura.
+//
+// Nada de esto toca el motor de partido de forma directa: solo escribe flags. El
+// sesgo arbitral sale del mismo umbral de siempre —criticar al árbitro empeora
+// la relación y la relación mala empeora los fallos— y el humor de la tribuna
+// mueve la localía del Centenario y la taquilla. Los círculos se cierran solos.
 
 import type { MensajeInbox, Partido, SaveGame, ValorFlag } from '../domain/types';
-import { aplicarEfecto, relacionAfa } from './eventEngine';
+import { aplicarEfecto, relacionAfa, relacionHinchada } from './eventEngine';
 import { calcularTabla } from './tournamentEngine';
 import { crearRng } from './rng';
 
@@ -71,6 +80,29 @@ export function consecuenciaRelacionAfa(v: number): string {
   if (v < 75) return 'Buena onda institucional, sin favores. Un paso más y se nota en la cancha.';
   if (v < 90) return 'Sos de la casa: los fallos parejos empezaron a caer para tu lado.';
   return 'Amigo de la casa. Los fallos parejos caen para tu lado y hasta llegan invitaciones.';
+}
+
+/** Texto cualitativo del humor de la tribuna — el número tampoco se muestra. */
+export function etiquetaRelacionHinchada(v: number): string {
+  if (v <= 15) return 'Insoportable';
+  if (v <= 30) return 'Caliente';
+  if (v < 60) return 'Expectante';
+  if (v < 70) return 'Contenta';
+  if (v < 90) return 'Enamorada';
+  return 'Idolatría';
+}
+
+/** Qué implica hoy el humor de la tribuna, para la sala de prensa y finanzas. */
+export function consecuenciaRelacionHinchada(v: number): string {
+  if (v <= 15)
+    return 'El Centenario silba desde que sale el equipo: la localía juega en contra, la tribuna se vacía y el vestuario lo escucha.';
+  if (v <= 30)
+    return 'La gente está caliente: hay menos público, la localía pesa poco y el plantel siente la presión.';
+  if (v < 60) return 'La tribuna acompaña sin fanatismo. Localía y recaudación, normales.';
+  if (v < 70) return 'La gente está contenta: el Centenario empuja y la taquilla mejora.';
+  if (v < 90)
+    return 'La hinchada está enamorada: el Centenario es una caldera, se llena y el plantel juega dos metros más adelante.';
+  return 'Idolatría: cancha llena siempre, localía máxima y un vestuario que se siente invencible.';
 }
 
 // ── 1. La bienvenida ─────────────────────────────────────────────────────────
@@ -189,7 +221,8 @@ export type ObjetivoDeclaracion =
   | 'club'
   | 'descensos'
   | 'reconciliacion'
-  | 'plantel';
+  | 'plantel'
+  | 'tribuna';
 
 export interface Declaracion {
   id: string;
@@ -198,10 +231,15 @@ export interface Declaracion {
   /** Lo que el DT va a decir textualmente ante los micrófonos. */
   detalle: string;
   objetivo: ObjetivoDeclaracion;
-  /** Delta sobre la relación con la AFA (se aplica con clamp 0-100). */
+  /**
+   * Deltas NOMINALES de las tres puntas del triángulo del DT: Viamonte, el
+   * vestuario y la tribuna. Ninguna declaración suma en las tres — llevarse
+   * bien con todos es imposible por diseño. Además son intenciones, no
+   * resultados: `aplicarDeclaracion` los pasa por la repercusión de los medios.
+   */
   deltaAfa: number;
-  /** Delta de moral a todo el plantel. */
   deltaMoral: number;
+  deltaHinchada: number;
   /** Club apuntado, si la declaración va contra alguien. */
   clubObjetivoId?: string;
   /** Aviso al jugador — lo que se ve en la pantalla antes de decidir. */
@@ -218,7 +256,9 @@ export type MotivoPrensa =
   | 'racha-ganadora'
   | 'previa-caliente'
   | 'vinculo-roto'
-  | 'vinculo-fuerte';
+  | 'vinculo-fuerte'
+  | 'tribuna-caliente'
+  | 'gente-de-fiesta';
 
 export interface MotivoActivo {
   id: MotivoPrensa;
@@ -231,8 +271,13 @@ export interface EstadoPrensa {
   abierta: boolean;
   /** Motivos que abrieron la sala, para mostrar en pantalla. */
   motivos: MotivoActivo[];
-  /** Declaraciones habilitadas por esos motivos (sin repetidos). */
+  /** Las que efectivamente llegan hoy a la sala (subconjunto sorteado de `candidatas`). */
   declaraciones: Declaracion[];
+  /**
+   * Todo lo que los motivos de hoy habilitarían. El temario real es un recorte
+   * de esto: el DT no tiene siempre a mano la declaración que le conviene.
+   */
+  candidatas: Declaracion[];
   /** true si el DT ya habló en esta jornada. */
   yaDeclaro: boolean;
   /** Explicación de por qué no hay conferencia (solo si `abierta` es false). */
@@ -362,6 +407,7 @@ function declElogiarOrganizacion(): Declaracion {
     objetivo: 'apoyo',
     deltaAfa: 7,
     deltaMoral: -3,
+    deltaHinchada: -8,
     riesgo: 'En Viamonte lo van a leer bien. En el vestuario y en la tribuna, como obsecuencia.',
   };
 }
@@ -375,7 +421,8 @@ function declReclamarCalendario(): Declaracion {
       'imposible. Que alguien se acuerde de que del otro lado hay futbolistas.»',
     objetivo: 'calendario',
     deltaAfa: -7,
-    deltaMoral: 3,
+    deltaMoral: 4,
+    deltaHinchada: 3,
     riesgo: 'Reclamo legítimo, pero en la Casa Madre nadie festeja que le marquen la cancha.',
   };
 }
@@ -390,7 +437,8 @@ function declArbitrajeGeneral(): Declaracion {
     objetivo: 'arbitraje',
     deltaAfa: -10,
     deltaMoral: 4,
-    riesgo: 'El plantel se siente respaldado. Los árbitros leen los diarios.',
+    deltaHinchada: 9,
+    riesgo: 'El plantel y la tribuna se sienten respaldados. Los árbitros leen los diarios.',
   };
 }
 
@@ -403,8 +451,11 @@ function declBancarPlantel(): Declaracion {
       'me critique a mí, que para eso estoy sentado en esta silla.»',
     objetivo: 'plantel',
     deltaAfa: 0,
-    deltaMoral: 6,
-    riesgo: 'No mueve una coma con la AFA. El vestuario te lo devuelve entero.',
+    deltaMoral: 7,
+    deltaHinchada: -6,
+    riesgo:
+      'El vestuario te lo devuelve entero. En la tribuna, en cambio, no quieren escuchar que ' +
+      'estos jugadores dejan todo.',
   };
 }
 
@@ -416,9 +467,63 @@ function declElogiarPlantel(): Declaracion {
       '«El mérito es de ellos. Yo escribo once nombres en una pizarra; después corren, meten y ' +
       'ganan ellos. A mí no me toca ni un pedacito de esto.»',
     objetivo: 'plantel',
-    deltaAfa: 0,
+    deltaAfa: -3,
     deltaMoral: 5,
-    riesgo: 'Gratis y efectivo cuando las cosas salen bien. A nadie le molesta.',
+    deltaHinchada: 2,
+    riesgo:
+      'Barato y efectivo cuando las cosas salen bien. En Viamonte lo leen como que este DT no ' +
+      'le agradece a nadie de arriba.',
+  };
+}
+
+function declAutocriticaDura(): Declaracion {
+  return {
+    id: 'autocritica-dura',
+    etiqueta: 'Hacer autocrítica y marcar que faltó actitud',
+    detalle:
+      '«No voy a salir a decir que fue mala suerte. Faltó actitud, faltó huevo y eso no se ' +
+      'entrena: se trae de casa. La gente paga la entrada y merece otra cosa.»',
+    objetivo: 'tribuna',
+    deltaAfa: 3,
+    deltaMoral: -9,
+    deltaHinchada: 9,
+    riesgo:
+      'La tribuna te va a aplaudir por decir lo que piensa. Adentro del vestuario esa frase ' +
+      'no se olvida.',
+  };
+}
+
+function declPedirRefuerzos(): Declaracion {
+  return {
+    id: 'pedir-refuerzos',
+    etiqueta: 'Pedir refuerzos por los medios',
+    detalle:
+      '«Yo con este plantel voy a la guerra, pero si me preguntan si alcanza, contesto la ' +
+      'verdad: hacen falta dos o tres jugadores más para pelear en serio.»',
+    objetivo: 'tribuna',
+    deltaAfa: 0,
+    deltaMoral: -5,
+    deltaHinchada: 6,
+    riesgo:
+      'La gente quiere escuchar exactamente eso. Los que ya están en el plantel también lo ' +
+      'escuchan, y entienden lo que significa.',
+  };
+}
+
+function declResponderALaTribuna(): Declaracion {
+  return {
+    id: 'responder-a-la-tribuna',
+    etiqueta: 'Pedirle a la tribuna que acompañe en vez de silbar',
+    detalle:
+      '«Los silbidos no meten un gol. A estos pibes hay que empujarlos, no marcarlos. Si vamos ' +
+      'a jugar de local con la cancha en contra, mejor jugamos todos de visitante.»',
+    objetivo: 'tribuna',
+    deltaAfa: 2,
+    deltaMoral: 7,
+    deltaHinchada: -11,
+    riesgo:
+      'El plantel te va a amar por ponerte adelante. La tribuna no perdona que le pasen ' +
+      'factura desde un micrófono.',
   };
 }
 
@@ -432,7 +537,10 @@ function declPedirSinDescensos(): Declaracion {
     objetivo: 'descensos',
     deltaAfa: -9,
     deltaMoral: 2,
-    riesgo: 'Suena a que ya te ves abajo. Y en Viamonte no les gusta que les digan qué hacer.',
+    deltaHinchada: -6,
+    riesgo:
+      'Suena a que ya te ves abajo: la tribuna lo escucha como una rendición y en Viamonte no ' +
+      'les gusta que les digan qué hacer.',
   };
 }
 
@@ -446,7 +554,10 @@ function declPedirAudiencia(): Declaracion {
     objetivo: 'reconciliacion',
     deltaAfa: 12,
     deltaMoral: -4,
-    riesgo: 'La forma más rápida de recomponer. El vestuario lo va a sentir como retroceder.',
+    deltaHinchada: -9,
+    riesgo:
+      'La forma más rápida de recomponer con la AFA. El vestuario y la tribuna lo van a leer ' +
+      'como un paso atrás.',
   };
 }
 
@@ -460,6 +571,7 @@ function declRespaldarGestion(): Declaracion {
     objetivo: 'apoyo',
     deltaAfa: 10,
     deltaMoral: -5,
+    deltaHinchada: -12,
     riesgo: 'Te consolida como amigo de la casa. La hinchada te lo va a cantar en la tribuna.',
   };
 }
@@ -471,10 +583,13 @@ function declPromesaHinchada(): Declaracion {
     detalle:
       '«No prometo campeonatos porque los campeonatos no se prometen. Prometo un equipo que ' +
       'corra los noventa minutos y que la gente se vaya del Centenario con la cara en alto.»',
-    objetivo: 'plantel',
+    objetivo: 'tribuna',
     deltaAfa: 0,
-    deltaMoral: 4,
-    riesgo: 'No compromete a nadie con nadie. El vestuario igual lo escucha.',
+    deltaMoral: -2,
+    deltaHinchada: 7,
+    riesgo:
+      'La tribuna toma nota y te lo va a cobrar. El plantel también toma nota: prometiste ' +
+      'con el cuero de ellos.',
   };
 }
 
@@ -499,16 +614,45 @@ function declContraClub(save: SaveGame, equipoId: string, cuando: string): Decla
     clubObjetivoId: equipoId,
     deltaAfa: castigoPorClub(equipoId),
     deltaMoral: 5,
-    riesgo: `El plantel se envalentona (${cuando}). Si el club tiene padrinos, te van a llegar.`,
+    deltaHinchada: 7,
+    riesgo:
+      `El plantel se envalentona (${cuando}) y en la tribuna te aplauden de pie. ` +
+      `Si el club tiene padrinos, te van a llegar.`,
   };
 }
 
 // ── Estado de la sala ────────────────────────────────────────────────────────
 
 /**
+ * Cuántas preguntas entran en una conferencia: el periodismo no te ofrece el
+ * menú completo. De todas las declaraciones que los motivos de hoy habilitan,
+ * solo llegan a la sala unas pocas.
+ */
+const MAX_DECLARACIONES = 3;
+
+/**
+ * Recorta el temario del día por sorteo. La tirada está seedeada con la partida
+ * y la fecha: la pantalla es determinística (dos renders de la misma jornada
+ * muestran lo mismo) pero el DT no puede contar con tener siempre a mano la
+ * declaración cómoda. Se conserva el orden del catálogo para que la lista no
+ * salte de lugar.
+ */
+function recortarTemario(declaraciones: Declaracion[], save: SaveGame): Declaracion[] {
+  if (declaraciones.length <= 2) return declaraciones;
+  const rng = crearRng(`${save.seed}:prensa:${save.temporadaActual}:${save.jornadaActual}`);
+  const pool = declaraciones.map((d, i) => ({ d, i }));
+  const elegidas: { d: Declaracion; i: number }[] = [];
+  while (elegidas.length < MAX_DECLARACIONES && pool.length > 0) {
+    elegidas.push(pool.splice(rng.int(0, pool.length - 1), 1)[0]);
+  }
+  return elegidas.sort((a, b) => a.i - b.i).map((x) => x.d);
+}
+
+/**
  * Qué pasa hoy en la sala de prensa: si hay conferencia, por qué, y qué puede
  * decir el DT. Determinística — la misma partida en la misma jornada siempre
- * devuelve lo mismo (es una pantalla, no un sorteo).
+ * devuelve lo mismo (es una pantalla, no un sorteo en vivo), aunque el temario
+ * salga de una tirada seedeada por fecha.
  *
  * La sala se abre en dos situaciones: el arranque de temporada (conferencia de
  * presentación) o una fecha en la que Quilmes jugó Y pasó algo que justifique
@@ -533,10 +677,12 @@ export function estadoPrensa(save: SaveGame): EstadoPrensa {
     });
     agregar(declPromesaHinchada());
     agregar(declElogiarOrganizacion());
+    agregar(declPedirRefuerzos());
     return {
       abierta: true,
       motivos,
-      declaraciones,
+      declaraciones: recortarTemario(declaraciones, save),
+      candidatas: declaraciones,
       yaDeclaro,
       motivoCierre: '',
     };
@@ -550,6 +696,7 @@ export function estadoPrensa(save: SaveGame): EstadoPrensa {
       abierta: false,
       motivos: [],
       declaraciones: [],
+      candidatas: [],
       yaDeclaro,
       motivoCierre:
         'Fecha libre para Quilmes: no hubo partido y no hay conferencia. Los micrófonos ' +
@@ -573,13 +720,14 @@ export function estadoPrensa(save: SaveGame): EstadoPrensa {
     agregar(declArbitrajeGeneral());
   }
 
-  // Goleada en contra: hay que dar la cara por el plantel.
+  // Goleada en contra: hay que dar la cara. Por el plantel o contra el plantel.
   if (gc - gf >= 3) {
     motivos.push({
       id: 'goleada-en-contra',
       titular: `La goleada ante ${rivalNombre} dejó al vestuario golpeado y a la prensa afilada.`,
     });
     agregar(declBancarPlantel());
+    agregar(declAutocriticaDura());
     agregar(declReclamarCalendario());
   }
 
@@ -595,6 +743,8 @@ export function estadoPrensa(save: SaveGame): EstadoPrensa {
     agregar(declArbitrajeGeneral());
     agregar(declReclamarCalendario());
     agregar(declBancarPlantel());
+    agregar(declAutocriticaDura());
+    agregar(declPedirRefuerzos());
   }
 
   // Racha ganadora: todos quieren escucharte.
@@ -605,6 +755,7 @@ export function estadoPrensa(save: SaveGame): EstadoPrensa {
     });
     agregar(declElogiarPlantel());
     agregar(declElogiarOrganizacion());
+    agregar(declPromesaHinchada());
   }
 
   // Zona de descenso en la recta final: el tema es uno solo.
@@ -623,6 +774,7 @@ export function estadoPrensa(save: SaveGame): EstadoPrensa {
     });
     agregar(declPedirSinDescensos());
     agregar(declArbitrajeGeneral());
+    agregar(declAutocriticaDura());
   }
 
   // Previa caliente: el próximo rival es un club protegido o el puntero.
@@ -647,6 +799,7 @@ export function estadoPrensa(save: SaveGame): EstadoPrensa {
       abierta: false,
       motivos: [],
       declaraciones: [],
+      candidatas: [],
       yaDeclaro,
       motivoCierre:
         'Semana tranquila: nada de lo que pasó da para una conferencia. Los micrófonos se ' +
@@ -675,7 +828,36 @@ export function estadoPrensa(save: SaveGame): EstadoPrensa {
     agregar(declRespaldarGestion());
   }
 
-  return { abierta: true, motivos, declaraciones, yaDeclaro, motivoCierre: '' };
+  // El humor de la tribuna, igual que el vínculo con la AFA: no convoca solo,
+  // pero cuando la sala ya está abierta siempre hay alguien que pregunta por la
+  // gente. Es la tercera punta del triángulo y tiene sus propias respuestas.
+  const tribuna = relacionHinchada(save);
+  if (tribuna <= 30) {
+    motivos.push({
+      id: 'tribuna-caliente',
+      titular:
+        'Y hay más: la gente está caliente con el equipo y te van a preguntar por los silbidos ' +
+        'del domingo.',
+    });
+    agregar(declResponderALaTribuna());
+    agregar(declPromesaHinchada());
+  } else if (tribuna >= 70) {
+    motivos.push({
+      id: 'gente-de-fiesta',
+      titular: 'Y hay más: la gente está de fiesta con este equipo y quieren escucharte hablar de ellos.',
+    });
+    agregar(declPromesaHinchada());
+    agregar(declElogiarPlantel());
+  }
+
+  return {
+    abierta: true,
+    motivos,
+    declaraciones: recortarTemario(declaraciones, save),
+    candidatas: declaraciones,
+    yaDeclaro,
+    motivoCierre: '',
+  };
 }
 
 /**
@@ -746,11 +928,95 @@ function ecoPrensa(d: Declaracion): { titulo: string; cuerpo: string } {
           'portales lo pasaron rápido. Adentro del vestuario, en cambio, la frase circuló todo ' +
           'el día por los teléfonos. Esas cosas se pagan en la cancha.',
       };
+    case 'tribuna':
+      return {
+        titulo: 'El DT le habló a la gente',
+        cuerpo:
+          `«${frase}» La frase se escuchó fuerte en el barrio: la levantaron las peñas, las ` +
+          'radios de la zona y hasta el bombo de la platea. En el vestuario la escucharon ' +
+          'igual de fuerte, que es justamente el problema.',
+      };
   }
 }
 
-/** Respuesta de Tapia cuando una declaración le llega a Viamonte. */
-function respuestaTapia(d: Declaracion, save: SaveGame): { titulo: string; cuerpo: string } | null {
+// ── Repercusión: entre lo que el DT dice y lo que se publica hay un editor ────
+
+/** Probabilidad de que los medios recorten la frase y le den vuelta el sentido. */
+const PROB_TITULAR_TORCIDO = 0.28;
+
+/** Piso y techo del ruido con que se publica una declaración (60 % a 140 %). */
+const REPERCUSION_MIN = 0.6;
+const REPERCUSION_RANGO = 0.8;
+
+/** Lo que una declaración termina moviendo de verdad, ya pasada por los medios. */
+export interface Repercusion {
+  deltaAfa: number;
+  deltaMoral: number;
+  deltaHinchada: number;
+  /** true si el titular salió torcido: lo que iba a sumar casi no suma y lo que restaba, resta más. */
+  torcida: boolean;
+}
+
+/**
+ * Cómo se publica realmente lo que el DT dijo. Los deltas del catálogo son la
+ * INTENCIÓN; entre el micrófono y el portal hay un cronista con un título ya
+ * escrito. Cada eje se multiplica por un ruido de 0,6 a 1,4 y, de vez en cuando,
+ * la frase sale editada: lo que sumaba se diluye y lo que restaba pega el doble.
+ *
+ * Seedeada por partida + fecha + declaración: el resultado es reproducible (no
+ * se puede volver a apretar el botón para sacar otra tirada), pero el DT nunca
+ * sabe de antemano cuánto va a mover.
+ */
+export function repercusionDe(save: SaveGame, d: Declaracion): Repercusion {
+  const rng = crearRng(
+    `${save.seed}:prensa-eco:${save.temporadaActual}:${save.jornadaActual}:${d.id}`,
+  );
+  const torcida = rng.chance(PROB_TITULAR_TORCIDO);
+  const conRuido = (base: number): number => {
+    if (base === 0) return 0;
+    const ruido = base * (REPERCUSION_MIN + rng.next() * REPERCUSION_RANGO);
+    const publicado = torcida ? (ruido > 0 ? ruido * 0.2 : ruido * 1.5) : ruido;
+    // Nunca se pierde del todo el signo: una intención de ±1 sigue moviendo ±1.
+    const redondeado = Math.round(publicado);
+    return redondeado === 0 ? Math.sign(publicado) : redondeado;
+  };
+
+  const deltaAfa = conRuido(d.deltaAfa);
+  const deltaMoral = conRuido(d.deltaMoral);
+  const deltaHinchada = conRuido(d.deltaHinchada);
+
+  // Con el titular torcido, hasta los que no estaban en la frase se dan por
+  // aludidos: el eje que iba a quedar neutral se lleva su coletazo.
+  return {
+    deltaAfa: torcida && deltaAfa === 0 ? -rng.int(2, 5) : deltaAfa,
+    deltaMoral,
+    deltaHinchada: torcida && deltaHinchada === 0 ? -rng.int(2, 5) : deltaHinchada,
+    torcida,
+  };
+}
+
+/** Nota de la prensa cuando el titular salió editado. */
+function ecoTitularTorcido(d: Declaracion): { titulo: string; cuerpo: string } {
+  return {
+    titulo: 'La frase salió recortada en todos lados',
+    cuerpo:
+      `De todo lo que el DT dijo en la sala, los portales levantaron seis palabras y las ` +
+      `pusieron en un título que no dice lo mismo. «${d.etiqueta}» se leyó como cualquier otra ` +
+      `cosa: en las redes ya está el recorte, en el vestuario ya lo vieron y en Viamonte también. ` +
+      `Aclarar sería peor.`,
+  };
+}
+
+/**
+ * Respuesta de Tapia cuando una declaración le llega a Viamonte. Mira el delta
+ * PUBLICADO (no el de intención): si la frase pasó sin ruido, el teléfono de
+ * Viamonte no suena.
+ */
+function respuestaTapia(
+  d: Declaracion,
+  save: SaveGame,
+  deltaAfaReal: number,
+): { titulo: string; cuerpo: string } | null {
   if (d.objetivo === 'club' && d.clubObjetivoId) {
     const circulo = circuloDe(d.clubObjetivoId);
     if (!circulo) return null;
@@ -768,7 +1034,7 @@ function respuestaTapia(d: Declaracion, save: SaveGame): { titulo: string; cuerp
         `Un abrazo, y suerte el domingo. La va a necesitar.`,
     };
   }
-  if (d.deltaAfa <= -9) {
+  if (deltaAfaReal <= -9) {
     return {
       titulo: 'Vi lo que dijo',
       cuerpo:
@@ -779,7 +1045,7 @@ function respuestaTapia(d: Declaracion, save: SaveGame): { titulo: string; cuerp
         'Cuando quiera charlar, la puerta de Viamonte está abierta. Por ahora.',
     };
   }
-  if (d.deltaAfa >= 10) {
+  if (deltaAfaReal >= 10) {
     return {
       titulo: 'Gracias, DT',
       cuerpo:
@@ -792,11 +1058,12 @@ function respuestaTapia(d: Declaracion, save: SaveGame): { titulo: string; cuerp
 }
 
 /**
- * Aplica una declaración de la sala de prensa: mueve la relación con la AFA y la
- * moral del plantel, deja el eco en la prensa y, si el tema le pega a Viamonte,
- * la respuesta del Chiqui. Idempotente por jornada: si el DT ya habló esta
- * fecha, si la sala está cerrada o si el id no está habilitado hoy, devuelve el
- * save sin cambios.
+ * Aplica una declaración de la sala de prensa: mueve las tres puntas del
+ * triángulo (Viamonte, vestuario y tribuna) según la REPERCUSIÓN publicada —no
+ * según la intención—, deja el eco en la prensa y, si el tema le pega a
+ * Viamonte, la respuesta del Chiqui. Idempotente por jornada: si el DT ya habló
+ * esta fecha, si la sala está cerrada o si el id no está en el temario de hoy,
+ * devuelve el save sin cambios.
  */
 export function aplicarDeclaracion(save: SaveGame, declaracionId: string): SaveGame {
   if (!puedeDeclarar(save)) return save;
@@ -805,19 +1072,27 @@ export function aplicarDeclaracion(save: SaveGame, declaracionId: string): SaveG
   const d = estado.declaraciones.find((x) => x.id === declaracionId);
   if (!d) return save;
 
+  const publicado = repercusionDe(save, d);
+
   let nuevo: SaveGame = {
     ...save,
     flags: { ...save.flags, [F_ULTIMA_DECLARACION]: claveJornada(save) },
   };
 
-  if (d.deltaAfa !== 0) {
-    nuevo = aplicarEfecto(nuevo, { tipo: 'modRelacionAfa', delta: d.deltaAfa });
+  if (publicado.deltaAfa !== 0) {
+    nuevo = aplicarEfecto(nuevo, { tipo: 'modRelacionAfa', delta: publicado.deltaAfa });
   }
-  if (d.deltaMoral !== 0) {
-    nuevo = aplicarEfecto(nuevo, { tipo: 'modMoralPlantel', delta: d.deltaMoral });
+  if (publicado.deltaMoral !== 0) {
+    nuevo = aplicarEfecto(nuevo, { tipo: 'modMoralPlantel', delta: publicado.deltaMoral });
+  }
+  if (publicado.deltaHinchada !== 0) {
+    nuevo = aplicarEfecto(nuevo, {
+      tipo: 'modRelacionHinchada',
+      delta: publicado.deltaHinchada,
+    });
   }
 
-  const eco = ecoPrensa(d);
+  const eco = publicado.torcida ? ecoTitularTorcido(d) : ecoPrensa(d);
   nuevo = aplicarEfecto(nuevo, {
     tipo: 'mostrarMensaje',
     remitente: 'Prensa',
@@ -825,7 +1100,7 @@ export function aplicarDeclaracion(save: SaveGame, declaracionId: string): SaveG
     cuerpo: eco.cuerpo,
   });
 
-  const tapia = respuestaTapia(d, nuevo);
+  const tapia = respuestaTapia(d, nuevo, publicado.deltaAfa);
   if (tapia) {
     nuevo = aplicarEfecto(nuevo, {
       tipo: 'mostrarMensaje',

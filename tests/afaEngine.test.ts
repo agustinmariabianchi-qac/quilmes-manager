@@ -10,15 +10,19 @@ import {
   circuloDe,
   estadoPrensa,
   etiquetaRelacionAfa,
+  etiquetaRelacionHinchada,
   marcarPolemicaArbitral,
   mensajeBienvenidaTapia,
   proximoRivalId,
   puedeDeclarar,
+  repercusionDe,
   ultimoPartidoQuilmes,
+  type Declaracion,
 } from '../src/engine/afaEngine';
 import {
   evaluarEventos,
   relacionAfa,
+  relacionHinchada,
   resolverElegirOpcion,
   crearMensajeDesdeEvento,
   aplicarEfecto,
@@ -409,19 +413,33 @@ function conRacha(resultado: 'V' | 'D', n: number, hasta = 5): SaveGame {
   return { ...crearSaveBase(), jornadaActual: hasta, partidos: conFixtureLargo(partidos) };
 }
 
+/**
+ * Busca una partida (variando solo la seed) en la que el temario sorteado del
+ * día incluya `id`. La sala recorta por sorteo, así que un test que necesita una
+ * declaración concreta tiene que pedirle una mesa donde esa pregunta salga.
+ */
+function conTemarioQueIncluye(base: SaveGame, id: string): SaveGame {
+  for (let n = 0; n < 60; n++) {
+    const save: SaveGame = { ...base, seed: `test-seed-${n}` };
+    if (estadoPrensa(save).declaraciones.some((d) => d.id === id)) return save;
+  }
+  throw new Error(`ninguna seed puso "${id}" en el temario`);
+}
+
 describe('estadoPrensa — cuándo se abre la sala', () => {
   it('en la jornada 0 hay conferencia de presentación, con temas suaves', () => {
     const estado = estadoPrensa({ ...crearSaveBase(), jornadaActual: 0 });
     expect(estado.abierta).toBe(true);
     expect(estado.motivos.map((m) => m.id)).toEqual(['inicio-temporada']);
-    expect(estado.declaraciones.map((d) => d.id).sort()).toEqual([
+    expect(estado.candidatas.map((d) => d.id).sort()).toEqual([
       'elogiar-organizacion',
+      'pedir-refuerzos',
       'promesa-hinchada',
     ]);
   });
 
   it('en la presentación NO se puede pedir que no haya descensos ni hablar de árbitros', () => {
-    const ids = estadoPrensa({ ...crearSaveBase(), jornadaActual: 0 }).declaraciones.map(
+    const ids = estadoPrensa({ ...crearSaveBase(), jornadaActual: 0 }).candidatas.map(
       (d) => d.id,
     );
     expect(ids).not.toContain('pedir-sin-descensos');
@@ -451,7 +469,7 @@ describe('estadoPrensa — motivos', () => {
   it('perder con un club de la Casa Madre abre la sala y habilita apuntarle', () => {
     const estado = estadoPrensa(conPartidoJugado('barracas-central', 0, 1));
     expect(estado.motivos.map((m) => m.id)).toContain('cayo-con-protegido');
-    const ids = estado.declaraciones.map((d) => d.id);
+    const ids = estado.candidatas.map((d) => d.id);
     expect(ids).toContain('club:barracas-central');
     expect(ids).toContain('arbitraje-general');
   });
@@ -468,7 +486,7 @@ describe('estadoPrensa — motivos', () => {
   it('una goleada en contra habilita bancar al plantel', () => {
     const estado = estadoPrensa(conPartidoJugado('temperley', 0, 4));
     expect(estado.motivos.map((m) => m.id)).toContain('goleada-en-contra');
-    expect(estado.declaraciones.map((d) => d.id)).toContain('bancar-plantel');
+    expect(estado.candidatas.map((d) => d.id)).toContain('bancar-plantel');
   });
 
   it('3 derrotas al hilo abren la crisis; 2 no alcanzan', () => {
@@ -479,7 +497,7 @@ describe('estadoPrensa — motivos', () => {
   it('3 victorias al hilo habilitan elogiar al plantel y a la organización', () => {
     const estado = estadoPrensa(conRacha('V', 3));
     expect(estado.motivos.map((m) => m.id)).toContain('racha-ganadora');
-    const ids = estado.declaraciones.map((d) => d.id);
+    const ids = estado.candidatas.map((d) => d.id);
     expect(ids).toContain('elogiar-plantel');
     expect(ids).toContain('elogiar-organizacion');
   });
@@ -491,7 +509,7 @@ describe('estadoPrensa — motivos', () => {
 
     const rectaFinal = estadoPrensa(conPartidoJugado('temperley', 0, 1, 28));
     expect(rectaFinal.motivos.map((m) => m.id)).toContain('zona-roja');
-    expect(rectaFinal.declaraciones.map((d) => d.id)).toContain('pedir-sin-descensos');
+    expect(rectaFinal.candidatas.map((d) => d.id)).toContain('pedir-sin-descensos');
   });
 
   it('la previa contra un club protegido abre la sala aunque el último partido fuera tranquilo', () => {
@@ -510,16 +528,16 @@ describe('estadoPrensa — motivos', () => {
     };
     const estado = estadoPrensa(conProxima);
     expect(estado.motivos.map((m) => m.id)).toContain('previa-caliente');
-    expect(estado.declaraciones.map((d) => d.id)).toContain('club:barracas-central');
+    expect(estado.candidatas.map((d) => d.id)).toContain('club:barracas-central');
   });
 
   it('con el vínculo roto aparece pedir audiencia; con el vínculo fuerte, respaldar', () => {
     const roto = estadoPrensa({ ...conRacha('D', 3), flags: { relacionAfa: 20 } });
-    expect(roto.declaraciones.map((d) => d.id)).toContain('pedir-audiencia');
+    expect(roto.candidatas.map((d) => d.id)).toContain('pedir-audiencia');
 
     const fuerte = estadoPrensa({ ...conRacha('V', 3), flags: { relacionAfa: 80 } });
-    expect(fuerte.declaraciones.map((d) => d.id)).toContain('respaldar-gestion');
-    expect(fuerte.declaraciones.map((d) => d.id)).not.toContain('pedir-audiencia');
+    expect(fuerte.candidatas.map((d) => d.id)).toContain('respaldar-gestion');
+    expect(fuerte.candidatas.map((d) => d.id)).not.toContain('pedir-audiencia');
   });
 
   it('no repite declaraciones cuando varios motivos habilitan la misma', () => {
@@ -538,14 +556,14 @@ describe('estadoPrensa — motivos', () => {
     expect(estado.motivos.map((m) => m.id)).toEqual(
       expect.arrayContaining(['goleada-en-contra', 'crisis']),
     );
-    const ids = estado.declaraciones.map((d) => d.id);
+    const ids = estado.candidatas.map((d) => d.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('castiga mucho más apuntar a un club de la Casa Madre que a uno cualquiera', () => {
     const contraBarracas = estadoPrensa(
       conPartidoJugado('barracas-central', 0, 1),
-    ).declaraciones.find((d) => d.id === 'club:barracas-central')!;
+    ).candidatas.find((d) => d.id === 'club:barracas-central')!;
 
     expect(circuloDe('barracas-central')).toBe('circulo');
     expect(circuloDe('temperley')).toBeNull();
@@ -567,28 +585,51 @@ describe('estadoPrensa — motivos', () => {
 
 describe('aplicarDeclaracion', () => {
   /** Save con la sala abierta por crisis (3 derrotas), que habilita arbitraje-general. */
-  const enCrisis = () => conRacha('D', 3);
+  const enCrisis = () => conTemarioQueIncluye(conRacha('D', 3), 'arbitraje-general');
 
-  it('mueve la relación con la AFA, la moral y deja el eco de prensa', () => {
-    const nuevo = aplicarDeclaracion(enCrisis(), 'arbitraje-general');
+  it('mueve las tres puntas del triángulo y deja el eco de prensa', () => {
+    const save = enCrisis();
+    const decl = estadoPrensa(save).declaraciones.find((d) => d.id === 'arbitraje-general')!;
+    const publicado = repercusionDe(save, decl);
+    const nuevo = aplicarDeclaracion(save, 'arbitraje-general');
 
-    expect(relacionAfa(nuevo)).toBe(40);
-    expect(nuevo.jugadores.j1.moral).toBe(74);
+    // Lo aplicado es la repercusión publicada, no el delta nominal del catálogo.
+    expect(relacionAfa(nuevo)).toBe(50 + publicado.deltaAfa);
+    expect(relacionHinchada(nuevo)).toBe(50 + publicado.deltaHinchada);
+    expect(nuevo.jugadores.j1.moral).toBe(70 + publicado.deltaMoral);
     expect(nuevo.bandejaEntrada.some((m) => m.remitente === 'Prensa')).toBe(true);
+
+    // Y va en el sentido esperado: contra la AFA, a favor de plantel y tribuna.
+    expect(relacionAfa(nuevo)).toBeLessThan(50);
+    expect(relacionHinchada(nuevo)).toBeGreaterThan(50);
+  });
+
+  it('la repercusión es reproducible: la misma fecha siempre publica lo mismo', () => {
+    const save = enCrisis();
+    const decl = estadoPrensa(save).declaraciones.find((d) => d.id === 'arbitraje-general')!;
+    expect(repercusionDe(save, decl)).toEqual(repercusionDe(save, decl));
   });
 
   it('una declaración fuerte contra la AFA se gana una respuesta del Chiqui', () => {
-    const nuevo = aplicarDeclaracion(enCrisis(), 'arbitraje-general');
-    expect(nuevo.bandejaEntrada.some((m) => m.remitente === CHIQUI)).toBe(true);
+    // Solo cuando el titular sale con la fuerza suficiente (<= -9 publicado).
+    let conRespuesta = 0;
+    for (let n = 0; n < 20; n++) {
+      const base: SaveGame = { ...conRacha('D', 3), seed: `chiqui-${n}` };
+      if (!estadoPrensa(base).declaraciones.some((d) => d.id === 'arbitraje-general')) continue;
+      const nuevo = aplicarDeclaracion(base, 'arbitraje-general');
+      if (nuevo.bandejaEntrada.some((m) => m.remitente === CHIQUI)) conRespuesta++;
+    }
+    expect(conRespuesta).toBeGreaterThan(0);
   });
 
   it('apuntar contra un club de la Casa Madre trae el llamado del Chiqui', () => {
-    const nuevo = aplicarDeclaracion(
+    const save = conTemarioQueIncluye(
       conPartidoJugado('barracas-central', 0, 1),
       'club:barracas-central',
     );
+    const nuevo = aplicarDeclaracion(save, 'club:barracas-central');
     expect(nuevo.bandejaEntrada.some((m) => m.remitente === CHIQUI)).toBe(true);
-    expect(relacionAfa(nuevo)).toBe(34);
+    expect(relacionAfa(nuevo)).toBeLessThan(50);
   });
 
   it('solo se puede declarar una vez por jornada', () => {
@@ -597,10 +638,11 @@ describe('aplicarDeclaracion', () => {
 
     const primera = aplicarDeclaracion(save, 'arbitraje-general');
     expect(puedeDeclarar(primera)).toBe(false);
+    const afaTrasPrimera = relacionAfa(primera);
 
     const segunda = aplicarDeclaracion(primera, 'reclamar-calendario');
     expect(segunda).toBe(primera);
-    expect(relacionAfa(segunda)).toBe(40);
+    expect(relacionAfa(segunda)).toBe(afaTrasPrimera);
   });
 
   it('ignora la declaración si la sala está cerrada', () => {
@@ -616,12 +658,137 @@ describe('aplicarDeclaracion', () => {
     expect(aplicarDeclaracion(save, 'inventado')).toBe(save);
   });
 
-  it('la relación queda siempre en el rango 0-100', () => {
-    const casiRoto: SaveGame = { ...enCrisis(), flags: { relacionAfa: 5 } };
-    expect(relacionAfa(aplicarDeclaracion(casiRoto, 'arbitraje-general'))).toBe(0);
+  it('ignora una declaración que hoy no salió sorteada, aunque el motivo la habilite', () => {
+    const save = conRacha('D', 3);
+    const estado = estadoPrensa(save);
+    const fueraDelTemario = estado.candidatas.find(
+      (c) => !estado.declaraciones.some((d) => d.id === c.id),
+    );
+    expect(fueraDelTemario).toBeDefined();
+    expect(aplicarDeclaracion(save, fueraDelTemario!.id)).toBe(save);
+  });
 
-    const casiPerfecto: SaveGame = { ...conRacha('V', 3), flags: { relacionAfa: 97 } };
-    expect(relacionAfa(aplicarDeclaracion(casiPerfecto, 'elogiar-organizacion'))).toBe(100);
+  it('las relaciones quedan siempre en el rango 0-100', () => {
+    const casiRoto: SaveGame = { ...enCrisis(), flags: { relacionAfa: 5, relacionHinchada: 97 } };
+    expect(relacionAfa(aplicarDeclaracion(casiRoto, 'arbitraje-general'))).toBe(0);
+    expect(relacionHinchada(aplicarDeclaracion(casiRoto, 'arbitraje-general'))).toBe(100);
+  });
+});
+
+// ── 4b. El triángulo: plantel / tribuna / AFA ────────────────────────────────
+
+describe('el triángulo del DT', () => {
+  /** Todas las declaraciones del catálogo, juntando los motivos de varios saves. */
+  function todasLasDeclaraciones(): Declaracion[] {
+    const saves: SaveGame[] = [
+      { ...crearSaveBase(), jornadaActual: 0 },
+      conRacha('D', 3),
+      conRacha('V', 3),
+      conPartidoJugado('temperley', 0, 4),
+      conPartidoJugado('barracas-central', 0, 1),
+      conPartidoJugado('temperley', 0, 1, 28),
+      { ...conRacha('D', 3), flags: { relacionAfa: 20 } },
+      { ...conRacha('V', 3), flags: { relacionAfa: 80 } },
+      { ...conRacha('D', 3), flags: { relacionHinchada: 12 } },
+      { ...conRacha('V', 3), flags: { relacionHinchada: 88 } },
+    ];
+    const porId = new Map<string, Declaracion>();
+    for (const s of saves) {
+      for (const d of estadoPrensa(s).candidatas) porId.set(d.id, d);
+    }
+    return [...porId.values()];
+  }
+
+  it('ninguna declaración suma en las tres puntas: quedar bien con todos es imposible', () => {
+    for (const d of todasLasDeclaraciones()) {
+      const suman = [d.deltaAfa, d.deltaMoral, d.deltaHinchada].filter((x) => x > 0).length;
+      expect(suman, `${d.id} suma en las tres`).toBeLessThan(3);
+    }
+  });
+
+  it('ninguna declaración es gratis: toda frase paga en algún lado', () => {
+    for (const d of todasLasDeclaraciones()) {
+      const restan = [d.deltaAfa, d.deltaMoral, d.deltaHinchada].filter((x) => x < 0).length;
+      expect(restan, `${d.id} no cuesta nada`).toBeGreaterThan(0);
+    }
+  });
+
+  it('hay declaraciones que apuntan a cada punta del triángulo', () => {
+    const todas = todasLasDeclaraciones();
+    expect(todas.some((d) => d.deltaAfa > 0)).toBe(true);
+    expect(todas.some((d) => d.deltaMoral > 0)).toBe(true);
+    expect(todas.some((d) => d.deltaHinchada > 0)).toBe(true);
+  });
+
+  it('hablar bien de la AFA enfría la tribuna y hablar mal la levanta', () => {
+    const conVinculo = { ...conRacha('V', 3), flags: { relacionAfa: 80 } };
+    const respaldar = estadoPrensa(conVinculo).candidatas.find(
+      (d) => d.id === 'respaldar-gestion',
+    )!;
+    expect(respaldar.deltaAfa).toBeGreaterThan(0);
+    expect(respaldar.deltaHinchada).toBeLessThan(0);
+
+    const arbitraje = estadoPrensa(conRacha('D', 3)).candidatas.find(
+      (d) => d.id === 'arbitraje-general',
+    )!;
+    expect(arbitraje.deltaAfa).toBeLessThan(0);
+    expect(arbitraje.deltaHinchada).toBeGreaterThan(0);
+  });
+
+  it('con la tribuna caliente aparece el tema de los silbidos, con la sala ya abierta', () => {
+    const caliente: SaveGame = { ...conRacha('D', 3), flags: { relacionHinchada: 12 } };
+    const estado = estadoPrensa(caliente);
+    expect(estado.motivos.map((m) => m.id)).toContain('tribuna-caliente');
+    expect(estado.candidatas.map((d) => d.id)).toContain('responder-a-la-tribuna');
+
+    // Pero por sí solo no convoca a conferencia: sin partido caliente no hay sala.
+    const tranquilo: SaveGame = {
+      ...conPartidoJugado('temperley', 1, 1),
+      flags: { relacionHinchada: 12 },
+    };
+    expect(estadoPrensa(tranquilo).abierta).toBe(false);
+  });
+
+  it('el temario del día es un recorte: nunca más de 3 preguntas', () => {
+    const estado = estadoPrensa(conRacha('D', 3));
+    expect(estado.candidatas.length).toBeGreaterThan(3);
+    expect(estado.declaraciones.length).toBe(3);
+    for (const d of estado.declaraciones) {
+      expect(estado.candidatas.map((c) => c.id)).toContain(d.id);
+    }
+  });
+
+  it('el temario cambia de fecha en fecha (no siempre está la declaración cómoda)', () => {
+    const temarios = new Set<string>();
+    for (let j = 5; j <= 20; j++) {
+      const save = conRacha('D', 3, j);
+      temarios.add(estadoPrensa(save).declaraciones.map((d) => d.id).sort().join(','));
+    }
+    expect(temarios.size).toBeGreaterThan(1);
+  });
+
+  it('a veces el titular sale torcido y lo que iba a sumar no suma', () => {
+    let torcidas = 0;
+    const decl = estadoPrensa(conRacha('D', 3)).candidatas.find(
+      (d) => d.id === 'bancar-plantel',
+    )!;
+    for (let n = 0; n < 40; n++) {
+      const save: SaveGame = { ...conRacha('D', 3), seed: `torcida-${n}` };
+      if (repercusionDe(save, decl).torcida) torcidas++;
+    }
+    expect(torcidas).toBeGreaterThan(0);
+    expect(torcidas).toBeLessThan(40);
+  });
+});
+
+describe('etiquetaRelacionHinchada', () => {
+  it('cubre toda la escala sin mostrar el número', () => {
+    expect(etiquetaRelacionHinchada(5)).toBe('Insoportable');
+    expect(etiquetaRelacionHinchada(25)).toBe('Caliente');
+    expect(etiquetaRelacionHinchada(50)).toBe('Expectante');
+    expect(etiquetaRelacionHinchada(65)).toBe('Contenta');
+    expect(etiquetaRelacionHinchada(80)).toBe('Enamorada');
+    expect(etiquetaRelacionHinchada(95)).toBe('Idolatría');
   });
 });
 

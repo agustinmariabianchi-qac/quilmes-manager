@@ -2,12 +2,17 @@
 
 import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
-import { calcularSueldosSemana, calcularIngresosSocios, calcularIngresosJornada } from '../../engine/financeEngine';
+import {
+  calcularSueldosSemana,
+  calcularIngresosSocios,
+  calcularIngresosJornada,
+  asistenciaPorHumor,
+} from '../../engine/financeEngine';
 import { calcularMedia } from '../../data/proceduralGen';
-import { relacionAfa } from '../../engine/eventEngine';
+import { relacionAfa, relacionHinchada } from '../../engine/eventEngine';
 // El texto cualitativo de la relación con la AFA vive en el afaEngine: el número
 // nunca se muestra (opaco, como la bruja) y la sala de prensa usa la misma escala.
-import { etiquetaRelacionAfa } from '../../engine/afaEngine';
+import { etiquetaRelacionAfa, etiquetaRelacionHinchada } from '../../engine/afaEngine';
 import type { Jugador } from '../../domain/types';
 
 export default function Finances() {
@@ -23,8 +28,10 @@ export default function Finances() {
 
   const sueldosSemana = calcularSueldosSemana(save.jugadores, club.jugadores);
   const ingresosSocios = calcularIngresosSocios(club);
-  // Taquilla estimada: se recauda en ~50 % de las jornadas (cuando Quilmes es local).
-  const taquillaEstimada = Math.round(calcularIngresosJornada(club, true) * 0.5);
+  // Taquilla estimada: se recauda en ~50 % de las jornadas (cuando Quilmes es
+  // local) y la llena —o la vacía— el humor de la tribuna con el DT.
+  const asistencia = asistenciaPorHumor(relacionHinchada(save));
+  const taquillaEstimada = Math.round(calcularIngresosJornada(club, true, asistencia) * 0.5);
   const ingresosTotalesEstimados = ingresosSocios + taquillaEstimada;
 
   const top5 = [...plantel]
@@ -32,6 +39,7 @@ export default function Finances() {
     .slice(0, 5);
 
   const etiquetaAfa = etiquetaRelacionAfa(relacionAfa(save));
+  const etiquetaHinchada = etiquetaRelacionHinchada(relacionHinchada(save));
 
   return (
     <div className="pantalla-inner">
@@ -76,6 +84,10 @@ export default function Finances() {
         <div className="finanzas-card">
           <span className="fin-label">RELACIÓN CON LA AFA</span>
           <span className="fin-valor">{etiquetaAfa}</span>
+        </div>
+        <div className="finanzas-card">
+          <span className="fin-label">LA HINCHADA (ASIST. {asistencia}%)</span>
+          <span className="fin-valor">{etiquetaHinchada}</span>
         </div>
       </div>
 

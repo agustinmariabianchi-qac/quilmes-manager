@@ -91,6 +91,50 @@ export function relacionAfa(save: SaveGame): number {
   return Number(save.flags.relacionAfa ?? 50);
 }
 
+/**
+ * Relación con la HINCHADA (GDD §9): la tercera pata del triángulo del DT,
+ * junto con el vestuario (moral) y Viamonte (relacionAfa). 0-100, arranca
+ * neutral (50). Sube cuando el DT se planta contra la AFA, gana partidos o
+ * habla para la tribuna; baja cuando acompaña a la Casa Madre, pierde o le
+ * echa la culpa a la gente. Igual que la AFA: opaca, nunca se muestra el
+ * número.
+ *
+ * Llevarse bien con los tres a la vez es imposible por diseño: casi toda
+ * decisión que suma en un lado resta en otro.
+ */
+export function relacionHinchada(save: SaveGame): number {
+  return Number(save.flags.relacionHinchada ?? 50);
+}
+
+/** Cortes de humor de la tribuna donde el efecto se empieza a sentir en la cancha. */
+export const UMBRAL_HINCHADA_ALTA = 70;
+export const UMBRAL_HINCHADA_BAJA = 30;
+
+/**
+ * Rendimientos decrecientes de la moral: cuanto más arriba está el plantel, más
+ * caro es seguir subiéndolo (un vestuario eufórico ya no se emociona con otra
+ * frase linda en conferencia). Las bajadas pegan siempre completas.
+ */
+function deltaMoralEfectivo(moralActual: number, delta: number): number {
+  if (delta <= 0) return delta;
+  if (moralActual >= 85) return delta * 0.35;
+  if (moralActual >= 75) return delta * 0.65;
+  return delta;
+}
+
+/**
+ * true si la categoría donde juega el club TIENE a dónde ascender. En Primera
+ * División no hay categoría superior (ni reglas de ascenso), así que todo lo que
+ * cuelga de "temporadas sin ascender" —empezando por la bruja, que cobra por un
+ * ascenso— no tiene sentido ahí: el DT campeón no necesita un trabajito para
+ * subir a ningún lado.
+ */
+export function puedeAscender(save: SaveGame): boolean {
+  const comp = save.competiciones[save.equipos[save.clubJugador]?.categoriaActual ?? ''];
+  if (!comp) return false;
+  return Boolean(comp.ascenderA) || comp.reglas.ascensos.length > 0;
+}
+
 /** Evalúa una condición de disparo contra el estado del save y el contexto. */
 function condicionSeCumple(
   c: CondicionDisparador,
@@ -102,6 +146,10 @@ function condicionSeCumple(
 
   switch (c.tipo) {
     case 'temporadasSinAscender':
+      // Sin categoría superior no hay "sequía de ascensos" que valga: en Primera
+      // este disparador queda mudo (si no, la bruja aparece a pedir plata para
+      // ascender justo después de salir campeón).
+      if (!puedeAscender(save)) return false;
       return Number(save.flags.temporadasSinAscender ?? 0) >= (c.valor ?? 0);
     case 'finalesPerdidas':
       return Number(save.flags.finalesPerdidas ?? 0) >= (c.valor ?? 0);
@@ -308,7 +356,8 @@ export function aplicarEfecto(save: SaveGame, efecto: EfectoEvento): SaveGame {
       for (const id of club.jugadores) {
         const j = jugadores[id];
         if (!j) continue;
-        jugadores[id] = { ...j, moral: clamp(j.moral + delta, 0, 100) };
+        const efectivo = deltaMoralEfectivo(j.moral, delta);
+        jugadores[id] = { ...j, moral: clamp(Math.round(j.moral + efectivo), 0, 100) };
       }
       return { ...save, jugadores };
     }
@@ -318,6 +367,13 @@ export function aplicarEfecto(save: SaveGame, efecto: EfectoEvento): SaveGame {
       if (delta === 0) return save;
       const nueva = clamp(relacionAfa(save) + delta, 0, 100);
       return { ...save, flags: { ...save.flags, relacionAfa: nueva } };
+    }
+
+    case 'modRelacionHinchada': {
+      const delta = efecto.delta ?? 0;
+      if (delta === 0) return save;
+      const nueva = clamp(relacionHinchada(save) + delta, 0, 100);
+      return { ...save, flags: { ...save.flags, relacionHinchada: nueva } };
     }
 
     case 'modConfigCompeticion': {
