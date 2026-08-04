@@ -40,8 +40,18 @@ export default function App() {
   // B Metropolitana), no hay nada más para dirigir: se corta el juego acá,
   // sin importar qué pantalla estaba abierta. El resumen de fin de temporada
   // (si lo hay) se sigue mostrando por encima, como overlay.
+  //
+  // Excepción: 'simular-temporada'. Si la temporada simulada termina en ese
+  // descenso, el club YA está en la categoría no jugable apenas se cierra el
+  // loop — pero el wizard todavía tiene su propia pantalla de resultados
+  // (goleadores, finanzas, el triángulo AFA/hinchada/vestuario) para mostrar.
+  // Cortar acá se la comía entera. El jugador la ve hasta que aprieta
+  // "CONTINUAR" (que manda a 'escritorio'); ahí sí, el corte aplica.
   const club = save.equipos[save.clubJugador];
-  const juegoTerminado = Boolean(club) && !categoriaEsJugable(save, club.categoriaActual);
+  const juegoTerminado =
+    Boolean(club) &&
+    !categoriaEsJugable(save, club.categoriaActual) &&
+    pantalla !== 'simular-temporada';
 
   // Versión del BUILD que corre, no la del save: save.version quedó congelada
   // en la que creó la partida y mostraba "v0.1.0" en partidas viejas.

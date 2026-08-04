@@ -1,5 +1,5 @@
 // Versión del juego, visible en la pantalla de título y usada en el reporte de bugs.
-export const VERSION = '0.2.7';
+export const VERSION = '0.2.8';
 
 export const TALLY_BUG_REPORT_URL = 'https://tally.so/r/rjWy1p';
 
