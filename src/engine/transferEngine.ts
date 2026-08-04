@@ -144,12 +144,17 @@ export function buscarJugadoresDisponibles(
  * ascendente para que los pocos alcanzables queden arriba. No filtra por
  * presupuesto: la UI deshabilita FICHAR cuando el club no puede pagarlo (la
  * idea es que se vea que son caros y que solo se compren en casos puntuales).
+ *
+ * Excluye al club del jugador: cuando Quilmes está en Primera, sus propios
+ * jugadores caían en el listado y aparecían como refuerzos a fichar (no tiene
+ * sentido comprar lo que ya es tuyo).
  */
 export function listarMercadoPrimera(
   save: SaveGame,
 ): { jugador: Jugador; equipoActualId: string }[] {
   const resultado: { jugador: Jugador; equipoActualId: string }[] = [];
   for (const [equipoId, equipo] of Object.entries(save.equipos)) {
+    if (equipoId === save.clubJugador) continue;
     if (!esEquipoPrimera(equipo.categoriaActual)) continue;
     for (const jugadorId of equipo.jugadores) {
       const j = save.jugadores[jugadorId];

@@ -13,6 +13,7 @@ import { crearRng } from '../../engine/rng';
 import { decisionesPendientes, relacionAfa, relacionHinchada } from '../../engine/eventEngine';
 import {
   estadoPrensa,
+  etiquetaMoralPlantel,
   etiquetaRelacionAfa,
   etiquetaRelacionHinchada,
 } from '../../engine/afaEngine';
@@ -32,15 +33,6 @@ function buscarPartidoQuilmes(
         (p.localId === quilmesId || p.visitanteId === quilmesId),
     ) ?? null
   );
-}
-
-/** Texto del humor del vestuario — misma escala cualitativa que tribuna y AFA. */
-function etiquetaMoralPlantel(v: number): string {
-  if (v <= 30) return 'Roto';
-  if (v <= 45) return 'Incómodo';
-  if (v < 65) return 'Normal';
-  if (v < 80) return 'Enchufado';
-  return 'Eufórico';
 }
 
 function ultimoPartidoJugado(

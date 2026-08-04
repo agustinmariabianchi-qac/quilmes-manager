@@ -86,6 +86,7 @@ import {
   evaluarEventosVestuario,
   evaluarEscandaloDoping,
   resolverEventoVestuario,
+  seedResolucionVestuario,
 } from '../engine/vestuarioEngine';
 import {
   mensajeBienvenidaTapia,
@@ -2849,7 +2850,7 @@ export const useGameStore = create<GameState>((set, get) => ({
             save,
             mensajeId,
             indiceOpcion,
-            crearRng(`${save.seed}:vestuario:resolucion:${mensajeId}:${indiceOpcion}`),
+            crearRng(seedResolucionVestuario(save, mensajeId, indiceOpcion)),
           )
         : resolverElegirOpcion(save, mensajeId, indiceOpcion);
       autosave(nuevoSave);

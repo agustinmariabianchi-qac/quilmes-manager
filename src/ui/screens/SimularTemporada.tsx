@@ -5,11 +5,15 @@ import { useMemo, useState } from 'react';
 import { useGameStore } from '../../state/gameStore';
 import { useUiStore } from '../../state/uiStore';
 import {
+  PESOS_NEUTROS,
+  RELACIONES,
   simularTemporadaCompleta,
   type ConfigSimulacion,
+  type PesosRelacion,
   type PoliticaDilemas,
   type PoliticaOfertas,
   type ProgresoSimulacion,
+  type Relacion,
   type ResumenTemporada,
 } from '../../state/simuladorTemporada';
 import { FORMACIONES } from '../../engine/matchEngine';
@@ -38,6 +42,70 @@ const DILEMAS: { id: PoliticaDilemas; label: string; detalle: string }[] = [
   { id: 'audaz', label: 'MANO AUDAZ', detalle: 'Ante cada dilema, la jugada arriesgada.' },
 ];
 
+/**
+ * Las dos preguntas que definen a quién va a cuidar el DT durante la temporada.
+ * A propósito NO se pregunta "¿con quién te querés llevar bien?": se pregunta
+ * por escenas del oficio, y la respuesta delata la prioridad. Cada respuesta
+ * suma un punto a su relación; contestar las dos para el mismo lado deja un DT
+ * de bandera única, repartirlas deja un primario y un secundario.
+ */
+interface PreguntaPerfil {
+  id: 'micrófono' | 'centenario';
+  enunciado: string;
+  opciones: { texto: string; relacion: Relacion }[];
+}
+
+const PREGUNTAS_PERFIL: PreguntaPerfil[] = [
+  {
+    id: 'micrófono',
+    enunciado:
+      'Termina el partido, el línea te anuló un gol que estaba bien y te meten un micrófono en la cara. ¿Qué decís?',
+    opciones: [
+      {
+        texto: 'Que el error es humano y que el reglamento está para respetarlo',
+        relacion: 'afa',
+      },
+      {
+        texto: 'Que a Quilmes lo perjudican siempre y que la gente ya lo sabe',
+        relacion: 'hinchada',
+      },
+      {
+        texto: 'Que mis jugadores dejaron todo y que un fallo no los define',
+        relacion: 'vestuario',
+      },
+    ],
+  },
+  {
+    id: 'centenario',
+    enunciado:
+      'Última fecha. Un viejo hincha te para en la puerta del Centenario. ¿Qué te gustaría escucharle decir?',
+    opciones: [
+      {
+        texto: '"Volvimos a ser un club serio, de los que se respetan en las oficinas"',
+        relacion: 'afa',
+      },
+      { texto: '"Me hiciste emocionar como cuando era pibe"', relacion: 'hinchada' },
+      { texto: '"Se nota que estos muchachos se matan por vos"', relacion: 'vestuario' },
+    ],
+  },
+];
+
+const NOMBRE_RELACION: Record<Relacion, string> = {
+  afa: 'la AFA',
+  hinchada: 'la hinchada',
+  vestuario: 'el vestuario',
+};
+
+/** Traduce las respuestas a pesos y arma la frase que resume el perfil. */
+function perfilDe(pesos: PesosRelacion): string {
+  const ordenadas = [...RELACIONES]
+    .filter((r) => pesos[r] > 0)
+    .sort((a, b) => pesos[b] - pesos[a]);
+  if (ordenadas.length === 0) return 'Sin preferencias: cada dilema se resuelve por instinto.';
+  if (ordenadas.length === 1) return `Todo por ${NOMBRE_RELACION[ordenadas[0]]}, sin medias tintas.`;
+  return `Primero ${NOMBRE_RELACION[ordenadas[0]]}; después, ${NOMBRE_RELACION[ordenadas[1]]}.`;
+}
+
 function plata(n: number): string {
   return `$${n.toLocaleString('es-AR')}`;
 }
@@ -55,6 +123,8 @@ export default function SimularTemporada() {
   );
   const [politicaOfertas, setPoliticaOfertas] = useState<PoliticaOfertas>('solo-grandes');
   const [politicaDilemas, setPoliticaDilemas] = useState<PoliticaDilemas>('prudente');
+  // Respuesta elegida en cada pregunta de perfil (índice dentro de sus opciones).
+  const [respuestas, setRespuestas] = useState<Record<string, number>>({});
   const [ventas, setVentas] = useState<string[]>([]);
   const [compras, setCompras] = useState<{ jugadorId: string; equipoActualId: string }[]>([]);
   const [progreso, setProgreso] = useState<ProgresoSimulacion | null>(null);
@@ -70,6 +140,15 @@ export default function SimularTemporada() {
       .filter((j): j is Jugador => Boolean(j))
       .sort((a, b) => b.valorMercado - a.valorMercado);
   }, [save, quilmesId]);
+
+  // Cada respuesta suma un punto a la relación que delata.
+  const prioridades: PesosRelacion = PREGUNTAS_PERFIL.reduce((acc, p) => {
+    const elegida = respuestas[p.id];
+    if (elegida === undefined) return acc;
+    const relacion = p.opciones[elegida].relacion;
+    return { ...acc, [relacion]: acc[relacion] + 1 };
+  }, PESOS_NEUTROS);
+  const perfilCompleto = PREGUNTAS_PERFIL.every((p) => respuestas[p.id] !== undefined);
 
   if (!save) return null;
 
@@ -121,7 +200,7 @@ export default function SimularTemporada() {
     setPaso('simulando');
     setError(null);
     const config: ConfigSimulacion = {
-      formacion, sistema, politicaOfertas, politicaDilemas, ventas, compras,
+      formacion, sistema, politicaOfertas, politicaDilemas, prioridades, ventas, compras,
     };
     try {
       const res = await simularTemporadaCompleta(config, setProgreso);
@@ -219,9 +298,39 @@ export default function SimularTemporada() {
               </button>
             ))}
           </div>
+
+          {/* Perfil del DT: define a quién cuida sin preguntárselo de frente. */}
+          {PREGUNTAS_PERFIL.map((p) => (
+            <div key={p.id}>
+              <p className="simtemp-pregunta">{p.enunciado}</p>
+              <div className="simtemp-grupo">
+                {p.opciones.map((op, i) => (
+                  <button
+                    key={i}
+                    className={`simtemp-opcion ${respuestas[p.id] === i ? 'sel' : ''}`}
+                    onClick={() => setRespuestas((prev) => ({ ...prev, [p.id]: i }))}
+                  >
+                    <span className="simtemp-opcion-titulo">{op.texto}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+          {!perfilCompleto && (
+            <p className="simtemp-aviso">
+              ⚠ Contestá las dos: de ahí sale a quién vas a cuidar cuando haya que elegir.
+            </p>
+          )}
+
           <div className="simtemp-nav">
             <button onClick={() => setPaso('tactica')}>‹ ATRÁS</button>
-            <button className="btn-jugar" onClick={() => setPaso('mercado')}>SIGUIENTE ▶</button>
+            <button
+              className="btn-jugar"
+              disabled={!perfilCompleto}
+              onClick={() => setPaso('mercado')}
+            >
+              SIGUIENTE ▶
+            </button>
           </div>
         </div>
       )}
@@ -316,6 +425,7 @@ export default function SimularTemporada() {
             <div><span className="simtemp-label">TÁCTICA</span> {formacion} · {SISTEMAS.find((s) => s.id === sistema)?.label}</div>
             <div><span className="simtemp-label">OFERTAS</span> {OFERTAS.find((o) => o.id === politicaOfertas)?.label}</div>
             <div><span className="simtemp-label">DILEMAS</span> {DILEMAS.find((d) => d.id === politicaDilemas)?.label}</div>
+            <div><span className="simtemp-label">TU GENTE</span> {perfilDe(prioridades)}</div>
             <div>
               <span className="simtemp-label">VENTAS</span>{' '}
               {ventas.length === 0
@@ -398,6 +508,17 @@ export default function SimularTemporada() {
               <p>Final: {plata(resumen.presupuestoFinal)}</p>
               <p className={balance < 0 ? 'rojo' : 'verde'}>
                 {balance >= 0 ? '+' : ''}{plata(balance)}
+              </p>
+            </div>
+            <div className="simtemp-res-caja">
+              <span className="simtemp-label">TU GENTE</span>
+              <p>AFA: {resumen.relaciones.afa}</p>
+              <p>Hinchada: {resumen.relaciones.hinchada}</p>
+              <p>Vestuario: {resumen.relaciones.vestuario}</p>
+              <p className="detalle">
+                {resumen.declaraciones === 0
+                  ? 'No hablaste con la prensa en todo el año.'
+                  : `Hablaste ${resumen.declaraciones} ${resumen.declaraciones === 1 ? 'vez' : 'veces'} ante los micrófonos.`}
               </p>
             </div>
             <div className="simtemp-res-caja">

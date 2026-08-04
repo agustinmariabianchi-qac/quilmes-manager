@@ -82,6 +82,19 @@ export function consecuenciaRelacionAfa(v: number): string {
   return 'Amigo de la casa. Los fallos parejos caen para tu lado y hasta llegan invitaciones.';
 }
 
+/**
+ * Texto del humor del vestuario — la tercera etiqueta del triángulo, en la
+ * misma escala cualitativa que la AFA y la tribuna (el número no se muestra).
+ * Toma la moral PROMEDIO del plantel.
+ */
+export function etiquetaMoralPlantel(v: number): string {
+  if (v <= 30) return 'Roto';
+  if (v <= 45) return 'Incómodo';
+  if (v < 65) return 'Normal';
+  if (v < 80) return 'Enchufado';
+  return 'Eufórico';
+}
+
 /** Texto cualitativo del humor de la tribuna — el número tampoco se muestra. */
 export function etiquetaRelacionHinchada(v: number): string {
   if (v <= 15) return 'Insoportable';

@@ -790,6 +790,20 @@ export function evaluarEscandaloDoping(save: SaveGame, rng: Rng): SaveGame {
 }
 
 /**
+ * Semilla del sorteo con el que se resuelve un evento de vestuario. Vive acá
+ * (y no en el llamador) para que todos los que resuelven el mismo mensaje —el
+ * gameStore y el simulador de temporada, que evalúa las opciones en seco antes
+ * de elegir— obtengan exactamente el mismo resultado.
+ */
+export function seedResolucionVestuario(
+  save: SaveGame,
+  mensajeId: string,
+  indiceOpcion: number,
+): string {
+  return `${save.seed}:${ETIQUETA_EVENTO}:resolucion:${mensajeId}:${indiceOpcion}`;
+}
+
+/**
  * Resuelve la decisión del DT sobre un evento de vestuario de la bandeja.
  * Idempotente: si el mensaje no existe, ya se resolvió o no es de vestuario,
  * devuelve el save sin cambios (el gameStore cae al resolver del catálogo).

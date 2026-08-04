@@ -15,9 +15,14 @@ export default function Inbox() {
   const irA = useUiStore((s) => s.irA);
 
   // Al abrir la bandeja, todo queda leído (apaga el indicador del escritorio).
+  // También se re-dispara si la bandeja cambia mientras la pantalla sigue
+  // abierta: resolver una decisión puede agregar un mensaje de "resultado"
+  // nuevo (sin leer) que ya está a la vista, y si no lo marcamos acá queda
+  // colgado como no leído aunque el jugador ya lo vio (bug: la burbujita
+  // reaparece al volver al escritorio sin que haya nada nuevo que mostrar).
   useEffect(() => {
     marcarMensajesLeidos();
-  }, [marcarMensajesLeidos]);
+  }, [marcarMensajesLeidos, save?.bandejaEntrada]);
 
   if (!save) return null;
 

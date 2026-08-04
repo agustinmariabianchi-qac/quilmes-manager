@@ -18,6 +18,7 @@ const CONFIG: ConfigSimulacion = {
   sistema: 'equilibrado',
   politicaOfertas: 'retener',
   politicaDilemas: 'prudente',
+  prioridades: { afa: 0, hinchada: 0, vestuario: 0 },
   ventas: [],
   compras: [],
 };

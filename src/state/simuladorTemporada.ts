@@ -8,6 +8,7 @@
 import { useGameStore } from './gameStore';
 import type {
   Jugador,
+  MensajeInbox,
   NombreFormacion,
   SaveGame,
   SistemaJuego,
@@ -15,6 +16,22 @@ import type {
 import { procesarTransferencia } from '../engine/transferEngine';
 import { etiquetaFaseCopa, nombreCopa } from '../engine/copaEngine';
 import { esEquipoExterior } from '../domain/categorias';
+import {
+  relacionAfa,
+  relacionHinchada,
+  resolverElegirOpcion,
+} from '../engine/eventEngine';
+import {
+  resolverEventoVestuario,
+  seedResolucionVestuario,
+} from '../engine/vestuarioEngine';
+import {
+  estadoPrensa,
+  etiquetaMoralPlantel,
+  etiquetaRelacionAfa,
+  etiquetaRelacionHinchada,
+} from '../engine/afaEngine';
+import { crearRng } from '../engine/rng';
 
 // ── Configuración elegida en el wizard ───────────────────────────────────────
 
@@ -23,11 +40,29 @@ export type PoliticaOfertas = 'vender' | 'solo-grandes' | 'retener';
 /** Cómo encarar los dilemas de la bandeja (eventos, vestuario). */
 export type PoliticaDilemas = 'prudente' | 'audaz';
 
+/** Las tres puntas del triángulo del DT (GDD §9). */
+export type Relacion = 'afa' | 'hinchada' | 'vestuario';
+
+export const RELACIONES: readonly Relacion[] = ['afa', 'hinchada', 'vestuario'] as const;
+
+/**
+ * Cuánto le importa al DT cada punta del triángulo. No se elige a dedo: sale de
+ * las respuestas indirectas del wizard, donde cada respuesta suma un punto a la
+ * relación que delata. Un DT que contesta las dos preguntas para el mismo lado
+ * queda con un peso 2 (bandera única); si las reparte, tiene un primario y un
+ * secundario.
+ */
+export type PesosRelacion = Record<Relacion, number>;
+
+export const PESOS_NEUTROS: PesosRelacion = { afa: 0, hinchada: 0, vestuario: 0 };
+
 export interface ConfigSimulacion {
   formacion: NombreFormacion;
   sistema: SistemaJuego;
   politicaOfertas: PoliticaOfertas;
   politicaDilemas: PoliticaDilemas;
+  /** A quién prefiere tener contento el DT ante cada decisión de la temporada. */
+  prioridades: PesosRelacion;
   /** Jugadores propios a vender antes de arrancar (ids). */
   ventas: string[];
   /** Refuerzos a comprar antes de arrancar. */
@@ -59,6 +94,10 @@ export interface ResumenTemporada {
   bajasTemporada: string[];
   /** Resultado de la copa internacional, si Quilmes la jugó. */
   copa: string | null;
+  /** Cómo quedó el triángulo del DT al cerrar (etiquetas cualitativas, sin números). */
+  relaciones: { afa: string; hinchada: string; vestuario: string };
+  /** Veces que el DT habló en la sala de prensa durante la temporada. */
+  declaraciones: number;
 }
 
 // ── Helpers de flujo (mismo criterio que Desktop.tsx / el harness de tests) ──
@@ -101,6 +140,84 @@ function playoffsLpfListos(save: SaveGame): boolean {
   });
 }
 
+// ── El triángulo del DT: cómo se elige cada decisión ─────────────────────────
+
+/** Moral promedio del plantel — el "número" del vestuario. */
+function moralPlantel(save: SaveGame): number {
+  const club = save.equipos[save.clubJugador];
+  const morales = (club?.jugadores ?? [])
+    .map((id) => save.jugadores[id]?.moral)
+    .filter((m): m is number => typeof m === 'number');
+  if (morales.length === 0) return 0;
+  return morales.reduce((a, b) => a + b, 0) / morales.length;
+}
+
+/** Foto de las tres puntas del triángulo en un save dado. */
+function pulso(save: SaveGame): PesosRelacion {
+  return {
+    afa: relacionAfa(save),
+    hinchada: relacionHinchada(save),
+    vestuario: moralPlantel(save),
+  };
+}
+
+/**
+ * Cuánto le sirve al DT pasar de `antes` a `despues`, según lo que le importa.
+ * Positivo = la decisión favorece a quien el DT eligió cuidar.
+ */
+function puntaje(antes: PesosRelacion, despues: PesosRelacion, pesos: PesosRelacion): number {
+  return RELACIONES.reduce((acc, r) => acc + (despues[r] - antes[r]) * pesos[r], 0);
+}
+
+/**
+ * Aplica una opción SIN tocar el store: los dos resolvers son puros, así que se
+ * puede probar cada opción sobre una copia y quedarse con la que más conviene.
+ * El sorteo del vestuario usa la misma semilla que usará el store al elegirla
+ * de verdad, así que lo que se mide en seco es exactamente lo que va a pasar.
+ */
+function aplicarOpcionEnSeco(save: SaveGame, mensaje: MensajeInbox, indice: number): SaveGame {
+  if (mensaje.vestuario) {
+    return resolverEventoVestuario(
+      save,
+      mensaje.id,
+      indice,
+      crearRng(seedResolucionVestuario(save, mensaje.id, indice)),
+    );
+  }
+  return resolverElegirOpcion(save, mensaje.id, indice);
+}
+
+/**
+ * Elige qué opción tomar ante un dilema. Prueba todas en seco y se queda con
+ * las que mejor tratan a la relación que el DT decidió cuidar; entre las que
+ * empatan (o cuando el dilema no mueve el triángulo para ningún lado, como los
+ * que solo tocan la plata) desempata la política prudente/audaz de siempre.
+ */
+export function elegirIndiceOpcion(
+  save: SaveGame,
+  mensaje: MensajeInbox,
+  config: ConfigSimulacion,
+): number {
+  const indices = mensaje.opciones.map((_, i) => i);
+  const desempatar = (candidatos: number[]) =>
+    config.politicaDilemas === 'audaz'
+      ? candidatos[candidatos.length - 1]
+      : candidatos[0];
+
+  const leImporta = RELACIONES.some((r) => config.prioridades[r] > 0);
+  if (!leImporta) return desempatar(indices);
+
+  const antes = pulso(save);
+  const puntajes = indices.map((i) =>
+    puntaje(antes, pulso(aplicarOpcionEnSeco(save, mensaje, i)), config.prioridades),
+  );
+  const maximo = Math.max(...puntajes);
+  // Empate técnico: deltas de moral/relación son enteros chicos, pero el
+  // promedio del plantel es fraccionario — un epsilon evita elegir por ruido.
+  const mejores = indices.filter((i) => maximo - puntajes[i] < 0.01);
+  return desempatar(mejores);
+}
+
 /** Resuelve las decisiones pendientes según las políticas del wizard. */
 function resolverDecisiones(config: ConfigSimulacion, bajas: string[]): void {
   for (let guard = 0; guard < 50; guard++) {
@@ -119,17 +236,48 @@ function resolverDecisiones(config: ConfigSimulacion, bajas: string[]): void {
       if (aceptar && jugador) bajas.push(jugador.nombre);
       store.resolverOfertaExterior(pendiente.id, aceptar);
     } else {
-      const indice =
-        config.politicaDilemas === 'audaz' ? pendiente.opciones.length - 1 : 0;
-      store.elegirOpcionMensaje(pendiente.id, indice);
+      store.elegirOpcionMensaje(pendiente.id, elegirIndiceOpcion(save, pendiente, config));
     }
   }
   throw new Error('decisiones pendientes que no se pudieron resolver');
 }
 
+/**
+ * Si hoy hay conferencia, el DT habla para el lado que eligió cuidar. Solo
+ * habla si algo le suma: cuando todo el temario del día lo perjudica, se calla
+ * (el silencio también es una decisión). Devuelve true si declaró.
+ */
+function hablarEnPrensa(config: ConfigSimulacion): boolean {
+  const save = getSave();
+  const prensa = estadoPrensa(save);
+  if (!prensa.abierta || prensa.yaDeclaro || prensa.declaraciones.length === 0) return false;
+  if (!RELACIONES.some((r) => config.prioridades[r] > 0)) return false;
+
+  let mejor: { id: string; valor: number } | null = null;
+  for (const d of prensa.declaraciones) {
+    const valor =
+      d.deltaAfa * config.prioridades.afa +
+      d.deltaHinchada * config.prioridades.hinchada +
+      d.deltaMoral * config.prioridades.vestuario;
+    if (!mejor || valor > mejor.valor) mejor = { id: d.id, valor };
+  }
+  if (!mejor || mejor.valor <= 0) return false;
+
+  // Se aplica por el store para que quede autosaveado como cualquier decisión.
+  useGameStore.getState().declararEnPrensa(mejor.id);
+  return true;
+}
+
 /** Juega la próxima jornada como lo haría el usuario (saltar al final si juega Quilmes). */
-function jugarProximaJornada(config: ConfigSimulacion, bajas: string[]): void {
+function jugarProximaJornada(
+  config: ConfigSimulacion,
+  bajas: string[],
+  contadorPrensa: { total: number },
+): void {
   resolverDecisiones(config, bajas);
+  // La sala se abre con el partido recién jugado, igual que en el escritorio:
+  // se pasa por ahí antes de mandar a la cancha la fecha siguiente.
+  if (hablarEnPrensa(config)) contadorPrensa.total++;
   const store = useGameStore.getState();
   const save = getSave();
   const quilmesId = save.clubJugador;
@@ -244,10 +392,18 @@ export async function simularTemporadaCompleta(
   const presupuestoInicial = getSave().equipos[quilmesId].presupuesto;
 
   const bajas: string[] = [];
+  const contadorPrensa = { total: 0 };
   const record = { pj: 0, pg: 0, pe: 0, pp: 0, gf: 0, gc: 0 };
   let posicionFinal: number | null = null;
   let goleadores: ResumenTemporada['goleadores'] = [];
   let copaResumen: string | null = null;
+  // El triángulo se fotografía junto con el resto: el cierre de temporada
+  // regenera el mundo y arrastra las relaciones a su punto de partida.
+  let relaciones: ResumenTemporada['relaciones'] = {
+    afa: etiquetaRelacionAfa(relacionAfa(saveInicial)),
+    hinchada: etiquetaRelacionHinchada(relacionHinchada(saveInicial)),
+    vestuario: etiquetaMoralPlantel(moralPlantel(saveInicial)),
+  };
 
   /** Acumula los partidos de Quilmes recién jugados en el récord. */
   const acumularRecord = () => {
@@ -272,6 +428,11 @@ export async function simularTemporadaCompleta(
   /** Fotografía de posición, goleadores y copa (antes de que el cierre regenere el mundo). */
   const capturarEstadoFinal = () => {
     const save = getSave();
+    relaciones = {
+      afa: etiquetaRelacionAfa(relacionAfa(save)),
+      hinchada: etiquetaRelacionHinchada(relacionHinchada(save)),
+      vestuario: etiquetaMoralPlantel(moralPlantel(save)),
+    };
     const comp = compDeQuilmes(save);
     if (comp) {
       // Posición por tabla simple de la fase regular (sin fechas especiales).
@@ -348,7 +509,7 @@ export async function simularTemporadaCompleta(
         total: totales,
         etiqueta: `Copa internacional — ${etiquetaFaseCopa(copa.fase)}`,
       });
-      jugarProximaJornada(config, bajas);
+      jugarProximaJornada(config, bajas, contadorPrensa);
     } else if (totales > 0 && save.jornadaActual >= totales && playoffsLpfListos(save)) {
       // Temporada regular lista: capturar el estado y cerrar (Gran Final /
       // Reducido / copa agregan fases: se captura en cada pasada, gana la última).
@@ -367,7 +528,7 @@ export async function simularTemporadaCompleta(
         total: totales,
         etiqueta,
       });
-      jugarProximaJornada(config, bajas);
+      jugarProximaJornada(config, bajas, contadorPrensa);
     }
     acumularRecord();
     // Ceder el hilo para que la barra de progreso se pinte.
@@ -402,5 +563,7 @@ export async function simularTemporadaCompleta(
     compras: movimientos.compras,
     bajasTemporada: bajas,
     copa: copaResumen,
+    relaciones,
+    declaraciones: contadorPrensa.total,
   };
 }

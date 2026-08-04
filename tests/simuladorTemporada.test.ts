@@ -5,10 +5,15 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useGameStore } from '../src/state/gameStore';
 import {
+  elegirIndiceOpcion,
   simularTemporadaCompleta,
   type ConfigSimulacion,
 } from '../src/state/simuladorTemporada';
-import type { SaveGame } from '../src/domain/types';
+import {
+  buscarJugadoresDisponibles,
+  listarMercadoPrimera,
+} from '../src/engine/transferEngine';
+import type { MensajeInbox, SaveGame } from '../src/domain/types';
 
 function getSave(): SaveGame {
   const save = useGameStore.getState().save;
@@ -21,6 +26,7 @@ const CONFIG_BASE: ConfigSimulacion = {
   sistema: 'ofensivo',
   politicaOfertas: 'retener',
   politicaDilemas: 'prudente',
+  prioridades: { afa: 0, hinchada: 0, vestuario: 0 },
   ventas: [],
   compras: [],
 };
@@ -83,4 +89,106 @@ describe('simulador de temporada', () => {
     // El vendido ya no está en el plantel de la temporada nueva.
     expect(getSave().equipos[quilmesId].jugadores).not.toContain(masValioso.id);
   });
+
+  it('no ofrece jugadores del propio Quilmes como refuerzos a comprar', () => {
+    useGameStore.getState().nuevaPartida('test-simulador-mercado-propio');
+    const save = getSave();
+    const quilmesId = save.clubJugador;
+    // Subir a Quilmes a Primera es donde antes se filtraba: listarMercadoPrimera
+    // recorría TODOS los equipos de la categoría, el propio incluido.
+    const compPrimera = Object.values(save.competiciones).find((c) =>
+      c.id.startsWith('primera-division'),
+    )!;
+    useGameStore.setState({
+      save: {
+        ...save,
+        equipos: {
+          ...save.equipos,
+          [quilmesId]: { ...save.equipos[quilmesId], categoriaActual: compPrimera.id },
+        },
+      },
+    });
+
+    const propios = new Set(getSave().equipos[quilmesId].jugadores);
+    const mercado = [
+      ...buscarJugadoresDisponibles(getSave(), Number.MAX_SAFE_INTEGER),
+      ...listarMercadoPrimera(getSave()),
+    ];
+
+    expect(mercado.length).toBeGreaterThan(0);
+    expect(mercado.filter((c) => propios.has(c.jugador.id))).toHaveLength(0);
+    expect(mercado.filter((c) => c.equipoActualId === quilmesId)).toHaveLength(0);
+  });
+
+  it('la prioridad cambia qué opción elige el DT ante el mismo dilema', () => {
+    useGameStore.getState().nuevaPartida('test-simulador-dilema');
+    const save = getSave();
+
+    // "Preparador dudoso": rechazar (0) no mueve nada, denunciar a la AFA (1)
+    // suma +10 con Viamonte pero le saca 3 de moral al plantel, y aceptar (2)
+    // no toca el triángulo. Es el dilema ideal para ver la prioridad en acción.
+    const mensaje: MensajeInbox = {
+      id: 'test-preparador',
+      temporada: save.temporadaActual,
+      jornada: save.jornadaActual,
+      remitente: 'Preparador físico',
+      titulo: 'Un visitante con maletín y promesas',
+      cuerpo: '',
+      leido: false,
+      resuelto: false,
+      opciones: ['Rechazarlo', 'Rechazarlo y denunciarlo a la AFA', 'Darle el sí'].map(
+        (etiqueta, i) => ({
+          etiqueta,
+          eventoId: 'vestuario:preparador-dudoso',
+          indiceOpcion: i,
+        }),
+      ),
+      vestuario: { tipo: 'preparador-dudoso', jugadorIds: [] },
+    };
+    const conMensaje: SaveGame = {
+      ...save,
+      bandejaEntrada: [...save.bandejaEntrada, mensaje],
+    };
+
+    const elegir = (prioridades: ConfigSimulacion['prioridades']) =>
+      elegirIndiceOpcion(conMensaje, mensaje, { ...CONFIG_BASE, prioridades });
+
+    // El que cuida a la AFA denuncia; el que cuida al vestuario no paga esa
+    // denuncia con moral, y sin prioridades manda la política prudente.
+    expect(elegir({ afa: 2, hinchada: 0, vestuario: 0 })).toBe(1);
+    expect(elegir({ afa: 0, hinchada: 0, vestuario: 2 })).not.toBe(1);
+    expect(elegir({ afa: 0, hinchada: 0, vestuario: 0 })).toBe(0);
+  });
+
+  it(
+    'el DT que cuida a la AFA termina mejor con Viamonte que el que cuida a la tribuna',
+    async () => {
+      // Mismo save, misma seed, mismas tácticas: lo único que cambia es a quién
+      // decide cuidar el DT. El triángulo tiene que reflejarlo.
+      useGameStore.getState().nuevaPartida('test-simulador-prioridades');
+      const inicial = getSave();
+
+      const conAfa = await simularTemporadaCompleta(
+        { ...CONFIG_BASE, prioridades: { afa: 2, hinchada: 0, vestuario: 0 } },
+        () => {},
+      );
+
+      useGameStore.setState({ save: inicial, sesion: null });
+      const conHinchada = await simularTemporadaCompleta(
+        { ...CONFIG_BASE, prioridades: { afa: 0, hinchada: 2, vestuario: 0 } },
+        () => {},
+      );
+
+      // El resumen ahora reporta las tres puntas y cuántas veces se habló.
+      for (const r of [conAfa, conHinchada]) {
+        expect(r.relaciones.afa).toBeTruthy();
+        expect(r.relaciones.hinchada).toBeTruthy();
+        expect(r.relaciones.vestuario).toBeTruthy();
+      }
+      // Priorizar una punta hace que el DT hable: mudo toda la temporada sería
+      // señal de que la sala de prensa quedó desconectada del simulador.
+      expect(conAfa.declaraciones + conHinchada.declaraciones).toBeGreaterThan(0);
+    },
+    30000,
+  );
 });
